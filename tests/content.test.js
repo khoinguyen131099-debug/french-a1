@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { buildExercises, articleExercises, verbExercises, sentenceExercises, RETIRED_ARTICLE_VOCAB, isRetiredArticleId, exerciseFromMistake } from '../app/js/core/exercises.js';
 import { grade } from '../app/js/core/grader.js';
 import { loadContent } from '../app/js/core/content.js';
+import { LEVELS as LEVEL_CATALOG, levelGroups } from '../app/js/core/level-filter.js';
 import { reviewStatus, todayStats } from '../app/js/core/review.js';
 import { validateMistake } from '../app/js/core/mistakes.js';
 
@@ -195,6 +196,22 @@ test('schema: mỗi từ có level, module, priority hợp lệ', () => {
 
 test('schema: module khớp với level (A1.x thuộc A1, A2.x thuộc A2)', () => {
   for (const v of rawVocab) assert.ok(typeof v.module === 'string' && v.module.startsWith(v.level + '.'), v.id);
+});
+
+test('trình độ: mọi từ vựng và động từ thuộc A1, A2, B1 hoặc B2; module (nếu có) khớp trình độ', () => {
+  for (const p of manifest.packs) assert.ok(LEVEL_CATALOG.includes(p.level), `gói ${p.id}: level "${p.level}" ngoài ${LEVEL_CATALOG.join(', ')}`);
+  for (const type of ['vocab', 'verbs']) {
+    for (const it of manifest.packs.filter((p) => p.type === type).flatMap((p) => read(p.file).items)) {
+      if (it.level !== undefined) assert.ok(LEVEL_CATALOG.includes(it.level), `${it.id}: level "${it.level}" ngoài ${LEVEL_CATALOG.join(', ')}`);
+    }
+    const items = byType(type); // level đã gộp: mục không ghi level lấy theo gói
+    for (const it of items) {
+      assert.ok(LEVEL_CATALOG.includes(it.level), `${it.id}: thiếu level hợp lệ`);
+      if (it.module !== undefined) assert.ok(String(it.module).startsWith(it.level + '.'), `${it.id}: module "${it.module}" không khớp level ${it.level}`);
+    }
+    const total = levelGroups(items).reduce((n, g) => n + g.count, 0);
+    assert.equal(total, items.length, `${type}: có mục không rơi vào nhóm trình độ nào`);
+  }
 });
 
 test('schema: số từ theo module khớp curriculum (tổng 176)', () => {
