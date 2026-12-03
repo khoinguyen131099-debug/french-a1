@@ -5,7 +5,254 @@
       "inf": "être",
       "vi": "thì, là, ở",
       "tenses": {
-        "present": { "je": "suis", "tu": "es", "il": "est", "nous": "sommes", "vous": "êtes", "ils": "sont" }
+        "present": {
+          "je": "suis",
+          "tu": "es",
+          "il": "est",
+          "nous": "sommes",
+          "vous": "êtes",
+          "ils": "sont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.avoir",
+      "inf": "avoir",
+      "vi": "có",
+      "tenses": {
+        "present": {
+          "je": "ai",
+          "tu": "as",
+          "il": "a",
+          "nous": "avons",
+          "vous": "avez",
+          "ils": "ont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.aller",
+      "inf": "aller",
+      "vi": "đi",
+      "tenses": {
+        "present": {
+          "je": "vais",
+          "tu": "vas",
+          "il": "va",
+          "nous": "allons",
+          "vous": "allez",
+          "ils": "vont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.faire",
+      "inf": "faire",
+      "vi": "làm, thực hiện",
+      "tenses": {
+        "present": {
+          "je": "fais",
+          "tu": "fais",
+          "il": "fait",
+          "nous": "faisons",
+          "vous": "faites",
+          "ils": "font"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.venir",
+      "inf": "venir",
+      "vi": "đến, từ … đến",
+      "tenses": {
+        "present": {
+          "je": "viens",
+          "tu": "viens",
+          "il": "vient",
+          "nous": "venons",
+          "vous": "venez",
+          "ils": "viennent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.prendre",
+      "inf": "prendre",
+      "vi": "lấy, đi (xe), ăn/uống",
+      "tenses": {
+        "present": {
+          "je": "prends",
+          "tu": "prends",
+          "il": "prend",
+          "nous": "prenons",
+          "vous": "prenez",
+          "ils": "prennent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.vouloir",
+      "inf": "vouloir",
+      "vi": "muốn",
+      "tenses": {
+        "present": {
+          "je": "veux",
+          "tu": "veux",
+          "il": "veut",
+          "nous": "voulons",
+          "vous": "voulez",
+          "ils": "veulent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.pouvoir",
+      "inf": "pouvoir",
+      "vi": "có thể",
+      "tenses": {
+        "present": {
+          "je": "peux",
+          "tu": "peux",
+          "il": "peut",
+          "nous": "pouvons",
+          "vous": "pouvez",
+          "ils": "peuvent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.boire",
+      "inf": "boire",
+      "vi": "uống",
+      "tenses": {
+        "present": {
+          "je": "bois",
+          "tu": "bois",
+          "il": "boit",
+          "nous": "buvons",
+          "vous": "buvez",
+          "ils": "boivent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.parler",
+      "inf": "parler",
+      "vi": "nói",
+      "tenses": {
+        "present": {
+          "je": "parle",
+          "tu": "parles",
+          "il": "parle",
+          "nous": "parlons",
+          "vous": "parlez",
+          "ils": "parlent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.habiter",
+      "inf": "habiter",
+      "vi": "sống, ở",
+      "tenses": {
+        "present": {
+          "je": "habite",
+          "tu": "habites",
+          "il": "habite",
+          "nous": "habitons",
+          "vous": "habitez",
+          "ils": "habitent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.aimer",
+      "inf": "aimer",
+      "vi": "thích, yêu",
+      "tenses": {
+        "present": {
+          "je": "aime",
+          "tu": "aimes",
+          "il": "aime",
+          "nous": "aimons",
+          "vous": "aimez",
+          "ils": "aiment"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.manger",
+      "inf": "manger",
+      "vi": "ăn",
+      "tenses": {
+        "present": {
+          "je": "mange",
+          "tu": "manges",
+          "il": "mange",
+          "nous": "mangeons",
+          "vous": "mangez",
+          "ils": "mangent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.travailler",
+      "inf": "travailler",
+      "vi": "làm việc",
+      "tenses": {
+        "present": {
+          "je": "travaille",
+          "tu": "travailles",
+          "il": "travaille",
+          "nous": "travaillons",
+          "vous": "travaillez",
+          "ils": "travaillent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.etudier",
+      "inf": "étudier",
+      "vi": "học",
+      "tenses": {
+        "present": {
+          "je": "étudie",
+          "tu": "étudies",
+          "il": "étudie",
+          "nous": "étudions",
+          "vous": "étudiez",
+          "ils": "étudient"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.finir",
+      "inf": "finir",
+      "vi": "kết thúc, xong",
+      "tenses": {
+        "present": {
+          "je": "finis",
+          "tu": "finis",
+          "il": "finit",
+          "nous": "finissons",
+          "vous": "finissez",
+          "ils": "finissent"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.choisir",
+      "inf": "choisir",
+      "vi": "chọn",
+      "tenses": {
+        "present": {
+          "je": "choisis",
+          "tu": "choisis",
+          "il": "choisit",
+          "nous": "choisissons",
+          "vous": "choisissez",
+          "ils": "choisissent"
+        }
       }
     }
   ]

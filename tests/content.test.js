@@ -267,3 +267,17 @@ test('content.js với dữ liệu thật: 7 từ A2 giữ level A2, từ A1 gi�
   assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 7);
   assert.equal(lv['a1.vocab.livre'], 'A1');
 });
+
+test('động từ présent: 17 động từ, id duy nhất, bài chia sinh đủ 6 ngôi', () => {
+  const verbs = byType('verbs');
+  assert.equal(verbs.length, 17);
+  assert.equal(new Set(verbs.map((v) => v.id)).size, verbs.length);
+  for (const v of verbs) assert.ok(v.inf && v.vi && v.tenses.present, v.id);
+  const ex = verbExercises(verbs);
+  assert.equal(ex.length, verbs.length * 6);
+  const byId = Object.fromEntries(ex.map((e) => [e.id, e]));
+  assert.equal(grade(byId['a1.verb.avoir.present.je'], "j'ai").status, 'correct');
+  assert.equal(grade(byId['a1.verb.aller.present.nous'], 'allons').status, 'correct');
+  assert.equal(grade(byId['a1.verb.faire.present.vous'], 'faisez').status === 'correct', false);
+  assert.equal(grade(byId['a1.verb.etudier.present.tu'], 'etudies').status, 'accent');
+});

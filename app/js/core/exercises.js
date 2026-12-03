@@ -9,7 +9,7 @@ export function withArticle(article, word) {
   return article.endsWith("'") ? article + word : article + ' ' + word;
 }
 
-function withPronoun(pronoun, form) {
+export function withPronoun(pronoun, form) {
   return pronoun === 'je' && /^[aeiouhàâéèêëîïôùû]/i.test(form) ? "j'" + form : pronoun + ' ' + form;
 }
 
