@@ -93,16 +93,16 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
 
   // Nhóm trình độ của từ vựng và động từ: chọn nhóm để học từ mới
   const levelCount = (file, lv) => JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'content', 'a1', file), 'utf8')).items.filter((x) => (x.level || 'A1') === lv).length;
-  const vocabA2 = levelCount('vocab.json', 'A2'), verbA2 = levelCount('verbs.json', 'A2');
+  const vocabA2 = levelCount('vocab.json', 'A2'), cardsA2 = Math.min(20, vocabA2), verbA2 = levelCount('verbs.json', 'A2');
   await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-levels] button');
   const lvTexts = await page.locator('[data-testid=vocab-levels] button').allTextContents();
   check('thẻ từ vựng: có sẵn nhóm A1, A2, B1, B2; nhóm chưa có từ báo "sắp có" và không chọn được', lvTexts.length === 4 && /^A1 · \d+$/.test(lvTexts[0]) && lvTexts[1] === `A2 · ${vocabA2}` && lvTexts[2] === 'B1 · sắp có' && lvTexts[3] === 'B2 · sắp có' && (await page.locator('[data-testid=vocab-levels] [data-level=B1]').isDisabled()), lvTexts.join(','));
   await page.click('[data-testid=vocab-levels] [data-level=A1]');
-  check('bỏ nhóm A1: chỉ còn học từ nhóm A2', (await page.textContent('main')).includes(`Thẻ 1/${vocabA2}`) && (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false');
+  check('bỏ nhóm A1: chỉ còn học từ nhóm A2', (await page.textContent('main')).includes(`Thẻ 1/${cardsA2}`) && (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false');
   await page.click('[data-testid=vocab-levels] [data-level=A2]');
   check('không bỏ được nhóm cuối cùng', (await page.getAttribute('[data-testid=vocab-levels] [data-level=A2]', 'aria-pressed')) === 'true');
   await page.reload(); await page.waitForSelector('[data-testid=vocab-levels] button');
-  check('nhóm đã chọn được nhớ sau khi tải lại', (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false' && (await page.textContent('main')).includes(`Thẻ 1/${vocabA2}`));
+  check('nhóm đã chọn được nhớ sau khi tải lại', (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false' && (await page.textContent('main')).includes(`Thẻ 1/${cardsA2}`));
   await page.click('[data-testid=vocab-levels] [data-level=A1]');
   check('chọn lại A1: học cả hai nhóm', (await page.textContent('main')).includes('Thẻ 1/20'));
   await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verbs-levels] button');
@@ -134,7 +134,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.fill('#answer', ex.answers[0]);
   await page.click('text=Kiểm tra');
   check('mạo từ: trả lời đúng được báo Chính xác', (await feedback()).includes('Chính xác'));
-  await page.click('text=Tiếp');
+  await page.click('button:text-is("Tiếp")');
 
   await page.waitForSelector('[data-ex-id]');
   id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
@@ -155,7 +155,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     await page.fill('#answer', ex.answers[0]);
     await page.click('text=Kiểm tra');
     await feedback();
-    await page.click(i === 9 ? 'text=Xem kết quả' : 'text=Tiếp');
+    await page.click(i === 9 ? 'text=Xem kết quả' : 'button:text-is("Tiếp")');
   }
   await page.waitForSelector('[data-testid=score]');
   check('kết quả cuối phiên là 9/10', (await page.textContent('[data-testid=score]')).startsWith('9/10'), await page.textContent('[data-testid=score]'));
@@ -175,7 +175,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     await page.click('text=Kiểm tra');
     await feedback();
     if (useAccent) { sawAccent = true; check('dịch câu: thiếu dấu được tính 0,5 điểm', (await feedback()).includes('0,5 điểm')); }
-    await page.click(i === 9 ? 'text=Xem kết quả' : 'text=Tiếp');
+    await page.click(i === 9 ? 'text=Xem kết quả' : 'button:text-is("Tiếp")');
   }
   await page.waitForSelector('[data-testid=score]');
   check('dịch câu có màn kết quả', (await page.textContent('[data-testid=score]')).includes('/10'));
@@ -371,7 +371,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     const id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
     await page.fill('#answer', id === picks.V ? picks.Vwrong : id === picks.S ? picks.Sstripped : picks.Aok);
     await page.click('text=Kiểm tra'); await feedback();
-    await page.click(i === 2 ? 'text=Xem kết quả' : 'text=Tiếp');
+    await page.click(i === 2 ? 'text=Xem kết quả' : 'button:text-is("Tiếp")');
   }
   await page.waitForSelector('[data-testid=score]');
   const m3 = await mrec();
@@ -488,7 +488,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     await page.waitForSelector('[data-ex-id]');
     const id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
     await page.fill('#answer', seed.answers[id]); await page.click('text=Kiểm tra'); await feedback();
-    await page.click(i === 1 ? 'text=Xem kết quả' : 'text=Tiếp');
+    await page.click(i === 1 ? 'text=Xem kết quả' : 'button:text-is("Tiếp")');
   }
   await page.waitForSelector('[data-testid=score]');
   const pr = (id) => page.evaluate(async (id) => (await import('/js/core/progress.js')).getProgress(id), id);

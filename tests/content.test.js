@@ -148,10 +148,19 @@ const rawVocab = read('a1/vocab.json').items;
 const LEVELS = ['A1', 'A2'];
 const PRIORITIES = ['active', 'recognition', 'extension'];
 const MODULES = [...Array.from({ length: 10 }, (_, i) => `A1.${i + 1}`), ...Array.from({ length: 9 }, (_, i) => `A2.${i + 1}`)];
-// Số từ hiện có theo module, theo docs/a1-a2-curriculum.md §3.3–3.4 (tổng 150).
-const EXPECTED_PER_MODULE = { 'A1.1': 25, 'A1.2': 8, 'A1.3': 28, 'A1.4': 14, 'A1.5': 22, 'A1.6': 25, 'A1.7': 7, 'A1.8': 6, 'A1.9': 8, 'A1.10': 0, 'A2.4': 1, 'A2.7': 6 };
+// Số từ hiện có theo module, theo docs/a1-a2-curriculum.md §3.3–3.4 (150 từ gốc + 26 từ A2 thêm sau = 176).
+const EXPECTED_PER_MODULE = { 'A1.1': 25, 'A1.2': 8, 'A1.3': 28, 'A1.4': 14, 'A1.5': 22, 'A1.6': 25, 'A1.7': 7, 'A1.8': 6, 'A1.9': 8, 'A1.10': 0, 'A2.1': 6, 'A2.4': 11, 'A2.5': 4, 'A2.7': 10, 'A2.9': 2 };
 const RECOGNITION = ['universite', 'pont', 'eglise', 'mairie'].map((w) => 'a1.vocab.' + w);
 const A2_WORDS = { 'a1.vocab.hopital': 'A2.4', ...Object.fromEntries(['arbre', 'ciel', 'soleil', 'lune', 'mer', 'riviere'].map((w) => ['a1.vocab.' + w, 'A2.7'])) };
+// 26 từ A2 thêm sau (chưa duyệt phân loại: priority null), xếp theo module trong lộ trình.
+const A2_ADDED = {
+  'A2.1': ['matin', 'soir', 'douche', 'petitdejeuner', 'dejeuner', 'diner'],
+  'A2.4': ['tete', 'main', 'bras', 'jambe', 'pied', 'dos', 'dent', 'coeur', 'medecin', 'fievre'],
+  'A2.5': ['etage', 'escalier', 'ascenseur', 'balcon'],
+  'A2.7': ['nuage', 'pluie', 'neige', 'vent'],
+  'A2.9': ['passeport', 'carte'],
+};
+for (const [mod, words] of Object.entries(A2_ADDED)) for (const w of words) A2_WORDS['a1.vocab.' + w] = mod;
 
 test('ID từ vựng: không trùng và 150 ID gốc không bị xóa hay đổi (cho phép thêm ID mới)', () => {
   const baseline = [
@@ -188,7 +197,7 @@ test('schema: module khớp với level (A1.x thuộc A1, A2.x thuộc A2)', () 
   for (const v of rawVocab) assert.ok(typeof v.module === 'string' && v.module.startsWith(v.level + '.'), v.id);
 });
 
-test('schema: số từ theo module khớp curriculum (tổng 150)', () => {
+test('schema: số từ theo module khớp curriculum (tổng 176)', () => {
   const count = Object.fromEntries(MODULES.map((m) => [m, 0]));
   for (const v of rawVocab) if (v.module in count) count[v.module]++;
   for (const m of MODULES) assert.equal(count[m], EXPECTED_PER_MODULE[m] || 0, m);
@@ -201,7 +210,7 @@ test('schema: 4 từ recognition ở A1.6 và 7 từ A2 đúng level/module theo
   for (const [id, mod] of Object.entries(A2_WORDS)) assert.deepEqual([byId[id].level, byId[id].module], ['A2', mod], id);
   // Giả định (căn cứ curriculum: từ không đánh dấu ○/◆ là ★): mọi từ A1 còn lại là active.
   for (const v of rawVocab.filter((x) => x.level === 'A1' && !RECOGNITION.includes(x.id))) assert.equal(v.priority, 'active', v.id);
-  // 7 từ A2 chưa được duyệt phân loại: priority phải là null (không tự coi là active/recognition/extension).
+  // Các từ A2 chưa được duyệt phân loại: priority phải là null (không tự coi là active/recognition/extension).
   for (const id of Object.keys(A2_WORDS)) assert.strictEqual(byId[id].priority, null, id);
 });
 
@@ -257,14 +266,14 @@ test('elision hai chiều: bài mạo từ của từ h aspiré dùng le/la, kh�
   assert.deepEqual(articleExercises([heros])[0].answers, ['le']);
 });
 
-test('content.js với dữ liệu thật: 7 từ A2 giữ level A2, từ A1 giữ A1, tổng 150 mục', async () => {
+test('content.js với dữ liệu thật: 33 từ A2 giữ level A2, từ A1 giữ A1, tổng 176 mục', async () => {
   const files = { 'content/manifest.json': manifest };
   for (const p of manifest.packs) files['content/' + p.file] = read(p.file);
   const c = await loadWithFiles(files);
   const lv = Object.fromEntries(c.items({ type: 'vocab' }).map((v) => [v.id, v.level]));
-  assert.equal(Object.keys(lv).length, 150);
+  assert.equal(Object.keys(lv).length, 176);
   for (const id of Object.keys(A2_WORDS)) assert.equal(lv[id], 'A2', id);
-  assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 7);
+  assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 33);
   assert.equal(lv['a1.vocab.livre'], 'A1');
 });
 

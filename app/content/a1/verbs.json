@@ -248,6 +248,159 @@
       }
     },
     {
+      "id": "a1.verb.apprendre",
+      "inf": "apprendre",
+      "vi": "học (một điều gì)",
+      "level": "A2",
+      "module": "A2.2",
+      "aux": "avoir",
+      "pp": "appris",
+      "tenses": {
+        "present": {
+          "je": "apprends",
+          "tu": "apprends",
+          "il": "apprend",
+          "nous": "apprenons",
+          "vous": "apprenez",
+          "ils": "apprennent"
+        },
+        "futur_proche": {
+          "je": "vais apprendre",
+          "tu": "vas apprendre",
+          "il": "va apprendre",
+          "nous": "allons apprendre",
+          "vous": "allez apprendre",
+          "ils": "vont apprendre"
+        },
+        "passe_compose": {
+          "je": "ai appris",
+          "tu": "as appris",
+          "il": "a appris",
+          "nous": "avons appris",
+          "vous": "avez appris",
+          "ils": "ont appris"
+        },
+        "imparfait": {
+          "je": "apprenais",
+          "tu": "apprenais",
+          "il": "apprenait",
+          "nous": "apprenions",
+          "vous": "appreniez",
+          "ils": "apprenaient"
+        },
+        "futur_simple": {
+          "je": "apprendrai",
+          "tu": "apprendras",
+          "il": "apprendra",
+          "nous": "apprendrons",
+          "vous": "apprendrez",
+          "ils": "apprendront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.arriver",
+      "inf": "arriver",
+      "vi": "đến nơi",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "arrivé",
+      "tenses": {
+        "present": {
+          "je": "arrive",
+          "tu": "arrives",
+          "il": "arrive",
+          "nous": "arrivons",
+          "vous": "arrivez",
+          "ils": "arrivent"
+        },
+        "futur_proche": {
+          "je": "vais arriver",
+          "tu": "vas arriver",
+          "il": "va arriver",
+          "nous": "allons arriver",
+          "vous": "allez arriver",
+          "ils": "vont arriver"
+        },
+        "passe_compose": {
+          "je": "suis arrivé",
+          "tu": "es arrivé",
+          "il": "est arrivé",
+          "nous": "sommes arrivé",
+          "vous": "êtes arrivé",
+          "ils": "sont arrivé"
+        },
+        "imparfait": {
+          "je": "arrivais",
+          "tu": "arrivais",
+          "il": "arrivait",
+          "nous": "arrivions",
+          "vous": "arriviez",
+          "ils": "arrivaient"
+        },
+        "futur_simple": {
+          "je": "arriverai",
+          "tu": "arriveras",
+          "il": "arrivera",
+          "nous": "arriverons",
+          "vous": "arriverez",
+          "ils": "arriveront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.attendre",
+      "inf": "attendre",
+      "vi": "chờ, đợi",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "attendu",
+      "tenses": {
+        "present": {
+          "je": "attends",
+          "tu": "attends",
+          "il": "attend",
+          "nous": "attendons",
+          "vous": "attendez",
+          "ils": "attendent"
+        },
+        "futur_proche": {
+          "je": "vais attendre",
+          "tu": "vas attendre",
+          "il": "va attendre",
+          "nous": "allons attendre",
+          "vous": "allez attendre",
+          "ils": "vont attendre"
+        },
+        "passe_compose": {
+          "je": "ai attendu",
+          "tu": "as attendu",
+          "il": "a attendu",
+          "nous": "avons attendu",
+          "vous": "avez attendu",
+          "ils": "ont attendu"
+        },
+        "imparfait": {
+          "je": "attendais",
+          "tu": "attendais",
+          "il": "attendait",
+          "nous": "attendions",
+          "vous": "attendiez",
+          "ils": "attendaient"
+        },
+        "futur_simple": {
+          "je": "attendrai",
+          "tu": "attendras",
+          "il": "attendra",
+          "nous": "attendrons",
+          "vous": "attendrez",
+          "ils": "attendront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.avoir",
       "inf": "avoir",
       "vi": "có",
@@ -493,6 +646,57 @@
       }
     },
     {
+      "id": "a1.verb.comprendre",
+      "inf": "comprendre",
+      "vi": "hiểu",
+      "level": "A2",
+      "module": "A2.2",
+      "aux": "avoir",
+      "pp": "compris",
+      "tenses": {
+        "present": {
+          "je": "comprends",
+          "tu": "comprends",
+          "il": "comprend",
+          "nous": "comprenons",
+          "vous": "comprenez",
+          "ils": "comprennent"
+        },
+        "futur_proche": {
+          "je": "vais comprendre",
+          "tu": "vas comprendre",
+          "il": "va comprendre",
+          "nous": "allons comprendre",
+          "vous": "allez comprendre",
+          "ils": "vont comprendre"
+        },
+        "passe_compose": {
+          "je": "ai compris",
+          "tu": "as compris",
+          "il": "a compris",
+          "nous": "avons compris",
+          "vous": "avez compris",
+          "ils": "ont compris"
+        },
+        "imparfait": {
+          "je": "comprenais",
+          "tu": "comprenais",
+          "il": "comprenait",
+          "nous": "comprenions",
+          "vous": "compreniez",
+          "ils": "comprenaient"
+        },
+        "futur_simple": {
+          "je": "comprendrai",
+          "tu": "comprendras",
+          "il": "comprendra",
+          "nous": "comprendrons",
+          "vous": "comprendrez",
+          "ils": "comprendront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.continuer",
       "inf": "continuer",
       "vi": "tiếp tục",
@@ -644,6 +848,57 @@
       }
     },
     {
+      "id": "a1.verb.demander",
+      "inf": "demander",
+      "vi": "hỏi, yêu cầu",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "demandé",
+      "tenses": {
+        "present": {
+          "je": "demande",
+          "tu": "demandes",
+          "il": "demande",
+          "nous": "demandons",
+          "vous": "demandez",
+          "ils": "demandent"
+        },
+        "futur_proche": {
+          "je": "vais demander",
+          "tu": "vas demander",
+          "il": "va demander",
+          "nous": "allons demander",
+          "vous": "allez demander",
+          "ils": "vont demander"
+        },
+        "passe_compose": {
+          "je": "ai demandé",
+          "tu": "as demandé",
+          "il": "a demandé",
+          "nous": "avons demandé",
+          "vous": "avez demandé",
+          "ils": "ont demandé"
+        },
+        "imparfait": {
+          "je": "demandais",
+          "tu": "demandais",
+          "il": "demandait",
+          "nous": "demandions",
+          "vous": "demandiez",
+          "ils": "demandaient"
+        },
+        "futur_simple": {
+          "je": "demanderai",
+          "tu": "demanderas",
+          "il": "demandera",
+          "nous": "demanderons",
+          "vous": "demanderez",
+          "ils": "demanderont"
+        }
+      }
+    },
+    {
       "id": "a1.verb.detester",
       "inf": "détester",
       "vi": "ghét",
@@ -693,6 +948,159 @@
       }
     },
     {
+      "id": "a1.verb.devoir",
+      "inf": "devoir",
+      "vi": "phải; nợ",
+      "level": "A2",
+      "module": "A2.4",
+      "aux": "avoir",
+      "pp": "dû",
+      "tenses": {
+        "present": {
+          "je": "dois",
+          "tu": "dois",
+          "il": "doit",
+          "nous": "devons",
+          "vous": "devez",
+          "ils": "doivent"
+        },
+        "futur_proche": {
+          "je": "vais devoir",
+          "tu": "vas devoir",
+          "il": "va devoir",
+          "nous": "allons devoir",
+          "vous": "allez devoir",
+          "ils": "vont devoir"
+        },
+        "passe_compose": {
+          "je": "ai dû",
+          "tu": "as dû",
+          "il": "a dû",
+          "nous": "avons dû",
+          "vous": "avez dû",
+          "ils": "ont dû"
+        },
+        "imparfait": {
+          "je": "devais",
+          "tu": "devais",
+          "il": "devait",
+          "nous": "devions",
+          "vous": "deviez",
+          "ils": "devaient"
+        },
+        "futur_simple": {
+          "je": "devrai",
+          "tu": "devras",
+          "il": "devra",
+          "nous": "devrons",
+          "vous": "devrez",
+          "ils": "devront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.dire",
+      "inf": "dire",
+      "vi": "nói",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "dit",
+      "tenses": {
+        "present": {
+          "je": "dis",
+          "tu": "dis",
+          "il": "dit",
+          "nous": "disons",
+          "vous": "dites",
+          "ils": "disent"
+        },
+        "futur_proche": {
+          "je": "vais dire",
+          "tu": "vas dire",
+          "il": "va dire",
+          "nous": "allons dire",
+          "vous": "allez dire",
+          "ils": "vont dire"
+        },
+        "passe_compose": {
+          "je": "ai dit",
+          "tu": "as dit",
+          "il": "a dit",
+          "nous": "avons dit",
+          "vous": "avez dit",
+          "ils": "ont dit"
+        },
+        "imparfait": {
+          "je": "disais",
+          "tu": "disais",
+          "il": "disait",
+          "nous": "disions",
+          "vous": "disiez",
+          "ils": "disaient"
+        },
+        "futur_simple": {
+          "je": "dirai",
+          "tu": "diras",
+          "il": "dira",
+          "nous": "dirons",
+          "vous": "direz",
+          "ils": "diront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.dormir",
+      "inf": "dormir",
+      "vi": "ngủ",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "dormi",
+      "tenses": {
+        "present": {
+          "je": "dors",
+          "tu": "dors",
+          "il": "dort",
+          "nous": "dormons",
+          "vous": "dormez",
+          "ils": "dorment"
+        },
+        "futur_proche": {
+          "je": "vais dormir",
+          "tu": "vas dormir",
+          "il": "va dormir",
+          "nous": "allons dormir",
+          "vous": "allez dormir",
+          "ils": "vont dormir"
+        },
+        "passe_compose": {
+          "je": "ai dormi",
+          "tu": "as dormi",
+          "il": "a dormi",
+          "nous": "avons dormi",
+          "vous": "avez dormi",
+          "ils": "ont dormi"
+        },
+        "imparfait": {
+          "je": "dormais",
+          "tu": "dormais",
+          "il": "dormait",
+          "nous": "dormions",
+          "vous": "dormiez",
+          "ils": "dormaient"
+        },
+        "futur_simple": {
+          "je": "dormirai",
+          "tu": "dormiras",
+          "il": "dormira",
+          "nous": "dormirons",
+          "vous": "dormirez",
+          "ils": "dormiront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.ecouter",
       "inf": "écouter",
       "vi": "nghe",
@@ -738,6 +1146,159 @@
           "nous": "écouterons",
           "vous": "écouterez",
           "ils": "écouteront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.ecrire",
+      "inf": "écrire",
+      "vi": "viết",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "écrit",
+      "tenses": {
+        "present": {
+          "je": "écris",
+          "tu": "écris",
+          "il": "écrit",
+          "nous": "écrivons",
+          "vous": "écrivez",
+          "ils": "écrivent"
+        },
+        "futur_proche": {
+          "je": "vais écrire",
+          "tu": "vas écrire",
+          "il": "va écrire",
+          "nous": "allons écrire",
+          "vous": "allez écrire",
+          "ils": "vont écrire"
+        },
+        "passe_compose": {
+          "je": "ai écrit",
+          "tu": "as écrit",
+          "il": "a écrit",
+          "nous": "avons écrit",
+          "vous": "avez écrit",
+          "ils": "ont écrit"
+        },
+        "imparfait": {
+          "je": "écrivais",
+          "tu": "écrivais",
+          "il": "écrivait",
+          "nous": "écrivions",
+          "vous": "écriviez",
+          "ils": "écrivaient"
+        },
+        "futur_simple": {
+          "je": "écrirai",
+          "tu": "écriras",
+          "il": "écrira",
+          "nous": "écrirons",
+          "vous": "écrirez",
+          "ils": "écriront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.entrer",
+      "inf": "entrer",
+      "vi": "đi vào",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "entré",
+      "tenses": {
+        "present": {
+          "je": "entre",
+          "tu": "entres",
+          "il": "entre",
+          "nous": "entrons",
+          "vous": "entrez",
+          "ils": "entrent"
+        },
+        "futur_proche": {
+          "je": "vais entrer",
+          "tu": "vas entrer",
+          "il": "va entrer",
+          "nous": "allons entrer",
+          "vous": "allez entrer",
+          "ils": "vont entrer"
+        },
+        "passe_compose": {
+          "je": "suis entré",
+          "tu": "es entré",
+          "il": "est entré",
+          "nous": "sommes entré",
+          "vous": "êtes entré",
+          "ils": "sont entré"
+        },
+        "imparfait": {
+          "je": "entrais",
+          "tu": "entrais",
+          "il": "entrait",
+          "nous": "entrions",
+          "vous": "entriez",
+          "ils": "entraient"
+        },
+        "futur_simple": {
+          "je": "entrerai",
+          "tu": "entreras",
+          "il": "entrera",
+          "nous": "entrerons",
+          "vous": "entrerez",
+          "ils": "entreront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.envoyer",
+      "inf": "envoyer",
+      "vi": "gửi",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "envoyé",
+      "tenses": {
+        "present": {
+          "je": "envoie",
+          "tu": "envoies",
+          "il": "envoie",
+          "nous": "envoyons",
+          "vous": "envoyez",
+          "ils": "envoient"
+        },
+        "futur_proche": {
+          "je": "vais envoyer",
+          "tu": "vas envoyer",
+          "il": "va envoyer",
+          "nous": "allons envoyer",
+          "vous": "allez envoyer",
+          "ils": "vont envoyer"
+        },
+        "passe_compose": {
+          "je": "ai envoyé",
+          "tu": "as envoyé",
+          "il": "a envoyé",
+          "nous": "avons envoyé",
+          "vous": "avez envoyé",
+          "ils": "ont envoyé"
+        },
+        "imparfait": {
+          "je": "envoyais",
+          "tu": "envoyais",
+          "il": "envoyait",
+          "nous": "envoyions",
+          "vous": "envoyiez",
+          "ils": "envoyaient"
+        },
+        "futur_simple": {
+          "je": "enverrai",
+          "tu": "enverras",
+          "il": "enverra",
+          "nous": "enverrons",
+          "vous": "enverrez",
+          "ils": "enverront"
         }
       }
     },
@@ -1280,6 +1841,57 @@
       }
     },
     {
+      "id": "a1.verb.lire",
+      "inf": "lire",
+      "vi": "đọc",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "lu",
+      "tenses": {
+        "present": {
+          "je": "lis",
+          "tu": "lis",
+          "il": "lit",
+          "nous": "lisons",
+          "vous": "lisez",
+          "ils": "lisent"
+        },
+        "futur_proche": {
+          "je": "vais lire",
+          "tu": "vas lire",
+          "il": "va lire",
+          "nous": "allons lire",
+          "vous": "allez lire",
+          "ils": "vont lire"
+        },
+        "passe_compose": {
+          "je": "ai lu",
+          "tu": "as lu",
+          "il": "a lu",
+          "nous": "avons lu",
+          "vous": "avez lu",
+          "ils": "ont lu"
+        },
+        "imparfait": {
+          "je": "lisais",
+          "tu": "lisais",
+          "il": "lisait",
+          "nous": "lisions",
+          "vous": "lisiez",
+          "ils": "lisaient"
+        },
+        "futur_simple": {
+          "je": "lirai",
+          "tu": "liras",
+          "il": "lira",
+          "nous": "lirons",
+          "vous": "lirez",
+          "ils": "liront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.manger",
       "inf": "manger",
       "vi": "ăn",
@@ -1329,6 +1941,108 @@
       "pp": "mangé"
     },
     {
+      "id": "a1.verb.mettre",
+      "inf": "mettre",
+      "vi": "đặt, để; mặc",
+      "level": "A2",
+      "module": "A2.2",
+      "aux": "avoir",
+      "pp": "mis",
+      "tenses": {
+        "present": {
+          "je": "mets",
+          "tu": "mets",
+          "il": "met",
+          "nous": "mettons",
+          "vous": "mettez",
+          "ils": "mettent"
+        },
+        "futur_proche": {
+          "je": "vais mettre",
+          "tu": "vas mettre",
+          "il": "va mettre",
+          "nous": "allons mettre",
+          "vous": "allez mettre",
+          "ils": "vont mettre"
+        },
+        "passe_compose": {
+          "je": "ai mis",
+          "tu": "as mis",
+          "il": "a mis",
+          "nous": "avons mis",
+          "vous": "avez mis",
+          "ils": "ont mis"
+        },
+        "imparfait": {
+          "je": "mettais",
+          "tu": "mettais",
+          "il": "mettait",
+          "nous": "mettions",
+          "vous": "mettiez",
+          "ils": "mettaient"
+        },
+        "futur_simple": {
+          "je": "mettrai",
+          "tu": "mettras",
+          "il": "mettra",
+          "nous": "mettrons",
+          "vous": "mettrez",
+          "ils": "mettront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.ouvrir",
+      "inf": "ouvrir",
+      "vi": "mở",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "ouvert",
+      "tenses": {
+        "present": {
+          "je": "ouvre",
+          "tu": "ouvres",
+          "il": "ouvre",
+          "nous": "ouvrons",
+          "vous": "ouvrez",
+          "ils": "ouvrent"
+        },
+        "futur_proche": {
+          "je": "vais ouvrir",
+          "tu": "vas ouvrir",
+          "il": "va ouvrir",
+          "nous": "allons ouvrir",
+          "vous": "allez ouvrir",
+          "ils": "vont ouvrir"
+        },
+        "passe_compose": {
+          "je": "ai ouvert",
+          "tu": "as ouvert",
+          "il": "a ouvert",
+          "nous": "avons ouvert",
+          "vous": "avez ouvert",
+          "ils": "ont ouvert"
+        },
+        "imparfait": {
+          "je": "ouvrais",
+          "tu": "ouvrais",
+          "il": "ouvrait",
+          "nous": "ouvrions",
+          "vous": "ouvriez",
+          "ils": "ouvraient"
+        },
+        "futur_simple": {
+          "je": "ouvrirai",
+          "tu": "ouvriras",
+          "il": "ouvrira",
+          "nous": "ouvrirons",
+          "vous": "ouvrirez",
+          "ils": "ouvriront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.parler",
       "inf": "parler",
       "vi": "nói",
@@ -1376,6 +2090,57 @@
       },
       "aux": "avoir",
       "pp": "parlé"
+    },
+    {
+      "id": "a1.verb.partir",
+      "inf": "partir",
+      "vi": "rời đi, khởi hành",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "parti",
+      "tenses": {
+        "present": {
+          "je": "pars",
+          "tu": "pars",
+          "il": "part",
+          "nous": "partons",
+          "vous": "partez",
+          "ils": "partent"
+        },
+        "futur_proche": {
+          "je": "vais partir",
+          "tu": "vas partir",
+          "il": "va partir",
+          "nous": "allons partir",
+          "vous": "allez partir",
+          "ils": "vont partir"
+        },
+        "passe_compose": {
+          "je": "suis parti",
+          "tu": "es parti",
+          "il": "est parti",
+          "nous": "sommes parti",
+          "vous": "êtes parti",
+          "ils": "sont parti"
+        },
+        "imparfait": {
+          "je": "partais",
+          "tu": "partais",
+          "il": "partait",
+          "nous": "partions",
+          "vous": "partiez",
+          "ils": "partaient"
+        },
+        "futur_simple": {
+          "je": "partirai",
+          "tu": "partiras",
+          "il": "partira",
+          "nous": "partirons",
+          "vous": "partirez",
+          "ils": "partiront"
+        }
+      }
     },
     {
       "id": "a1.verb.payer",
@@ -1612,6 +2377,57 @@
       }
     },
     {
+      "id": "a1.verb.recevoir",
+      "inf": "recevoir",
+      "vi": "nhận",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "reçu",
+      "tenses": {
+        "present": {
+          "je": "reçois",
+          "tu": "reçois",
+          "il": "reçoit",
+          "nous": "recevons",
+          "vous": "recevez",
+          "ils": "reçoivent"
+        },
+        "futur_proche": {
+          "je": "vais recevoir",
+          "tu": "vas recevoir",
+          "il": "va recevoir",
+          "nous": "allons recevoir",
+          "vous": "allez recevoir",
+          "ils": "vont recevoir"
+        },
+        "passe_compose": {
+          "je": "ai reçu",
+          "tu": "as reçu",
+          "il": "a reçu",
+          "nous": "avons reçu",
+          "vous": "avez reçu",
+          "ils": "ont reçu"
+        },
+        "imparfait": {
+          "je": "recevais",
+          "tu": "recevais",
+          "il": "recevait",
+          "nous": "recevions",
+          "vous": "receviez",
+          "ils": "recevaient"
+        },
+        "futur_simple": {
+          "je": "recevrai",
+          "tu": "recevras",
+          "il": "recevra",
+          "nous": "recevrons",
+          "vous": "recevrez",
+          "ils": "recevront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.regarder",
       "inf": "regarder",
       "vi": "nhìn, xem",
@@ -1657,6 +2473,108 @@
           "nous": "regarderons",
           "vous": "regarderez",
           "ils": "regarderont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.rentrer",
+      "inf": "rentrer",
+      "vi": "về nhà, trở về",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "rentré",
+      "tenses": {
+        "present": {
+          "je": "rentre",
+          "tu": "rentres",
+          "il": "rentre",
+          "nous": "rentrons",
+          "vous": "rentrez",
+          "ils": "rentrent"
+        },
+        "futur_proche": {
+          "je": "vais rentrer",
+          "tu": "vas rentrer",
+          "il": "va rentrer",
+          "nous": "allons rentrer",
+          "vous": "allez rentrer",
+          "ils": "vont rentrer"
+        },
+        "passe_compose": {
+          "je": "suis rentré",
+          "tu": "es rentré",
+          "il": "est rentré",
+          "nous": "sommes rentré",
+          "vous": "êtes rentré",
+          "ils": "sont rentré"
+        },
+        "imparfait": {
+          "je": "rentrais",
+          "tu": "rentrais",
+          "il": "rentrait",
+          "nous": "rentrions",
+          "vous": "rentriez",
+          "ils": "rentraient"
+        },
+        "futur_simple": {
+          "je": "rentrerai",
+          "tu": "rentreras",
+          "il": "rentrera",
+          "nous": "rentrerons",
+          "vous": "rentrerez",
+          "ils": "rentreront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.repondre",
+      "inf": "répondre",
+      "vi": "trả lời",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "répondu",
+      "tenses": {
+        "present": {
+          "je": "réponds",
+          "tu": "réponds",
+          "il": "répond",
+          "nous": "répondons",
+          "vous": "répondez",
+          "ils": "répondent"
+        },
+        "futur_proche": {
+          "je": "vais répondre",
+          "tu": "vas répondre",
+          "il": "va répondre",
+          "nous": "allons répondre",
+          "vous": "allez répondre",
+          "ils": "vont répondre"
+        },
+        "passe_compose": {
+          "je": "ai répondu",
+          "tu": "as répondu",
+          "il": "a répondu",
+          "nous": "avons répondu",
+          "vous": "avez répondu",
+          "ils": "ont répondu"
+        },
+        "imparfait": {
+          "je": "répondais",
+          "tu": "répondais",
+          "il": "répondait",
+          "nous": "répondions",
+          "vous": "répondiez",
+          "ils": "répondaient"
+        },
+        "futur_simple": {
+          "je": "répondrai",
+          "tu": "répondras",
+          "il": "répondra",
+          "nous": "répondrons",
+          "vous": "répondrez",
+          "ils": "répondront"
         }
       }
     },
@@ -1714,6 +2632,57 @@
       }
     },
     {
+      "id": "a1.verb.rester",
+      "inf": "rester",
+      "vi": "ở lại",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "resté",
+      "tenses": {
+        "present": {
+          "je": "reste",
+          "tu": "restes",
+          "il": "reste",
+          "nous": "restons",
+          "vous": "restez",
+          "ils": "restent"
+        },
+        "futur_proche": {
+          "je": "vais rester",
+          "tu": "vas rester",
+          "il": "va rester",
+          "nous": "allons rester",
+          "vous": "allez rester",
+          "ils": "vont rester"
+        },
+        "passe_compose": {
+          "je": "suis resté",
+          "tu": "es resté",
+          "il": "est resté",
+          "nous": "sommes resté",
+          "vous": "êtes resté",
+          "ils": "sont resté"
+        },
+        "imparfait": {
+          "je": "restais",
+          "tu": "restais",
+          "il": "restait",
+          "nous": "restions",
+          "vous": "restiez",
+          "ils": "restaient"
+        },
+        "futur_simple": {
+          "je": "resterai",
+          "tu": "resteras",
+          "il": "restera",
+          "nous": "resterons",
+          "vous": "resterez",
+          "ils": "resteront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.sereveiller",
       "inf": "se réveiller",
       "vi": "thức dậy",
@@ -1763,6 +2732,108 @@
           "nous": "nous réveillerons",
           "vous": "vous réveillerez",
           "ils": "se réveilleront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.savoir",
+      "inf": "savoir",
+      "vi": "biết",
+      "level": "A2",
+      "module": "A2.4",
+      "aux": "avoir",
+      "pp": "su",
+      "tenses": {
+        "present": {
+          "je": "sais",
+          "tu": "sais",
+          "il": "sait",
+          "nous": "savons",
+          "vous": "savez",
+          "ils": "savent"
+        },
+        "futur_proche": {
+          "je": "vais savoir",
+          "tu": "vas savoir",
+          "il": "va savoir",
+          "nous": "allons savoir",
+          "vous": "allez savoir",
+          "ils": "vont savoir"
+        },
+        "passe_compose": {
+          "je": "ai su",
+          "tu": "as su",
+          "il": "a su",
+          "nous": "avons su",
+          "vous": "avez su",
+          "ils": "ont su"
+        },
+        "imparfait": {
+          "je": "savais",
+          "tu": "savais",
+          "il": "savait",
+          "nous": "savions",
+          "vous": "saviez",
+          "ils": "savaient"
+        },
+        "futur_simple": {
+          "je": "saurai",
+          "tu": "sauras",
+          "il": "saura",
+          "nous": "saurons",
+          "vous": "saurez",
+          "ils": "sauront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.sortir",
+      "inf": "sortir",
+      "vi": "đi ra, ra ngoài",
+      "level": "A2",
+      "module": "A2.3",
+      "aux": "etre",
+      "pp": "sorti",
+      "tenses": {
+        "present": {
+          "je": "sors",
+          "tu": "sors",
+          "il": "sort",
+          "nous": "sortons",
+          "vous": "sortez",
+          "ils": "sortent"
+        },
+        "futur_proche": {
+          "je": "vais sortir",
+          "tu": "vas sortir",
+          "il": "va sortir",
+          "nous": "allons sortir",
+          "vous": "allez sortir",
+          "ils": "vont sortir"
+        },
+        "passe_compose": {
+          "je": "suis sorti",
+          "tu": "es sorti",
+          "il": "est sorti",
+          "nous": "sommes sorti",
+          "vous": "êtes sorti",
+          "ils": "sont sorti"
+        },
+        "imparfait": {
+          "je": "sortais",
+          "tu": "sortais",
+          "il": "sortait",
+          "nous": "sortions",
+          "vous": "sortiez",
+          "ils": "sortaient"
+        },
+        "futur_simple": {
+          "je": "sortirai",
+          "tu": "sortiras",
+          "il": "sortira",
+          "nous": "sortirons",
+          "vous": "sortirez",
+          "ils": "sortiront"
         }
       }
     },
@@ -1914,6 +2985,108 @@
       }
     },
     {
+      "id": "a1.verb.trouver",
+      "inf": "trouver",
+      "vi": "tìm thấy; thấy rằng",
+      "level": "A2",
+      "module": "A2.5",
+      "aux": "avoir",
+      "pp": "trouvé",
+      "tenses": {
+        "present": {
+          "je": "trouve",
+          "tu": "trouves",
+          "il": "trouve",
+          "nous": "trouvons",
+          "vous": "trouvez",
+          "ils": "trouvent"
+        },
+        "futur_proche": {
+          "je": "vais trouver",
+          "tu": "vas trouver",
+          "il": "va trouver",
+          "nous": "allons trouver",
+          "vous": "allez trouver",
+          "ils": "vont trouver"
+        },
+        "passe_compose": {
+          "je": "ai trouvé",
+          "tu": "as trouvé",
+          "il": "a trouvé",
+          "nous": "avons trouvé",
+          "vous": "avez trouvé",
+          "ils": "ont trouvé"
+        },
+        "imparfait": {
+          "je": "trouvais",
+          "tu": "trouvais",
+          "il": "trouvait",
+          "nous": "trouvions",
+          "vous": "trouviez",
+          "ils": "trouvaient"
+        },
+        "futur_simple": {
+          "je": "trouverai",
+          "tu": "trouveras",
+          "il": "trouvera",
+          "nous": "trouverons",
+          "vous": "trouverez",
+          "ils": "trouveront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.vendre",
+      "inf": "vendre",
+      "vi": "bán",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "avoir",
+      "pp": "vendu",
+      "tenses": {
+        "present": {
+          "je": "vends",
+          "tu": "vends",
+          "il": "vend",
+          "nous": "vendons",
+          "vous": "vendez",
+          "ils": "vendent"
+        },
+        "futur_proche": {
+          "je": "vais vendre",
+          "tu": "vas vendre",
+          "il": "va vendre",
+          "nous": "allons vendre",
+          "vous": "allez vendre",
+          "ils": "vont vendre"
+        },
+        "passe_compose": {
+          "je": "ai vendu",
+          "tu": "as vendu",
+          "il": "a vendu",
+          "nous": "avons vendu",
+          "vous": "avez vendu",
+          "ils": "ont vendu"
+        },
+        "imparfait": {
+          "je": "vendais",
+          "tu": "vendais",
+          "il": "vendait",
+          "nous": "vendions",
+          "vous": "vendiez",
+          "ils": "vendaient"
+        },
+        "futur_simple": {
+          "je": "vendrai",
+          "tu": "vendras",
+          "il": "vendra",
+          "nous": "vendrons",
+          "vous": "vendrez",
+          "ils": "vendront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.venir",
       "inf": "venir",
       "vi": "đến, từ … đến",
@@ -1961,6 +3134,57 @@
       },
       "aux": "etre",
       "pp": "venu"
+    },
+    {
+      "id": "a1.verb.voir",
+      "inf": "voir",
+      "vi": "thấy, nhìn thấy",
+      "level": "A2",
+      "module": "A2.2",
+      "aux": "avoir",
+      "pp": "vu",
+      "tenses": {
+        "present": {
+          "je": "vois",
+          "tu": "vois",
+          "il": "voit",
+          "nous": "voyons",
+          "vous": "voyez",
+          "ils": "voient"
+        },
+        "futur_proche": {
+          "je": "vais voir",
+          "tu": "vas voir",
+          "il": "va voir",
+          "nous": "allons voir",
+          "vous": "allez voir",
+          "ils": "vont voir"
+        },
+        "passe_compose": {
+          "je": "ai vu",
+          "tu": "as vu",
+          "il": "a vu",
+          "nous": "avons vu",
+          "vous": "avez vu",
+          "ils": "ont vu"
+        },
+        "imparfait": {
+          "je": "voyais",
+          "tu": "voyais",
+          "il": "voyait",
+          "nous": "voyions",
+          "vous": "voyiez",
+          "ils": "voyaient"
+        },
+        "futur_simple": {
+          "je": "verrai",
+          "tu": "verras",
+          "il": "verra",
+          "nous": "verrons",
+          "vous": "verrez",
+          "ils": "verront"
+        }
+      }
     },
     {
       "id": "a1.verb.vouloir",
