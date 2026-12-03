@@ -51,6 +51,25 @@ export function grammarPrompt(t) {
   );
 }
 
+// Nhờ AI ra thêm bài tập cho một chủ đề: kèm nội dung ngữ pháp và vài câu mẫu có đáp án của ứng dụng để AI làm theo.
+// t: chủ đề ngữ pháp; samples: các bài tập { prompt_vi, text, answers[], explain }.
+export function morePracticePrompt(t, samples = []) {
+  const rules = (t.sections || []).flatMap((s) => [s.h ? `- ${s.h}` : '', ...(s.p || []).map((x) => `  ${x}`),
+    ...(s.table ? [`  ${s.table.head.join(' | ')}`, ...s.table.rows.map((r) => `  ${r.join(' | ')}`)] : [])]).filter(Boolean);
+  const demo = samples.slice(0, 3).map((e, i) =>
+    `${i + 1}. ${[e.prompt_vi, e.text].filter(Boolean).join(' ')}\n   Đáp án: ${(e.answers || []).join(' / ')}${e.explain ? '\n   Giải thích: ' + e.explain : ''}`);
+  return lines(
+    INTRO,
+    `Tôi đang học chủ đề ngữ pháp: ${t.title_vi}${t.title_fr ? ' (' + t.title_fr + ')' : ''}.`,
+    rules.length ? 'Nội dung bài học trong ứng dụng:' : '',
+    ...rules,
+    demo.length ? 'Các bài tập mẫu trong ứng dụng (hãy ra đề cùng dạng, cùng độ khó):' : '',
+    ...demo,
+    `Hãy ra thêm 10 bài tập mới về chủ đề này, mỗi câu một dòng đánh số, dạng điền chỗ trống hoặc dịch ngắn. Dùng từ vựng và cấu trúc phù hợp với trình độ của phần đang học trong ứng dụng${t.level ? ' (' + t.level + ')' : ''}, không dùng từ khó hơn.`,
+    'Chưa đưa đáp án ngay: đợi tôi trả lời từng câu rồi mới chấm, giải thích bằng tiếng Việt và sửa lỗi cho tôi.',
+  );
+}
+
 // v: động từ { inf, vi, tenses }. Chỉ gửi bảng chia có trong ứng dụng.
 export function verbPrompt(v) {
   const tables = Object.entries(v.tenses || {}).map(([tense, forms]) =>

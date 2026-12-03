@@ -154,8 +154,9 @@ export function exerciseFromMistake(m) {
   };
 }
 
+// Ví dụ mẫu (demo: true) chỉ để xem đáp án trong trang ngữ pháp, không vào bài tập hay lịch ôn.
 export function sentenceExercises(items) {
-  return items.map((e) => ({ kind: 'sentence', ...e, speak: e.speak || e.answers[0], wrong: e.wrong || {} }));
+  return items.filter((e) => !e.demo).map((e) => ({ kind: 'sentence', ...e, speak: e.speak || e.answers[0], wrong: e.wrong || {} }));
 }
 
 // { article: [...], verb: [...], sentence: [...], retired: [...] }

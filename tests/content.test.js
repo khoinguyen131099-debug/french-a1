@@ -498,3 +498,29 @@ test('động từ phản thân A2.1: se réveiller, se lever, se laver, s\'habi
   assert.equal(grade(pre['a1.verb.shabiller.present.je'], 'habille').category, 'grammar');
   assert.equal(grade(pc['a1.verb.selever.passe_compose.nous'], 'nous nous sommes levées').status, 'correct');
 });
+
+test('mỗi chủ đề ngữ pháp có mục luyện tập: ≥2 ví dụ mẫu và ≥8 bài tập có đáp án và giải thích', () => {
+  const topics = byType('grammar');
+  const exs = byType('exercises');
+  const topicIds = new Set(topics.map((t) => t.id));
+  for (const e of exs.filter((x) => x.grammar)) assert.ok(topicIds.has(e.grammar), `${e.id} gắn với chủ đề không tồn tại: ${e.grammar}`);
+  for (const t of topics) {
+    const own = exs.filter((e) => e.grammar === t.id);
+    const demos = own.filter((e) => e.demo);
+    const tasks = own.filter((e) => !e.demo);
+    assert.ok(demos.length >= 2, `${t.id}: cần ít nhất 2 ví dụ mẫu (demo: true), hiện có ${demos.length}`);
+    assert.ok(tasks.length >= 8, `${t.id}: cần ít nhất 8 bài tập, hiện có ${tasks.length}`);
+    for (const e of own) {
+      assert.ok(e.prompt_vi && e.answers.length > 0 && e.explain, `${e.id} thiếu đề, đáp án hoặc giải thích`);
+      // đáp án mẫu phải được chính bộ chấm nhận là đúng
+      assert.equal(grade(sentenceExercises([{ ...e, demo: false }])[0], e.answers[0]).status, 'correct', e.id);
+      for (const w of Object.keys(e.wrong || {})) assert.notEqual(grade(sentenceExercises([{ ...e, demo: false }])[0], w).status, 'correct', `${e.id}: dạng sai "${w}" lại được chấm đúng`);
+    }
+  }
+});
+
+test('ví dụ mẫu (demo) không vào bài tập chung và lịch ôn', () => {
+  const all = sentenceExercises(byType('exercises'));
+  assert.ok(all.length > 0 && all.every((e) => !e.demo));
+  assert.equal(all.length, byType('exercises').filter((e) => !e.demo).length);
+});

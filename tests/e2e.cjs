@@ -47,6 +47,17 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.etre');
   await page.waitForSelector('text=Bảng chia');
   check('trang ngữ pháp có bảng chia être', (await page.textContent('main')).includes('sommes'));
+  check('chủ đề ngữ pháp có mục Luyện tập với ví dụ mẫu có đáp án', (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-practice]')).includes('Đáp án:') && (await page.textContent('[data-testid=grammar-practice]')).includes('Bài tập'));
+  await page.click('[data-testid=grammar-start]');
+  await page.waitForSelector('[data-ex-id]');
+  const gId = await page.getAttribute('[data-ex-id]', 'data-ex-id');
+  check('làm bài tập chủ đề: câu hỏi thuộc chủ đề này, không phải ví dụ mẫu', /^a1\.ex\.etre\.\d+$/.test(gId) && !/\.d\d$/.test(gId), gId);
+  await page.click('text=← Động từ être');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  check('bấm quay lại chủ đề (cùng địa chỉ) vẫn về trang ngữ pháp', (await page.textContent('h1')).includes('être'));
+  await page.goto(BASE + '#/grammar/a1.grammar.articles');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  check('chủ đề mạo từ cũng có ví dụ mẫu và bài tập', (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
   await page.goto(BASE + '#/settings');
   await page.waitForSelector('[data-testid=voice-card]');
   check('Cài đặt có mục chọn giọng, thanh trượt tốc độ 7 mốc và nút nghe thử', (await page.locator('[data-testid=rate-slider]').count()) === 1 && (await page.getAttribute('[data-testid=rate-slider]', 'max')) === '6' && (await page.locator('[data-testid=voice-test]').count()) === 1 && (await page.locator('[data-testid=voice-select]').count()) === 1);
@@ -130,7 +141,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   // Luyện dịch câu: lỗi dấu tính 0,5 điểm
   await page.goto(BASE + '#/practice/sentence');
   let sawAccent = false;
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 10; i++) {
     await page.waitForSelector('[data-ex-id]');
     id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
     ex = await exerciseById(id, 'sentence');
@@ -140,10 +151,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     await page.click('text=Kiểm tra');
     await feedback();
     if (useAccent) { sawAccent = true; check('dịch câu: thiếu dấu được tính 0,5 điểm', (await feedback()).includes('0,5 điểm')); }
-    await page.click(i === 8 ? 'text=Xem kết quả' : 'text=Tiếp');
+    await page.click(i === 9 ? 'text=Xem kết quả' : 'text=Tiếp');
   }
   await page.waitForSelector('[data-testid=score]');
-  check('dịch câu có màn kết quả', (await page.textContent('[data-testid=score]')).includes('/9'));
+  check('dịch câu có màn kết quả', (await page.textContent('[data-testid=score]')).includes('/10'));
 
   // Chia động từ: nhầm ngôi được giải thích
   await page.goto(BASE + '#/verbs');
@@ -409,6 +420,11 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('hỏi AI (Luyện tập): kèm câu đang làm và câu trả lời của người học', aiPrompt.includes(qText) && aiPrompt.includes('Tôi trả lời: zzz'), aiPrompt);
   await page.goto(BASE + '#/grammar/a1.grammar.etre'); await page.waitForSelector('[data-testid=ask-ai]');
   check('hỏi AI (Ngữ pháp): kèm tên chủ đề đang xem', (await copyAi()).includes('Động từ être'));
+  await page.locator('[data-testid=more-practice-copy]').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=more-practice-status]').textContent.includes('Đã sao chép'));
+  const morePrompt = await page.evaluate(() => navigator.clipboard.readText());
+  check('Luyện thêm: sao chép mẫu câu hỏi kèm ngữ pháp, câu mẫu có đáp án và yêu cầu ra thêm đề', morePrompt.includes('Động từ être') && morePrompt.includes('sommes') && morePrompt.includes('Đáp án:') && morePrompt.includes('thêm 10 bài tập'), morePrompt);
+  check('Luyện thêm: có nút mở Gemini và ChatGPT', (await page.locator('[data-testid=more-practice] a[data-ai]').count()) === 2);
   await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=ask-ai]');
   const firstVerb = (await page.textContent('[data-testid=verb-list] h2')).split(' — ')[0]; // động từ đầu danh sách (xếp A–Z)
   const verbPromptText = await copyAi();

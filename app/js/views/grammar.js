@@ -1,6 +1,11 @@
 import { h } from '../ui/dom.js';
 import { askAiBox } from './ask-ai.js';
-import { grammarPrompt } from '../core/ask-ai.js';
+import { grammarPrompt, morePracticePrompt } from '../core/ask-ai.js';
+import { sentenceExercises } from '../core/exercises.js';
+import { startSession } from './practice.js';
+import { shuffle } from './flashcards.js';
+
+const SESSION_SIZE = 10;
 
 function renderSection(s) {
   return h('section', { class: 'card' },
@@ -11,6 +16,34 @@ function renderSection(s) {
       h('tbody', {}, s.table.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))),
     s.examples && h('ul', { class: 'examples' }, s.examples.map((e) =>
       h('li', {}, h('strong', {}, e.fr), h('br'), h('span', { class: 'muted' }, e.vi)))));
+}
+
+// Mục Luyện tập của một chủ đề: ví dụ mẫu có đáp án và bài tập riêng của chủ đề (exercises.json, trường "grammar").
+function practiceSection(root, state, topic) {
+  const own = state.content.items({ type: 'exercises' }).filter((e) => e.grammar === topic.id);
+  const demos = own.filter((e) => e.demo);
+  const pool = sentenceExercises(own);
+  if (!own.length) return null;
+  const start = () => {
+    const go = () => startSession(root, {
+      queue: shuffle(pool).slice(0, SESSION_SIZE), title: topic.title_vi,
+      back: { href: '#/grammar/' + topic.id, label: '← ' + topic.title_vi, summary: 'Về chủ đề ' + topic.title_vi, onClick: () => renderGrammar(root, state, [topic.id]) }, // đang ở đúng địa chỉ này nên phải vẽ lại trực tiếp
+      again: go,
+    });
+    go();
+  };
+  return h('section', { class: 'card', 'data-testid': 'grammar-practice' },
+    h('h2', {}, 'Luyện tập'),
+    demos.length > 0 && h('div', {},
+      h('h3', {}, 'Ví dụ mẫu'),
+      h('p', { class: 'muted' }, 'Xem cách làm trước khi tự làm bài.'),
+      h('ol', { class: 'demos' }, demos.map((d) => h('li', { 'data-testid': 'grammar-demo' },
+        h('p', {}, d.prompt_vi),
+        h('p', {}, 'Đáp án: ', h('strong', {}, d.answers[0])),
+        h('p', { class: 'muted' }, d.explain))))),
+    h('h3', {}, 'Bài tập'),
+    h('p', { class: 'muted' }, `${pool.length} câu cho chủ đề này. Mỗi lượt làm tối đa ${SESSION_SIZE} câu, có chấm điểm và giải thích.`),
+    h('div', { class: 'row' }, h('button', { class: 'primary', type: 'button', 'data-testid': 'grammar-start', onclick: start }, `Làm bài tập (${pool.length} câu)`)));
 }
 
 export function renderGrammar(root, state, params) {
@@ -31,7 +64,7 @@ export function renderGrammar(root, state, params) {
     h('h1', {}, topic.title_vi),
     h('p', { class: 'muted' }, topic.title_fr),
     topic.sections.map(renderSection),
-    topic.practice && h('div', { class: 'row' },
-      h('a', { class: 'btn primary', href: '#/practice/' + topic.practice }, 'Luyện tập chủ đề này')),
+    state.content && practiceSection(root, state, topic),
+    state.content && askAiBox(() => morePracticePrompt(topic, state.content.items({ type: 'exercises' }).filter((e) => e.grammar === topic.id)), 'Luyện thêm nhiều câu hơn', 'Sao chép mẫu câu hỏi và nội dung ngữ pháp, rồi mở Gemini hoặc ChatGPT (bằng tài khoản của bạn, cần mạng) để nhờ ra thêm bài tập.', 'more-practice'),
     askAiBox(() => grammarPrompt(topic), 'Hỏi AI về chủ đề này')));
 }

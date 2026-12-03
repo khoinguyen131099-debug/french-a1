@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AI_LINKS, generalPrompt, vocabPrompt, mistakePrompt, exercisePrompt, grammarPrompt, verbPrompt } from '../app/js/core/ask-ai.js';
+import { morePracticePrompt, AI_LINKS, generalPrompt, vocabPrompt, mistakePrompt, exercisePrompt, grammarPrompt, verbPrompt } from '../app/js/core/ask-ai.js';
 
 test('liên kết AI: Gemini và ChatGPT, địa chỉ https', () => {
   assert.deepEqual(AI_LINKS.map((l) => l.id), ['gemini', 'chatgpt']);
@@ -36,4 +36,12 @@ test('ngữ pháp và động từ: kèm tiêu đề, các phần và bảng chi
   for (const t of ['Động từ être', 'Le verbe être', 'Cách dùng; Bảng chia']) assert.ok(g.includes(t), t);
   const v = verbPrompt({ inf: 'être', vi: 'thì, là', tenses: { present: { je: 'suis', tu: 'es' } } });
   for (const t of ['être', 'thì, là', 'present: je suis, tu es']) assert.ok(v.includes(t), t);
+});
+
+test('luyện thêm: kèm chủ đề, nội dung bài, câu mẫu có đáp án và yêu cầu ra thêm đề', () => {
+  const t = { title_vi: 'Động từ être', title_fr: 'Le verbe être', sections: [{ h: 'Bảng chia', p: ['être là thì'], table: { head: ['ngôi', 'chia'], rows: [['je', 'suis']] } }] };
+  const p = morePracticePrompt(t, [{ prompt_vi: 'Chia être', text: 'je ___', answers: ['suis'], explain: 'je suis' }]);
+  for (const x of ['Động từ être', 'Bảng chia', 'être là thì', 'je | suis', 'Chia être', 'Đáp án: suis', 'thêm 10 bài tập', 'phù hợp với trình độ của phần đang học']) assert.ok(p.includes(x), x);
+  assert.ok(!p.includes('từ vựng A1'));
+  assert.ok(morePracticePrompt({ ...t, level: 'A2' }, []).includes('(A2)'));
 });

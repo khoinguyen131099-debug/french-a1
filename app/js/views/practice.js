@@ -119,6 +119,8 @@ function renderVerbSetup(root, state, params, pool) {
 
 // Một phiên luyện tập với danh sách câu có sẵn: dùng chung cho luyện thường và luyện lại câu sai.
 export function startSession(root, { queue, title, back, again }) {
+  // Khi đang đứng đúng địa chỉ của trang quay về, bấm liên kết không đổi hash nên phải vẽ lại trực tiếp (back.onClick).
+  const goBack = back.onClick ? (e) => { e.preventDefault(); back.onClick(); } : undefined;
   const run = { i: 0, results: [], saveError: false, sessionId: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
 
   function showQuestion() {
@@ -165,7 +167,7 @@ export function startSession(root, { queue, title, back, again }) {
     });
 
     root.replaceChildren(h('div', { class: 'content' },
-      h('a', { href: back.href }, back.label),
+      h('a', { href: back.href, onclick: goBack }, back.label),
       h('p', { class: 'muted' }, `${title} · câu ${run.i + 1}/${queue.length}`),
       h('section', { class: 'card', 'data-ex-id': ex.id },
         h('p', {}, ex.prompt_vi),
@@ -206,7 +208,7 @@ export function startSession(root, { queue, title, back, again }) {
           h('ul', {}, missed.map((r) => h('li', {}, `${r.ex.text || r.ex.prompt_vi} → ${r.res.expected}`))))),
       h('div', { class: 'row' },
         h('button', { class: 'primary', type: 'button', onclick: again }, 'Luyện tiếp'),
-        h('a', { class: 'btn', href: back.href }, back.summary))));
+        h('a', { class: 'btn', href: back.href, onclick: goBack }, back.summary))));
   }
 
   showQuestion();
