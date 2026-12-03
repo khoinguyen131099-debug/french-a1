@@ -214,6 +214,22 @@ test('trình độ: mọi từ vựng và động từ thuộc A1, A2, B1 hoặc
   }
 });
 
+test('động từ: các thì khớp nhau (imparfait theo gốc nous, passé composé theo pp, futur proche theo nguyên mẫu)', () => {
+  const last = (f) => f.split(/[ ']/).pop();
+  for (const v of byType('verbs')) {
+    const t = v.tenses;
+    if (v.inf !== 'être') {
+      const stem = last(t.present.nous).replace(/ons$/, '');
+      assert.equal(last(t.imparfait.je), stem + 'ais', `${v.inf}: imparfait không khớp gốc nous (${stem})`);
+      // Trước i, ç viết thành c (commencions) và ge viết thành g (mangions).
+      assert.equal(last(t.imparfait.nous), stem.replace(/ç$/, 'c').replace(/ge$/, 'g') + 'ions', `${v.inf}: imparfait nous`);
+    }
+    for (const f of Object.values(t.passe_compose)) assert.equal(last(f), v.pp, `${v.inf}: passé composé không dùng pp "${v.pp}"`);
+    for (const f of Object.values(t.futur_proche)) assert.equal(last(f), last(v.inf), `${v.inf}: futur proche`);
+    if (v.inf.endsWith('er') && v.inf !== 'aller') assert.equal(v.pp, v.inf.replace(/^(se |s')/, '').replace(/er$/, 'é'), `${v.inf}: pp của động từ -er`);
+  }
+});
+
 test('schema: số từ theo module khớp curriculum (tổng 176)', () => {
   const count = Object.fromEntries(MODULES.map((m) => [m, 0]));
   for (const v of rawVocab) if (v.module in count) count[v.module]++;

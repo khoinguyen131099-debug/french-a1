@@ -499,6 +499,55 @@
       "pp": "bu"
     },
     {
+      "id": "a1.verb.chanter",
+      "inf": "chanter",
+      "vi": "hát",
+      "aux": "avoir",
+      "pp": "chanté",
+      "tenses": {
+        "present": {
+          "je": "chante",
+          "tu": "chantes",
+          "il": "chante",
+          "nous": "chantons",
+          "vous": "chantez",
+          "ils": "chantent"
+        },
+        "futur_proche": {
+          "je": "vais chanter",
+          "tu": "vas chanter",
+          "il": "va chanter",
+          "nous": "allons chanter",
+          "vous": "allez chanter",
+          "ils": "vont chanter"
+        },
+        "passe_compose": {
+          "je": "ai chanté",
+          "tu": "as chanté",
+          "il": "a chanté",
+          "nous": "avons chanté",
+          "vous": "avez chanté",
+          "ils": "ont chanté"
+        },
+        "imparfait": {
+          "je": "chantais",
+          "tu": "chantais",
+          "il": "chantait",
+          "nous": "chantions",
+          "vous": "chantiez",
+          "ils": "chantaient"
+        },
+        "futur_simple": {
+          "je": "chanterai",
+          "tu": "chanteras",
+          "il": "chantera",
+          "nous": "chanterons",
+          "vous": "chanterez",
+          "ils": "chanteront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.chercher",
       "inf": "chercher",
       "vi": "tìm, tìm kiếm",
@@ -848,6 +897,104 @@
       }
     },
     {
+      "id": "a1.verb.cuisiner",
+      "inf": "cuisiner",
+      "vi": "nấu ăn",
+      "aux": "avoir",
+      "pp": "cuisiné",
+      "tenses": {
+        "present": {
+          "je": "cuisine",
+          "tu": "cuisines",
+          "il": "cuisine",
+          "nous": "cuisinons",
+          "vous": "cuisinez",
+          "ils": "cuisinent"
+        },
+        "futur_proche": {
+          "je": "vais cuisiner",
+          "tu": "vas cuisiner",
+          "il": "va cuisiner",
+          "nous": "allons cuisiner",
+          "vous": "allez cuisiner",
+          "ils": "vont cuisiner"
+        },
+        "passe_compose": {
+          "je": "ai cuisiné",
+          "tu": "as cuisiné",
+          "il": "a cuisiné",
+          "nous": "avons cuisiné",
+          "vous": "avez cuisiné",
+          "ils": "ont cuisiné"
+        },
+        "imparfait": {
+          "je": "cuisinais",
+          "tu": "cuisinais",
+          "il": "cuisinait",
+          "nous": "cuisinions",
+          "vous": "cuisiniez",
+          "ils": "cuisinaient"
+        },
+        "futur_simple": {
+          "je": "cuisinerai",
+          "tu": "cuisineras",
+          "il": "cuisinera",
+          "nous": "cuisinerons",
+          "vous": "cuisinerez",
+          "ils": "cuisineront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.danser",
+      "inf": "danser",
+      "vi": "nhảy, khiêu vũ",
+      "aux": "avoir",
+      "pp": "dansé",
+      "tenses": {
+        "present": {
+          "je": "danse",
+          "tu": "danses",
+          "il": "danse",
+          "nous": "dansons",
+          "vous": "dansez",
+          "ils": "dansent"
+        },
+        "futur_proche": {
+          "je": "vais danser",
+          "tu": "vas danser",
+          "il": "va danser",
+          "nous": "allons danser",
+          "vous": "allez danser",
+          "ils": "vont danser"
+        },
+        "passe_compose": {
+          "je": "ai dansé",
+          "tu": "as dansé",
+          "il": "a dansé",
+          "nous": "avons dansé",
+          "vous": "avez dansé",
+          "ils": "ont dansé"
+        },
+        "imparfait": {
+          "je": "dansais",
+          "tu": "dansais",
+          "il": "dansait",
+          "nous": "dansions",
+          "vous": "dansiez",
+          "ils": "dansaient"
+        },
+        "futur_simple": {
+          "je": "danserai",
+          "tu": "danseras",
+          "il": "dansera",
+          "nous": "danserons",
+          "vous": "danserez",
+          "ils": "danseront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.demander",
       "inf": "demander",
       "vi": "hỏi, yêu cầu",
@@ -1046,6 +1193,55 @@
           "nous": "dirons",
           "vous": "direz",
           "ils": "diront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.donner",
+      "inf": "donner",
+      "vi": "cho, đưa",
+      "aux": "avoir",
+      "pp": "donné",
+      "tenses": {
+        "present": {
+          "je": "donne",
+          "tu": "donnes",
+          "il": "donne",
+          "nous": "donnons",
+          "vous": "donnez",
+          "ils": "donnent"
+        },
+        "futur_proche": {
+          "je": "vais donner",
+          "tu": "vas donner",
+          "il": "va donner",
+          "nous": "allons donner",
+          "vous": "allez donner",
+          "ils": "vont donner"
+        },
+        "passe_compose": {
+          "je": "ai donné",
+          "tu": "as donné",
+          "il": "a donné",
+          "nous": "avons donné",
+          "vous": "avez donné",
+          "ils": "ont donné"
+        },
+        "imparfait": {
+          "je": "donnais",
+          "tu": "donnais",
+          "il": "donnait",
+          "nous": "donnions",
+          "vous": "donniez",
+          "ils": "donnaient"
+        },
+        "futur_simple": {
+          "je": "donnerai",
+          "tu": "donneras",
+          "il": "donnera",
+          "nous": "donnerons",
+          "vous": "donnerez",
+          "ils": "donneront"
         }
       }
     },
@@ -1992,6 +2188,55 @@
       }
     },
     {
+      "id": "a1.verb.nager",
+      "inf": "nager",
+      "vi": "bơi",
+      "aux": "avoir",
+      "pp": "nagé",
+      "tenses": {
+        "present": {
+          "je": "nage",
+          "tu": "nages",
+          "il": "nage",
+          "nous": "nageons",
+          "vous": "nagez",
+          "ils": "nagent"
+        },
+        "futur_proche": {
+          "je": "vais nager",
+          "tu": "vas nager",
+          "il": "va nager",
+          "nous": "allons nager",
+          "vous": "allez nager",
+          "ils": "vont nager"
+        },
+        "passe_compose": {
+          "je": "ai nagé",
+          "tu": "as nagé",
+          "il": "a nagé",
+          "nous": "avons nagé",
+          "vous": "avez nagé",
+          "ils": "ont nagé"
+        },
+        "imparfait": {
+          "je": "nageais",
+          "tu": "nageais",
+          "il": "nageait",
+          "nous": "nagions",
+          "vous": "nagiez",
+          "ils": "nageaient"
+        },
+        "futur_simple": {
+          "je": "nagerai",
+          "tu": "nageras",
+          "il": "nagera",
+          "nous": "nagerons",
+          "vous": "nagerez",
+          "ils": "nageront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.ouvrir",
       "inf": "ouvrir",
       "vi": "mở",
@@ -2228,6 +2473,55 @@
       }
     },
     {
+      "id": "a1.verb.porter",
+      "inf": "porter",
+      "vi": "mang, mặc",
+      "aux": "avoir",
+      "pp": "porté",
+      "tenses": {
+        "present": {
+          "je": "porte",
+          "tu": "portes",
+          "il": "porte",
+          "nous": "portons",
+          "vous": "portez",
+          "ils": "portent"
+        },
+        "futur_proche": {
+          "je": "vais porter",
+          "tu": "vas porter",
+          "il": "va porter",
+          "nous": "allons porter",
+          "vous": "allez porter",
+          "ils": "vont porter"
+        },
+        "passe_compose": {
+          "je": "ai porté",
+          "tu": "as porté",
+          "il": "a porté",
+          "nous": "avons porté",
+          "vous": "avez porté",
+          "ils": "ont porté"
+        },
+        "imparfait": {
+          "je": "portais",
+          "tu": "portais",
+          "il": "portait",
+          "nous": "portions",
+          "vous": "portiez",
+          "ils": "portaient"
+        },
+        "futur_simple": {
+          "je": "porterai",
+          "tu": "porteras",
+          "il": "portera",
+          "nous": "porterons",
+          "vous": "porterez",
+          "ils": "porteront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.pouvoir",
       "inf": "pouvoir",
       "vi": "có thể",
@@ -2275,6 +2569,55 @@
       },
       "aux": "avoir",
       "pp": "pu"
+    },
+    {
+      "id": "a1.verb.preferer",
+      "inf": "préférer",
+      "vi": "thích hơn, ưa hơn",
+      "aux": "avoir",
+      "pp": "préféré",
+      "tenses": {
+        "present": {
+          "je": "préfère",
+          "tu": "préfères",
+          "il": "préfère",
+          "nous": "préférons",
+          "vous": "préférez",
+          "ils": "préfèrent"
+        },
+        "futur_proche": {
+          "je": "vais préférer",
+          "tu": "vas préférer",
+          "il": "va préférer",
+          "nous": "allons préférer",
+          "vous": "allez préférer",
+          "ils": "vont préférer"
+        },
+        "passe_compose": {
+          "je": "ai préféré",
+          "tu": "as préféré",
+          "il": "a préféré",
+          "nous": "avons préféré",
+          "vous": "avez préféré",
+          "ils": "ont préféré"
+        },
+        "imparfait": {
+          "je": "préférais",
+          "tu": "préférais",
+          "il": "préférait",
+          "nous": "préférions",
+          "vous": "préfériez",
+          "ils": "préféraient"
+        },
+        "futur_simple": {
+          "je": "préférerai",
+          "tu": "préféreras",
+          "il": "préférera",
+          "nous": "préférerons",
+          "vous": "préférerez",
+          "ils": "préféreront"
+        }
+      }
     },
     {
       "id": "a1.verb.prendre",
@@ -2838,6 +3181,55 @@
       }
     },
     {
+      "id": "a1.verb.telephoner",
+      "inf": "téléphoner",
+      "vi": "gọi điện thoại",
+      "aux": "avoir",
+      "pp": "téléphoné",
+      "tenses": {
+        "present": {
+          "je": "téléphone",
+          "tu": "téléphones",
+          "il": "téléphone",
+          "nous": "téléphonons",
+          "vous": "téléphonez",
+          "ils": "téléphonent"
+        },
+        "futur_proche": {
+          "je": "vais téléphoner",
+          "tu": "vas téléphoner",
+          "il": "va téléphoner",
+          "nous": "allons téléphoner",
+          "vous": "allez téléphoner",
+          "ils": "vont téléphoner"
+        },
+        "passe_compose": {
+          "je": "ai téléphoné",
+          "tu": "as téléphoné",
+          "il": "a téléphoné",
+          "nous": "avons téléphoné",
+          "vous": "avez téléphoné",
+          "ils": "ont téléphoné"
+        },
+        "imparfait": {
+          "je": "téléphonais",
+          "tu": "téléphonais",
+          "il": "téléphonait",
+          "nous": "téléphonions",
+          "vous": "téléphoniez",
+          "ils": "téléphonaient"
+        },
+        "futur_simple": {
+          "je": "téléphonerai",
+          "tu": "téléphoneras",
+          "il": "téléphonera",
+          "nous": "téléphonerons",
+          "vous": "téléphonerez",
+          "ils": "téléphoneront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.tourner",
       "inf": "tourner",
       "vi": "rẽ, quay",
@@ -3136,6 +3528,55 @@
       "pp": "venu"
     },
     {
+      "id": "a1.verb.visiter",
+      "inf": "visiter",
+      "vi": "tham quan, đi thăm",
+      "aux": "avoir",
+      "pp": "visité",
+      "tenses": {
+        "present": {
+          "je": "visite",
+          "tu": "visites",
+          "il": "visite",
+          "nous": "visitons",
+          "vous": "visitez",
+          "ils": "visitent"
+        },
+        "futur_proche": {
+          "je": "vais visiter",
+          "tu": "vas visiter",
+          "il": "va visiter",
+          "nous": "allons visiter",
+          "vous": "allez visiter",
+          "ils": "vont visiter"
+        },
+        "passe_compose": {
+          "je": "ai visité",
+          "tu": "as visité",
+          "il": "a visité",
+          "nous": "avons visité",
+          "vous": "avez visité",
+          "ils": "ont visité"
+        },
+        "imparfait": {
+          "je": "visitais",
+          "tu": "visitais",
+          "il": "visitait",
+          "nous": "visitions",
+          "vous": "visitiez",
+          "ils": "visitaient"
+        },
+        "futur_simple": {
+          "je": "visiterai",
+          "tu": "visiteras",
+          "il": "visitera",
+          "nous": "visiterons",
+          "vous": "visiterez",
+          "ils": "visiteront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.voir",
       "inf": "voir",
       "vi": "thấy, nhìn thấy",
@@ -3234,6 +3675,55 @@
       },
       "aux": "avoir",
       "pp": "voulu"
+    },
+    {
+      "id": "a1.verb.voyager",
+      "inf": "voyager",
+      "vi": "đi du lịch",
+      "aux": "avoir",
+      "pp": "voyagé",
+      "tenses": {
+        "present": {
+          "je": "voyage",
+          "tu": "voyages",
+          "il": "voyage",
+          "nous": "voyageons",
+          "vous": "voyagez",
+          "ils": "voyagent"
+        },
+        "futur_proche": {
+          "je": "vais voyager",
+          "tu": "vas voyager",
+          "il": "va voyager",
+          "nous": "allons voyager",
+          "vous": "allez voyager",
+          "ils": "vont voyager"
+        },
+        "passe_compose": {
+          "je": "ai voyagé",
+          "tu": "as voyagé",
+          "il": "a voyagé",
+          "nous": "avons voyagé",
+          "vous": "avez voyagé",
+          "ils": "ont voyagé"
+        },
+        "imparfait": {
+          "je": "voyageais",
+          "tu": "voyageais",
+          "il": "voyageait",
+          "nous": "voyagions",
+          "vous": "voyagiez",
+          "ils": "voyageaient"
+        },
+        "futur_simple": {
+          "je": "voyagerai",
+          "tu": "voyageras",
+          "il": "voyagera",
+          "nous": "voyagerons",
+          "vous": "voyagerez",
+          "ils": "voyageront"
+        }
+      }
     }
   ]
 }
