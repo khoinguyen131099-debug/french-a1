@@ -2,6 +2,7 @@
 import { h } from '../ui/dom.js';
 import { allMistakes, CATEGORIES } from '../core/mistakes.js';
 import { formatDateTime } from '../core/env.js';
+import { buildExercises, isRetiredArticleId } from '../core/exercises.js';
 
 export const CATEGORY_LABEL = {
   accent: 'Sai dấu', spelling: 'Sai chính tả', conjugation: 'Sai chia động từ', grammar: 'Sai ngữ pháp', wrong: 'Chưa phân loại',
@@ -43,6 +44,10 @@ export async function renderMistakes(root, state) {
     return;
   }
   const sum = summarize(list);
+  // Chỉ những câu thực sự luyện lại được mới có nút và được tính vào số lượng (cùng quy tắc với retryQueue).
+  const playable = state.content ? (() => { const x = buildExercises(state.content); return new Set([...x.article, ...x.verb, ...x.sentence, ...x.retired].map((e) => e.id)); })() : null;
+  const canRetry = (m) => !playable || playable.has(m.itemId) || isRetiredArticleId(m.itemId);
+  const retryCount = (shown) => new Set(shown.filter(canRetry).map((m) => m.itemId)).size;
   const filter = { category: 'all', severity: 'all' };
   const results = h('div', { class: 'content', style: 'gap:10px' });
 
@@ -70,7 +75,7 @@ export async function renderMistakes(root, state) {
         h('dt', {}, 'Đáp án đúng'), h('dd', {}, m.expected.join(' / ')),
         m.message && h('dt', {}, 'Lỗi'), m.message && h('dd', {}, m.message),
         m.explain && h('dt', {}, 'Giải thích'), m.explain && h('dd', {}, m.explain))),
-      h('a', { class: 'btn', href: '#/retry/item/' + encodeURIComponent(m.itemId), 'data-retry': m.itemId }, 'Luyện lại'));
+      canRetry(m) && h('a', { class: 'btn', href: '#/retry/item/' + encodeURIComponent(m.itemId), 'data-retry': m.itemId }, 'Luyện lại'));
   }
 
   function draw() {
@@ -79,7 +84,7 @@ export async function renderMistakes(root, state) {
       chips('category', [['all', 'Tất cả', sum.total], ...CATEGORIES.map((c) => [c, CATEGORY_LABEL[c], sum.byCategory[c]])]),
       chips('severity', [['all', 'Mọi mức', sum.total], ...Object.keys(SEVERITY_LABEL).map((s) => [s, SEVERITY_LABEL[s], sum.bySeverity[s]])]),
       h('p', { class: 'muted', 'data-testid': 'shown' }, `Đang hiện ${shown.length}/${sum.total} lỗi`),
-      ...(shown.length ? [h('a', { class: 'btn primary', 'data-testid': 'retry-all', href: `#/retry/${filter.category}/${filter.severity}` }, `Luyện lại ${shown.length} câu đang hiện`)] : []),
+      ...(retryCount(shown) ? [h('a', { class: 'btn primary', 'data-testid': 'retry-all', href: `#/retry/${filter.category}/${filter.severity}` }, `Luyện lại ${retryCount(shown)} câu đang hiện`)] : []),
       ...(shown.length ? shown.map(item) : [h('div', { class: 'notice', 'data-testid': 'no-match' }, 'Không có lỗi nào khớp bộ lọc.')]));
   }
   draw();

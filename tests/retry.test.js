@@ -34,3 +34,15 @@ test('hàng đợi đến hạn dùng đúng danh sách của lịch ôn', async
     { itemId: 'b', box: 5, correct: 1, wrong: 0, lastSeen: now, updatedAt: 1 }];
   assert.deepEqual(dueQueue(exercises, prog, now).map((e) => e.id), ['a']);
 });
+
+test('luyện lại lỗi cũ của bài đã loại: từ vocab gốc, hoặc dựng từ bản ghi khi thiếu vocab', () => {
+  const retired = [{ id: 'a1.vocab.lundi.def', answers: ['le'], wrong: { la: { kind: 'grammar', why: 'w' } } }];
+  const mk = (itemId) => ({ ...m(itemId, 'grammar', 'wrong', 9), type: 'articles', prompt_vi: 'P', text: '___ x', expected: ['le'], explain: 'E' });
+  const l = [mk('a1.vocab.lundi.def'), mk('a1.vocab.madame.indef'), mk('a1.vocab.zzz.def')];
+  const q = retryQueue(l, exercises, ['all', 'all'], retired);
+  assert.deepEqual(ids(q), ['a1.vocab.lundi.def', 'a1.vocab.madame.indef']);
+  assert.ok(q[0].wrong.la);                 // từ vocab gốc
+  assert.deepEqual(q[1].answers, ['le']);   // dựng tối thiểu từ bản ghi
+  assert.deepEqual(ids(retryQueue(l, exercises, ['item', 'a1.vocab.madame.indef'])), ['a1.vocab.madame.indef']);
+  assert.deepEqual(ids(retryQueue([{ ...mk('a1.vocab.lundi.def'), expected: [] }], exercises, ['all', 'all'])), []);
+});

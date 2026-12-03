@@ -23,9 +23,21 @@ function definiteWhy(v, wrongArticle) {
   return `"${v.fr}" là danh từ ${GENDER_VI[v.gender]} nên dùng ${v.article}, không dùng ${wrongArticle}.`;
 }
 
-export function articleExercises(vocab) {
+// Từ không còn sinh bài mạo từ mới (thứ trong tuần, danh xưng). ID bài cũ <vocabId>.def/.indef vẫn được giữ để luyện lại lỗi cũ.
+export const RETIRED_ARTICLE_VOCAB = new Set([
+  'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'monsieur', 'madame',
+].map((w) => 'a1.vocab.' + w));
+
+export const isRetiredArticleId = (id) => {
+  const m = /^(.+)\.(def|indef)$/.exec(String(id));
+  return !!m && RETIRED_ARTICLE_VOCAB.has(m[1]);
+};
+
+// Bài mạo từ mới: bỏ các từ trong RETIRED_ARTICLE_VOCAB. retired = true: chỉ sinh lại bài của các từ đó (để luyện lại lỗi cũ).
+export function articleExercises(vocab, retired = false) {
   const out = [];
   for (const v of nounsOf(vocab)) {
+    if (RETIRED_ARTICLE_VOCAB.has(v.id) !== retired) continue;
     const definite = v.elision ? "l'" : v.article;
     const indefinite = v.gender === 'm' ? 'un' : 'une';
 
@@ -82,15 +94,25 @@ export function verbExercises(verbs, tense = 'present') {
   return out;
 }
 
+// Dựng bài tối thiểu từ bản ghi sổ lỗi (khi không còn vocab gốc). Trả về null nếu bản ghi thiếu dữ liệu.
+export function exerciseFromMistake(m) {
+  if (!m || typeof m.itemId !== 'string' || !Array.isArray(m.expected) || !m.expected.length) return null;
+  return {
+    id: m.itemId, kind: 'fill', topic: m.type || 'articles', prompt_vi: m.prompt_vi || '', text: m.text || '',
+    answers: [...m.expected], wrong: {}, explain: m.explain || '', speak: m.expected[0],
+  };
+}
+
 export function sentenceExercises(items) {
   return items.map((e) => ({ kind: 'sentence', ...e, speak: e.speak || e.answers[0], wrong: e.wrong || {} }));
 }
 
-// { article: [...], verb: [...], sentence: [...] }
+// { article: [...], verb: [...], sentence: [...], retired: [...] }
 export function buildExercises(content) {
   return {
     article: articleExercises(content.items({ type: 'vocab' })),
     verb: verbExercises(content.items({ type: 'verbs' })),
     sentence: sentenceExercises(content.items({ type: 'exercises' })),
+    retired: articleExercises(content.items({ type: 'vocab' }), true), // chỉ để luyện lại lỗi cũ, không vào bài mới, lịch ôn
   };
 }

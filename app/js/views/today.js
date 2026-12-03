@@ -17,7 +17,7 @@ export async function renderToday(root, state) {
   const exercises = [...ex.article, ...ex.verb, ...ex.sentence];
   const progress = await allProgress();
   const { due, later } = reviewStatus(exercises, progress);
-  const stats = todayStats(progress, new Set(exercises.map((e) => e.id)));
+  const stats = todayStats(progress, new Set([...exercises, ...ex.retired].map((e) => e.id))); // bài đã loại vẫn là câu luyện tập, không phải thẻ từ
 
   root.replaceChildren(h('div', { class: 'content' }, back,
     h('h1', {}, 'Học hôm nay'),

@@ -260,6 +260,48 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const m3 = await mrec();
   check('trả lời sai ghi thêm lỗi (count +1), đúng không tạo lỗi mới, không bản ghi nào bị xóa', m3[`${picks.V}|wrong`] === 2 && m3[`${picks.A}|wrong`] === 1 && Object.keys(m3).length === 3, JSON.stringify(m3));
   check('trả lời sai tăng số lần sai trong tiến độ', (await prog(picks.V)).wrong === vBefore.wrong + 1);
+
+  // Bài mạo từ đã loại (lundi): lỗi cũ vẫn luyện lại được qua giao diện; bản ghi thiếu dữ liệu không gây crash hay phiên rỗng
+  const saved = await page.evaluate(async () => { const db = await import('/js/core/db.js'); return db.getAll('mistakes'); });
+  await page.evaluate(async () => {
+    const db = await import('/js/core/db.js');
+    const base = { severity: 'wrong', category: 'grammar', type: 'articles', given: 'la', message: '', count: 1, sessionId: 'old', firstAt: 1000, lastAt: 1000, updatedAt: 5000 };
+    await db.run('mistakes', 'readwrite', async (m) => {
+      await db.wrap(m.clear());
+      await db.wrap(m.put({ ...base, id: 'a1.vocab.lundi.def|wrong', itemId: 'a1.vocab.lundi.def', prompt_vi: "Điền mạo từ xác định (le / la / l')", text: '___ lundi', expected: ['le'], explain: 'cũ' }));
+      await db.wrap(m.put({ ...base, id: 'a1.vocab.dimanche.def|wrong', itemId: 'a1.vocab.dimanche.def', prompt_vi: 'x', text: '', expected: [], explain: '' })); // bản ghi thiếu đáp án, nhưng vocab gốc còn
+      await db.wrap(m.put({ ...base, id: 'a1.vocab.khongco.def|wrong', itemId: 'a1.vocab.khongco.def', prompt_vi: 'x', text: '', expected: [], explain: '' })); // thiếu đáp án và không có bài tương ứng
+    });
+  });
+  const pathsBefore = errors.length;
+  await page.goto(BASE + '#/mistakes'); await page.reload();
+  await page.waitForSelector('[data-testid=total]');
+  check('bài đã loại: sổ lỗi hiện đủ 3 lỗi cũ; nút Luyện lại cho lundi, không có nút cho bản ghi không luyện được', (await page.locator('.mistake').count()) === 3 && (await page.locator('[data-retry="a1.vocab.lundi.def"]').count()) === 1 && (await page.locator('[data-retry="a1.vocab.khongco.def"]').count()) === 0);
+  await page.click('[data-retry="a1.vocab.lundi.def"]'); await page.waitForSelector('[data-ex-id]');
+  check('bài đã loại: luyện lại hiện đúng câu lundi (1 câu), dựng từ vocab gốc', (await page.getAttribute('[data-ex-id]', 'data-ex-id')) === 'a1.vocab.lundi.def' && (await page.textContent('[data-testid=text]')).includes('lundi') && (await page.textContent('main')).includes('câu 1/1'));
+  await page.fill('#answer', 'la'); await page.click('text=Kiểm tra');
+  const fbWrong = await feedback();
+  check('bài đã loại: trả lời sai được chấm và có giải thích riêng (giống đực)', fbWrong.includes('Chưa đúng') && fbWrong.includes('giống đực'), fbWrong);
+  await page.click('text=Xem kết quả'); await page.waitForSelector('[data-testid=score]');
+  const m4 = await mrec();
+  check('bài đã loại: lỗi cũ được cập nhật bằng cơ chế cũ (count +1, cùng ID)', m4['a1.vocab.lundi.def|wrong'] === 2, JSON.stringify(m4));
+  await page.goto(BASE + '#/mistakes'); await page.waitForSelector('[data-testid=total]'); await page.click('[data-retry="a1.vocab.lundi.def"]'); await page.waitForSelector('[data-ex-id]');
+  await page.fill('#answer', 'le'); await page.click('text=Kiểm tra');
+  check('bài đã loại: trả lời đúng được chấm Chính xác', (await feedback()).includes('Chính xác'));
+  await page.click('text=Xem kết quả'); await page.waitForSelector('[data-testid=score]');
+  await page.goto(BASE + '#/retry/item/a1.vocab.dimanche.def'); await page.waitForSelector('[data-ex-id]');
+  check('bản ghi lỗi thiếu đáp án nhưng còn vocab gốc: vẫn dựng đủ bài từ vocab (1 câu)', (await page.getAttribute('[data-ex-id]', 'data-ex-id')) === 'a1.vocab.dimanche.def' && (await page.textContent('main')).includes('câu 1/1'));
+  await page.goto(BASE + '#/retry/item/a1.vocab.khongco.def'); await page.waitForSelector('[data-testid=retry-empty]');
+  check('bản ghi lỗi thiếu dữ liệu và không có bài: không crash, báo không còn câu, không có phiên rỗng', (await page.locator('[data-ex-id]').count()) === 0 && (await page.textContent('[data-testid=retry-empty]')).includes('Không còn câu nào'));
+  await page.goto(BASE + '#/retry/all/all'); await page.waitForSelector('[data-ex-id]');
+  check('luyện tất cả: chỉ lấy câu luyện được (lundi, dimanche), bỏ bản ghi không có bài', (await page.textContent('main')).includes('câu 1/2'));
+  check('bài đã loại: không có lỗi console/trang trong luồng này', errors.length === pathsBefore, errors.slice(pathsBefore).join(' | '));
+  // Khôi phục trạng thái trước khối kiểm tra này
+  await page.evaluate(async (rows) => {
+    const db = await import('/js/core/db.js');
+    await db.run('mistakes', 'readwrite', async (m) => { await db.wrap(m.clear()); for (const r of rows) await db.wrap(m.put(r)); });
+    await db.run('progress', 'readwrite', (s) => db.wrap(s.delete('a1.vocab.lundi.def')));
+  }, saved);
   const pSnap = JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]);
   await page.reload(); await page.waitForSelector('[data-testid=score], [data-ex-id], h1');
   check('sau reload tiến độ và lỗi vẫn còn', JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]) === pSnap && JSON.stringify(await mrec()) === JSON.stringify(m3));
