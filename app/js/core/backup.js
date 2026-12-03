@@ -1,0 +1,90 @@
+// Sao lưu/khôi phục thực tế: xuất file, nhập file (gộp an toàn) và hoàn tác lần nhập gần nhất.
+// Nhập luôn là GỘP, trong một giao dịch duy nhất, và tự lưu bản chụp trước khi ghi.
+import { run, wrap, getMeta, setMeta, getDeviceId, getAll } from './db.js';
+import { allProgress } from './progress.js';
+import { buildBackupText, parseBackup, mergeProgress } from './backup-format.js';
+
+const KEEP_SNAPSHOTS = 3;
+
+export async function createBackupText() {
+  return buildBackupText({ progress: await allProgress(), deviceId: await getDeviceId() });
+}
+
+function fileName() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `french-a1-backup-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+}
+
+const markBackedUp = () => setMeta('lastBackupAt', Date.now());
+
+// Ưu tiên bảng chia sẻ của iOS (lưu vào Tệp/iCloud Drive); nếu không có thì tải file xuống.
+export async function exportBackup() {
+  const text = await createBackupText();
+  const name = fileName();
+  const file = new File([text], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: name });
+      await markBackedUp();
+      return { ok: true, method: 'share', name };
+    } catch (err) {
+      if (err && err.name === 'AbortError') return { ok: false, cancelled: true };
+      // Lỗi khác: rơi xuống cách tải file.
+    }
+  }
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+  await markBackedUp();
+  return { ok: true, method: 'download', name };
+}
+
+export async function copyBackup() {
+  const text = await createBackupText();
+  await navigator.clipboard.writeText(text);
+  await markBackedUp();
+  return { ok: true };
+}
+
+// Trả về { ok:false, errors } mà KHÔNG thay đổi gì nếu file không hợp lệ.
+export async function importBackupText(text) {
+  const parsed = await parseBackup(text);
+  if (!parsed.ok) return parsed;
+  const incoming = parsed.backup.data.progress;
+  const stats = await run(['progress', 'snapshots'], 'readwrite', async (progress, snapshots) => {
+    const current = await wrap(progress.getAll());
+    const { result, stats: s } = mergeProgress(current, incoming);
+    await wrap(snapshots.put({ ts: Date.now(), progress: current }));
+    for (const rec of result) await wrap(progress.put(rec));
+    const keys = (await wrap(snapshots.getAllKeys())).sort((a, b) => a - b);
+    for (const k of keys.slice(0, Math.max(0, keys.length - KEEP_SNAPSHOTS))) await wrap(snapshots.delete(k));
+    return s;
+  });
+  return { ok: true, stats, total: incoming.length };
+}
+
+export async function latestSnapshot() {
+  const all = await getAll('snapshots');
+  return all.length ? all.sort((a, b) => b.ts - a.ts)[0] : null;
+}
+
+// Đưa tiến độ về đúng trạng thái trước lần nhập gần nhất.
+export async function undoLastImport() {
+  return run(['progress', 'snapshots'], 'readwrite', async (progress, snapshots) => {
+    const keys = (await wrap(snapshots.getAllKeys())).sort((a, b) => b - a);
+    if (!keys.length) return { ok: false };
+    const snap = await wrap(snapshots.get(keys[0]));
+    await wrap(progress.clear());
+    for (const rec of snap.progress) await wrap(progress.put(rec));
+    await wrap(snapshots.delete(keys[0]));
+    return { ok: true, restored: snap.progress.length };
+  });
+}
+
+export async function backupStatus() {
+  const progress = await allProgress();
+  return { lastBackupAt: await getMeta('lastBackupAt'), count: progress.length };
+}

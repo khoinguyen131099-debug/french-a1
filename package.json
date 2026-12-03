@@ -1,0 +1,10 @@
+{
+  "name": "french-a1",
+  "private": true,
+  "type": "module",
+  "description": "Ứng dụng tự học tiếng Pháp cá nhân. Không có thư viện phụ thuộc; app chạy trực tiếp từ thư mục app/.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8123 --directory app"
+  }
+}

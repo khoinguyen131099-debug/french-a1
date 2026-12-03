@@ -1,0 +1,6 @@
+{
+  "contentVersion": "0.1.0",
+  "packs": [
+    { "id": "a1-vocab", "level": "A1", "type": "vocab", "file": "a1/vocab.json", "sample": true }
+  ]
+}

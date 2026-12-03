@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": "a1.vocab.bonjour", "fr": "bonjour", "vi": "xin chào", "pos": "interj", "gender": null, "example": { "fr": "Bonjour, madame.", "vi": "Xin chào, thưa bà." } },
+    { "id": "a1.vocab.livre", "fr": "le livre", "vi": "quyển sách", "pos": "n", "gender": "m", "example": { "fr": "Le livre est sur la table.", "vi": "Quyển sách ở trên bàn." } },
+    { "id": "a1.vocab.maison", "fr": "la maison", "vi": "ngôi nhà", "pos": "n", "gender": "f", "example": { "fr": "J'habite dans une grande maison.", "vi": "Tôi sống trong một ngôi nhà lớn." } },
+    { "id": "a1.vocab.manger", "fr": "manger", "vi": "ăn", "pos": "v", "gender": null, "example": { "fr": "Nous mangeons du pain.", "vi": "Chúng tôi ăn bánh mì." } },
+    { "id": "a1.vocab.grand", "fr": "grand", "vi": "lớn, cao", "pos": "adj", "gender": null, "example": { "fr": "Il est très grand.", "vi": "Anh ấy rất cao." } }
+  ]
+}
