@@ -7,6 +7,10 @@ import { renderFlashcards } from './views/flashcards.js';
 import { renderGrammar } from './views/grammar.js';
 import { renderVerbs } from './views/verbs.js';
 import { renderPractice } from './views/practice.js';
+import { renderToday } from './views/today.js';
+import { renderReview } from './views/review.js';
+import { renderRetry } from './views/retry.js';
+import { renderMistakes } from './views/mistakes.js';
 
 // Đường dẫn dạng #/<tên>/<tham số...>. NAV cho biết thẻ điều hướng nào sáng lên.
 const routes = {
@@ -16,6 +20,10 @@ const routes = {
   grammar: { view: renderGrammar, nav: '/study' },
   verbs: { view: renderVerbs, nav: '/study' },
   practice: { view: renderPractice, nav: '/study' },
+  today: { view: renderToday, nav: '/study' },
+  review: { view: renderReview, nav: '/study' },
+  retry: { view: renderRetry, nav: '/study' },
+  mistakes: { view: renderMistakes, nav: '/study' },
   settings: { view: renderSettings, nav: '/settings' },
 };
 const state = { content: null, contentError: null, dbError: null };

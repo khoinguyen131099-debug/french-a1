@@ -2,12 +2,13 @@
 // Nhập luôn là GỘP, trong một giao dịch duy nhất, và tự lưu bản chụp trước khi ghi.
 import { run, wrap, getMeta, setMeta, getDeviceId, getAll } from './db.js';
 import { allProgress } from './progress.js';
+import { allMistakes } from './mistakes.js';
 import { buildBackupText, parseBackup, mergeProgress } from './backup-format.js';
 
 const KEEP_SNAPSHOTS = 3;
 
 export async function createBackupText() {
-  return buildBackupText({ progress: await allProgress(), deviceId: await getDeviceId() });
+  return buildBackupText({ progress: await allProgress(), mistakes: await allMistakes(), deviceId: await getDeviceId() });
 }
 
 function fileName() {
@@ -54,11 +55,15 @@ export async function importBackupText(text) {
   const parsed = await parseBackup(text);
   if (!parsed.ok) return parsed;
   const incoming = parsed.backup.data.progress;
-  const stats = await run(['progress', 'snapshots'], 'readwrite', async (progress, snapshots) => {
+  const incomingMistakes = parsed.backup.data.mistakes;
+  const stats = await run(['progress', 'snapshots', 'mistakes'], 'readwrite', async (progress, snapshots, mistakes) => {
     const current = await wrap(progress.getAll());
+    const currentMistakes = await wrap(mistakes.getAll());
     const { result, stats: s } = mergeProgress(current, incoming);
-    await wrap(snapshots.put({ ts: Date.now(), progress: current }));
+    const merged = mergeProgress(currentMistakes, incomingMistakes, 'id');
+    await wrap(snapshots.put({ ts: Date.now(), progress: current, mistakes: currentMistakes }));
     for (const rec of result) await wrap(progress.put(rec));
+    for (const rec of merged.result) await wrap(mistakes.put(rec));
     const keys = (await wrap(snapshots.getAllKeys())).sort((a, b) => a - b);
     for (const k of keys.slice(0, Math.max(0, keys.length - KEEP_SNAPSHOTS))) await wrap(snapshots.delete(k));
     return s;
@@ -73,12 +78,16 @@ export async function latestSnapshot() {
 
 // Đưa tiến độ về đúng trạng thái trước lần nhập gần nhất.
 export async function undoLastImport() {
-  return run(['progress', 'snapshots'], 'readwrite', async (progress, snapshots) => {
+  return run(['progress', 'snapshots', 'mistakes'], 'readwrite', async (progress, snapshots, mistakes) => {
     const keys = (await wrap(snapshots.getAllKeys())).sort((a, b) => b - a);
     if (!keys.length) return { ok: false };
     const snap = await wrap(snapshots.get(keys[0]));
     await wrap(progress.clear());
     for (const rec of snap.progress) await wrap(progress.put(rec));
+    if (snap.mistakes) { // bản chụp cũ (trước sổ lỗi) không có phần này: giữ nguyên sổ lỗi hiện tại
+      await wrap(mistakes.clear());
+      for (const rec of snap.mistakes) await wrap(mistakes.put(rec));
+    }
     await wrap(snapshots.delete(keys[0]));
     return { ok: true, restored: snap.progress.length };
   });

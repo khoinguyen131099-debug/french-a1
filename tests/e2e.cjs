@@ -42,7 +42,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/study');
   await page.waitForSelector('text=Thẻ từ vựng');
   const hub = await page.textContent('main');
-  check('trang Học liệt kê từ vựng, ngữ pháp, động từ, 3 dạng luyện', ['Thẻ từ vựng', 'Ngữ pháp', 'Bảng chia động từ', 'Mạo từ và giống', 'Chia động từ', 'Dịch câu'].every((t) => hub.includes(t)));
+  check('trang Học liệt kê từ vựng, ngữ pháp, động từ, 3 dạng luyện, sổ lỗi', ['Sổ lỗi sai', 'Thẻ từ vựng', 'Ngữ pháp', 'Bảng chia động từ', 'Mạo từ và giống', 'Chia động từ', 'Dịch câu'].every((t) => hub.includes(t)));
   await page.goto(BASE + '#/grammar/a1.grammar.etre');
   await page.waitForSelector('text=Bảng chia');
   check('trang ngữ pháp có bảng chia être', (await page.textContent('main')).includes('sommes'));
@@ -125,11 +125,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('text=Kiểm tra');
   check('chia động từ: nhầm ngôi báo "sai chia động từ"', (await feedback()).includes('sai chia động từ'));
 
+  // Sổ lỗi: câu sai/nửa điểm được lưu riêng, câu đúng không tạo lỗi
+  const mistakes = () => page.evaluate(async () => (await (await import('/js/core/mistakes.js')).allMistakes()).map((m) => m.id + ':' + m.category).sort());
+  const mBefore = await mistakes();
+  check('sổ lỗi có lỗi từ phiên luyện tập (sai chia động từ, sai mạo từ, nửa điểm)', mBefore.some((x) => x.endsWith('|wrong:conjugation')) && mBefore.some((x) => x.endsWith('|wrong:grammar')) && mBefore.some((x) => x.endsWith('|half:accent')), mBefore.join(','));
+  check('câu trả lời đúng không tạo lỗi (chỉ 2 câu sai mạo từ/động từ + nửa điểm)', mBefore.length <= 4, 'số lỗi=' + mBefore.length);
+
   // Tiến độ còn sau khi tải lại
   const before = await progressIds();
   await page.reload();
   const kept = await progressIds();
   check('tiến độ còn nguyên sau khi tải lại', before.length > 0 && JSON.stringify(before) === JSON.stringify(kept), 'bản ghi=' + kept.length);
+  check('sổ lỗi còn nguyên sau khi tải lại', JSON.stringify(await mistakes()) === JSON.stringify(mBefore));
 
   // Sao lưu thật: xuất, xóa, nhập lại
   await page.goto(BASE + '#/settings');
@@ -142,12 +149,13 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('file sao lưu không chứa nội dung học', !text.includes('"vi"') && !text.includes('example'));
   await page.evaluate(async () => {
     const db = await import('/js/core/db.js');
-    await db.run('progress', 'readwrite', (s) => db.wrap(s.clear()));
+    await db.run(['progress', 'mistakes'], 'readwrite', (p, m) => Promise.all([db.wrap(p.clear()), db.wrap(m.clear())]));
   });
   await page.goto(BASE + '#/settings');
   await page.setInputFiles('#import-file', path);
   await page.waitForSelector('text=Đã gộp');
   check('khôi phục từ file đưa lại đủ bản ghi', (await progressIds()).length === before.length);
+  check('khôi phục từ file đưa lại đủ sổ lỗi', JSON.stringify(await mistakes()) === JSON.stringify(mBefore));
 
   const snapshot = JSON.stringify(await progressIds());
   const tamper = JSON.parse(text); tamper.data.progress[0].correct = 99;
@@ -158,9 +166,185 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     check('từ chối ' + name + ' và không đổi dữ liệu', JSON.stringify(await progressIds()) === snapshot);
   }
 
+  // Màn hình Sổ lỗi sai (chỉ đọc)
+  await page.evaluate(async () => { const db = await import('/js/core/db.js'); await db.run('mistakes', 'readwrite', (m) => db.wrap(m.clear())); });
+  await page.goto(BASE + '#/mistakes');
+  await page.waitForSelector('[data-testid=empty]');
+  check('sổ lỗi: trạng thái rỗng khi chưa có lỗi', (await page.textContent('main')).includes('Chưa có lỗi nào'));
+  const seeded = [['accent', 'half'], ['spelling', 'wrong'], ['conjugation', 'wrong'], ['grammar', 'wrong'], ['wrong', 'wrong'], ['grammar', 'wrong']];
+  await page.evaluate(async (rows) => {
+    const db = await import('/js/core/db.js');
+    const now = Date.now();
+    await db.run('mistakes', 'readwrite', (m) => Promise.all(rows.map(([category, severity], i) => db.wrap(m.put({
+      id: `a1.test.${i}|${severity}`, itemId: `a1.test.${i}`, severity, category, type: 'fill',
+      prompt_vi: 'Câu hỏi thử ' + i, text: 'je ___ ' + i, given: 'sai' + i, expected: ['đúng' + i, 'khác' + i],
+      explain: 'Giải thích ' + i, message: 'Thông báo ' + i, count: 2, sessionId: 's', firstAt: now, lastAt: now, updatedAt: now + i,
+    })))));
+  }, seeded);
+  await page.reload();
+  await page.waitForSelector('[data-testid=total]');
+  check('sổ lỗi: hiện tổng số lỗi', (await page.textContent('[data-testid=total]')).startsWith('6 lỗi'));
+  const chipText = await page.textContent('[role=group][aria-label="Lọc theo nhóm lỗi"]');
+  check('sổ lỗi: đếm đủ 5 nhóm kể cả chưa phân loại', ['Sai dấu (1)', 'Sai chính tả (1)', 'Sai chia động từ (1)', 'Sai ngữ pháp (2)', 'Chưa phân loại (1)'].every((t) => chipText.includes(t)), chipText);
+  check('sổ lỗi: liệt kê đủ 6 lỗi, có câu trả lời, mức độ và số lần', (await page.locator('.mistake').count()) === 6 && (await page.textContent('main')).includes('sai3') && (await page.textContent('main')).includes('Nửa điểm') && (await page.textContent('main')).includes('2 lần'));
+  await page.click('[data-filter="category:wrong"]');
+  check('sổ lỗi: lọc nhóm chưa phân loại', (await page.locator('.mistake').count()) === 1 && (await page.textContent('.mistake')).includes('sai4'));
+  await page.click('[data-filter="category:grammar"]');
+  check('sổ lỗi: lọc nhóm ngữ pháp', (await page.locator('.mistake').count()) === 2);
+  await page.click('[data-filter="category:all"]');
+  await page.click('[data-filter="severity:half"]');
+  check('sổ lỗi: lọc nửa điểm', (await page.locator('.mistake').count()) === 1 && (await page.textContent('.mistake')).includes('Nửa điểm'));
+  await page.click('[data-filter="category:grammar"]');
+  check('sổ lỗi: lọc kết hợp không khớp báo rỗng', await page.isVisible('[data-testid=no-match]'));
+  await page.click('[data-filter="category:all"]'); await page.click('[data-filter="severity:all"]');
+  await page.click('.mistake[data-id="a1.test.2|wrong"] summary');
+  const detail = await page.textContent('.mistake[data-id="a1.test.2|wrong"] dl');
+  check('sổ lỗi: mở chi tiết thấy câu hỏi, câu trả lời, đáp án, lỗi và giải thích', ['Câu hỏi thử 2', 'sai2', 'đúng2 / khác2', 'Thông báo 2', 'Giải thích 2'].every((t) => detail.includes(t)), detail);
+  check('sổ lỗi: xem không làm đổi dữ liệu', (await mistakes()).length === 6);
+
+  // Luyện lại câu sai: dùng chính câu trong sổ lỗi, ghi tiến độ và lỗi bằng cơ chế cũ
+  const picks = await page.evaluate(async () => {
+    const c = await (await import('/js/core/content.js')).loadContent();
+    const ex = (await import('/js/core/exercises.js')).buildExercises(c);
+    const strip = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const S = ex.sentence.find((e) => strip(e.answers[0]) !== e.answers[0]);
+    const row = (e, severity, category) => ({
+      id: `${e.id}|${severity}`, itemId: e.id, severity, category, type: 'fill', prompt_vi: e.prompt_vi, text: e.text || '', given: 'cũ',
+      expected: [...e.answers], explain: e.explain || '', message: '', count: 1, sessionId: 'old', firstAt: 1000, lastAt: 1000, updatedAt: 1000 + (severity === 'half' ? 1 : 0),
+    });
+    const A = ex.article[0], V = ex.verb[0];
+    const db = await import('/js/core/db.js');
+    await db.run('mistakes', 'readwrite', async (m) => { await db.wrap(m.clear()); for (const r of [row(A, 'wrong', 'grammar'), row(S, 'half', 'accent'), row(V, 'wrong', 'conjugation')]) await db.wrap(m.put(r)); });
+    return { A: A.id, S: S.id, V: V.id, Sstripped: strip(S.answers[0]), Aok: A.answers[0], Vwrong: Object.keys(V.wrong)[0] };
+  });
+  const prog = (id) => page.evaluate(async (id) => (await (await import('/js/core/progress.js')).getProgress(id)) || { correct: 0, wrong: 0 }, id);
+  const mrec = () => page.evaluate(async () => Object.fromEntries((await (await import('/js/core/mistakes.js')).allMistakes()).map((m) => [m.id, m.count])));
+  await page.goto(BASE + '#/mistakes'); await page.reload();
+  await page.waitForSelector('[data-testid=total]');
+  check('luyện lại: có nút Luyện lại cho từng câu và nút luyện theo bộ lọc', (await page.locator('[data-retry]').count()) === 3 && (await page.textContent('[data-testid=retry-all]')).includes('3 câu'));
+
+  const aBefore = await prog(picks.A);
+  await page.click(`[data-retry="${picks.A}"]`);
+  await page.waitForSelector('[data-ex-id]');
+  check('luyện lại một câu: đúng câu được chọn, chỉ 1 câu', (await page.getAttribute('[data-ex-id]', 'data-ex-id')) === picks.A && (await page.textContent('main')).includes('câu 1/1'));
+  await page.fill('#answer', picks.Aok); await page.click('text=Kiểm tra');
+  check('luyện lại: trả lời đúng được chấm Chính xác', (await feedback()).includes('Chính xác'));
+  await page.click('text=Xem kết quả'); await page.waitForSelector('[data-testid=score]');
+  const aAfter = await prog(picks.A); const m1 = await mrec();
+  check('luyện lại đúng: tiến độ +1 đúng, lỗi cũ còn nguyên, không tạo lỗi mới', aAfter.correct === aBefore.correct + 1 && Object.keys(m1).length === 3 && m1[`${picks.A}|wrong`] === 1, JSON.stringify(m1));
+
+  // Luyện theo bộ lọc hiện tại (chỉ nửa điểm): 1 câu, trả lời nửa điểm -> ghi vào lỗi nửa điểm, không thành lỗi sai
+  await page.goto(BASE + '#/mistakes'); await page.waitForSelector('[data-testid=total]');
+  await page.click('[data-filter="severity:half"]');
+  await page.click('[data-testid=retry-all]'); await page.waitForSelector('[data-ex-id]');
+  check('luyện lại theo bộ lọc: chỉ lấy câu nửa điểm', (await page.getAttribute('[data-ex-id]', 'data-ex-id')) === picks.S && (await page.textContent('main')).includes('câu 1/1'));
+  const sBefore = await prog(picks.S);
+  await page.fill('#answer', picks.Sstripped); await page.click('text=Kiểm tra');
+  check('luyện lại: thiếu dấu được nửa điểm như luyện thường', (await feedback()).includes('0,5 điểm'));
+  await page.click('text=Xem kết quả'); await page.waitForSelector('[data-testid=score]');
+  const m2 = await mrec();
+  check('nửa điểm ghi lỗi qua cơ chế cũ (count +1, cùng bản ghi nửa điểm), không tạo lỗi sai', m2[`${picks.S}|half`] === 2 && !(`${picks.S}|wrong` in m2) && (await prog(picks.S)).correct === sBefore.correct + 1, JSON.stringify(m2));
+
+  // Luyện tất cả: trả lời sai một câu, đúng hai câu
+  await page.goto(BASE + '#/retry/all/all'); await page.waitForSelector('[data-ex-id]');
+  check('luyện tất cả theo bộ lọc: đủ 3 câu', (await page.textContent('main')).includes('câu 1/3'));
+  const vBefore = await prog(picks.V);
+  for (let i = 0; i < 3; i++) {
+    await page.waitForSelector('[data-ex-id]');
+    const id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
+    await page.fill('#answer', id === picks.V ? picks.Vwrong : id === picks.S ? picks.Sstripped : picks.Aok);
+    await page.click('text=Kiểm tra'); await feedback();
+    await page.click(i === 2 ? 'text=Xem kết quả' : 'text=Tiếp');
+  }
+  await page.waitForSelector('[data-testid=score]');
+  const m3 = await mrec();
+  check('trả lời sai ghi thêm lỗi (count +1), đúng không tạo lỗi mới, không bản ghi nào bị xóa', m3[`${picks.V}|wrong`] === 2 && m3[`${picks.A}|wrong`] === 1 && Object.keys(m3).length === 3, JSON.stringify(m3));
+  check('trả lời sai tăng số lần sai trong tiến độ', (await prog(picks.V)).wrong === vBefore.wrong + 1);
+  const pSnap = JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]);
+  await page.reload(); await page.waitForSelector('[data-testid=score], [data-ex-id], h1');
+  check('sau reload tiến độ và lỗi vẫn còn', JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]) === pSnap && JSON.stringify(await mrec()) === JSON.stringify(m3));
+  await page.goto(BASE + '#/retry/item/khong.ton.tai'); await page.waitForSelector('[data-testid=retry-empty]');
+  check('luyện lại: báo khi không còn câu nào để luyện', (await page.textContent('main')).includes('Không còn câu nào'));
+  await page.goto(BASE + '#/practice/article'); await page.waitForSelector('[data-ex-id]');
+  check('luyện tập thường vẫn hoạt động', (await page.textContent('main')).includes('câu 1/10'));
+
+  // Ôn tập đến hạn: lịch tính từ box/lastSeen có sẵn, luyện bằng luồng Luyện lại
+  const seed = await page.evaluate(async () => {
+    const c = await (await import('/js/core/content.js')).loadContent();
+    const ex = (await import('/js/core/exercises.js')).buildExercises(c);
+    const [A, B, C, D] = ex.article;
+    const day = 86400000, now = Date.now();
+    const rec = (e, box, ago) => ({ itemId: e.id, box, correct: 2, wrong: 1, lastSeen: now - ago, updatedAt: now - ago });
+    const rows = [rec(A, 0, 1000), rec(B, 3, 8 * day), rec(C, 3, 2 * day), rec(D, 5, 1000)];
+    const db = await import('/js/core/db.js');
+    await db.run('progress', 'readwrite', async (p) => { await db.wrap(p.clear()); for (const r of rows) await db.wrap(p.put(r)); });
+    return { ids: [A.id, B.id, C.id, D.id], answers: { [A.id]: A.answers[0], [B.id]: A.answers[0] + 'x' }, rows, total: ex.article.length + ex.verb.length + ex.sentence.length };
+  });
+  await page.goto(BASE + '#/review'); await page.reload(); await page.waitForSelector('[data-testid=due-count]');
+  check('ôn tập: đếm đúng 2 câu đến hạn, 2 chưa đến hạn, còn lại chưa học', (await page.textContent('[data-testid=due-count]')).startsWith('2 câu') && (await page.textContent('[data-testid=later-count]')).includes(`2 câu chưa đến hạn · ${seed.total - 4} câu chưa học`), await page.textContent('[data-testid=later-count]'));
+  check('ôn tập: danh sách đến hạn chỉ có 2 câu đúng (bậc 0 hôm nay, bậc 3 quá hạn)', (await page.locator('[data-testid=due-list] .review-row').count()) === 2 && (await page.locator(`[data-testid=due-list] [data-id="${seed.ids[0]}"]`).count()) === 1 && (await page.locator(`[data-testid=due-list] [data-id="${seed.ids[1]}"]`).count()) === 1 && (await page.textContent('[data-testid=due-list]')).includes('quá 1 ngày'));
+  check('ôn tập: câu chưa đến hạn nằm ở danh sách riêng', (await page.locator('[data-testid=later-list] .review-row').count()) === 2);
+  await page.click('[data-testid=start-due]'); await page.waitForSelector('[data-ex-id]');
+  check('ôn tập: nút luyện dùng luồng Luyện lại với đúng 2 câu đến hạn', (await page.textContent('main')).includes('Ôn tập · câu 1/2'));
+  for (let i = 0; i < 2; i++) {
+    await page.waitForSelector('[data-ex-id]');
+    const id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
+    await page.fill('#answer', seed.answers[id]); await page.click('text=Kiểm tra'); await feedback();
+    await page.click(i === 1 ? 'text=Xem kết quả' : 'text=Tiếp');
+  }
+  await page.waitForSelector('[data-testid=score]');
+  const pr = (id) => page.evaluate(async (id) => (await import('/js/core/progress.js')).getProgress(id), id);
+  const [pa, pb, pc, pd] = [await pr(seed.ids[0]), await pr(seed.ids[1]), await pr(seed.ids[2]), await pr(seed.ids[3])];
+  check('ôn tập: câu đúng tăng bậc, câu sai giảm bậc', pa.box === 1 && pb.box === 2, `A=${pa.box} B=${pb.box}`);
+  check('ôn tập: tiến độ các câu không được luyện không bị đổi', JSON.stringify(pc) === JSON.stringify(seed.rows[2]) && JSON.stringify(pd) === JSON.stringify(seed.rows[3]));
+  await page.goto(BASE + '#/review'); await page.waitForSelector('[data-testid=due-count]');
+  check('ôn tập: sau khi luyện không còn câu đến hạn', (await page.textContent('[data-testid=due-count]')).startsWith('0 câu') && await page.isVisible('[data-testid=due-empty]'));
+  await page.goto(BASE + '#/study'); await page.waitForSelector('text=Ôn tập đến hạn');
+  check('trang Học có lối vào Ôn tập đến hạn', true);
+
+  // Học hôm nay: người dùng mới, rồi có dữ liệu
+  await page.evaluate(async () => { const db = await import('/js/core/db.js'); await db.run('progress', 'readwrite', (p) => db.wrap(p.clear())); });
+  await page.goto(BASE + '#/today'); await page.reload(); await page.waitForSelector('[data-testid=today-due]');
+  check('hôm nay (người dùng mới): 0 câu đến hạn, thông báo chưa học, 0 mục đã học', (await page.textContent('[data-testid=today-due]')).startsWith('0 câu') && (await page.textContent('[data-testid=today-done]')).includes('chưa học') && (await page.textContent('[data-testid=today-total]')).startsWith('0 mục') && (await page.locator('[data-testid=today-start]').count()) === 0);
+  const hrefs = await page.$$eval('main a.tile', (as) => as.map((a) => a.getAttribute('href')));
+  check('hôm nay: đủ lối vào từ vựng, ngữ pháp, động từ, 3 bài tập', ['#/flashcards', '#/grammar', '#/verbs', '#/practice/article', '#/practice/verb', '#/practice/sentence'].every((h) => hrefs.includes(h)), hrefs.join(','));
+  await page.click('a.tile[href="#/flashcards"]'); await page.waitForSelector('.fc');
+  check('hôm nay: lối vào thẻ từ vựng mở được', true);
+  await page.goto(BASE + '#/today'); await page.click('a.tile[href="#/grammar"]'); await page.waitForSelector('text=Ngữ pháp');
+  await page.goto(BASE + '#/today'); await page.click('a.tile[href="#/practice/article"]'); await page.waitForSelector('[data-ex-id]');
+  check('hôm nay: lối vào ngữ pháp và bài tập mở được', true);
+  await page.evaluate(async () => { const db = await import('/js/core/db.js'); await db.run('progress', 'readwrite', (p) => db.wrap(p.clear())); });
+
+  const seed2 = await page.evaluate(async () => {
+    const c = await (await import('/js/core/content.js')).loadContent();
+    const ex = (await import('/js/core/exercises.js')).buildExercises(c);
+    const [A, B, C, D, E] = ex.article;
+    const card = c.items({ type: 'vocab' })[0];
+    const day = 86400000, now = Date.now();
+    const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    const rec = (id, box, t) => ({ itemId: id, box, correct: 1, wrong: 0, lastSeen: t, updatedAt: t });
+    // A đến hạn (bậc 0, hôm nay), B quá hạn, C chưa đến hạn, D chưa đến hạn (hôm nay), E học 23:59 hôm qua (đến hạn hôm nay, KHÔNG tính là học hôm nay), thẻ từ vựng hôm nay
+    const rows = [rec(A.id, 0, now), rec(B.id, 3, now - 8 * day), rec(C.id, 3, now - 2 * day), rec(D.id, 5, now), rec(E.id, 1, midnight.getTime() - 60000), rec(card.id, 2, now)];
+    const db = await import('/js/core/db.js');
+    await db.run('progress', 'readwrite', async (p) => { for (const r of rows) await db.wrap(p.put(r)); });
+    return { midnightOk: now - midnight.getTime() > 120000 };
+  });
+  const dump = () => page.evaluate(async () => JSON.stringify([await (await import('/js/core/progress.js')).allProgress(), await (await import('/js/core/mistakes.js')).allMistakes()]));
+  const snapToday = await dump();
+  await page.goto(BASE + '#/study'); await page.reload(); await page.waitForSelector('text=Học hôm nay');
+  await page.click('a.tile[href="#/today"]'); await page.waitForSelector('[data-testid=today-due]');
+  check('hôm nay: có câu đến hạn (A, B, E) và nút Bắt đầu ôn tập', (await page.textContent('[data-testid=today-due]')).startsWith('3 câu') && (await page.locator('[data-testid=today-start]').count()) === 1);
+  check('hôm nay: tiến độ trong ngày đếm theo ngày địa phương (A, D, thẻ; E học hôm qua không tính)', !seed2.midnightOk || ((await page.textContent('[data-testid=today-total]')).startsWith('3 mục') && (await page.textContent('[data-testid=today-detail]')).includes('2 câu luyện tập · 1 thẻ từ vựng')), await page.textContent('[data-testid=today-detail]'));
+  check('hôm nay: chỉ mở màn hình không đổi tiến độ và lỗi', (await dump()) === snapToday);
+  await page.click('[data-testid=today-start]'); await page.waitForSelector('[data-ex-id]');
+  check('hôm nay: Bắt đầu ôn tập mở phiên luyện đúng 3 câu đến hạn', (await page.textContent('main')).includes('Ôn tập · câu 1/3'));
+  await page.evaluate(async () => { const db = await import('/js/core/db.js'); await db.run('progress', 'readwrite', async (p) => { const all = await db.wrap(p.getAll()); for (const r of all) await db.wrap(p.put({ ...r, box: 5, lastSeen: Date.now() })); }); });
+  await page.goto(BASE + '#/today'); await page.reload(); await page.waitForSelector('[data-testid=today-due]');
+  check('hôm nay: không có câu đến hạn thì báo hoàn thành và không có nút ôn', (await page.textContent('[data-testid=today-done]')).includes('Không còn câu nào đến hạn') && (await page.locator('[data-testid=today-start]').count()) === 0);
+
   // Bố cục theo thiết bị mục tiêu
   const shots = [['ipad-ngang', 1194, 834], ['ipad-doc', 834, 1194], ['iphone-doc', 430, 932]];
-  const routes = ['#/', '#/study', '#/flashcards', '#/grammar/a1.grammar.articles', '#/verbs', '#/practice/article', '#/settings'];
+  const routes = ['#/', '#/study', '#/flashcards', '#/grammar/a1.grammar.articles', '#/verbs', '#/practice/article', '#/mistakes', '#/retry/all/all', '#/review', '#/today', '#/settings'];
   for (const [name, w, h] of shots) {
     await page.setViewportSize({ width: w, height: h });
     const bad = [];
@@ -169,10 +353,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
       await page.waitForSelector('h1, .card');
       const m = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-        small: [...document.querySelectorAll('button, .btn, .nav a, .tile, input:not(.file-input)')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).length,
+        small: [...document.querySelectorAll('button, .btn, .nav a, .tile, summary, input:not(.file-input)')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).length,
       }));
       if (m.overflow || m.small) bad.push(`${route}(overflow=${m.overflow}, nhỏ=${m.small})`);
-      if (process.env.SHOTS && ['#/study', '#/practice/article', '#/grammar/a1.grammar.articles'].includes(route)) {
+      if (process.env.SHOTS && ['#/study', '#/practice/article', '#/mistakes', '#/grammar/a1.grammar.articles'].includes(route)) {
         await page.screenshot({ path: `${process.env.SHOTS}/${name}-${route.replace(/[^a-z0-9]/gi, '_')}.png` });
       }
     }

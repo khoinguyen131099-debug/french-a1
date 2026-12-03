@@ -2,6 +2,7 @@ import { h } from '../ui/dom.js';
 import { buildExercises } from '../core/exercises.js';
 import { grade } from '../core/grader.js';
 import { recordAnswer } from '../core/progress.js';
+import { recordMistake } from '../core/mistakes.js';
 import { speak, ttsAvailable } from '../core/tts.js';
 import { shuffle } from './flashcards.js';
 
@@ -16,8 +17,16 @@ export function renderPractice(root, state, params) {
     root.replaceChildren(h('div', { class: 'content' }, h('a', { href: '#/study' }, '← Học'), h('p', {}, 'Chưa có câu hỏi cho phần này.')));
     return;
   }
-  const queue = shuffle(pool).slice(0, SESSION_SIZE);
-  const run = { i: 0, results: [], saveError: false };
+  startSession(root, {
+    queue: shuffle(pool).slice(0, SESSION_SIZE), title: TITLES[kind],
+    back: { href: '#/study', label: '← Học', summary: 'Về trang Học' },
+    again: () => renderPractice(root, state, params),
+  });
+}
+
+// Một phiên luyện tập với danh sách câu có sẵn: dùng chung cho luyện thường và luyện lại câu sai.
+export function startSession(root, { queue, title, back, again }) {
+  const run = { i: 0, results: [], saveError: false, sessionId: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
 
   function showQuestion() {
     const ex = queue[run.i];
@@ -42,6 +51,7 @@ export function renderPractice(root, state, params) {
       checked = true;
       input.readOnly = true;
       try { await recordAnswer(ex.id, res.score > 0); } catch { run.saveError = true; }
+      try { await recordMistake(ex, res, input.value, run.sessionId); } catch { run.saveError = true; }
       run.results.push({ ex, res, given: input.value });
       feedback.replaceChildren(feedbackBox(ex, res));
       checkBtn.hidden = true;
@@ -60,8 +70,8 @@ export function renderPractice(root, state, params) {
     });
 
     root.replaceChildren(h('div', { class: 'content' },
-      h('a', { href: '#/study' }, '← Học'),
-      h('p', { class: 'muted' }, `${TITLES[kind]} · câu ${run.i + 1}/${queue.length}`),
+      h('a', { href: back.href }, back.label),
+      h('p', { class: 'muted' }, `${title} · câu ${run.i + 1}/${queue.length}`),
       h('section', { class: 'card', 'data-ex-id': ex.id },
         h('p', {}, ex.prompt_vi),
         ex.text && h('p', { class: 'big', 'data-testid': 'text' }, ex.text),
@@ -99,8 +109,8 @@ export function renderPractice(root, state, params) {
           h('h2', {}, 'Cần xem lại'),
           h('ul', {}, missed.map((r) => h('li', {}, `${r.ex.text || r.ex.prompt_vi} → ${r.res.expected}`))))),
       h('div', { class: 'row' },
-        h('button', { class: 'primary', type: 'button', onclick: () => renderPractice(root, state, params) }, 'Luyện tiếp'),
-        h('a', { class: 'btn', href: '#/study' }, 'Về trang Học'))));
+        h('button', { class: 'primary', type: 'button', onclick: again }, 'Luyện tiếp'),
+        h('a', { class: 'btn', href: back.href }, back.summary))));
   }
 
   showQuestion();

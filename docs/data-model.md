@@ -36,12 +36,14 @@ Lượt trả lời đạt từ 0,5 điểm được ghi là "đúng" vào tiế
 - `meta`: `deviceId`, `createdAt`, `lastBackupAt`.
 - `snapshots`: tối đa 3 bản chụp tiến độ, tạo trước mỗi lần nhập sao lưu (dùng để hoàn tác).
 
+- `mistakes` (IndexedDB phiên bản 2, thêm kho mới, không đụng dữ liệu cũ): sổ lỗi, khóa `id` = `<itemId>|wrong` (sai hoàn toàn) hoặc `<itemId>|half` (nửa điểm), nên hai loại luôn là hai bản ghi riêng. Trường: `severity`, `category` (`accent`, `spelling`, `conjugation`, `grammar`, hoặc `wrong` nếu chưa phân loại được), `type`, `prompt_vi`, `text`, `given` (câu người học gõ), `expected[]`, `explain`, `message`, `count`, `sessionId`, `firstAt`, `lastAt`, `updatedAt`. Câu đúng hoàn toàn không tạo bản ghi. Trả lời lại cùng câu trong cùng phiên chỉ cập nhật bản ghi, không tăng `count`; phiên khác thì `count` tăng 1.
+
 ## File sao lưu JSON (`format: 1`)
 ```
 { app: "french-a1", format: 1, exportedAt, deviceId, counts, checksum (SHA-256 của "data"),
-  data: { progress: [ ... ] } }
+  data: { progress: [ ... ], mistakes: [ ... ] } }  (mistakes là phần thêm; file cũ không có vẫn nhập được)
 ```
-- Chỉ chứa dữ liệu cá nhân, không chứa nội dung học.
+- Chỉ chứa dữ liệu cá nhân (tiến độ và sổ lỗi), không chứa nội dung học.
 - Nhập = **gộp**: bản ghi có `updatedAt` mới hơn thắng, không xóa gì, trong một giao dịch duy nhất.
 - Bị từ chối toàn bộ (không đổi gì) nếu: không phải JSON, sai `app`, `format` mới hơn app, bản ghi sai kiểu hoặc trùng `itemId`, `updatedAt` ở tương lai quá 7 ngày, `checksum` không khớp, file lớn hơn 5 MB.
 
