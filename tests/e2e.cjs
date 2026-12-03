@@ -2,6 +2,7 @@
 // Chạy: python3 -m http.server 8123 --directory app &  rồi  node tests/e2e.cjs
 const { chromium } = require('playwright');
 const fs = require('fs');
+const VERB_COUNT = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'content', 'a1', 'verbs.json'), 'utf8')).items.length; // số động từ lấy từ dữ liệu, không sửa tay khi thêm động từ
 const BASE = process.env.BASE || 'http://localhost:8123/';
 const results = [];
 const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '')); };
@@ -58,10 +59,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.selectOption('[data-testid=rate-select]', '0.9');
   await page.goto(BASE + '#/verbs');
   await page.waitForSelector('text=Bảng chia động từ');
-  check('bảng chia động từ hiển thị đủ 6 ngôi', (await page.locator('table tr').count()) === 17 * 6);
+  check('bảng chia động từ hiển thị đủ 6 ngôi', (await page.locator('table tr').count()) === VERB_COUNT * 6);
   check('chọn thì: présent được chọn, mọi thì đã có dữ liệu đều bấm được', (await page.locator('[data-tense=present][aria-pressed=true]').count()) === 1 && (await page.locator('[data-tense=futur_simple]').isDisabled()) === false && !(await page.locator('[data-tense=passe_compose]').isDisabled()));
   await page.fill('[data-testid=verb-search]', 'etudier');
-  check('tìm không dấu ra đúng 1 động từ', (await page.locator('[data-testid=verb-list] table').count()) === 1 && (await page.textContent('[data-testid=verb-count]')).includes('1 / 17'));
+  check('tìm không dấu ra đúng 1 động từ', (await page.locator('[data-testid=verb-list] table').count()) === 1 && (await page.textContent('[data-testid=verb-count]')).includes(`1 / ${VERB_COUNT}`));
   await page.fill('[data-testid=verb-search]', 'uống');
   check('tìm theo nghĩa tiếng Việt', (await page.textContent('[data-testid=verb-list]')).includes('boire'));
   await page.fill('[data-testid=verb-search]', 'zzzz');
@@ -146,16 +147,16 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     const c = new Intl.Collator('fr');
     return names.length > 1 && names.every((n, i) => i === 0 || c.compare(names[i - 1], n) <= 0);
   }));
-  check('màn chọn động từ: 17 ô, mặc định chọn hết', (await page.locator('[data-testid=verb-pick]').count()) === 17 && (await page.locator('[data-testid=verb-pick]:checked').count()) === 17);
+  check('màn chọn động từ: mỗi động từ một ô, mặc định chọn hết', (await page.locator('[data-testid=verb-pick]').count()) === VERB_COUNT && (await page.locator('[data-testid=verb-pick]:checked').count()) === VERB_COUNT);
   check('màn chọn thì: 5 thì, mặc định chọn hết', (await page.locator('[data-testid=tense-pick]').count()) === 5 && (await page.locator('[data-testid=tense-pick]:checked').count()) === 5);
   await page.click('text=Bỏ chọn tất cả');
   check('bỏ chọn hết thì không bắt đầu được', await page.locator('[data-testid=verb-start]').isDisabled());
   await page.fill('[data-testid=verb-pick-search]', 'etudier');
-  check('tìm trong màn chọn: chỉ hiện động từ khớp (không dấu)', (await page.locator('[data-testid=verb-pick]:visible').count()) === 1 && (await page.textContent('[data-testid=verb-shown]')).includes('1 / 17'));
+  check('tìm trong màn chọn: chỉ hiện động từ khớp (không dấu)', (await page.locator('[data-testid=verb-pick]:visible').count()) === 1 && (await page.textContent('[data-testid=verb-shown]')).includes(`1 / ${VERB_COUNT}`));
   await page.fill('[data-testid=verb-pick-search]', 'boire');
   await page.click('[data-testid=verb-all]');
   await page.fill('[data-testid=verb-pick-search]', '');
-  check('chọn các từ đang hiện chỉ tích từ khớp tìm kiếm, từ khác giữ nguyên', (await page.locator('[data-testid=verb-pick]:checked').count()) === 1 && (await page.locator('[data-testid=verb-pick]:visible').count()) === 17);
+  check('chọn các từ đang hiện chỉ tích từ khớp tìm kiếm, từ khác giữ nguyên', (await page.locator('[data-testid=verb-pick]:checked').count()) === 1 && (await page.locator('[data-testid=verb-pick]:visible').count()) === VERB_COUNT);
   await page.fill('[data-testid=verb-pick-search]', 'zzzz');
   check('tìm không ra thì báo rõ', (await page.textContent('[data-testid=verb-shown]')).includes('Không tìm thấy') && (await page.locator('[data-testid=verb-pick]:visible').count()) === 0);
   await page.fill('[data-testid=verb-pick-search]', '');

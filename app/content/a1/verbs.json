@@ -1,6 +1,55 @@
 {
   "items": [
     {
+      "id": "a1.verb.acheter",
+      "inf": "acheter",
+      "vi": "mua",
+      "aux": "avoir",
+      "pp": "acheté",
+      "tenses": {
+        "present": {
+          "je": "achète",
+          "tu": "achètes",
+          "il": "achète",
+          "nous": "achetons",
+          "vous": "achetez",
+          "ils": "achètent"
+        },
+        "futur_proche": {
+          "je": "vais acheter",
+          "tu": "vas acheter",
+          "il": "va acheter",
+          "nous": "allons acheter",
+          "vous": "allez acheter",
+          "ils": "vont acheter"
+        },
+        "passe_compose": {
+          "je": "ai acheté",
+          "tu": "as acheté",
+          "il": "a acheté",
+          "nous": "avons acheté",
+          "vous": "avez acheté",
+          "ils": "ont acheté"
+        },
+        "imparfait": {
+          "je": "achetais",
+          "tu": "achetais",
+          "il": "achetait",
+          "nous": "achetions",
+          "vous": "achetiez",
+          "ils": "achetaient"
+        },
+        "futur_simple": {
+          "je": "achèterai",
+          "tu": "achèteras",
+          "il": "achètera",
+          "nous": "achèterons",
+          "vous": "achèterez",
+          "ils": "achèteront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.aimer",
       "inf": "aimer",
       "vi": "thích, yêu",
@@ -244,6 +293,104 @@
       },
       "aux": "avoir",
       "pp": "choisi"
+    },
+    {
+      "id": "a1.verb.commencer",
+      "inf": "commencer",
+      "vi": "bắt đầu",
+      "aux": "avoir",
+      "pp": "commencé",
+      "tenses": {
+        "present": {
+          "je": "commence",
+          "tu": "commences",
+          "il": "commence",
+          "nous": "commençons",
+          "vous": "commencez",
+          "ils": "commencent"
+        },
+        "futur_proche": {
+          "je": "vais commencer",
+          "tu": "vas commencer",
+          "il": "va commencer",
+          "nous": "allons commencer",
+          "vous": "allez commencer",
+          "ils": "vont commencer"
+        },
+        "passe_compose": {
+          "je": "ai commencé",
+          "tu": "as commencé",
+          "il": "a commencé",
+          "nous": "avons commencé",
+          "vous": "avez commencé",
+          "ils": "ont commencé"
+        },
+        "imparfait": {
+          "je": "commençais",
+          "tu": "commençais",
+          "il": "commençait",
+          "nous": "commencions",
+          "vous": "commenciez",
+          "ils": "commençaient"
+        },
+        "futur_simple": {
+          "je": "commencerai",
+          "tu": "commenceras",
+          "il": "commencera",
+          "nous": "commencerons",
+          "vous": "commencerez",
+          "ils": "commenceront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.couter",
+      "inf": "coûter",
+      "vi": "có giá, tốn",
+      "aux": "avoir",
+      "pp": "coûté",
+      "tenses": {
+        "present": {
+          "je": "coûte",
+          "tu": "coûtes",
+          "il": "coûte",
+          "nous": "coûtons",
+          "vous": "coûtez",
+          "ils": "coûtent"
+        },
+        "futur_proche": {
+          "je": "vais coûter",
+          "tu": "vas coûter",
+          "il": "va coûter",
+          "nous": "allons coûter",
+          "vous": "allez coûter",
+          "ils": "vont coûter"
+        },
+        "passe_compose": {
+          "je": "ai coûté",
+          "tu": "as coûté",
+          "il": "a coûté",
+          "nous": "avons coûté",
+          "vous": "avez coûté",
+          "ils": "ont coûté"
+        },
+        "imparfait": {
+          "je": "coûtais",
+          "tu": "coûtais",
+          "il": "coûtait",
+          "nous": "coûtions",
+          "vous": "coûtiez",
+          "ils": "coûtaient"
+        },
+        "futur_simple": {
+          "je": "coûterai",
+          "tu": "coûteras",
+          "il": "coûtera",
+          "nous": "coûterons",
+          "vous": "coûterez",
+          "ils": "coûteront"
+        }
+      }
     },
     {
       "id": "a1.verb.etre",
@@ -491,6 +638,55 @@
       "pp": "habité"
     },
     {
+      "id": "a1.verb.jouer",
+      "inf": "jouer",
+      "vi": "chơi",
+      "aux": "avoir",
+      "pp": "joué",
+      "tenses": {
+        "present": {
+          "je": "joue",
+          "tu": "joues",
+          "il": "joue",
+          "nous": "jouons",
+          "vous": "jouez",
+          "ils": "jouent"
+        },
+        "futur_proche": {
+          "je": "vais jouer",
+          "tu": "vas jouer",
+          "il": "va jouer",
+          "nous": "allons jouer",
+          "vous": "allez jouer",
+          "ils": "vont jouer"
+        },
+        "passe_compose": {
+          "je": "ai joué",
+          "tu": "as joué",
+          "il": "a joué",
+          "nous": "avons joué",
+          "vous": "avez joué",
+          "ils": "ont joué"
+        },
+        "imparfait": {
+          "je": "jouais",
+          "tu": "jouais",
+          "il": "jouait",
+          "nous": "jouions",
+          "vous": "jouiez",
+          "ils": "jouaient"
+        },
+        "futur_simple": {
+          "je": "jouerai",
+          "tu": "joueras",
+          "il": "jouera",
+          "nous": "jouerons",
+          "vous": "jouerez",
+          "ils": "joueront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.manger",
       "inf": "manger",
       "vi": "ăn",
@@ -687,6 +883,104 @@
       "pp": "pris"
     },
     {
+      "id": "a1.verb.regarder",
+      "inf": "regarder",
+      "vi": "nhìn, xem",
+      "aux": "avoir",
+      "pp": "regardé",
+      "tenses": {
+        "present": {
+          "je": "regarde",
+          "tu": "regardes",
+          "il": "regarde",
+          "nous": "regardons",
+          "vous": "regardez",
+          "ils": "regardent"
+        },
+        "futur_proche": {
+          "je": "vais regarder",
+          "tu": "vas regarder",
+          "il": "va regarder",
+          "nous": "allons regarder",
+          "vous": "allez regarder",
+          "ils": "vont regarder"
+        },
+        "passe_compose": {
+          "je": "ai regardé",
+          "tu": "as regardé",
+          "il": "a regardé",
+          "nous": "avons regardé",
+          "vous": "avez regardé",
+          "ils": "ont regardé"
+        },
+        "imparfait": {
+          "je": "regardais",
+          "tu": "regardais",
+          "il": "regardait",
+          "nous": "regardions",
+          "vous": "regardiez",
+          "ils": "regardaient"
+        },
+        "futur_simple": {
+          "je": "regarderai",
+          "tu": "regarderas",
+          "il": "regardera",
+          "nous": "regarderons",
+          "vous": "regarderez",
+          "ils": "regarderont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.tourner",
+      "inf": "tourner",
+      "vi": "rẽ, quay",
+      "aux": "avoir",
+      "pp": "tourné",
+      "tenses": {
+        "present": {
+          "je": "tourne",
+          "tu": "tournes",
+          "il": "tourne",
+          "nous": "tournons",
+          "vous": "tournez",
+          "ils": "tournent"
+        },
+        "futur_proche": {
+          "je": "vais tourner",
+          "tu": "vas tourner",
+          "il": "va tourner",
+          "nous": "allons tourner",
+          "vous": "allez tourner",
+          "ils": "vont tourner"
+        },
+        "passe_compose": {
+          "je": "ai tourné",
+          "tu": "as tourné",
+          "il": "a tourné",
+          "nous": "avons tourné",
+          "vous": "avez tourné",
+          "ils": "ont tourné"
+        },
+        "imparfait": {
+          "je": "tournais",
+          "tu": "tournais",
+          "il": "tournait",
+          "nous": "tournions",
+          "vous": "tourniez",
+          "ils": "tournaient"
+        },
+        "futur_simple": {
+          "je": "tournerai",
+          "tu": "tourneras",
+          "il": "tournera",
+          "nous": "tournerons",
+          "vous": "tournerez",
+          "ils": "tourneront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.travailler",
       "inf": "travailler",
       "vi": "làm việc",
@@ -734,6 +1028,55 @@
       },
       "aux": "avoir",
       "pp": "travaillé"
+    },
+    {
+      "id": "a1.verb.traverser",
+      "inf": "traverser",
+      "vi": "băng qua",
+      "aux": "avoir",
+      "pp": "traversé",
+      "tenses": {
+        "present": {
+          "je": "traverse",
+          "tu": "traverses",
+          "il": "traverse",
+          "nous": "traversons",
+          "vous": "traversez",
+          "ils": "traversent"
+        },
+        "futur_proche": {
+          "je": "vais traverser",
+          "tu": "vas traverser",
+          "il": "va traverser",
+          "nous": "allons traverser",
+          "vous": "allez traverser",
+          "ils": "vont traverser"
+        },
+        "passe_compose": {
+          "je": "ai traversé",
+          "tu": "as traversé",
+          "il": "a traversé",
+          "nous": "avons traversé",
+          "vous": "avez traversé",
+          "ils": "ont traversé"
+        },
+        "imparfait": {
+          "je": "traversais",
+          "tu": "traversais",
+          "il": "traversait",
+          "nous": "traversions",
+          "vous": "traversiez",
+          "ils": "traversaient"
+        },
+        "futur_simple": {
+          "je": "traverserai",
+          "tu": "traverseras",
+          "il": "traversera",
+          "nous": "traverserons",
+          "vous": "traverserez",
+          "ils": "traverseront"
+        }
+      }
     },
     {
       "id": "a1.verb.venir",

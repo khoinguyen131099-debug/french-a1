@@ -268,9 +268,9 @@ test('content.js với dữ liệu thật: 7 từ A2 giữ level A2, từ A1 gi�
   assert.equal(lv['a1.vocab.livre'], 'A1');
 });
 
-test('động từ présent: 17 động từ, id duy nhất, bài chia sinh đủ 6 ngôi', () => {
+test('động từ présent: id duy nhất, bài chia sinh đủ 6 ngôi', () => {
   const verbs = byType('verbs');
-  assert.equal(verbs.length, 17);
+  assert.ok(verbs.length >= 24);
   assert.equal(new Set(verbs.map((v) => v.id)).size, verbs.length);
   for (const v of verbs) assert.ok(v.inf && v.vi && v.tenses.present, v.id);
   const ex = verbExercises(verbs);
@@ -337,7 +337,7 @@ test('imparfait: gốc nous présent + đuôi, ngoại lệ être, manger/étudi
   const bad = grade(by['a1.verb.parler.imparfait.nous'], 'parlons');
   assert.equal(bad.status, 'wrong'); assert.equal(bad.category, 'grammar');
   // mỗi dạng bằng gốc của nous (présent) + đuôi, trừ être
-  for (const v of verbs.filter((x) => x.id !== 'a1.verb.etre' && x.id !== 'a1.verb.manger')) {
+  for (const v of verbs.filter((x) => !['a1.verb.etre', 'a1.verb.manger', 'a1.verb.commencer'].includes(x.id))) {
     const stem = v.tenses.present.nous.replace(/ons$/, '');
     assert.equal(v.tenses.imparfait.je, stem + 'ais', v.id);
     assert.equal(v.tenses.imparfait.ils, stem + 'aient', v.id);
@@ -368,4 +368,16 @@ test('futur simple: nguyên mẫu (bỏ -e) + đuôi, gốc bất quy tắc có 
   // mọi dạng kết thúc đúng đuôi theo ngôi
   const END = { je: 'ai', tu: 'as', il: 'a', nous: 'ons', vous: 'ez', ils: 'ont' };
   for (const v of verbs) for (const [p, e] of Object.entries(END)) assert.ok(v.tenses.futur_simple[p].endsWith('r' + e), v.id + ' ' + p);
+});
+
+test('động từ -er có biến đổi chính tả: acheter, commencer, coûter', () => {
+  const by = Object.fromEntries(byType('verbs').map((v) => [v.inf, v.tenses]));
+  assert.deepEqual(Object.values(by.acheter.present), ['achète', 'achètes', 'achète', 'achetons', 'achetez', 'achètent']);
+  assert.deepEqual(Object.values(by.acheter.futur_simple), ['achèterai', 'achèteras', 'achètera', 'achèterons', 'achèterez', 'achèteront']);
+  assert.deepEqual(Object.values(by.commencer.present), ['commence', 'commences', 'commence', 'commençons', 'commencez', 'commencent']);
+  assert.deepEqual(Object.values(by.commencer.imparfait), ['commençais', 'commençais', 'commençait', 'commencions', 'commenciez', 'commençaient']);
+  assert.deepEqual(Object.values(by['coûter'].passe_compose), ['ai coûté', 'as coûté', 'a coûté', 'avons coûté', 'avez coûté', 'ont coûté']);
+  const ex = Object.fromEntries(verbExercises(byType('verbs'), 'futur_simple').map((e) => [e.id, e]));
+  assert.equal(grade(ex['a1.verb.acheter.futur_simple.je'], 'acheterai').status, 'accent'); // chỉ thiếu dấu grave: tính là sai dấu
+  assert.equal(grade(ex['a1.verb.acheter.futur_simple.je'], "j'achèterai").status, 'correct');
 });
