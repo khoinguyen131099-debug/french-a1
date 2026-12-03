@@ -23,7 +23,9 @@ function definiteWhy(v, wrongArticle) {
   return `"${v.fr}" là danh từ ${GENDER_VI[v.gender]} nên dùng ${v.article}, không dùng ${wrongArticle}.`;
 }
 
-// Từ không còn sinh bài mạo từ mới (thứ trong tuần, danh xưng). ID bài cũ <vocabId>.def/.indef vẫn được giữ để luyện lại lỗi cũ.
+// Từ không sinh bài mạo từ mới được khai báo trong dữ liệu: vocab.json có `article_drill: false` (hiện là thứ trong tuần, danh xưng).
+// Danh sách dưới đây chỉ dùng cho isRetiredArticleId: nhận ra ID bài mạo từ cũ <vocabId>.def/.indef để luyện lại lỗi cũ
+// khi không còn vocab gốc. Không dùng để quyết định sinh bài.
 export const RETIRED_ARTICLE_VOCAB = new Set([
   'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'monsieur', 'madame',
 ].map((w) => 'a1.vocab.' + w));
@@ -33,11 +35,11 @@ export const isRetiredArticleId = (id) => {
   return !!m && RETIRED_ARTICLE_VOCAB.has(m[1]);
 };
 
-// Bài mạo từ mới: bỏ các từ trong RETIRED_ARTICLE_VOCAB. retired = true: chỉ sinh lại bài của các từ đó (để luyện lại lỗi cũ).
+// Bài mạo từ mới: bỏ các từ có article_drill === false (thiếu trường = có tham gia). retired = true: chỉ sinh lại bài của các từ đó (để luyện lại lỗi cũ).
 export function articleExercises(vocab, retired = false) {
   const out = [];
   for (const v of nounsOf(vocab)) {
-    if (RETIRED_ARTICLE_VOCAB.has(v.id) !== retired) continue;
+    if ((v.article_drill === false) !== retired) continue;
     const definite = v.elision ? "l'" : v.article;
     const indefinite = v.gender === 'm' ? 'un' : 'une';
 

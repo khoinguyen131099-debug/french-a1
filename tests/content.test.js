@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildExercises, articleExercises, verbExercises, sentenceExercises, RETIRED_ARTICLE_VOCAB, isRetiredArticleId, exerciseFromMistake } from '../app/js/core/exercises.js';
 import { grade } from '../app/js/core/grader.js';
+import { loadContent } from '../app/js/core/content.js';
 import { reviewStatus, todayStats } from '../app/js/core/review.js';
 import { validateMistake } from '../app/js/core/mistakes.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL('../app/content/' + p, import.meta.url), 'utf8'));
 const manifest = read('manifest.json');
-const packs = manifest.packs.map((p) => ({ ...p, items: read(p.file).items.map((it) => ({ ...it, level: p.level })) }));
+const packs = manifest.packs.map((p) => ({ ...p, items: read(p.file).items.map((it) => ({ ...it, level: it.level || p.level })) }));
 const byType = (t) => packs.filter((p) => p.type === t).flatMap((p) => p.items);
 const vocab = byType('vocab');
 
@@ -140,4 +141,129 @@ test('bài đã loại: không vào lịch ôn, vẫn tính là câu luyện t�
   assert.equal(todayStats(progress, new Set(all.map((e) => e.id)), now).cards, 1); // trước khi sửa: bị đếm nhầm là thẻ từ
   const m = { id: 'a1.vocab.lundi.def|wrong', itemId: 'a1.vocab.lundi.def', severity: 'wrong', category: 'grammar', type: 'articles', prompt_vi: 'P', text: '___ lundi', given: 'la', expected: ['le'], count: 1, explain: '', message: '', sessionId: '', firstAt: now, lastAt: now, updatedAt: now };
   assert.equal(validateMistake(m, now), null);
+});
+
+// ===== Schema từ vựng mới (viết trước, Phase 5.5.1) =====
+const rawVocab = read('a1/vocab.json').items;
+const LEVELS = ['A1', 'A2'];
+const PRIORITIES = ['active', 'recognition', 'extension'];
+const MODULES = [...Array.from({ length: 10 }, (_, i) => `A1.${i + 1}`), ...Array.from({ length: 9 }, (_, i) => `A2.${i + 1}`)];
+// Số từ hiện có theo module, theo docs/a1-a2-curriculum.md §3.3–3.4 (tổng 150).
+const EXPECTED_PER_MODULE = { 'A1.1': 25, 'A1.2': 8, 'A1.3': 28, 'A1.4': 14, 'A1.5': 22, 'A1.6': 25, 'A1.7': 7, 'A1.8': 6, 'A1.9': 8, 'A1.10': 0, 'A2.4': 1, 'A2.7': 6 };
+const RECOGNITION = ['universite', 'pont', 'eglise', 'mairie'].map((w) => 'a1.vocab.' + w);
+const A2_WORDS = { 'a1.vocab.hopital': 'A2.4', ...Object.fromEntries(['arbre', 'ciel', 'soleil', 'lune', 'mer', 'riviere'].map((w) => ['a1.vocab.' + w, 'A2.7'])) };
+
+test('ID từ vựng: không trùng và 150 ID gốc không bị xóa hay đổi (cho phép thêm ID mới)', () => {
+  const baseline = [
+  'livre stylo cahier sac cafe pain fromage garcon frere pere ami appartement maison table chaise',
+  'porte fenetre famille mere soeur fille amie ecole ville voiture pomme gare bonjour merci svp',
+  'homme femme rue lait the jus vin fruit restaurant hotel magasin musee bureau telephone',
+  'ordinateur chat chien fleur valise billet train avion velo bus cle aurevoir oui non pardon',
+  'bonsoir grandpere grandmere monsieur madame pays travail village pharmacie banque poste',
+  'boulangerie supermarche marche cinema bibliotheque parc plage montagne jardin chambre cuisine',
+  'journal lettre photo cava excusezmoi bonnenuit abientot bonnejournee bienvenue rouge bleu vert',
+  'jaune noir blanc grand petit deux trois quatre cinq six sept huit neuf dix lundi mardi mercredi',
+  'jeudi vendredi samedi dimanche eau riz viande poisson salade soupe gateau sucre beurre orange',
+  'banane tomate arbre pont eglise mairie hopital aeroport universite bateau lampe lit salon',
+  'television radio montre chapeau chemise chaussure pantalon manteau ciel soleil mer riviere lune',
+  ].join(' ').split(' ').map((w) => 'a1.vocab.' + w);
+  assert.equal(baseline.length, 150);
+  const ids = rawVocab.map((v) => v.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const missing = baseline.filter((id) => !ids.includes(id));
+  assert.deepEqual(missing, [], 'ID gốc bị xóa hoặc đổi: ' + missing.join(', '));
+});
+
+test('schema: mỗi từ có level, module, priority hợp lệ', () => {
+  for (const v of rawVocab) {
+    assert.ok(LEVELS.includes(v.level), v.id + ' level');
+    assert.ok(MODULES.includes(v.module), v.id + ' module');
+    // priority: null chỉ cho từ A2 chưa được duyệt phân loại; từ A1 phải có giá trị hợp lệ.
+    if (v.level === 'A2') assert.ok(v.priority === null || PRIORITIES.includes(v.priority), v.id + ' priority');
+    else assert.ok(PRIORITIES.includes(v.priority), v.id + ' priority');
+  }
+});
+
+test('schema: module khớp với level (A1.x thuộc A1, A2.x thuộc A2)', () => {
+  for (const v of rawVocab) assert.ok(typeof v.module === 'string' && v.module.startsWith(v.level + '.'), v.id);
+});
+
+test('schema: số từ theo module khớp curriculum (tổng 150)', () => {
+  const count = Object.fromEntries(MODULES.map((m) => [m, 0]));
+  for (const v of rawVocab) if (v.module in count) count[v.module]++;
+  for (const m of MODULES) assert.equal(count[m], EXPECTED_PER_MODULE[m] || 0, m);
+  assert.equal(Object.values(count).reduce((a, b) => a + b, 0), rawVocab.length);
+});
+
+test('schema: 4 từ recognition ở A1.6 và 7 từ A2 đúng level/module theo curriculum', () => {
+  const byId = Object.fromEntries(rawVocab.map((v) => [v.id, v]));
+  for (const id of RECOGNITION) assert.deepEqual([byId[id].priority, byId[id].module], ['recognition', 'A1.6'], id);
+  for (const [id, mod] of Object.entries(A2_WORDS)) assert.deepEqual([byId[id].level, byId[id].module], ['A2', mod], id);
+  // Giả định (căn cứ curriculum: từ không đánh dấu ○/◆ là ★): mọi từ A1 còn lại là active.
+  for (const v of rawVocab.filter((x) => x.level === 'A1' && !RECOGNITION.includes(x.id))) assert.equal(v.priority, 'active', v.id);
+  // 7 từ A2 chưa được duyệt phân loại: priority phải là null (không tự coi là active/recognition/extension).
+  for (const id of Object.keys(A2_WORDS)) assert.strictEqual(byId[id].priority, null, id);
+});
+
+test('article_drill: đúng 9 từ có article_drill:false, các từ còn lại mặc định tham gia', () => {
+  const off = rawVocab.filter((v) => v.article_drill === false).map((v) => v.id).sort();
+  assert.deepEqual(off, [...RETIRED_ARTICLE_VOCAB].sort());
+  for (const v of rawVocab) assert.ok(v.article_drill === undefined || typeof v.article_drill === 'boolean', v.id);
+  for (const v of rawVocab.filter((x) => x.pos === 'n' && !RETIRED_ARTICLE_VOCAB.has(x.id))) assert.notEqual(v.article_drill, false, v.id);
+});
+
+test('article_drill: logic sinh bài đọc cờ từ dữ liệu (false = không sinh bài mới; thiếu cờ = sinh)', () => {
+  const mk = (id, extra) => ({ id, fr: 'xyz', pos: 'n', gender: 'm', article: 'le', vi: 'x', example: { fr: 'a', vi: 'b' }, level: 'A1', ...extra });
+  const ids = articleExercises([mk('a1.vocab.t1', { article_drill: false }), mk('a1.vocab.t2', {}), mk('a1.vocab.t3', { article_drill: true })]).map((e) => e.id);
+  assert.deepEqual(ids, ['a1.vocab.t2.def', 'a1.vocab.t2.indef', 'a1.vocab.t3.def', 'a1.vocab.t3.indef']);
+});
+
+async function loadWithFiles(files) {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: p in files, status: p in files ? 200 : 404, json: async () => files[p] });
+  try { return await loadContent(); } finally { globalThis.fetch = orig; }
+}
+const packFiles = (items) => ({
+  'content/manifest.json': { contentVersion: 't', packs: [{ id: 'p', level: 'A1', type: 'vocab', file: 't/v.json' }] },
+  'content/t/v.json': { items },
+});
+
+test('content.js: mục không có level nhận level của gói', async () => {
+  const c = await loadWithFiles(packFiles([{ id: 't.b' }]));
+  assert.equal(c.items()[0].level, 'A1');
+});
+
+test('content.js: giữ level riêng của từng mục thay vì ghi đè bằng level của gói', async () => {
+  const c = await loadWithFiles(packFiles([{ id: 't.a', level: 'A2' }, { id: 't.b' }]));
+  assert.deepEqual(Object.fromEntries(c.items().map((i) => [i.id, i.level])), { 't.a': 'A2', 't.b': 'A1' });
+});
+
+test('elision hai chiều: nguyên âm và h muet cần elision; h aspiré phải khai báo ngoại lệ rõ ràng', () => {
+  const vowelStart = (fr) => /^[aeiouœ]/.test(fr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) || /^œ/i.test(fr);
+  for (const v of rawVocab.filter((x) => x.pos === 'n')) {
+    const startsH = /^h/i.test(v.fr);
+    if (v.h_aspire !== undefined) assert.ok(startsH && v.h_aspire === true, v.id + ': h_aspire chỉ dùng cho từ bắt đầu bằng h và có giá trị true');
+    if (vowelStart(v.fr)) assert.equal(v.elision, true, v.id + ' bắt đầu bằng nguyên âm nên cần elision');
+    else if (startsH) {
+      // Không suy luận từ chữ h: phải khai báo h muet (elision: true) HOẶC h aspiré (h_aspire: true), không được cả hai.
+      assert.ok(v.elision === true || v.h_aspire === true, v.id + ': từ bắt đầu bằng h phải khai báo h muet hoặc h aspiré');
+      assert.ok(!(v.elision === true && v.h_aspire === true), v.id + ': không thể vừa h muet vừa h aspiré');
+    } else assert.ok(!v.elision, v.id + ' bắt đầu bằng phụ âm nên không có elision');
+  }
+});
+
+test('elision hai chiều: bài mạo từ của từ h aspiré dùng le/la, không dùng l\'', () => {
+  const heros = { id: 'a1.vocab.t', fr: 'héros', pos: 'n', gender: 'm', article: 'le', h_aspire: true, vi: 'x', example: { fr: 'a', vi: 'b' }, level: 'A1' };
+  assert.deepEqual(articleExercises([heros])[0].answers, ['le']);
+});
+
+test('content.js với dữ liệu thật: 7 từ A2 giữ level A2, từ A1 giữ A1, tổng 150 mục', async () => {
+  const files = { 'content/manifest.json': manifest };
+  for (const p of manifest.packs) files['content/' + p.file] = read(p.file);
+  const c = await loadWithFiles(files);
+  const lv = Object.fromEntries(c.items({ type: 'vocab' }).map((v) => [v.id, v.level]));
+  assert.equal(Object.keys(lv).length, 150);
+  for (const id of Object.keys(A2_WORDS)) assert.equal(lv[id], 'A2', id);
+  assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 7);
+  assert.equal(lv['a1.vocab.livre'], 'A1');
 });
