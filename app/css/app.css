@@ -154,3 +154,9 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 
 /* Ký tự sai trong bài làm: đỏ, đậm, có nền nhạt và gạch chân để không chỉ dựa vào màu. */
 .diff-bad { color: var(--red); background: #fbd5d8; font-weight: 700; border-radius: 3px; padding: 0 1px; text-decoration: underline; text-decoration-color: var(--red); }
+
+/* Danh sách từ vựng */
+.vlist { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 10px; }
+.vitem { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.vitem p { margin: 4px 0; }
+.vword { font-size: 1.15rem; }

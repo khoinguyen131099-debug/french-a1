@@ -6,6 +6,7 @@ import { askAiBox } from './ask-ai.js';
 import { vocabPrompt } from '../core/ask-ai.js';
 import { levelPicker } from './level-chips.js';
 import { filterLevels } from '../core/level-filter.js';
+import { searchVocab, POS_VI } from '../core/vocab-filter.js';
 
 const SESSION_SIZE = 20;
 
@@ -25,12 +26,61 @@ function listenButton(text) {
   return ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(text) }, 'Nghe') : null;
 }
 
+// Hai cách xem từ vựng: "cards" (thẻ lật, mặc định) và "list" (danh sách có tìm kiếm). Nhớ lựa chọn trên máy.
+const MODE_KEY = 'french-a1-vocab-mode';
+const MODES = [['cards', 'Thẻ'], ['list', 'Danh sách']];
+
+function loadMode() {
+  try { return window.localStorage.getItem(MODE_KEY) === 'list' ? 'list' : 'cards'; } catch { return 'cards'; }
+}
+
+function saveMode(mode) {
+  try { window.localStorage.setItem(MODE_KEY, mode); } catch { /* không lưu được thì thôi */ }
+}
+
+function modeSwitch(root, state, current) {
+  return h('div', { class: 'chips', role: 'group', 'aria-label': 'Cách xem từ vựng', 'data-testid': 'vocab-mode' },
+    MODES.map(([id, text]) => h('button', {
+      type: 'button', class: 'chip' + (id === current ? ' on' : ''), 'aria-pressed': String(id === current), 'data-mode': id,
+      onclick: () => { if (id !== current) { saveMode(id); renderFlashcards(root, state); } },
+    }, text)));
+}
+
+function renderVocabList(root, state, vocab) {
+  let query = '';
+  const picker = levelPicker(vocab, 'vocab', () => draw());
+  const list = h('ul', { class: 'vlist', 'data-testid': 'vocab-list' });
+  const count = h('p', { class: 'muted', 'data-testid': 'vocab-count', 'aria-live': 'polite' });
+  const input = h('input', {
+    type: 'search', class: 'answer-input', placeholder: 'Tìm từ vựng: livre, sách, eau…', 'aria-label': 'Tìm từ vựng',
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'vocab-search',
+    oninput: (e) => { query = e.target.value; draw(); },
+  });
+  function draw() {
+    const found = searchVocab(filterLevels(vocab, picker.state.levels), query);
+    count.textContent = found.length ? `${found.length} / ${vocab.length} từ` : 'Không tìm thấy từ nào. Thử gõ không dấu hoặc một phần của từ.';
+    list.replaceChildren(...found.map((v) => h('li', { class: 'vitem', 'data-vocab-id': v.id },
+      h('p', { class: 'vword' }, h('strong', {}, label(v)), ' ', listenButton(label(v))),
+      h('p', {}, v.vi),
+      h('p', { class: 'muted' }, [POS_VI[v.pos] || v.pos, v.gender && GENDER[v.gender], v.level + (v.module ? ' · ' + v.module : '')].filter(Boolean).join(' · ')),
+      v.example && h('p', {}, h('em', {}, v.example.fr), ' ', listenButton(v.example.fr), h('br'), h('span', { class: 'muted' }, v.example.vi)))));
+  }
+  draw();
+  root.replaceChildren(h('div', { class: 'content' },
+    h('a', { href: '#/study' }, '← Học'),
+    h('h1', {}, 'Từ vựng'),
+    modeSwitch(root, state, 'list'),
+    h('p', { class: 'muted' }, 'Nhóm trình độ:'), picker.node,
+    input, count, list));
+}
+
 export function renderFlashcards(root, state) {
   const vocab = state.content ? state.content.items({ type: 'vocab' }) : [];
   if (!vocab.length) {
     root.replaceChildren(h('div', { class: 'content' }, h('h1', {}, 'Thẻ từ vựng'), h('p', {}, 'Chưa có từ vựng.')));
     return;
   }
+  if (loadMode() === 'list') return renderVocabList(root, state, vocab);
   // Nhóm trình độ cần học (A1, A2…): bấm đổi nhóm thì bốc lại thẻ từ các nhóm đã chọn.
   const picker = levelPicker(vocab, 'vocab', () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); });
   const deal = () => shuffle(filterLevels(vocab, picker.state.levels)).slice(0, SESSION_SIZE);
@@ -65,6 +115,7 @@ export function renderFlashcards(root, state) {
     });
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
+      modeSwitch(root, state, 'cards'),
       pickerBox,
       h('p', { class: 'muted' }, `Thẻ ${run.i + 1}/${queue.length}`),
       h('section', { class: 'card fc', 'data-card-id': card.id },

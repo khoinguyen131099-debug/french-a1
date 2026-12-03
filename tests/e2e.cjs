@@ -135,6 +135,28 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('động từ phản thân: trang riêng hiện ghi chú phản thân và dạng chia có đại từ', (await page.textContent('main')).includes('Động từ phản thân') && (await page.textContent('main')).includes('me lève'));
   await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verb-list] table');
 
+  // Thẻ từ vựng có 2 cách xem: thẻ và danh sách có tìm kiếm
+  const vocabTotal = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'content', 'a1', 'vocab.json'), 'utf8')).items.length;
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('.fc');
+  check('thẻ từ vựng: mặc định xem dạng thẻ, có nút chuyển Thẻ / Danh sách', (await page.locator('[data-testid=vocab-mode] button').allTextContents()).join('|') === 'Thẻ|Danh sách' && (await page.getAttribute('[data-testid=vocab-mode] [data-mode=cards]', 'aria-pressed')) === 'true');
+  await page.click('[data-testid=vocab-mode] [data-mode=list]'); await page.waitForSelector('[data-testid=vocab-list] li');
+  check('dạng danh sách: liệt kê đủ từ vựng, có số lượng', (await page.locator('[data-testid=vocab-list] li').count()) === vocabTotal && (await page.textContent('[data-testid=vocab-count]')).includes(`${vocabTotal} / ${vocabTotal}`));
+  check('dạng danh sách: mỗi từ có mạo từ, nghĩa và ví dụ', await page.evaluate(() => { const li = document.querySelector('[data-vocab-id="a1.vocab.livre"]'); return !!li && li.textContent.includes('le livre') && li.textContent.includes('sách') && li.textContent.includes('Le livre est sur la table'); }));
+  await page.fill('[data-testid=vocab-search]', 'ecole');
+  check('tìm không dấu: ra từ école', (await page.locator('[data-testid=vocab-list] li').count()) >= 1 && (await page.locator('[data-vocab-id="a1.vocab.ecole"]').count()) === 1);
+  await page.fill('[data-testid=vocab-search]', 'bệnh viện');
+  check('tìm theo nghĩa tiếng Việt: ra hôpital', (await page.locator('[data-vocab-id="a1.vocab.hopital"]').count()) === 1);
+  await page.fill('[data-testid=vocab-search]', 'zzzz');
+  check('tìm không có kết quả: báo rõ', (await page.locator('[data-testid=vocab-list] li').count()) === 0 && (await page.textContent('[data-testid=vocab-count]')).includes('Không tìm thấy'));
+  await page.fill('[data-testid=vocab-search]', '');
+  await page.click('[data-testid=vocab-levels] [data-level=A1]');
+  check('dạng danh sách: chọn nhóm A2 chỉ hiện từ A2', (await page.locator('[data-testid=vocab-list] li').count()) === vocabA2);
+  await page.click('[data-testid=vocab-levels] [data-level=A1]');
+  await page.reload(); await page.waitForSelector('[data-testid=vocab-list] li');
+  check('cách xem đã chọn được nhớ sau khi tải lại', (await page.getAttribute('[data-testid=vocab-mode] [data-mode=list]', 'aria-pressed')) === 'true');
+  await page.click('[data-testid=vocab-mode] [data-mode=cards]'); await page.waitForSelector('.fc');
+  check('chuyển lại dạng thẻ: hiện thẻ như cũ', (await page.locator('[data-card-id]').count()) === 1);
+
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ
   await page.goto(BASE + '#/flashcards');
   await page.waitForSelector('.fc');
