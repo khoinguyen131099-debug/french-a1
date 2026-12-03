@@ -1,4 +1,4 @@
-// Mục "Từ mới" trong Cài đặt (bấm Mở thì hiện cửa sổ "Thêm từ của tôi"): người học tự thêm từ vựng hoặc động từ (lưu trên máy, có trong file sao lưu).
+// Trang "Từ mới" (#/words), vào từ Cài đặt: người học tự thêm từ vựng hoặc động từ (lưu trên máy, có trong file sao lưu).
 // Từ vựng vào tab Thẻ từ vựng, động từ vào tab Bảng chia động từ; cả hai nằm trong nhóm trình độ JSON.
 import { h } from '../ui/dom.js';
 import { TENSE_CATALOG } from '../core/verb-filter.js';
@@ -19,7 +19,7 @@ function field(label, control, hint) {
 const input = (attrs) => h('input', { type: 'text', class: 'answer-input', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', lang: 'fr', ...attrs });
 
 export function userWordsCard(state, onChange = () => {}) {
-  const card = h('div', { class: 'sheet-body', 'data-testid': 'user-words' });
+  const card = h('section', { class: 'card', 'data-testid': 'user-words' });
   let items = [];
   let editing = null; // { id, createdAt }
   const message = h('div', { role: 'status', 'aria-live': 'polite', 'data-testid': 'user-msg' });
@@ -182,7 +182,6 @@ export function userWordsCard(state, onChange = () => {}) {
           h('button', { type: 'button', 'data-testid': 'user-edit', onclick: () => startEdit(it) }, 'Sửa'),
           h('button', { type: 'button', class: 'danger', 'data-testid': 'user-delete', onclick: () => onDelete(it) }, 'Xóa')))))
       : h('p', { class: 'muted' }, 'Chưa có từ nào của bạn.'));
-    drawSummary();
   }
   async function load() { items = await allUserItems(); drawList(); }
 
@@ -265,26 +264,16 @@ export function userWordsCard(state, onChange = () => {}) {
       h('button', { type: 'button', 'data-testid': 'user-template', onclick: downloadTemplate }, 'Tải file mẫu')));
   sync();
 
-  // Ngoài Cài đặt chỉ hiện thẻ "Từ mới"; bấm Mở thì hiện cửa sổ có biểu mẫu như bình thường.
-  const dialog = h('dialog', { class: 'sheet', 'aria-labelledby': 'user-words-title', 'data-testid': 'user-words-dialog' },
-    h('div', { class: 'row sheet-bar' },
-      h('strong', { id: 'user-words-title' }, 'Thêm từ của tôi'),
-      h('button', { type: 'button', 'data-testid': 'user-words-close', onclick: () => closeDialog() }, 'Đóng')),
-    card);
-  const summary = h('p', { class: 'muted', 'data-testid': 'user-words-summary' });
-  const open = () => { try { dialog.showModal(); } catch { dialog.setAttribute('open', ''); } };
-  function closeDialog() { try { dialog.close(); } catch { dialog.removeAttribute('open'); } }
-  const entry = h('section', { class: 'card', 'data-testid': 'user-words-entry' },
-    h('h2', {}, 'Từ mới'),
-    summary,
-    h('div', { class: 'row' }, h('button', { class: 'primary', type: 'button', 'data-testid': 'user-words-open', onclick: open }, 'Mở')),
-    dialog);
-  function drawSummary() {
-    summary.textContent = items.length
-      ? `Bạn đã thêm ${items.length} từ. Bấm Mở để thêm, sửa, nhập từ file JSON hoặc xuất từ vựng.`
-      : 'Tự thêm từ vựng, động từ hoặc nhập từ file JSON. Bấm Mở để bắt đầu.';
-  }
-  drawSummary();
   load().catch((e) => say('bad', 'Không đọc được danh sách: ' + e.message));
-  return entry;
+  return card;
+}
+
+// Trang riêng: Cài đặt > Từ mới.
+export function renderUserWords(root, state) {
+  if (state.dbError) {
+    root.replaceChildren(h('div', { class: 'content' }, h('a', { href: '#/settings' }, '← Cài đặt'), h('h1', {}, 'Từ mới'),
+      h('div', { class: 'notice bad', role: 'alert' }, 'Không mở được kho lưu dữ liệu: ' + state.dbError.message)));
+    return;
+  }
+  root.replaceChildren(h('div', { class: 'content' }, h('a', { href: '#/settings' }, '← Cài đặt'), h('h1', {}, 'Từ mới'), userWordsCard(state)));
 }

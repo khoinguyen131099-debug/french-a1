@@ -159,14 +159,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
 
   // Cài đặt > Thêm từ của tôi: tự thêm từ vựng và động từ, vào nhóm trình độ JSON
   const U = (id) => `[data-testid=${id}]`;
-  const openWords = async () => { await page.waitForSelector(U('user-words-entry')); if (!(await page.isVisible(U('user-word')))) await page.click(U('user-words-open')); await page.waitForSelector(U('user-words-dialog') + '[open]'); };
-  await page.goto(BASE + '#/settings');
-  await openWords();
-  await page.waitForSelector(U('user-words'));
-  check('Cài đặt chỉ hiện thẻ Từ mới, biểu mẫu nằm trong cửa sổ đã mở', (await page.isVisible(U('user-words-entry'))) && (await page.isVisible(U('user-word'))) === true);
-  await page.click(U('user-words-close'));
-  check('bấm Đóng: cửa sổ ẩn, thẻ Từ mới còn', !(await page.isVisible(U('user-word'))) && (await page.isVisible(U('user-words-open'))));
-  await page.click(U('user-words-open')); await page.waitForSelector(U('user-words-dialog') + '[open]');
+  // Vào trang Từ mới đúng như người dùng: Cài đặt, rồi bấm ô Từ mới (chờ Cài đặt vẽ xong để khỏi đè lên trang mới).
+  const openWords = async () => {
+    if (!page.url().endsWith('#/words')) {
+      if (!page.url().endsWith('#/settings')) await page.goto(BASE + '#/settings');
+      await page.waitForSelector(U('user-words-tile')); await page.click(U('user-words-tile'));
+    }
+    await page.waitForSelector(U('user-word'));
+  };
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-words-tile'));
+  check('Cài đặt chỉ có ô Từ mới, chưa hiện biểu mẫu', !(await page.isVisible(U('user-word'))) && (await page.isVisible(U('user-words-tile'))));
+  await page.click(U('user-words-tile')); await page.waitForSelector(U('user-word'));
+  check('bấm Từ mới: vào trang riêng #/words như các tab khác, có biểu mẫu, không có cửa sổ bật lên', page.url().endsWith('#/words') && (await page.locator('dialog').count()) === 0 && (await page.textContent('h1')) === 'Từ mới');
   await page.click(U('user-save'));
   check('thêm từ: bỏ trống thì báo lỗi rõ, không lưu', (await page.textContent(U('user-msg'))).includes('Hãy nhập từ tiếng Pháp') && (await page.locator('[data-user-id]').count()) === 0);
   await page.fill(U('user-word'), 'bonbon'); await page.fill(U('user-vi'), 'kẹo'); await page.selectOption(U('user-article'), 'le');
@@ -224,7 +228,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const imp = await page.evaluate(async (text) => (await import('/js/core/backup.js')).importBackupText(text), backupText);
   const restored = await page.evaluate(async () => (await import('/js/core/user-items.js')).allUserItems().then((l) => l.map((x) => x.id).sort().join(',')));
   check('nhập lại file sao lưu: khôi phục từ của tôi đã xóa', imp.ok && restored === 'user.verbs.rever,user.vocab.bonbon', restored);
-  await page.reload(); await page.waitForSelector(U('user-words-open')); await page.click(U('user-words-open')); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  await page.reload(); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
   await page.click('[data-user-id="user.verbs.rever"] [data-testid=user-edit]');
   check('sửa động từ: các ô được điền sẵn, không đổi được loại từ', (await page.inputValue(U('user-word'))) === 'rêver' && (await page.inputValue('[data-t=present][data-p=nous]')) === 'rêvons' && (await page.isDisabled(U('user-pos'))));
   await page.fill(U('user-vi'), 'mơ, mơ ước'); await page.click(U('user-save'));

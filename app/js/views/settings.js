@@ -5,8 +5,7 @@ import {
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
 import { ttsAvailable, speak, getPrefs, setPrefs, listFrenchVoices } from '../core/tts.js';
-import { userWordsCard } from './user-words.js';
-import { refreshUserContent } from '../core/user-items.js';
+import { refreshUserContent, allUserItems } from '../core/user-items.js';
 import { RATE_STOPS, rateLabel, nearestRateIndex, autoVoice } from '../core/tts-prefs.js';
 
 const SAMPLE = "Bonjour, je m'appelle Claire. J'habite à Paris.";
@@ -81,6 +80,7 @@ export async function renderSettings(root, state, params = [], flash = null) {
   const refresh = () => renderSettings(root, state, params, current);
   draw();
 
+  const userCount = (await allUserItems()).length;
   const status = await backupStatus();
   const snap = await latestSnapshot();
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null;
@@ -141,7 +141,9 @@ export async function renderSettings(root, state, params = [], flash = null) {
   root.replaceChildren(h('div', { class: 'content' },
     h('h1', {}, 'Cài đặt'),
 
-    userWordsCard(state),
+    h('div', { class: 'grid' }, h('a', { class: 'tile', href: '#/words', 'data-testid': 'user-words-tile' },
+      h('strong', {}, 'Từ mới'),
+      h('span', { class: 'muted' }, userCount ? `Bạn đã thêm ${userCount} từ. Thêm, sửa, nhập từ file JSON hoặc xuất từ vựng.` : 'Tự thêm từ vựng, động từ hoặc nhập từ file JSON.'))),
 
     h('section', { class: 'card' },
       h('h2', {}, 'Sao lưu và khôi phục'),

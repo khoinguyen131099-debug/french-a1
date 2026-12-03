@@ -3,6 +3,7 @@ import { loadContent } from './core/content.js';
 import { refreshUserContent } from './core/user-items.js';
 import { renderHome } from './views/home.js';
 import { renderSettings } from './views/settings.js';
+import { renderUserWords } from './views/user-words.js';
 import { renderStudy } from './views/study.js';
 import { renderFlashcards } from './views/flashcards.js';
 import { renderGrammar } from './views/grammar.js';
@@ -26,6 +27,7 @@ const routes = {
   retry: { view: renderRetry, nav: '/study' },
   mistakes: { view: renderMistakes, nav: '/study' },
   settings: { view: renderSettings, nav: '/settings' },
+  words: { view: renderUserWords, nav: '/settings' },
 };
 const state = { content: null, contentError: null, dbError: null };
 const view = document.getElementById('view');

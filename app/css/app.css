@@ -168,8 +168,3 @@ select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); p
 .tense-block { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 10px 0; }
 .tense-block summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-
-/* Cửa sổ "Thêm từ của tôi" */
-.sheet { width: min(92vw, 640px); max-height: 90vh; overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: inherit; }
-.sheet::backdrop { background: rgba(0, 0, 0, .45); }
-.sheet-bar { justify-content: space-between; margin-bottom: 12px; position: sticky; top: -16px; background: var(--card); padding: 8px 0; z-index: 1; }
