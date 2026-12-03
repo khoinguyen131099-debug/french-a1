@@ -168,3 +168,23 @@ test('sao lưu chỉ từ của tôi: không có tiến độ và sổ lỗi, v�
   const full = JSON.parse(await buildBackupText({ progress: [], now: NOW }));
   assert.ok(!('scope' in full), 'sao lưu đầy đủ không có scope');
 });
+
+test('ô riêng theo loại từ: tính từ cần đủ 4 dạng, số từ chỉ nhận chữ số, giá trị lạ bị từ chối', async () => {
+  const { vocabDetails, cleanUserItem } = await import('../app/js/core/user-content.js');
+  const forms = { ms: 'beau', fs: 'belle', mp: 'beaux', fp: 'belles' };
+  const adj = buildUserVocab({ fr: 'beau', vi: 'đẹp', pos: 'adj', forms, position: 'before', note: 'bel + nguyên âm' }, { now: NOW });
+  assert.ok(adj.ok);
+  assert.deepEqual([adj.item.forms, adj.item.position, adj.item.note], [forms, 'before', 'bel + nguyên âm']);
+  assert.deepEqual(cleanUserItem(adj.item).forms, forms, 'nhập sao lưu giữ lại các dạng');
+  assert.equal(vocabDetails(adj.item).length, 3);
+  assert.match(buildUserVocab({ fr: 'beau', vi: 'đẹp', pos: 'adj', forms: { ms: 'beau' } }).errors.join(' '), /đủ 4 dạng/);
+  assert.ok(buildUserVocab({ fr: 'beau', vi: 'đẹp', pos: 'adj', forms: {} }, { now: NOW }).ok, 'để trống cả 4 là được');
+  const num = buildUserVocab({ fr: 'cinq', vi: 'năm', pos: 'num', digit: '5', numKind: 'cardinal' }, { now: NOW });
+  assert.deepEqual([num.item.digit, num.item.numKind], ['5', 'cardinal']);
+  assert.match(buildUserVocab({ fr: 'cinq', vi: 'năm', pos: 'num', digit: '5x' }).errors.join(' '), /Chữ số/);
+  assert.match(buildUserVocab({ fr: 'x', vi: 'y', pos: 'expr', register: 'rude' }).errors.join(' '), /trang trọng/);
+  const n = buildUserVocab({ fr: 'cheval', vi: 'ngựa', pos: 'n', article: 'le', plural: 'chevaux' }, { now: NOW });
+  assert.equal(n.item.plural, 'chevaux');
+  assert.equal(buildUserVocab({ fr: 'beau', vi: 'đẹp', pos: 'adj', plural: 'x' }, { now: NOW }).item.plural, undefined, 'trường không thuộc loại từ bị bỏ');
+  assert.match(validateUserItem({ ...adj.item, plural: 'x' }) || '', /plural/);
+});

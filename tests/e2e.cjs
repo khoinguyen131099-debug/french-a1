@@ -224,6 +224,35 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
   check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
 
+  // Ô riêng theo loại từ
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-pos'));
+  const visibleExtras = async () => page.evaluate(() => [...document.querySelectorAll('[data-testid^=user-extra-]')].filter((e) => !e.hidden && e.offsetParent !== null).map((e) => e.dataset.pos).join(','));
+  await page.selectOption(U('user-pos'), 'adj');
+  check('chọn tính từ: hiện ô 4 dạng, không hiện ô của loại khác', (await visibleExtras()) === 'adj');
+  await page.selectOption(U('user-pos'), 'num'); const numOnly = await visibleExtras();
+  await page.selectOption(U('user-pos'), 'expr'); const exprOnly = await visibleExtras();
+  await page.selectOption(U('user-pos'), 'n'); const nOnly = await visibleExtras();
+  await page.selectOption(U('user-pos'), 'adv'); const advOnly = await visibleExtras();
+  check('mỗi loại từ có ô riêng (số từ, cụm từ, danh từ); trạng từ chỉ có ghi chú', numOnly === 'num' && exprOnly === 'expr' && nOnly === 'n' && advOnly === '' && (await page.isVisible(U('user-note'))));
+  await page.selectOption(U('user-pos'), 'adj');
+  await page.fill(U('user-word'), 'beau'); await page.fill(U('user-vi'), 'đẹp'); await page.fill(U('user-adj-ms'), 'beau');
+  await page.click(U('user-save'));
+  check('tính từ thiếu dạng: báo lỗi, chưa lưu', (await page.textContent(U('user-msg'))).includes('đủ 4 dạng') && (await page.locator('[data-user-id]').count()) === 0);
+  await page.fill(U('user-adj-fs'), 'belle'); await page.fill(U('user-adj-mp'), 'beaux'); await page.fill(U('user-adj-fp'), 'belles');
+  await page.selectOption(U('user-position'), 'before'); await page.fill(U('user-note'), 'bel trước nguyên âm');
+  await page.click(U('user-save')); await page.waitForSelector('[data-user-id="user.vocab.beau"]');
+  await page.evaluate(() => { localStorage.setItem('french-a1-vocab-mode', 'list'); localStorage.removeItem('french-a1-level-vocab'); }); await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-vocab-id]');
+  await page.fill('[data-testid=vocab-search]', 'beau');
+  await page.waitForSelector('[data-vocab-id="user.vocab.beau"]');
+  const det = await page.locator('[data-vocab-id="user.vocab.beau"] [data-testid=vocab-detail]').allTextContents();
+  check('danh sách từ vựng hiện 4 dạng, vị trí và ghi chú của tính từ', det.join('|').includes('beau · belle · beaux · belles') && det.join('|').includes('đứng trước danh từ') && det.join('|').includes('bel trước nguyên âm'), det.join('|'));
+  await page.goto(BASE + '#/settings'); await page.waitForSelector('[data-user-id="user.vocab.beau"]');
+  await page.click('[data-user-id="user.vocab.beau"] [data-testid=user-edit]');
+  check('sửa tính từ: 4 dạng và vị trí được điền sẵn', (await page.inputValue(U('user-adj-fp'))) === 'belles' && (await page.inputValue(U('user-position'))) === 'before');
+  page.once('dialog', (d) => d.accept()); await page.click('[data-user-id="user.vocab.beau"] [data-testid=user-delete]');
+  await page.waitForFunction(() => !document.querySelector('[data-user-id="user.vocab.beau"]'));
+  await page.evaluate(() => { localStorage.removeItem('french-a1-vocab-mode'); localStorage.removeItem('french-a1-level-vocab'); });
+
   // Nhập từ từ nhiều file JSON
   const jf = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
   const fileA = jf('a.json', { words: [{ fr: 'chat', vi: 'mèo', article: 'le' }, { fr: 'x' }] });

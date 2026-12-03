@@ -36,6 +36,69 @@ export function makeUserId(kind, base, takenIds, ownId) {
 
 const ID_RE = /^user\.(vocab|verbs)\.[a-z0-9]{1,80}$/;
 
+// Trường riêng theo loại từ (đều tùy chọn): danh từ có số nhiều / dạng giống cái; tính từ có 4 dạng và vị trí;
+// số từ có chữ số và loại; cụm từ có mức độ trang trọng; mọi loại có thể có ghi chú cách dùng.
+export const ADJ_FORMS = ['ms', 'fs', 'mp', 'fp'];
+export const ADJ_FORM_LABEL = { ms: 'đực, số ít', fs: 'cái, số ít', mp: 'đực, số nhiều', fp: 'cái, số nhiều' };
+export const POSITIONS = { before: 'đứng trước danh từ', after: 'đứng sau danh từ' };
+export const NUM_KINDS = { cardinal: 'số đếm', ordinal: 'số thứ tự' };
+export const REGISTERS = { formal: 'trang trọng', neutral: 'trung tính', informal: 'thân mật' };
+const MAX_NOTE = 200;
+
+// Đọc các trường riêng từ form, trả về { fields, errors }.
+export function readExtras(pos, form) {
+  const fields = {}, errors = [];
+  const f = (v) => clean(v);
+  if (pos === 'n') {
+    if (f(form.plural)) fields.plural = f(form.plural);
+    if (f(form.feminine)) fields.feminine = f(form.feminine);
+  }
+  if (pos === 'adj') {
+    const forms = Object.fromEntries(ADJ_FORMS.map((k) => [k, f(form.forms && form.forms[k])]));
+    const filled = ADJ_FORMS.filter((k) => forms[k]);
+    if (filled.length === ADJ_FORMS.length) fields.forms = forms;
+    else if (filled.length) errors.push('Tính từ: hãy nhập đủ 4 dạng (đực/cái, số ít/số nhiều) hoặc để trống cả 4.');
+    if (form.position) { if (POSITIONS[form.position]) fields.position = form.position; else errors.push('Vị trí của tính từ không hợp lệ.'); }
+  }
+  if (pos === 'num') {
+    const d = f(form.digit);
+    if (d) { if (/^\d{1,12}$/.test(d)) fields.digit = d; else errors.push('Chữ số chỉ gồm các số 0–9 (ví dụ 5).'); }
+    if (form.numKind) { if (NUM_KINDS[form.numKind]) fields.numKind = form.numKind; else errors.push('Loại số từ không hợp lệ.'); }
+  }
+  if (pos === 'expr') {
+    if (form.register) { if (REGISTERS[form.register]) fields.register = form.register; else errors.push('Mức độ trang trọng không hợp lệ.'); }
+  }
+  if (f(form.note)) { if (f(form.note).length > MAX_NOTE) errors.push(`Ghi chú quá dài (tối đa ${MAX_NOTE} ký tự).`); else fields.note = f(form.note); }
+  for (const k of ['plural', 'feminine']) if (fields[k] && fields[k].length > 80) errors.push('Dạng số nhiều / giống cái quá dài (tối đa 80 ký tự).');
+  if (fields.forms) for (const k of ADJ_FORMS) if (fields.forms[k].length > 80) errors.push('Dạng của tính từ quá dài (tối đa 80 ký tự).');
+  return { fields, errors };
+}
+
+// Kiểm tra trường riêng của mục đã lưu; trả về lỗi hoặc null.
+function checkExtras(it) {
+  const r = readExtras(it.pos, { ...it, numKind: it.numKind, forms: it.forms });
+  if (r.errors.length) return r.errors[0];
+  const stored = Object.keys(it).filter((k) => ['plural', 'feminine', 'forms', 'position', 'digit', 'numKind', 'register', 'note'].includes(k));
+  for (const k of stored) if (!(k in r.fields) && it[k] !== undefined) return 'trường ' + k + ' không hợp lệ cho loại từ này';
+  return null;
+}
+
+export function pickExtras(it) { return readExtras(it.pos, it).fields; }
+
+// Các dòng thông tin riêng của một từ vựng (dùng cho cả từ có sẵn nếu có trường tương ứng).
+export function vocabDetails(v) {
+  const out = [];
+  if (v.forms) out.push(`Các dạng: ${v.forms.ms} · ${v.forms.fs} · ${v.forms.mp} · ${v.forms.fp}`);
+  if (v.position) out.push(`Vị trí: ${POSITIONS[v.position]}`);
+  if (v.plural) out.push(`Số nhiều: ${v.plural}`);
+  if (v.feminine) out.push(`Giống cái: ${v.feminine}`);
+  if (v.digit) out.push(`Chữ số: ${v.digit}` + (v.numKind ? ` (${NUM_KINDS[v.numKind]})` : ''));
+  else if (v.numKind) out.push(NUM_KINDS[v.numKind]);
+  if (v.register) out.push(`Mức độ: ${REGISTERS[v.register]}`);
+  if (v.note) out.push(`Ghi chú: ${v.note}`);
+  return out;
+}
+
 // Kiểm tra một mục tự thêm đã dựng xong (dùng khi lưu và khi nhập sao lưu). Trả về chuỗi lỗi hoặc null.
 export function validateUserItem(it) {
   if (!it || typeof it !== 'object' || Array.isArray(it)) return 'không phải đối tượng';
@@ -52,7 +115,7 @@ export function validateUserItem(it) {
       if (!['le', 'la'].includes(it.article) || !['m', 'f'].includes(it.gender)) return 'danh từ cần mạo từ le/la và giống';
       if ((it.article === 'le') !== (it.gender === 'm')) return 'mạo từ và giống không khớp';
     }
-    return null;
+    return checkExtras(it);
   }
   if (!isText(it.inf, 80)) return 'thiếu động từ nguyên mẫu';
   if (!['avoir', 'etre'].includes(it.aux)) return 'trợ động từ phải là avoir hoặc etre';
@@ -81,7 +144,7 @@ export function cleanUserItem(it) {
   if (kind === 'vocab') {
     const out = { ...base, fr: clean(it.fr), pos: it.pos };
     if (it.pos === 'n') { out.article = it.article; out.gender = it.gender; if (it.elision) out.elision = true; }
-    return out;
+    return { ...out, ...pickExtras(it) };
   }
   const tenses = {};
   for (const t of Object.keys(it.tenses)) tenses[t] = Object.fromEntries(PERSONS.map((p) => [p, clean(it.tenses[t][p])]));
@@ -102,6 +165,8 @@ export function buildUserVocab(form, { takenIds = [], ownId = null, now = Date.n
   if (pos === 'n' && !['le', 'la'].includes(form.article)) errors.push('Danh từ cần chọn mạo từ le hoặc la.');
   const efr = clean(form.exampleFr), evi = clean(form.exampleVi);
   if (Boolean(efr) !== Boolean(evi)) errors.push('Ví dụ cần cả câu tiếng Pháp và bản dịch (hoặc để trống cả hai).');
+  const extras = readExtras(pos, form);
+  errors.push(...extras.errors);
   if (errors.length) return { ok: false, errors };
   const item = { id: makeUserId('vocab', fr, takenIds, ownId), fr, pos, vi, level: USER_LEVEL, user: true, updatedAt: now };
   if (createdAt) item.createdAt = createdAt;
@@ -110,6 +175,7 @@ export function buildUserVocab(form, { takenIds = [], ownId = null, now = Date.n
     if (VOWEL.test(fr) || (/^h/i.test(fr) && form.hMute)) item.elision = true;
   }
   if (efr) item.example = { fr: efr, vi: evi };
+  Object.assign(item, extras.fields);
   const bad = validateUserItem(item);
   return bad ? { ok: false, errors: [bad] } : { ok: true, item };
 }
@@ -182,7 +248,9 @@ export function buildUserVerb(form, { takenIds = [], ownId = null, now = Date.no
 // Chuyển mục đã lưu về dạng điền form (để sửa).
 export function itemToForm(it) {
   if (it.id.split('.')[1] === 'vocab') {
-    return { kind: 'vocab', fr: it.fr, vi: it.vi, pos: it.pos, article: it.article || '', hMute: Boolean(it.elision && /^h/i.test(it.fr)), exampleFr: it.example ? it.example.fr : '', exampleVi: it.example ? it.example.vi : '' };
+    return { kind: 'vocab', fr: it.fr, vi: it.vi, pos: it.pos, article: it.article || '', hMute: Boolean(it.elision && /^h/i.test(it.fr)), exampleFr: it.example ? it.example.fr : '', exampleVi: it.example ? it.example.vi : '',
+      plural: it.plural || '', feminine: it.feminine || '', forms: it.forms || { ms: '', fs: '', mp: '', fp: '' }, position: it.position || '',
+      digit: it.digit || '', numKind: it.numKind || '', register: it.register || '', note: it.note || '' };
   }
   return { kind: 'verb', inf: it.inf, vi: it.vi, aux: it.aux, pp: it.pp, tenses: it.tenses, examples: it.examples || {} };
 }

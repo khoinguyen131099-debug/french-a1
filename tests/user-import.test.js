@@ -6,9 +6,9 @@ import { validateUserItem } from '../app/js/core/user-content.js';
 const NOW = 1_800_000_000_000;
 const parse = (obj, existing = []) => parseWordFile(typeof obj === 'string' ? obj : JSON.stringify(obj), existing, { now: NOW });
 
-test('file mẫu hợp lệ: 2 từ + 1 động từ, đều qua kiểm tra và vào nhóm JSON', () => {
+test('file mẫu hợp lệ: 4 từ + 1 động từ, đều qua kiểm tra và vào nhóm JSON', () => {
   const r = parse(WORD_FILE_TEMPLATE);
-  assert.deepEqual([r.fatal, r.added, r.updated, r.errors.length], [null, 3, 0, 0]);
+  assert.deepEqual([r.fatal, r.added, r.updated, r.errors.length], [null, 5, 0, 0]);
   for (const it of r.items) { assert.equal(validateUserItem(it), null); assert.equal(it.level, 'JSON'); assert.equal(it.user, true); }
   const bonbon = r.items.find((x) => x.fr === 'bonbon');
   assert.equal(bonbon.article, 'le');
@@ -31,7 +31,7 @@ test('nhập lại cùng file: cập nhật tại chỗ, giữ id và ngày tạ
   const first = parse(WORD_FILE_TEMPLATE);
   const stored = first.items.map((x) => ({ ...x, createdAt: 123 }));
   const again = parseWordFile(JSON.stringify(WORD_FILE_TEMPLATE), stored, { now: NOW + 5 });
-  assert.deepEqual([again.added, again.updated], [0, 3]);
+  assert.deepEqual([again.added, again.updated], [0, 5]);
   assert.deepEqual(again.items.map((x) => x.id).sort(), stored.map((x) => x.id).sort());
   assert.ok(again.items.every((x) => x.createdAt === 123 && x.updatedAt === NOW + 5));
 });
@@ -63,4 +63,15 @@ test('lỗi nghiêm trọng: JSON hỏng, rỗng, sai dạng, quá nhiều mục
   assert.match(parse({ words: 'x' }).fatal, /danh sách/);
   assert.match(parse('5').fatal, /đối tượng/);
   assert.match(parse(Array.from({ length: MAX_ITEMS_PER_FILE + 1 }, () => ({ fr: 'a', vi: 'b' }))).fatal, /Quá nhiều/);
+});
+
+test('file JSON nhận các trường riêng theo loại từ; trường sai bị báo lỗi', () => {
+  const r = parse(WORD_FILE_TEMPLATE);
+  const beau = r.items.find((x) => x.fr === 'beau');
+  assert.deepEqual([beau.forms.fp, beau.position], ['belles', 'before']);
+  assert.equal(r.items.find((x) => x.fr === 'cinq').digit, '5');
+  assert.equal(r.items.find((x) => x.fr === 'à bientôt').register, 'neutral');
+  const bad = parse({ words: [{ fr: 'beau', vi: 'đẹp', pos: 'adj', forms: { ms: 'beau' } }, { fr: 'cinq', vi: 'năm', pos: 'num', digit: 5 }] });
+  assert.equal(bad.errors.length, 1);
+  assert.equal(bad.items[0].digit, '5', 'số viết dạng số trong JSON vẫn được chấp nhận');
 });

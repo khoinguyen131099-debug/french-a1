@@ -4,6 +4,7 @@ import { h } from '../ui/dom.js';
 import { TENSE_CATALOG } from '../core/verb-filter.js';
 import {
   POS_OPTIONS, PERSONS, buildUserVocab, buildUserVerb, itemToForm, suggestCompound, USER_LEVEL,
+  ADJ_FORMS, ADJ_FORM_LABEL, POSITIONS, NUM_KINDS, REGISTERS,
 } from '../core/user-content.js';
 import { exportBackup } from '../core/backup.js';
 import { allUserItems, saveUserItem, saveUserItems, removeUserItem, refreshUserContent } from '../core/user-items.js';
@@ -38,6 +39,26 @@ export function userWordsCard(state, onChange = () => {}) {
     h('option', { value: 'avoir' }, 'avoir'), h('option', { value: 'etre' }, 'être'));
   const pp = input({ 'data-testid': 'user-pp', 'aria-label': 'Participe passé' });
 
+  // Ô riêng theo loại từ
+  const plural = input({ 'data-testid': 'user-plural', 'aria-label': 'Số nhiều' });
+  const feminine = input({ 'data-testid': 'user-feminine', 'aria-label': 'Dạng giống cái' });
+  const adjForms = Object.fromEntries(ADJ_FORMS.map((k) => [k, input({ 'data-testid': 'user-adj-' + k, 'aria-label': 'Tính từ ' + ADJ_FORM_LABEL[k] })]));
+  const options = (map) => [h('option', { value: '' }, '— không chọn —'), ...Object.entries(map).map(([v, t]) => h('option', { value: v }, t))];
+  const position = h('select', { 'data-testid': 'user-position', 'aria-label': 'Vị trí của tính từ' }, options(POSITIONS));
+  const digit = input({ 'data-testid': 'user-digit', 'aria-label': 'Chữ số', inputmode: 'numeric' });
+  const numKind = h('select', { 'data-testid': 'user-numkind', 'aria-label': 'Loại số từ' }, options(NUM_KINDS));
+  const register = h('select', { 'data-testid': 'user-register', 'aria-label': 'Mức độ trang trọng' }, options(REGISTERS));
+  const note = input({ 'data-testid': 'user-note', 'aria-label': 'Ghi chú cách dùng', lang: 'vi' });
+  const extraBox = (pos_, ...kids) => h('div', { 'data-testid': 'user-extra-' + pos_, 'data-pos': pos_ }, ...kids);
+  const extras = [
+    extraBox('n', field('Số nhiều (tùy chọn)', plural, 'ví dụ chevaux; để trống nếu chỉ thêm s'), field('Dạng giống cái (tùy chọn)', feminine, 'ví dụ étudiante')),
+    extraBox('adj', h('p', { class: 'muted' }, 'Bốn dạng của tính từ: nhập đủ cả 4 hoặc để trống.'),
+      h('div', { class: 'form-grid' }, ADJ_FORMS.map((k) => field(ADJ_FORM_LABEL[k], adjForms[k]))), field('Vị trí so với danh từ', position)),
+    extraBox('num', field('Chữ số (tùy chọn)', digit, 'ví dụ 5'), field('Loại số từ', numKind)),
+    extraBox('expr', field('Mức độ trang trọng', register)),
+  ];
+  const noteField = field('Ghi chú cách dùng (tùy chọn)', note);
+
   const tenseInputs = {}; // tense -> { je: input... }
   const tenseExamples = {}; // tense -> { fr, vi }
   const tenseBlocks = TENSE_CATALOG.map((t, i) => {
@@ -61,7 +82,7 @@ export function userWordsCard(state, onChange = () => {}) {
 
   const nounFields = h('div', { 'data-testid': 'user-noun-fields' }, field('Mạo từ (cho danh từ)', article),
     h('label', { class: 'field', 'data-testid': 'user-hmute-row' }, hMute, ' Từ bắt đầu bằng h câm (dùng l\')'));
-  const vocabFields = h('div', { 'data-testid': 'user-vocab-fields' }, nounFields, field('Câu ví dụ (tùy chọn)', exFr), field('Dịch câu ví dụ', exVi));
+  const vocabFields = h('div', { 'data-testid': 'user-vocab-fields' }, nounFields, extras, noteField, field('Câu ví dụ (tùy chọn)', exFr), field('Dịch câu ví dụ', exVi));
   const verbFields = h('div', { 'data-testid': 'user-verb-fields' },
     h('p', { class: 'muted' }, 'Động từ phản thân gõ cả se / s\' (ví dụ se lever, s\'appeler). Mỗi thì cần điền đủ 6 ngôi hoặc để trống cả thì; cần ít nhất một thì.'),
     field('Trợ động từ ở passé composé', aux), field('Participe passé', pp, 'ví dụ mangé, fini, allé'),
@@ -77,11 +98,13 @@ export function userWordsCard(state, onChange = () => {}) {
     vocabFields.hidden = verb; verbFields.hidden = !verb;
     nounFields.hidden = verb || pos.value !== 'n';
     hMute.closest('label').hidden = !/^h/i.test(word.value.trim());
+    for (const box of extras) box.hidden = box.dataset.pos !== pos.value;
   }
 
   function reset() {
     editing = null;
-    for (const el of [word, vi, exFr, exVi, pp]) el.value = '';
+    for (const el of [word, vi, exFr, exVi, pp, plural, feminine, digit, note, ...Object.values(adjForms)]) el.value = '';
+    for (const el of [position, numKind, register]) el.value = '';
     article.value = ''; hMute.checked = false; aux.value = 'avoir';
     for (const t of Object.values(tenseInputs)) for (const el of Object.values(t)) el.value = '';
     for (const e of Object.values(tenseExamples)) { e.fr.value = ''; e.vi.value = ''; }
@@ -99,7 +122,11 @@ export function userWordsCard(state, onChange = () => {}) {
       }
       return { inf: word.value, vi: vi.value, aux: aux.value, pp: pp.value, tenses, examples };
     }
-    return { fr: word.value, vi: vi.value, pos: pos.value, article: article.value, hMute: hMute.checked, exampleFr: exFr.value, exampleVi: exVi.value };
+    return {
+      fr: word.value, vi: vi.value, pos: pos.value, article: article.value, hMute: hMute.checked, exampleFr: exFr.value, exampleVi: exVi.value,
+      plural: plural.value, feminine: feminine.value, forms: Object.fromEntries(ADJ_FORMS.map((k) => [k, adjForms[k].value])),
+      position: position.value, digit: digit.value, numKind: numKind.value, register: register.value, note: note.value,
+    };
   }
 
   async function onSave() {
@@ -129,6 +156,8 @@ export function userWordsCard(state, onChange = () => {}) {
       for (const [t, e] of Object.entries(f.examples)) { tenseExamples[t].fr.value = e.fr; tenseExamples[t].vi.value = e.vi; }
     } else {
       pos.value = f.pos; word.value = f.fr; vi.value = f.vi; article.value = f.article; hMute.checked = f.hMute; exFr.value = f.exampleFr; exVi.value = f.exampleVi;
+      plural.value = f.plural; feminine.value = f.feminine; for (const k of ADJ_FORMS) adjForms[k].value = f.forms[k] || '';
+      position.value = f.position; digit.value = f.digit; numKind.value = f.numKind; register.value = f.register; note.value = f.note;
       for (const o of pos.options) if (o.value === 'verb') o.disabled = true;
     }
     save.textContent = 'Lưu thay đổi'; cancel.hidden = false;

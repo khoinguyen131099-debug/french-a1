@@ -1,5 +1,7 @@
 // Nhập từ vựng và động từ từ file JSON do người học tự soạn (có thể chọn nhiều file một lúc).
 // Hàm thuần, không đụng DOM hay IndexedDB. Mỗi mục đi qua cùng bộ kiểm tra như khi thêm bằng tay và vào nhóm JSON.
+//   Trường riêng theo loại từ (tùy chọn): plural, feminine (danh từ); forms {ms,fs,mp,fp}, position before|after (tính từ);
+//   digit, numKind cardinal|ordinal (số từ); register formal|neutral|informal (cụm từ); note (mọi loại).
 //   Dạng file: { "words": [ {fr, vi, pos, article?, example?} ], "verbs": [ {inf, vi, aux, pp, tenses, examples?} ] }
 //   hoặc một mảng các mục (mục có "inf" là động từ, còn lại là từ vựng).
 import { buildUserVocab, buildUserVerb } from './user-content.js';
@@ -10,7 +12,9 @@ export const MAX_ITEMS_PER_FILE = 2000;
 export const WORD_FILE_TEMPLATE = {
   words: [
     { fr: 'bonbon', vi: 'kẹo', pos: 'n', article: 'le', example: { fr: 'Le bonbon est bon.', vi: 'Cái kẹo ngon.' } },
-    { fr: 'beau', vi: 'đẹp', pos: 'adj' },
+    { fr: 'beau', vi: 'đẹp', pos: 'adj', forms: { ms: 'beau', fs: 'belle', mp: 'beaux', fp: 'belles' }, position: 'before', note: 'bel trước nguyên âm: un bel homme' },
+    { fr: 'cinq', vi: 'năm', pos: 'num', digit: '5', numKind: 'cardinal' },
+    { fr: 'à bientôt', vi: 'hẹn gặp lại', pos: 'expr', register: 'neutral' },
   ],
   verbs: [
     {
@@ -33,6 +37,8 @@ function toVocabForm(w) {
   return {
     fr: w.fr, vi: w.vi, pos: w.pos || (w.article ? 'n' : undefined), article: w.article || '',
     hMute: Boolean(w.hMute || w.elision), exampleFr: ex.fr ?? w.exampleFr, exampleVi: ex.vi ?? w.exampleVi,
+    plural: w.plural, feminine: w.feminine, forms: w.forms && typeof w.forms === 'object' ? w.forms : undefined,
+    position: w.position, digit: w.digit === undefined ? undefined : String(w.digit), numKind: w.numKind, register: w.register, note: w.note,
   };
 }
 

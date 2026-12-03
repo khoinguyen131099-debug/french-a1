@@ -1,4 +1,5 @@
 import { h } from '../ui/dom.js';
+import { vocabDetails } from '../core/user-content.js';
 import { recordAnswer } from '../core/progress.js';
 import { withArticle } from '../core/exercises.js';
 import { speak, ttsAvailable, hasFrenchVoice } from '../core/tts.js';
@@ -63,6 +64,7 @@ function renderVocabList(root, state, vocab) {
       h('p', { class: 'vword' }, h('strong', {}, label(v)), ' ', listenButton(label(v))),
       h('p', {}, v.vi),
       h('p', { class: 'muted' }, [POS_VI[v.pos] || v.pos, v.gender && GENDER[v.gender], v.level + (v.module ? ' · ' + v.module : '')].filter(Boolean).join(' · ')),
+      vocabDetails(v).map((t) => h('p', { class: 'muted', 'data-testid': 'vocab-detail' }, t)),
       v.example && h('p', {}, h('em', {}, v.example.fr), ' ', listenButton(v.example.fr), h('br'), h('span', { class: 'muted' }, v.example.vi)))));
   }
   draw();
@@ -102,6 +104,7 @@ export function renderFlashcards(root, state) {
     const back = h('div', { class: 'fc-back', hidden: true },
       h('p', { class: 'big' }, card.vi),
       card.gender && h('p', { class: 'muted' }, GENDER[card.gender]),
+      vocabDetails(card).map((t) => h('p', { class: 'muted', 'data-testid': 'vocab-detail' }, t)),
       card.example && h('p', {}, h('em', {}, card.example.fr), h('br'), h('span', { class: 'muted' }, card.example.vi)),
       card.example && listenButton(card.example.fr),
       askAiBox(() => vocabPrompt(card, label(card)), 'Hỏi AI về từ này'));
