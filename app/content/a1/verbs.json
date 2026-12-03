@@ -1,102 +1,53 @@
 {
   "items": [
     {
-      "id": "a1.verb.etre",
-      "inf": "être",
-      "vi": "thì, là, ở",
+      "id": "a1.verb.aimer",
+      "inf": "aimer",
+      "vi": "thích, yêu",
       "tenses": {
         "present": {
-          "je": "suis",
-          "tu": "es",
-          "il": "est",
-          "nous": "sommes",
-          "vous": "êtes",
-          "ils": "sont"
+          "je": "aime",
+          "tu": "aimes",
+          "il": "aime",
+          "nous": "aimons",
+          "vous": "aimez",
+          "ils": "aiment"
         },
         "futur_proche": {
-          "je": "vais être",
-          "tu": "vas être",
-          "il": "va être",
-          "nous": "allons être",
-          "vous": "allez être",
-          "ils": "vont être"
+          "je": "vais aimer",
+          "tu": "vas aimer",
+          "il": "va aimer",
+          "nous": "allons aimer",
+          "vous": "allez aimer",
+          "ils": "vont aimer"
         },
         "passe_compose": {
-          "je": "ai été",
-          "tu": "as été",
-          "il": "a été",
-          "nous": "avons été",
-          "vous": "avez été",
-          "ils": "ont été"
+          "je": "ai aimé",
+          "tu": "as aimé",
+          "il": "a aimé",
+          "nous": "avons aimé",
+          "vous": "avez aimé",
+          "ils": "ont aimé"
         },
         "imparfait": {
-          "je": "étais",
-          "tu": "étais",
-          "il": "était",
-          "nous": "étions",
-          "vous": "étiez",
-          "ils": "étaient"
+          "je": "aimais",
+          "tu": "aimais",
+          "il": "aimait",
+          "nous": "aimions",
+          "vous": "aimiez",
+          "ils": "aimaient"
         },
         "futur_simple": {
-          "je": "serai",
-          "tu": "seras",
-          "il": "sera",
-          "nous": "serons",
-          "vous": "serez",
-          "ils": "seront"
+          "je": "aimerai",
+          "tu": "aimeras",
+          "il": "aimera",
+          "nous": "aimerons",
+          "vous": "aimerez",
+          "ils": "aimeront"
         }
       },
       "aux": "avoir",
-      "pp": "été"
-    },
-    {
-      "id": "a1.verb.avoir",
-      "inf": "avoir",
-      "vi": "có",
-      "tenses": {
-        "present": {
-          "je": "ai",
-          "tu": "as",
-          "il": "a",
-          "nous": "avons",
-          "vous": "avez",
-          "ils": "ont"
-        },
-        "futur_proche": {
-          "je": "vais avoir",
-          "tu": "vas avoir",
-          "il": "va avoir",
-          "nous": "allons avoir",
-          "vous": "allez avoir",
-          "ils": "vont avoir"
-        },
-        "passe_compose": {
-          "je": "ai eu",
-          "tu": "as eu",
-          "il": "a eu",
-          "nous": "avons eu",
-          "vous": "avez eu",
-          "ils": "ont eu"
-        },
-        "imparfait": {
-          "je": "avais",
-          "tu": "avais",
-          "il": "avait",
-          "nous": "avions",
-          "vous": "aviez",
-          "ils": "avaient"
-        },
-        "futur_simple": {
-          "je": "aurai",
-          "tu": "auras",
-          "il": "aura",
-          "nous": "aurons",
-          "vous": "aurez",
-          "ils": "auront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "eu"
+      "pp": "aimé"
     },
     {
       "id": "a1.verb.aller",
@@ -148,249 +99,53 @@
       "pp": "allé"
     },
     {
-      "id": "a1.verb.faire",
-      "inf": "faire",
-      "vi": "làm, thực hiện",
+      "id": "a1.verb.avoir",
+      "inf": "avoir",
+      "vi": "có",
       "tenses": {
         "present": {
-          "je": "fais",
-          "tu": "fais",
-          "il": "fait",
-          "nous": "faisons",
-          "vous": "faites",
-          "ils": "font"
+          "je": "ai",
+          "tu": "as",
+          "il": "a",
+          "nous": "avons",
+          "vous": "avez",
+          "ils": "ont"
         },
         "futur_proche": {
-          "je": "vais faire",
-          "tu": "vas faire",
-          "il": "va faire",
-          "nous": "allons faire",
-          "vous": "allez faire",
-          "ils": "vont faire"
+          "je": "vais avoir",
+          "tu": "vas avoir",
+          "il": "va avoir",
+          "nous": "allons avoir",
+          "vous": "allez avoir",
+          "ils": "vont avoir"
         },
         "passe_compose": {
-          "je": "ai fait",
-          "tu": "as fait",
-          "il": "a fait",
-          "nous": "avons fait",
-          "vous": "avez fait",
-          "ils": "ont fait"
+          "je": "ai eu",
+          "tu": "as eu",
+          "il": "a eu",
+          "nous": "avons eu",
+          "vous": "avez eu",
+          "ils": "ont eu"
         },
         "imparfait": {
-          "je": "faisais",
-          "tu": "faisais",
-          "il": "faisait",
-          "nous": "faisions",
-          "vous": "faisiez",
-          "ils": "faisaient"
+          "je": "avais",
+          "tu": "avais",
+          "il": "avait",
+          "nous": "avions",
+          "vous": "aviez",
+          "ils": "avaient"
         },
         "futur_simple": {
-          "je": "ferai",
-          "tu": "feras",
-          "il": "fera",
-          "nous": "ferons",
-          "vous": "ferez",
-          "ils": "feront"
+          "je": "aurai",
+          "tu": "auras",
+          "il": "aura",
+          "nous": "aurons",
+          "vous": "aurez",
+          "ils": "auront"
         }
       },
       "aux": "avoir",
-      "pp": "fait"
-    },
-    {
-      "id": "a1.verb.venir",
-      "inf": "venir",
-      "vi": "đến, từ … đến",
-      "tenses": {
-        "present": {
-          "je": "viens",
-          "tu": "viens",
-          "il": "vient",
-          "nous": "venons",
-          "vous": "venez",
-          "ils": "viennent"
-        },
-        "futur_proche": {
-          "je": "vais venir",
-          "tu": "vas venir",
-          "il": "va venir",
-          "nous": "allons venir",
-          "vous": "allez venir",
-          "ils": "vont venir"
-        },
-        "passe_compose": {
-          "je": "suis venu",
-          "tu": "es venu",
-          "il": "est venu",
-          "nous": "sommes venu",
-          "vous": "êtes venu",
-          "ils": "sont venu"
-        },
-        "imparfait": {
-          "je": "venais",
-          "tu": "venais",
-          "il": "venait",
-          "nous": "venions",
-          "vous": "veniez",
-          "ils": "venaient"
-        },
-        "futur_simple": {
-          "je": "viendrai",
-          "tu": "viendras",
-          "il": "viendra",
-          "nous": "viendrons",
-          "vous": "viendrez",
-          "ils": "viendront"
-        }
-      },
-      "aux": "etre",
-      "pp": "venu"
-    },
-    {
-      "id": "a1.verb.prendre",
-      "inf": "prendre",
-      "vi": "lấy, đi (xe), ăn/uống",
-      "tenses": {
-        "present": {
-          "je": "prends",
-          "tu": "prends",
-          "il": "prend",
-          "nous": "prenons",
-          "vous": "prenez",
-          "ils": "prennent"
-        },
-        "futur_proche": {
-          "je": "vais prendre",
-          "tu": "vas prendre",
-          "il": "va prendre",
-          "nous": "allons prendre",
-          "vous": "allez prendre",
-          "ils": "vont prendre"
-        },
-        "passe_compose": {
-          "je": "ai pris",
-          "tu": "as pris",
-          "il": "a pris",
-          "nous": "avons pris",
-          "vous": "avez pris",
-          "ils": "ont pris"
-        },
-        "imparfait": {
-          "je": "prenais",
-          "tu": "prenais",
-          "il": "prenait",
-          "nous": "prenions",
-          "vous": "preniez",
-          "ils": "prenaient"
-        },
-        "futur_simple": {
-          "je": "prendrai",
-          "tu": "prendras",
-          "il": "prendra",
-          "nous": "prendrons",
-          "vous": "prendrez",
-          "ils": "prendront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "pris"
-    },
-    {
-      "id": "a1.verb.vouloir",
-      "inf": "vouloir",
-      "vi": "muốn",
-      "tenses": {
-        "present": {
-          "je": "veux",
-          "tu": "veux",
-          "il": "veut",
-          "nous": "voulons",
-          "vous": "voulez",
-          "ils": "veulent"
-        },
-        "futur_proche": {
-          "je": "vais vouloir",
-          "tu": "vas vouloir",
-          "il": "va vouloir",
-          "nous": "allons vouloir",
-          "vous": "allez vouloir",
-          "ils": "vont vouloir"
-        },
-        "passe_compose": {
-          "je": "ai voulu",
-          "tu": "as voulu",
-          "il": "a voulu",
-          "nous": "avons voulu",
-          "vous": "avez voulu",
-          "ils": "ont voulu"
-        },
-        "imparfait": {
-          "je": "voulais",
-          "tu": "voulais",
-          "il": "voulait",
-          "nous": "voulions",
-          "vous": "vouliez",
-          "ils": "voulaient"
-        },
-        "futur_simple": {
-          "je": "voudrai",
-          "tu": "voudras",
-          "il": "voudra",
-          "nous": "voudrons",
-          "vous": "voudrez",
-          "ils": "voudront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "voulu"
-    },
-    {
-      "id": "a1.verb.pouvoir",
-      "inf": "pouvoir",
-      "vi": "có thể",
-      "tenses": {
-        "present": {
-          "je": "peux",
-          "tu": "peux",
-          "il": "peut",
-          "nous": "pouvons",
-          "vous": "pouvez",
-          "ils": "peuvent"
-        },
-        "futur_proche": {
-          "je": "vais pouvoir",
-          "tu": "vas pouvoir",
-          "il": "va pouvoir",
-          "nous": "allons pouvoir",
-          "vous": "allez pouvoir",
-          "ils": "vont pouvoir"
-        },
-        "passe_compose": {
-          "je": "ai pu",
-          "tu": "as pu",
-          "il": "a pu",
-          "nous": "avons pu",
-          "vous": "avez pu",
-          "ils": "ont pu"
-        },
-        "imparfait": {
-          "je": "pouvais",
-          "tu": "pouvais",
-          "il": "pouvait",
-          "nous": "pouvions",
-          "vous": "pouviez",
-          "ils": "pouvaient"
-        },
-        "futur_simple": {
-          "je": "pourrai",
-          "tu": "pourras",
-          "il": "pourra",
-          "nous": "pourrons",
-          "vous": "pourrez",
-          "ils": "pourront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "pu"
+      "pp": "eu"
     },
     {
       "id": "a1.verb.boire",
@@ -442,249 +197,102 @@
       "pp": "bu"
     },
     {
-      "id": "a1.verb.parler",
-      "inf": "parler",
-      "vi": "nói",
+      "id": "a1.verb.choisir",
+      "inf": "choisir",
+      "vi": "chọn",
       "tenses": {
         "present": {
-          "je": "parle",
-          "tu": "parles",
-          "il": "parle",
-          "nous": "parlons",
-          "vous": "parlez",
-          "ils": "parlent"
+          "je": "choisis",
+          "tu": "choisis",
+          "il": "choisit",
+          "nous": "choisissons",
+          "vous": "choisissez",
+          "ils": "choisissent"
         },
         "futur_proche": {
-          "je": "vais parler",
-          "tu": "vas parler",
-          "il": "va parler",
-          "nous": "allons parler",
-          "vous": "allez parler",
-          "ils": "vont parler"
+          "je": "vais choisir",
+          "tu": "vas choisir",
+          "il": "va choisir",
+          "nous": "allons choisir",
+          "vous": "allez choisir",
+          "ils": "vont choisir"
         },
         "passe_compose": {
-          "je": "ai parlé",
-          "tu": "as parlé",
-          "il": "a parlé",
-          "nous": "avons parlé",
-          "vous": "avez parlé",
-          "ils": "ont parlé"
+          "je": "ai choisi",
+          "tu": "as choisi",
+          "il": "a choisi",
+          "nous": "avons choisi",
+          "vous": "avez choisi",
+          "ils": "ont choisi"
         },
         "imparfait": {
-          "je": "parlais",
-          "tu": "parlais",
-          "il": "parlait",
-          "nous": "parlions",
-          "vous": "parliez",
-          "ils": "parlaient"
+          "je": "choisissais",
+          "tu": "choisissais",
+          "il": "choisissait",
+          "nous": "choisissions",
+          "vous": "choisissiez",
+          "ils": "choisissaient"
         },
         "futur_simple": {
-          "je": "parlerai",
-          "tu": "parleras",
-          "il": "parlera",
-          "nous": "parlerons",
-          "vous": "parlerez",
-          "ils": "parleront"
+          "je": "choisirai",
+          "tu": "choisiras",
+          "il": "choisira",
+          "nous": "choisirons",
+          "vous": "choisirez",
+          "ils": "choisiront"
         }
       },
       "aux": "avoir",
-      "pp": "parlé"
+      "pp": "choisi"
     },
     {
-      "id": "a1.verb.habiter",
-      "inf": "habiter",
-      "vi": "sống, ở",
+      "id": "a1.verb.etre",
+      "inf": "être",
+      "vi": "thì, là, ở",
       "tenses": {
         "present": {
-          "je": "habite",
-          "tu": "habites",
-          "il": "habite",
-          "nous": "habitons",
-          "vous": "habitez",
-          "ils": "habitent"
+          "je": "suis",
+          "tu": "es",
+          "il": "est",
+          "nous": "sommes",
+          "vous": "êtes",
+          "ils": "sont"
         },
         "futur_proche": {
-          "je": "vais habiter",
-          "tu": "vas habiter",
-          "il": "va habiter",
-          "nous": "allons habiter",
-          "vous": "allez habiter",
-          "ils": "vont habiter"
+          "je": "vais être",
+          "tu": "vas être",
+          "il": "va être",
+          "nous": "allons être",
+          "vous": "allez être",
+          "ils": "vont être"
         },
         "passe_compose": {
-          "je": "ai habité",
-          "tu": "as habité",
-          "il": "a habité",
-          "nous": "avons habité",
-          "vous": "avez habité",
-          "ils": "ont habité"
+          "je": "ai été",
+          "tu": "as été",
+          "il": "a été",
+          "nous": "avons été",
+          "vous": "avez été",
+          "ils": "ont été"
         },
         "imparfait": {
-          "je": "habitais",
-          "tu": "habitais",
-          "il": "habitait",
-          "nous": "habitions",
-          "vous": "habitiez",
-          "ils": "habitaient"
+          "je": "étais",
+          "tu": "étais",
+          "il": "était",
+          "nous": "étions",
+          "vous": "étiez",
+          "ils": "étaient"
         },
         "futur_simple": {
-          "je": "habiterai",
-          "tu": "habiteras",
-          "il": "habitera",
-          "nous": "habiterons",
-          "vous": "habiterez",
-          "ils": "habiteront"
+          "je": "serai",
+          "tu": "seras",
+          "il": "sera",
+          "nous": "serons",
+          "vous": "serez",
+          "ils": "seront"
         }
       },
       "aux": "avoir",
-      "pp": "habité"
-    },
-    {
-      "id": "a1.verb.aimer",
-      "inf": "aimer",
-      "vi": "thích, yêu",
-      "tenses": {
-        "present": {
-          "je": "aime",
-          "tu": "aimes",
-          "il": "aime",
-          "nous": "aimons",
-          "vous": "aimez",
-          "ils": "aiment"
-        },
-        "futur_proche": {
-          "je": "vais aimer",
-          "tu": "vas aimer",
-          "il": "va aimer",
-          "nous": "allons aimer",
-          "vous": "allez aimer",
-          "ils": "vont aimer"
-        },
-        "passe_compose": {
-          "je": "ai aimé",
-          "tu": "as aimé",
-          "il": "a aimé",
-          "nous": "avons aimé",
-          "vous": "avez aimé",
-          "ils": "ont aimé"
-        },
-        "imparfait": {
-          "je": "aimais",
-          "tu": "aimais",
-          "il": "aimait",
-          "nous": "aimions",
-          "vous": "aimiez",
-          "ils": "aimaient"
-        },
-        "futur_simple": {
-          "je": "aimerai",
-          "tu": "aimeras",
-          "il": "aimera",
-          "nous": "aimerons",
-          "vous": "aimerez",
-          "ils": "aimeront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "aimé"
-    },
-    {
-      "id": "a1.verb.manger",
-      "inf": "manger",
-      "vi": "ăn",
-      "tenses": {
-        "present": {
-          "je": "mange",
-          "tu": "manges",
-          "il": "mange",
-          "nous": "mangeons",
-          "vous": "mangez",
-          "ils": "mangent"
-        },
-        "futur_proche": {
-          "je": "vais manger",
-          "tu": "vas manger",
-          "il": "va manger",
-          "nous": "allons manger",
-          "vous": "allez manger",
-          "ils": "vont manger"
-        },
-        "passe_compose": {
-          "je": "ai mangé",
-          "tu": "as mangé",
-          "il": "a mangé",
-          "nous": "avons mangé",
-          "vous": "avez mangé",
-          "ils": "ont mangé"
-        },
-        "imparfait": {
-          "je": "mangeais",
-          "tu": "mangeais",
-          "il": "mangeait",
-          "nous": "mangions",
-          "vous": "mangiez",
-          "ils": "mangeaient"
-        },
-        "futur_simple": {
-          "je": "mangerai",
-          "tu": "mangeras",
-          "il": "mangera",
-          "nous": "mangerons",
-          "vous": "mangerez",
-          "ils": "mangeront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "mangé"
-    },
-    {
-      "id": "a1.verb.travailler",
-      "inf": "travailler",
-      "vi": "làm việc",
-      "tenses": {
-        "present": {
-          "je": "travaille",
-          "tu": "travailles",
-          "il": "travaille",
-          "nous": "travaillons",
-          "vous": "travaillez",
-          "ils": "travaillent"
-        },
-        "futur_proche": {
-          "je": "vais travailler",
-          "tu": "vas travailler",
-          "il": "va travailler",
-          "nous": "allons travailler",
-          "vous": "allez travailler",
-          "ils": "vont travailler"
-        },
-        "passe_compose": {
-          "je": "ai travaillé",
-          "tu": "as travaillé",
-          "il": "a travaillé",
-          "nous": "avons travaillé",
-          "vous": "avez travaillé",
-          "ils": "ont travaillé"
-        },
-        "imparfait": {
-          "je": "travaillais",
-          "tu": "travaillais",
-          "il": "travaillait",
-          "nous": "travaillions",
-          "vous": "travailliez",
-          "ils": "travaillaient"
-        },
-        "futur_simple": {
-          "je": "travaillerai",
-          "tu": "travailleras",
-          "il": "travaillera",
-          "nous": "travaillerons",
-          "vous": "travaillerez",
-          "ils": "travailleront"
-        }
-      },
-      "aux": "avoir",
-      "pp": "travaillé"
+      "pp": "été"
     },
     {
       "id": "a1.verb.etudier",
@@ -736,6 +344,55 @@
       "pp": "étudié"
     },
     {
+      "id": "a1.verb.faire",
+      "inf": "faire",
+      "vi": "làm, thực hiện",
+      "tenses": {
+        "present": {
+          "je": "fais",
+          "tu": "fais",
+          "il": "fait",
+          "nous": "faisons",
+          "vous": "faites",
+          "ils": "font"
+        },
+        "futur_proche": {
+          "je": "vais faire",
+          "tu": "vas faire",
+          "il": "va faire",
+          "nous": "allons faire",
+          "vous": "allez faire",
+          "ils": "vont faire"
+        },
+        "passe_compose": {
+          "je": "ai fait",
+          "tu": "as fait",
+          "il": "a fait",
+          "nous": "avons fait",
+          "vous": "avez fait",
+          "ils": "ont fait"
+        },
+        "imparfait": {
+          "je": "faisais",
+          "tu": "faisais",
+          "il": "faisait",
+          "nous": "faisions",
+          "vous": "faisiez",
+          "ils": "faisaient"
+        },
+        "futur_simple": {
+          "je": "ferai",
+          "tu": "feras",
+          "il": "fera",
+          "nous": "ferons",
+          "vous": "ferez",
+          "ils": "feront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "fait"
+    },
+    {
       "id": "a1.verb.finir",
       "inf": "finir",
       "vi": "kết thúc, xong",
@@ -785,53 +442,396 @@
       "pp": "fini"
     },
     {
-      "id": "a1.verb.choisir",
-      "inf": "choisir",
-      "vi": "chọn",
+      "id": "a1.verb.habiter",
+      "inf": "habiter",
+      "vi": "sống, ở",
       "tenses": {
         "present": {
-          "je": "choisis",
-          "tu": "choisis",
-          "il": "choisit",
-          "nous": "choisissons",
-          "vous": "choisissez",
-          "ils": "choisissent"
+          "je": "habite",
+          "tu": "habites",
+          "il": "habite",
+          "nous": "habitons",
+          "vous": "habitez",
+          "ils": "habitent"
         },
         "futur_proche": {
-          "je": "vais choisir",
-          "tu": "vas choisir",
-          "il": "va choisir",
-          "nous": "allons choisir",
-          "vous": "allez choisir",
-          "ils": "vont choisir"
+          "je": "vais habiter",
+          "tu": "vas habiter",
+          "il": "va habiter",
+          "nous": "allons habiter",
+          "vous": "allez habiter",
+          "ils": "vont habiter"
         },
         "passe_compose": {
-          "je": "ai choisi",
-          "tu": "as choisi",
-          "il": "a choisi",
-          "nous": "avons choisi",
-          "vous": "avez choisi",
-          "ils": "ont choisi"
+          "je": "ai habité",
+          "tu": "as habité",
+          "il": "a habité",
+          "nous": "avons habité",
+          "vous": "avez habité",
+          "ils": "ont habité"
         },
         "imparfait": {
-          "je": "choisissais",
-          "tu": "choisissais",
-          "il": "choisissait",
-          "nous": "choisissions",
-          "vous": "choisissiez",
-          "ils": "choisissaient"
+          "je": "habitais",
+          "tu": "habitais",
+          "il": "habitait",
+          "nous": "habitions",
+          "vous": "habitiez",
+          "ils": "habitaient"
         },
         "futur_simple": {
-          "je": "choisirai",
-          "tu": "choisiras",
-          "il": "choisira",
-          "nous": "choisirons",
-          "vous": "choisirez",
-          "ils": "choisiront"
+          "je": "habiterai",
+          "tu": "habiteras",
+          "il": "habitera",
+          "nous": "habiterons",
+          "vous": "habiterez",
+          "ils": "habiteront"
         }
       },
       "aux": "avoir",
-      "pp": "choisi"
+      "pp": "habité"
+    },
+    {
+      "id": "a1.verb.manger",
+      "inf": "manger",
+      "vi": "ăn",
+      "tenses": {
+        "present": {
+          "je": "mange",
+          "tu": "manges",
+          "il": "mange",
+          "nous": "mangeons",
+          "vous": "mangez",
+          "ils": "mangent"
+        },
+        "futur_proche": {
+          "je": "vais manger",
+          "tu": "vas manger",
+          "il": "va manger",
+          "nous": "allons manger",
+          "vous": "allez manger",
+          "ils": "vont manger"
+        },
+        "passe_compose": {
+          "je": "ai mangé",
+          "tu": "as mangé",
+          "il": "a mangé",
+          "nous": "avons mangé",
+          "vous": "avez mangé",
+          "ils": "ont mangé"
+        },
+        "imparfait": {
+          "je": "mangeais",
+          "tu": "mangeais",
+          "il": "mangeait",
+          "nous": "mangions",
+          "vous": "mangiez",
+          "ils": "mangeaient"
+        },
+        "futur_simple": {
+          "je": "mangerai",
+          "tu": "mangeras",
+          "il": "mangera",
+          "nous": "mangerons",
+          "vous": "mangerez",
+          "ils": "mangeront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "mangé"
+    },
+    {
+      "id": "a1.verb.parler",
+      "inf": "parler",
+      "vi": "nói",
+      "tenses": {
+        "present": {
+          "je": "parle",
+          "tu": "parles",
+          "il": "parle",
+          "nous": "parlons",
+          "vous": "parlez",
+          "ils": "parlent"
+        },
+        "futur_proche": {
+          "je": "vais parler",
+          "tu": "vas parler",
+          "il": "va parler",
+          "nous": "allons parler",
+          "vous": "allez parler",
+          "ils": "vont parler"
+        },
+        "passe_compose": {
+          "je": "ai parlé",
+          "tu": "as parlé",
+          "il": "a parlé",
+          "nous": "avons parlé",
+          "vous": "avez parlé",
+          "ils": "ont parlé"
+        },
+        "imparfait": {
+          "je": "parlais",
+          "tu": "parlais",
+          "il": "parlait",
+          "nous": "parlions",
+          "vous": "parliez",
+          "ils": "parlaient"
+        },
+        "futur_simple": {
+          "je": "parlerai",
+          "tu": "parleras",
+          "il": "parlera",
+          "nous": "parlerons",
+          "vous": "parlerez",
+          "ils": "parleront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "parlé"
+    },
+    {
+      "id": "a1.verb.pouvoir",
+      "inf": "pouvoir",
+      "vi": "có thể",
+      "tenses": {
+        "present": {
+          "je": "peux",
+          "tu": "peux",
+          "il": "peut",
+          "nous": "pouvons",
+          "vous": "pouvez",
+          "ils": "peuvent"
+        },
+        "futur_proche": {
+          "je": "vais pouvoir",
+          "tu": "vas pouvoir",
+          "il": "va pouvoir",
+          "nous": "allons pouvoir",
+          "vous": "allez pouvoir",
+          "ils": "vont pouvoir"
+        },
+        "passe_compose": {
+          "je": "ai pu",
+          "tu": "as pu",
+          "il": "a pu",
+          "nous": "avons pu",
+          "vous": "avez pu",
+          "ils": "ont pu"
+        },
+        "imparfait": {
+          "je": "pouvais",
+          "tu": "pouvais",
+          "il": "pouvait",
+          "nous": "pouvions",
+          "vous": "pouviez",
+          "ils": "pouvaient"
+        },
+        "futur_simple": {
+          "je": "pourrai",
+          "tu": "pourras",
+          "il": "pourra",
+          "nous": "pourrons",
+          "vous": "pourrez",
+          "ils": "pourront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "pu"
+    },
+    {
+      "id": "a1.verb.prendre",
+      "inf": "prendre",
+      "vi": "lấy, đi (xe), ăn/uống",
+      "tenses": {
+        "present": {
+          "je": "prends",
+          "tu": "prends",
+          "il": "prend",
+          "nous": "prenons",
+          "vous": "prenez",
+          "ils": "prennent"
+        },
+        "futur_proche": {
+          "je": "vais prendre",
+          "tu": "vas prendre",
+          "il": "va prendre",
+          "nous": "allons prendre",
+          "vous": "allez prendre",
+          "ils": "vont prendre"
+        },
+        "passe_compose": {
+          "je": "ai pris",
+          "tu": "as pris",
+          "il": "a pris",
+          "nous": "avons pris",
+          "vous": "avez pris",
+          "ils": "ont pris"
+        },
+        "imparfait": {
+          "je": "prenais",
+          "tu": "prenais",
+          "il": "prenait",
+          "nous": "prenions",
+          "vous": "preniez",
+          "ils": "prenaient"
+        },
+        "futur_simple": {
+          "je": "prendrai",
+          "tu": "prendras",
+          "il": "prendra",
+          "nous": "prendrons",
+          "vous": "prendrez",
+          "ils": "prendront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "pris"
+    },
+    {
+      "id": "a1.verb.travailler",
+      "inf": "travailler",
+      "vi": "làm việc",
+      "tenses": {
+        "present": {
+          "je": "travaille",
+          "tu": "travailles",
+          "il": "travaille",
+          "nous": "travaillons",
+          "vous": "travaillez",
+          "ils": "travaillent"
+        },
+        "futur_proche": {
+          "je": "vais travailler",
+          "tu": "vas travailler",
+          "il": "va travailler",
+          "nous": "allons travailler",
+          "vous": "allez travailler",
+          "ils": "vont travailler"
+        },
+        "passe_compose": {
+          "je": "ai travaillé",
+          "tu": "as travaillé",
+          "il": "a travaillé",
+          "nous": "avons travaillé",
+          "vous": "avez travaillé",
+          "ils": "ont travaillé"
+        },
+        "imparfait": {
+          "je": "travaillais",
+          "tu": "travaillais",
+          "il": "travaillait",
+          "nous": "travaillions",
+          "vous": "travailliez",
+          "ils": "travaillaient"
+        },
+        "futur_simple": {
+          "je": "travaillerai",
+          "tu": "travailleras",
+          "il": "travaillera",
+          "nous": "travaillerons",
+          "vous": "travaillerez",
+          "ils": "travailleront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "travaillé"
+    },
+    {
+      "id": "a1.verb.venir",
+      "inf": "venir",
+      "vi": "đến, từ … đến",
+      "tenses": {
+        "present": {
+          "je": "viens",
+          "tu": "viens",
+          "il": "vient",
+          "nous": "venons",
+          "vous": "venez",
+          "ils": "viennent"
+        },
+        "futur_proche": {
+          "je": "vais venir",
+          "tu": "vas venir",
+          "il": "va venir",
+          "nous": "allons venir",
+          "vous": "allez venir",
+          "ils": "vont venir"
+        },
+        "passe_compose": {
+          "je": "suis venu",
+          "tu": "es venu",
+          "il": "est venu",
+          "nous": "sommes venu",
+          "vous": "êtes venu",
+          "ils": "sont venu"
+        },
+        "imparfait": {
+          "je": "venais",
+          "tu": "venais",
+          "il": "venait",
+          "nous": "venions",
+          "vous": "veniez",
+          "ils": "venaient"
+        },
+        "futur_simple": {
+          "je": "viendrai",
+          "tu": "viendras",
+          "il": "viendra",
+          "nous": "viendrons",
+          "vous": "viendrez",
+          "ils": "viendront"
+        }
+      },
+      "aux": "etre",
+      "pp": "venu"
+    },
+    {
+      "id": "a1.verb.vouloir",
+      "inf": "vouloir",
+      "vi": "muốn",
+      "tenses": {
+        "present": {
+          "je": "veux",
+          "tu": "veux",
+          "il": "veut",
+          "nous": "voulons",
+          "vous": "voulez",
+          "ils": "veulent"
+        },
+        "futur_proche": {
+          "je": "vais vouloir",
+          "tu": "vas vouloir",
+          "il": "va vouloir",
+          "nous": "allons vouloir",
+          "vous": "allez vouloir",
+          "ils": "vont vouloir"
+        },
+        "passe_compose": {
+          "je": "ai voulu",
+          "tu": "as voulu",
+          "il": "a voulu",
+          "nous": "avons voulu",
+          "vous": "avez voulu",
+          "ils": "ont voulu"
+        },
+        "imparfait": {
+          "je": "voulais",
+          "tu": "voulais",
+          "il": "voulait",
+          "nous": "voulions",
+          "vous": "vouliez",
+          "ils": "voulaient"
+        },
+        "futur_simple": {
+          "je": "voudrai",
+          "tu": "voudras",
+          "il": "voudra",
+          "nous": "voudrons",
+          "vous": "voudrez",
+          "ils": "voudront"
+        }
+      },
+      "aux": "avoir",
+      "pp": "voulu"
     }
   ]
 }

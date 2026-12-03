@@ -141,6 +141,11 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   }));
   await page.click('[data-testid=verb-practice-link]');
   await page.waitForSelector('[data-testid=verb-pick]');
+  check('danh sách động từ xếp A–Z', await page.evaluate(() => {
+    const names = [...document.querySelectorAll('[data-testid=verb-pick]')].map((cb) => cb.closest('label').querySelector('strong').textContent);
+    const c = new Intl.Collator('fr');
+    return names.length > 1 && names.every((n, i) => i === 0 || c.compare(names[i - 1], n) <= 0);
+  }));
   check('màn chọn động từ: 17 ô, mặc định chọn hết', (await page.locator('[data-testid=verb-pick]').count()) === 17 && (await page.locator('[data-testid=verb-pick]:checked').count()) === 17);
   check('màn chọn thì: 5 thì, mặc định chọn hết', (await page.locator('[data-testid=tense-pick]').count()) === 5 && (await page.locator('[data-testid=tense-pick]:checked').count()) === 5);
   await page.click('text=Bỏ chọn tất cả');
@@ -393,7 +398,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.etre'); await page.waitForSelector('[data-testid=ask-ai]');
   check('hỏi AI (Ngữ pháp): kèm tên chủ đề đang xem', (await copyAi()).includes('Động từ être'));
   await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=ask-ai]');
-  check('hỏi AI (Động từ): kèm bảng chia đang xem', (await copyAi()).includes('je suis'));
+  const firstVerb = (await page.textContent('[data-testid=verb-list] h2')).split(' — ')[0]; // động từ đầu danh sách (xếp A–Z)
+  const verbPromptText = await copyAi();
+  const firstForm = await page.textContent('[data-testid=verb-list] tbody tr:first-child td:nth-child(2)');
+  check('hỏi AI (Động từ): kèm bảng chia đang xem', verbPromptText.includes(firstVerb) && verbPromptText.includes(firstForm.trim()), verbPromptText);
   await page.goto(BASE + '#/mistakes'); await page.waitForSelector('[data-testid=ask-ai]');
   const shownGiven = await page.locator('.mistake-item').first().locator('summary strong').first().textContent();
   check('hỏi AI (Sổ lỗi): kèm câu trả lời đã lưu của lỗi đang xem', (await copyAi()).includes('Tôi trả lời: ' + shownGiven), shownGiven);
