@@ -151,3 +151,6 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 .rate-slider { width: 100%; min-height: 44px; margin: 4px 0 0; accent-color: var(--accent); }
 .rate-ticks { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); padding: 0 4px; }
 .demos { padding-left: 20px; display: grid; gap: 12px; margin: 8px 0 14px; } .demos p { margin: 2px 0; }
+
+/* Ký tự sai trong bài làm: đỏ, đậm, có nền nhạt và gạch chân để không chỉ dựa vào màu. */
+.diff-bad { color: var(--red); background: #fbd5d8; font-weight: 700; border-radius: 3px; padding: 0 1px; text-decoration: underline; text-decoration-color: var(--red); }

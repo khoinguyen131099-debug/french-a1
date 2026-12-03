@@ -1,6 +1,6 @@
 import { h } from '../ui/dom.js';
 import { buildExercises } from '../core/exercises.js';
-import { grade } from '../core/grader.js';
+import { grade, markDiff } from '../core/grader.js';
 import { recordAnswer } from '../core/progress.js';
 import { recordMistake } from '../core/mistakes.js';
 import { speak, ttsAvailable } from '../core/tts.js';
@@ -149,7 +149,7 @@ export function startSession(root, { queue, title, back, again }) {
       try { await recordAnswer(ex.id, res.score > 0); } catch { run.saveError = true; }
       try { await recordMistake(ex, res, input.value, run.sessionId); } catch { run.saveError = true; }
       run.results.push({ ex, res, given: input.value });
-      feedback.replaceChildren(feedbackBox(ex, res));
+      feedback.replaceChildren(feedbackBox(ex, res, input.value));
       aiSlot.replaceChildren(askAiBox(() => exercisePrompt(ex, res, input.value), 'Hỏi AI về câu này'));
       checkBtn.hidden = true;
       nextBtn.hidden = false;
@@ -180,17 +180,26 @@ export function startSession(root, { queue, title, back, again }) {
     input.focus();
   }
 
-  function feedbackBox(ex, res) {
+  // Bài làm của người học, ký tự sai (hoặc thiếu, hiện là "_") được tô đỏ.
+  function givenDiff(ex, given) {
+    const segs = markDiff(given, ex.answers);
+    if (!segs.length) return null;
+    return h('p', { 'data-testid': 'given-diff' }, 'Bài của bạn: ',
+      segs.map((g) => g.bad ? h('span', { class: 'diff-bad', 'data-bad': '' }, g.t) : g.t));
+  }
+
+  function feedbackBox(ex, res, given) {
     const listen = ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(ex.speak) }, 'Nghe') : null;
     if (res.status === 'correct') {
       return h('div', { class: 'notice good' }, h('strong', {}, 'Chính xác! (1 điểm)'), ex.explain && h('p', {}, ex.explain), listen);
     }
     if (res.status === 'accent') {
-      return h('div', { class: 'notice warn' }, h('strong', {}, 'Gần đúng, sai dấu (0,5 điểm)'), h('p', {}, res.message), ex.explain && h('p', {}, ex.explain), listen);
+      return h('div', { class: 'notice warn' }, h('strong', {}, 'Gần đúng, sai dấu (0,5 điểm)'), h('p', {}, res.message), givenDiff(ex, given), ex.explain && h('p', {}, ex.explain), listen);
     }
     return h('div', { class: 'notice bad' },
       h('strong', {}, `Chưa đúng (${CATEGORY_VI[res.category] || 'sai'})`),
       res.message && h('p', {}, res.message),
+      givenDiff(ex, given),
       h('p', {}, 'Đáp án: ', h('strong', {}, res.expected)),
       ex.explain && h('p', {}, ex.explain), listen);
   }

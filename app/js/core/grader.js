@@ -79,3 +79,41 @@ export function grade(exercise, rawInput) {
   }
   return { status: 'wrong', score: 0, category: 'wrong', expected: best, message: '' };
 }
+
+// Tô đỏ vị trí sai: so từng ký tự bài làm với đáp án chấp nhận gần nhất (ít sửa nhất).
+// Trả về các đoạn { t, bad } theo thứ tự trong bài làm; ký tự còn thiếu hiện thành "_" (bad) đúng vị trí thiếu.
+// Không phân biệt hoa/thường và kiểu dấu nháy; sai dấu (e/é) vẫn tính là sai.
+const tidy = (s) => String(s ?? '').normalize('NFC').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s+([?!:;,.])/g, '$1').replace(/[.!?…]+$/, '').trim();
+const key = (c) => c.toLowerCase().replace(/[‘’ʼ`´]/g, "'");
+
+export function markDiff(given, answers) {
+  const g = [...tidy(given)];
+  if (!g.length) return [];
+  let best = null;
+  for (const a of answers || []) {
+    const t = [...tidy(a)];
+    const m = g.length, n = t.length;
+    const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (key(g[i - 1]) === key(t[j - 1]) ? 0 : 1));
+    }
+    if (!best || d[m][n] < best.cost) best = { cost: d[m][n], d, t };
+  }
+  const out = []; // theo thứ tự ngược, đảo lại ở cuối
+  if (!best) return [{ t: g.join(''), bad: true }];
+  let i = g.length, j = best.t.length;
+  const { d, t } = best;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && key(g[i - 1]) === key(t[j - 1]) && d[i][j] === d[i - 1][j - 1]) { out.push({ t: g[i - 1], bad: false }); i--; j--; }
+    else if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + 1) { out.push({ t: g[i - 1], bad: true }); i--; j--; }
+    else if (i > 0 && d[i][j] === d[i - 1][j] + 1) { out.push({ t: g[i - 1], bad: true }); i--; }
+    else { out.push({ t: g[i - 1] === ' ' ? ' ' : '_', bad: true, missing: true }); j--; }
+  }
+  const segs = [];
+  for (const c of out.reverse()) {
+    const last = segs[segs.length - 1];
+    if (last && last.bad === c.bad) last.t += c.t; else segs.push({ t: c.t, bad: c.bad });
+  }
+  return segs;
+}

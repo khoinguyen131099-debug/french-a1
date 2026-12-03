@@ -122,6 +122,8 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.press('#answer', 'Enter');
   const fb = await feedback();
   check('mạo từ: trả lời sai có giải thích tiếng Việt và đáp án', fb.includes('Chưa đúng') && fb.includes(ex.wrong[wrongKey].why) && fb.includes(ex.answers[0]), wrongKey);
+  const diffInfo = await page.evaluate(() => { const box = document.querySelector('[data-testid=given-diff]'); const bad = box ? [...box.querySelectorAll('.diff-bad')] : []; return { bad: bad.map((e) => e.textContent), color: bad[0] ? getComputedStyle(bad[0]).color : '', full: box ? box.textContent : '' }; });
+  check('trả lời sai: tô đỏ ký tự sai trong bài làm của người học', diffInfo.bad.length >= 1 && diffInfo.color === 'rgb(200, 50, 60)' && diffInfo.full.includes(wrongKey), JSON.stringify(diffInfo));
   await page.press('#answer', 'Enter');
 
   for (let i = 2; i < 10; i++) {

@@ -86,3 +86,15 @@ test('hàm phụ trợ', () => {
   assert.equal(distance('abc', 'abd'), 1);
   assert.equal(distance('', 'ab'), 2);
 });
+
+test('tô đỏ vị trí sai: chỉ ký tự sai hoặc thiếu bị đánh dấu', async () => {
+  const { markDiff } = await import('../app/js/core/grader.js');
+  const flat = (s) => s.map((x) => (x.bad ? `[${x.t}]` : x.t)).join('');
+  assert.equal(flat(markDiff('est', ['es'])), 'es[t]');
+  assert.equal(flat(markDiff('je suis etudiant', ['Je suis étudiant'])), 'je suis [e]tudiant');
+  assert.equal(flat(markDiff('Elle est allé', ['Elle est allée'])), 'Elle est allé[_]');
+  assert.equal(flat(markDiff('Tu ES', ['tu es'])), 'Tu ES', 'không phân biệt hoa thường');
+  assert.equal(flat(markDiff("J’ai mangé.", ["J'ai mangé"])), "J’ai mangé", 'dấu nháy cong và dấu chấm cuối không bị tính là sai');
+  assert.equal(flat(markDiff('es', ['est', 'es'])), 'es', 'chọn đáp án chấp nhận gần nhất');
+  assert.deepEqual(markDiff('', ['a']), []);
+});
