@@ -47,6 +47,16 @@
           "vous": "achèterez",
           "ils": "achèteront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'achète du pain.",
+          "vi": "Tôi mua bánh mì."
+        },
+        "passe_compose": {
+          "fr": "Elle a acheté un livre.",
+          "vi": "Cô ấy đã mua một quyển sách."
+        }
       }
     },
     {
@@ -95,6 +105,16 @@
           "nous": "adorerons",
           "vous": "adorerez",
           "ils": "adoreront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'adore le chocolat.",
+          "vi": "Tôi rất thích sô-cô-la."
+        },
+        "passe_compose": {
+          "fr": "Nous avons adoré le film.",
+          "vi": "Chúng tôi đã rất thích bộ phim."
         }
       }
     },
@@ -145,7 +165,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "aimé"
+      "pp": "aimé",
+      "examples": {
+        "present": {
+          "fr": "J'aime le café.",
+          "vi": "Tôi thích cà phê."
+        },
+        "passe_compose": {
+          "fr": "Il a aimé le gâteau.",
+          "vi": "Anh ấy đã thích chiếc bánh."
+        }
+      }
     },
     {
       "id": "a1.verb.aller",
@@ -194,7 +224,17 @@
         }
       },
       "aux": "etre",
-      "pp": "allé"
+      "pp": "allé",
+      "examples": {
+        "present": {
+          "fr": "Je vais à l'école.",
+          "vi": "Tôi đi đến trường."
+        },
+        "passe_compose": {
+          "fr": "Elle est allée au marché.",
+          "vi": "Cô ấy đã đi chợ."
+        }
+      }
     },
     {
       "id": "a1.verb.sappeler",
@@ -244,6 +284,16 @@
           "nous": "nous appellerons",
           "vous": "vous appellerez",
           "ils": "s'appelleront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je m'appelle Anna.",
+          "vi": "Tôi tên là Anna."
+        },
+        "passe_compose": {
+          "fr": "Elle s'est appelée Marie dans le film.",
+          "vi": "Cô ấy đã tên là Marie trong bộ phim."
         }
       }
     },
@@ -296,6 +346,16 @@
           "vous": "apprendrez",
           "ils": "apprendront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'apprends le français.",
+          "vi": "Tôi học tiếng Pháp."
+        },
+        "passe_compose": {
+          "fr": "Il a appris une chanson.",
+          "vi": "Anh ấy đã học một bài hát."
+        }
       }
     },
     {
@@ -346,6 +406,16 @@
           "nous": "arriverons",
           "vous": "arriverez",
           "ils": "arriveront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Le train arrive à midi.",
+          "vi": "Tàu đến lúc giữa trưa."
+        },
+        "passe_compose": {
+          "fr": "Elle est arrivée hier.",
+          "vi": "Cô ấy đã đến hôm qua."
         }
       }
     },
@@ -398,6 +468,16 @@
           "vous": "attendrez",
           "ils": "attendront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'attends le bus.",
+          "vi": "Tôi chờ xe buýt."
+        },
+        "passe_compose": {
+          "fr": "Nous avons attendu une heure.",
+          "vi": "Chúng tôi đã chờ một tiếng."
+        }
       }
     },
     {
@@ -447,7 +527,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "eu"
+      "pp": "eu",
+      "examples": {
+        "present": {
+          "fr": "J'ai un chat.",
+          "vi": "Tôi có một con mèo."
+        },
+        "passe_compose": {
+          "fr": "Il a eu un cadeau.",
+          "vi": "Anh ấy đã có một món quà."
+        }
+      }
     },
     {
       "id": "a1.verb.boire",
@@ -496,7 +586,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "bu"
+      "pp": "bu",
+      "examples": {
+        "present": {
+          "fr": "Je bois de l'eau.",
+          "vi": "Tôi uống nước."
+        },
+        "passe_compose": {
+          "fr": "Elle a bu du thé.",
+          "vi": "Cô ấy đã uống trà."
+        }
+      }
     },
     {
       "id": "a1.verb.chanter",
@@ -544,6 +644,16 @@
           "nous": "chanterons",
           "vous": "chanterez",
           "ils": "chanteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Elle chante bien.",
+          "vi": "Cô ấy hát hay."
+        },
+        "passe_compose": {
+          "fr": "Nous avons chanté hier.",
+          "vi": "Hôm qua chúng tôi đã hát."
         }
       }
     },
@@ -594,6 +704,16 @@
           "vous": "chercherez",
           "ils": "chercheront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je cherche mes clés.",
+          "vi": "Tôi tìm chìa khóa của tôi."
+        },
+        "passe_compose": {
+          "fr": "Il a cherché son sac.",
+          "vi": "Anh ấy đã tìm cái túi của mình."
+        }
       }
     },
     {
@@ -643,7 +763,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "choisi"
+      "pp": "choisi",
+      "examples": {
+        "present": {
+          "fr": "Je choisis une pomme.",
+          "vi": "Tôi chọn một quả táo."
+        },
+        "passe_compose": {
+          "fr": "Elle a choisi le rouge.",
+          "vi": "Cô ấy đã chọn màu đỏ."
+        }
+      }
     },
     {
       "id": "a1.verb.commencer",
@@ -691,6 +821,16 @@
           "nous": "commencerons",
           "vous": "commencerez",
           "ils": "commenceront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Le cours commence à huit heures.",
+          "vi": "Buổi học bắt đầu lúc tám giờ."
+        },
+        "passe_compose": {
+          "fr": "Nous avons commencé le travail.",
+          "vi": "Chúng tôi đã bắt đầu công việc."
         }
       }
     },
@@ -743,6 +883,16 @@
           "vous": "comprendrez",
           "ils": "comprendront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je comprends la leçon.",
+          "vi": "Tôi hiểu bài học."
+        },
+        "passe_compose": {
+          "fr": "Il a compris la question.",
+          "vi": "Anh ấy đã hiểu câu hỏi."
+        }
       }
     },
     {
@@ -791,6 +941,16 @@
           "nous": "continuerons",
           "vous": "continuerez",
           "ils": "continueront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je continue le travail.",
+          "vi": "Tôi tiếp tục công việc."
+        },
+        "passe_compose": {
+          "fr": "Elle a continué tout droit.",
+          "vi": "Cô ấy đã đi tiếp thẳng."
         }
       }
     },
@@ -845,6 +1005,16 @@
           "vous": "vous coucherez",
           "ils": "se coucheront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me couche à dix heures.",
+          "vi": "Tôi đi ngủ lúc mười giờ."
+        },
+        "passe_compose": {
+          "fr": "Il s'est couché tard.",
+          "vi": "Anh ấy đã đi ngủ muộn."
+        }
       }
     },
     {
@@ -893,6 +1063,16 @@
           "nous": "coûterons",
           "vous": "coûterez",
           "ils": "coûteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Le livre coûte dix euros.",
+          "vi": "Quyển sách giá mười euro."
+        },
+        "passe_compose": {
+          "fr": "Le billet a coûté vingt euros.",
+          "vi": "Tấm vé đã có giá hai mươi euro."
         }
       }
     },
@@ -943,6 +1123,16 @@
           "vous": "cuisinerez",
           "ils": "cuisineront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je cuisine le dimanche.",
+          "vi": "Tôi nấu ăn vào Chủ nhật."
+        },
+        "passe_compose": {
+          "fr": "Elle a cuisiné du poisson.",
+          "vi": "Cô ấy đã nấu món cá."
+        }
       }
     },
     {
@@ -991,6 +1181,16 @@
           "nous": "danserons",
           "vous": "danserez",
           "ils": "danseront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Ils dansent ensemble.",
+          "vi": "Họ nhảy cùng nhau."
+        },
+        "passe_compose": {
+          "fr": "Nous avons dansé toute la nuit.",
+          "vi": "Chúng tôi đã nhảy suốt đêm."
         }
       }
     },
@@ -1043,6 +1243,16 @@
           "vous": "demanderez",
           "ils": "demanderont"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je demande l'heure.",
+          "vi": "Tôi hỏi giờ."
+        },
+        "passe_compose": {
+          "fr": "Elle a demandé de l'aide.",
+          "vi": "Cô ấy đã nhờ giúp đỡ."
+        }
       }
     },
     {
@@ -1091,6 +1301,16 @@
           "nous": "détesterons",
           "vous": "détesterez",
           "ils": "détesteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je déteste la pluie.",
+          "vi": "Tôi ghét mưa."
+        },
+        "passe_compose": {
+          "fr": "Il a détesté le film.",
+          "vi": "Anh ấy đã ghét bộ phim."
         }
       }
     },
@@ -1143,6 +1363,16 @@
           "vous": "devrez",
           "ils": "devront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je dois partir.",
+          "vi": "Tôi phải đi."
+        },
+        "passe_compose": {
+          "fr": "Elle a dû travailler.",
+          "vi": "Cô ấy đã phải làm việc."
+        }
       }
     },
     {
@@ -1194,6 +1424,16 @@
           "vous": "direz",
           "ils": "diront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je dis bonjour.",
+          "vi": "Tôi nói xin chào."
+        },
+        "passe_compose": {
+          "fr": "Il a dit la vérité.",
+          "vi": "Anh ấy đã nói sự thật."
+        }
       }
     },
     {
@@ -1242,6 +1482,16 @@
           "nous": "donnerons",
           "vous": "donnerez",
           "ils": "donneront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je donne un livre à Paul.",
+          "vi": "Tôi đưa một quyển sách cho Paul."
+        },
+        "passe_compose": {
+          "fr": "Elle a donné son numéro.",
+          "vi": "Cô ấy đã cho số của mình."
         }
       }
     },
@@ -1294,6 +1544,16 @@
           "vous": "dormirez",
           "ils": "dormiront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Le bébé dort.",
+          "vi": "Em bé đang ngủ."
+        },
+        "passe_compose": {
+          "fr": "J'ai dormi huit heures.",
+          "vi": "Tôi đã ngủ tám tiếng."
+        }
       }
     },
     {
@@ -1342,6 +1602,16 @@
           "nous": "écouterons",
           "vous": "écouterez",
           "ils": "écouteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'écoute la radio.",
+          "vi": "Tôi nghe radio."
+        },
+        "passe_compose": {
+          "fr": "Nous avons écouté de la musique.",
+          "vi": "Chúng tôi đã nghe nhạc."
         }
       }
     },
@@ -1394,6 +1664,16 @@
           "vous": "écrirez",
           "ils": "écriront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'écris une lettre.",
+          "vi": "Tôi viết một lá thư."
+        },
+        "passe_compose": {
+          "fr": "Il a écrit un message.",
+          "vi": "Anh ấy đã viết một tin nhắn."
+        }
       }
     },
     {
@@ -1445,6 +1725,16 @@
           "vous": "entrerez",
           "ils": "entreront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'entre dans la cuisine.",
+          "vi": "Tôi đi vào bếp."
+        },
+        "passe_compose": {
+          "fr": "Elle est entrée dans le magasin.",
+          "vi": "Cô ấy đã đi vào cửa hàng."
+        }
       }
     },
     {
@@ -1495,6 +1785,16 @@
           "nous": "enverrons",
           "vous": "enverrez",
           "ils": "enverront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'envoie une lettre.",
+          "vi": "Tôi gửi một lá thư."
+        },
+        "passe_compose": {
+          "fr": "Il a envoyé un message.",
+          "vi": "Anh ấy đã gửi một tin nhắn."
         }
       }
     },
@@ -1581,6 +1881,16 @@
             "essayeront"
           ]
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'essaie une chemise.",
+          "vi": "Tôi thử một chiếc áo sơ mi."
+        },
+        "passe_compose": {
+          "fr": "Elle a essayé de parler français.",
+          "vi": "Cô ấy đã cố nói tiếng Pháp."
+        }
       }
     },
     {
@@ -1630,7 +1940,18 @@
         }
       },
       "aux": "avoir",
-      "pp": "été"
+      "pp": "été",
+      "examples": {
+        "present": {
+          "fr": "Je suis étudiant.",
+          "vi": "Tôi là sinh viên."
+        },
+        "passe_compose": {
+          "fr": "J'ai été malade.",
+          "vi": "Tôi đã bị ốm."
+        }
+      },
+      "gloss": "là"
     },
     {
       "id": "a1.verb.etudier",
@@ -1679,7 +2000,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "étudié"
+      "pp": "étudié",
+      "examples": {
+        "present": {
+          "fr": "J'étudie le français.",
+          "vi": "Tôi học tiếng Pháp."
+        },
+        "passe_compose": {
+          "fr": "Il a étudié toute la journée.",
+          "vi": "Anh ấy đã học cả ngày."
+        }
+      }
     },
     {
       "id": "a1.verb.faire",
@@ -1728,7 +2059,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "fait"
+      "pp": "fait",
+      "examples": {
+        "present": {
+          "fr": "Je fais mes devoirs.",
+          "vi": "Tôi làm bài tập."
+        },
+        "passe_compose": {
+          "fr": "Elle a fait un gâteau.",
+          "vi": "Cô ấy đã làm một chiếc bánh."
+        }
+      }
     },
     {
       "id": "a1.verb.finir",
@@ -1777,7 +2118,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "fini"
+      "pp": "fini",
+      "examples": {
+        "present": {
+          "fr": "Je finis le travail à six heures.",
+          "vi": "Tôi xong việc lúc sáu giờ."
+        },
+        "passe_compose": {
+          "fr": "Nous avons fini le repas.",
+          "vi": "Chúng tôi đã ăn xong bữa."
+        }
+      }
     },
     {
       "id": "a1.verb.shabiller",
@@ -1830,6 +2181,16 @@
           "vous": "vous habillerez",
           "ils": "s'habilleront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je m'habille vite.",
+          "vi": "Tôi mặc quần áo nhanh."
+        },
+        "passe_compose": {
+          "fr": "Elle s'est habillée en bleu.",
+          "vi": "Cô ấy đã mặc đồ màu xanh."
+        }
       }
     },
     {
@@ -1879,7 +2240,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "habité"
+      "pp": "habité",
+      "examples": {
+        "present": {
+          "fr": "J'habite à Hanoï.",
+          "vi": "Tôi sống ở Hà Nội."
+        },
+        "passe_compose": {
+          "fr": "Il a habité à Paris.",
+          "vi": "Anh ấy đã sống ở Paris."
+        }
+      }
     },
     {
       "id": "a1.verb.jouer",
@@ -1927,6 +2298,16 @@
           "nous": "jouerons",
           "vous": "jouerez",
           "ils": "joueront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Les enfants jouent dans le parc.",
+          "vi": "Bọn trẻ chơi trong công viên."
+        },
+        "passe_compose": {
+          "fr": "Nous avons joué au football.",
+          "vi": "Chúng tôi đã chơi bóng đá."
         }
       }
     },
@@ -1981,6 +2362,16 @@
           "vous": "vous laverez",
           "ils": "se laveront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me lave les mains.",
+          "vi": "Tôi rửa tay."
+        },
+        "passe_compose": {
+          "fr": "Il s'est lavé ce matin.",
+          "vi": "Anh ấy đã tắm sáng nay."
+        }
       }
     },
     {
@@ -2034,6 +2425,16 @@
           "vous": "vous lèverez",
           "ils": "se lèveront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me lève à sept heures.",
+          "vi": "Tôi dậy lúc bảy giờ."
+        },
+        "passe_compose": {
+          "fr": "Elle s'est levée tôt.",
+          "vi": "Cô ấy đã dậy sớm."
+        }
       }
     },
     {
@@ -2085,6 +2486,16 @@
           "vous": "lirez",
           "ils": "liront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je lis un livre.",
+          "vi": "Tôi đọc một quyển sách."
+        },
+        "passe_compose": {
+          "fr": "Il a lu le journal.",
+          "vi": "Anh ấy đã đọc báo."
+        }
       }
     },
     {
@@ -2134,7 +2545,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "mangé"
+      "pp": "mangé",
+      "examples": {
+        "present": {
+          "fr": "Je mange une pomme.",
+          "vi": "Tôi ăn một quả táo."
+        },
+        "passe_compose": {
+          "fr": "Nous avons mangé du riz.",
+          "vi": "Chúng tôi đã ăn cơm."
+        }
+      }
     },
     {
       "id": "a1.verb.mettre",
@@ -2185,6 +2606,16 @@
           "vous": "mettrez",
           "ils": "mettront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je mets mon manteau.",
+          "vi": "Tôi mặc áo khoác."
+        },
+        "passe_compose": {
+          "fr": "Elle a mis le livre sur la table.",
+          "vi": "Cô ấy đã đặt quyển sách lên bàn."
+        }
       }
     },
     {
@@ -2233,6 +2664,16 @@
           "nous": "nagerons",
           "vous": "nagerez",
           "ils": "nageront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je nage dans la mer.",
+          "vi": "Tôi bơi ở biển."
+        },
+        "passe_compose": {
+          "fr": "Il a nagé une heure.",
+          "vi": "Anh ấy đã bơi một tiếng."
         }
       }
     },
@@ -2285,6 +2726,16 @@
           "vous": "ouvrirez",
           "ils": "ouvriront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'ouvre la fenêtre.",
+          "vi": "Tôi mở cửa sổ."
+        },
+        "passe_compose": {
+          "fr": "Elle a ouvert la porte.",
+          "vi": "Cô ấy đã mở cửa."
+        }
       }
     },
     {
@@ -2334,7 +2785,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "parlé"
+      "pp": "parlé",
+      "examples": {
+        "present": {
+          "fr": "Je parle français.",
+          "vi": "Tôi nói tiếng Pháp."
+        },
+        "passe_compose": {
+          "fr": "Il a parlé avec Marie.",
+          "vi": "Anh ấy đã nói chuyện với Marie."
+        }
+      }
     },
     {
       "id": "a1.verb.partir",
@@ -2384,6 +2845,16 @@
           "nous": "partirons",
           "vous": "partirez",
           "ils": "partiront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je pars demain.",
+          "vi": "Ngày mai tôi đi."
+        },
+        "passe_compose": {
+          "fr": "Ils sont partis hier.",
+          "vi": "Họ đã đi hôm qua."
         }
       }
     },
@@ -2470,6 +2941,16 @@
             "payeront"
           ]
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je paie le café.",
+          "vi": "Tôi trả tiền cà phê."
+        },
+        "passe_compose": {
+          "fr": "Il a payé le billet.",
+          "vi": "Anh ấy đã trả tiền vé."
+        }
       }
     },
     {
@@ -2518,6 +2999,16 @@
           "nous": "porterons",
           "vous": "porterez",
           "ils": "porteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Elle porte un chapeau.",
+          "vi": "Cô ấy đội một chiếc mũ."
+        },
+        "passe_compose": {
+          "fr": "J'ai porté ma valise.",
+          "vi": "Tôi đã mang va li của mình."
         }
       }
     },
@@ -2568,7 +3059,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "pu"
+      "pp": "pu",
+      "examples": {
+        "present": {
+          "fr": "Je peux venir.",
+          "vi": "Tôi có thể đến."
+        },
+        "passe_compose": {
+          "fr": "Il a pu partir.",
+          "vi": "Anh ấy đã có thể đi."
+        }
+      }
     },
     {
       "id": "a1.verb.preferer",
@@ -2616,6 +3117,16 @@
           "nous": "préférerons",
           "vous": "préférerez",
           "ils": "préféreront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je préfère le thé.",
+          "vi": "Tôi thích trà hơn."
+        },
+        "passe_compose": {
+          "fr": "Elle a préféré rester.",
+          "vi": "Cô ấy đã thích ở lại hơn."
         }
       }
     },
@@ -2666,7 +3177,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "pris"
+      "pp": "pris",
+      "examples": {
+        "present": {
+          "fr": "Je prends le bus.",
+          "vi": "Tôi đi xe buýt."
+        },
+        "passe_compose": {
+          "fr": "Il a pris un café.",
+          "vi": "Anh ấy đã uống một ly cà phê."
+        }
+      }
     },
     {
       "id": "a1.verb.sepromener",
@@ -2716,6 +3237,16 @@
           "nous": "nous promènerons",
           "vous": "vous promènerez",
           "ils": "se promèneront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Nous nous promenons dans le parc.",
+          "vi": "Chúng tôi đi dạo trong công viên."
+        },
+        "passe_compose": {
+          "fr": "Ils se sont promenés ce matin.",
+          "vi": "Họ đã đi dạo sáng nay."
         }
       }
     },
@@ -2768,6 +3299,16 @@
           "vous": "recevrez",
           "ils": "recevront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je reçois une lettre.",
+          "vi": "Tôi nhận một lá thư."
+        },
+        "passe_compose": {
+          "fr": "Elle a reçu un cadeau.",
+          "vi": "Cô ấy đã nhận một món quà."
+        }
       }
     },
     {
@@ -2816,6 +3357,16 @@
           "nous": "regarderons",
           "vous": "regarderez",
           "ils": "regarderont"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je regarde la télévision.",
+          "vi": "Tôi xem tivi."
+        },
+        "passe_compose": {
+          "fr": "Il a regardé un film.",
+          "vi": "Anh ấy đã xem một bộ phim."
         }
       }
     },
@@ -2868,6 +3419,16 @@
           "vous": "rentrerez",
           "ils": "rentreront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je rentre à six heures.",
+          "vi": "Tôi về nhà lúc sáu giờ."
+        },
+        "passe_compose": {
+          "fr": "Elle est rentrée tard.",
+          "vi": "Cô ấy đã về muộn."
+        }
       }
     },
     {
@@ -2918,6 +3479,16 @@
           "nous": "répondrons",
           "vous": "répondrez",
           "ils": "répondront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je réponds à la question.",
+          "vi": "Tôi trả lời câu hỏi."
+        },
+        "passe_compose": {
+          "fr": "Il a répondu au téléphone.",
+          "vi": "Anh ấy đã nghe điện thoại."
         }
       }
     },
@@ -2972,6 +3543,16 @@
           "vous": "vous reposerez",
           "ils": "se reposeront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me repose le dimanche.",
+          "vi": "Tôi nghỉ ngơi vào Chủ nhật."
+        },
+        "passe_compose": {
+          "fr": "Nous nous sommes reposés.",
+          "vi": "Chúng tôi đã nghỉ ngơi."
+        }
       }
     },
     {
@@ -3022,6 +3603,16 @@
           "nous": "resterons",
           "vous": "resterez",
           "ils": "resteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je reste à la maison.",
+          "vi": "Tôi ở nhà."
+        },
+        "passe_compose": {
+          "fr": "Elle est restée au lit.",
+          "vi": "Cô ấy đã nằm lại trên giường."
         }
       }
     },
@@ -3076,6 +3667,16 @@
           "vous": "vous réveillerez",
           "ils": "se réveilleront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me réveille à six heures.",
+          "vi": "Tôi thức dậy lúc sáu giờ."
+        },
+        "passe_compose": {
+          "fr": "Il s'est réveillé tard.",
+          "vi": "Anh ấy đã thức dậy muộn."
+        }
       }
     },
     {
@@ -3126,6 +3727,16 @@
           "nous": "saurons",
           "vous": "saurez",
           "ils": "sauront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je sais nager.",
+          "vi": "Tôi biết bơi."
+        },
+        "passe_compose": {
+          "fr": "Elle a su la réponse.",
+          "vi": "Cô ấy đã biết câu trả lời."
         }
       }
     },
@@ -3178,6 +3789,16 @@
           "vous": "sortirez",
           "ils": "sortiront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je sors ce soir.",
+          "vi": "Tối nay tôi ra ngoài."
+        },
+        "passe_compose": {
+          "fr": "Ils sont sortis à huit heures.",
+          "vi": "Họ đã ra ngoài lúc tám giờ."
+        }
       }
     },
     {
@@ -3226,6 +3847,16 @@
           "nous": "téléphonerons",
           "vous": "téléphonerez",
           "ils": "téléphoneront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je téléphone à ma mère.",
+          "vi": "Tôi gọi điện cho mẹ tôi."
+        },
+        "passe_compose": {
+          "fr": "Il a téléphoné hier.",
+          "vi": "Anh ấy đã gọi điện hôm qua."
         }
       }
     },
@@ -3276,6 +3907,16 @@
           "vous": "tournerez",
           "ils": "tourneront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je tourne à gauche.",
+          "vi": "Tôi rẽ trái."
+        },
+        "passe_compose": {
+          "fr": "Il a tourné à droite.",
+          "vi": "Anh ấy đã rẽ phải."
+        }
       }
     },
     {
@@ -3325,7 +3966,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "travaillé"
+      "pp": "travaillé",
+      "examples": {
+        "present": {
+          "fr": "Je travaille à la banque.",
+          "vi": "Tôi làm việc ở ngân hàng."
+        },
+        "passe_compose": {
+          "fr": "Nous avons travaillé hier.",
+          "vi": "Hôm qua chúng tôi đã làm việc."
+        }
+      }
     },
     {
       "id": "a1.verb.traverser",
@@ -3373,6 +4024,16 @@
           "nous": "traverserons",
           "vous": "traverserez",
           "ils": "traverseront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je traverse la rue.",
+          "vi": "Tôi băng qua đường."
+        },
+        "passe_compose": {
+          "fr": "Elle a traversé le pont.",
+          "vi": "Cô ấy đã băng qua cầu."
         }
       }
     },
@@ -3425,6 +4086,16 @@
           "vous": "trouverez",
           "ils": "trouveront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je trouve ma clé.",
+          "vi": "Tôi tìm thấy chìa khóa của tôi."
+        },
+        "passe_compose": {
+          "fr": "Il a trouvé un hôtel.",
+          "vi": "Anh ấy đã tìm thấy một khách sạn."
+        }
       }
     },
     {
@@ -3476,6 +4147,16 @@
           "vous": "vendrez",
           "ils": "vendront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Il vend des fruits.",
+          "vi": "Anh ấy bán trái cây."
+        },
+        "passe_compose": {
+          "fr": "Elle a vendu sa voiture.",
+          "vi": "Cô ấy đã bán xe của mình."
+        }
       }
     },
     {
@@ -3525,7 +4206,17 @@
         }
       },
       "aux": "etre",
-      "pp": "venu"
+      "pp": "venu",
+      "examples": {
+        "present": {
+          "fr": "Je viens de Hanoï.",
+          "vi": "Tôi đến từ Hà Nội."
+        },
+        "passe_compose": {
+          "fr": "Il est venu hier.",
+          "vi": "Anh ấy đã đến hôm qua."
+        }
+      }
     },
     {
       "id": "a1.verb.visiter",
@@ -3573,6 +4264,16 @@
           "nous": "visiterons",
           "vous": "visiterez",
           "ils": "visiteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je visite le musée.",
+          "vi": "Tôi tham quan bảo tàng."
+        },
+        "passe_compose": {
+          "fr": "Nous avons visité Paris.",
+          "vi": "Chúng tôi đã thăm Paris."
         }
       }
     },
@@ -3625,6 +4326,16 @@
           "vous": "verrez",
           "ils": "verront"
         }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je vois la mer.",
+          "vi": "Tôi thấy biển."
+        },
+        "passe_compose": {
+          "fr": "Il a vu un film.",
+          "vi": "Anh ấy đã xem một bộ phim."
+        }
       }
     },
     {
@@ -3674,7 +4385,17 @@
         }
       },
       "aux": "avoir",
-      "pp": "voulu"
+      "pp": "voulu",
+      "examples": {
+        "present": {
+          "fr": "Je veux un café.",
+          "vi": "Tôi muốn một ly cà phê."
+        },
+        "passe_compose": {
+          "fr": "Elle a voulu partir.",
+          "vi": "Cô ấy đã muốn đi."
+        }
+      }
     },
     {
       "id": "a1.verb.voyager",
@@ -3722,6 +4443,16 @@
           "nous": "voyagerons",
           "vous": "voyagerez",
           "ils": "voyageront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je voyage en train.",
+          "vi": "Tôi đi du lịch bằng tàu."
+        },
+        "passe_compose": {
+          "fr": "Nous avons voyagé en avion.",
+          "vi": "Chúng tôi đã đi bằng máy bay."
         }
       }
     }

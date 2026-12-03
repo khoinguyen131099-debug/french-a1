@@ -3,6 +3,7 @@ import { speak, ttsAvailable } from '../core/tts.js';
 import { TENSE_VI, withPronoun } from '../core/exercises.js';
 import { askAiBox } from './ask-ai.js';
 import { verbPrompt } from '../core/ask-ai.js';
+import { renderVerbDetail } from './verb-detail.js';
 import { levelPicker } from './level-chips.js';
 import { filterLevels } from '../core/level-filter.js';
 import { TENSE_CATALOG, tensesAvailable, searchVerbs } from '../core/verb-filter.js';
@@ -13,7 +14,8 @@ const shown = (p, form) => (p === 'je' ? withPronoun('je', form).replace(form, '
 
 function verbCard(v, tense) {
   return h('section', { class: 'card' },
-    h('h2', {}, `${v.inf} — ${v.vi}`),
+    h('h2', {}, h('a', { href: '#/verbs/' + v.id, 'data-testid': 'verb-open', onclick: () => { memo.back = true; } }, `${v.inf} — ${v.vi}`)),
+    h('p', {}, h('a', { class: 'btn', href: '#/verbs/' + v.id, onclick: () => { memo.back = true; } }, 'Xem tất cả các thì và ví dụ')),
     v.reflexive ? h('p', { class: 'muted' }, 'Động từ phản thân: luôn đi kèm đại từ me/te/se/nous/vous (je m\'appelle, nous nous appelons).') : null,
     Object.entries(v.tenses).filter(([t]) => t === tense).map(([t, forms]) =>
       h('div', {},
@@ -27,11 +29,17 @@ function verbCard(v, tense) {
   );
 }
 
-export function renderVerbs(root, state) {
+// Nhớ thì và từ khóa đang chọn để quay lại từ trang chi tiết thì vẫn thấy danh sách như cũ.
+const memo = { back: false, tense: null, query: '' };
+
+export function renderVerbs(root, state, params = []) {
+  if (params[0]) return renderVerbDetail(root, state, params[0]);
   const verbs = state.content ? state.content.items({ type: 'verbs' }) : [];
   const have = tensesAvailable(verbs);
   let tense = have.has('present') ? 'present' : (TENSE_CATALOG.find((t) => have.has(t.id)) || {}).id;
   let query = '';
+  if (memo.back) { query = memo.query; if (have.has(memo.tense)) tense = memo.tense; }
+  memo.back = false;
   const picker = levelPicker(verbs, 'verbs', () => draw());
   const list = h('div', { 'data-testid': 'verb-list' });
   const count = h('p', { class: 'muted', 'data-testid': 'verb-count', 'aria-live': 'polite' });
@@ -40,15 +48,25 @@ export function renderVerbs(root, state) {
     type: 'search', class: 'answer-input', placeholder: 'Tìm động từ: être, ăn, vais…', 'aria-label': 'Tìm động từ',
     autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'verb-search',
     oninput: (e) => { query = e.target.value; draw(); },
+    // Enter mở trang chi tiết của động từ đầu tiên trong kết quả tìm.
+    onkeydown: (e) => {
+      if (e.key !== 'Enter' || !found.length) return;
+      e.preventDefault();
+      memo.back = true;
+      location.hash = '#/verbs/' + found[0].id;
+    },
   });
+  input.value = query;
 
+  let found = [];
   function draw() {
     chips.replaceChildren(...TENSE_CATALOG.map((t) => h('button', {
       type: 'button', class: 'chip' + (t.id === tense ? ' on' : ''), 'aria-pressed': String(t.id === tense), 'data-tense': t.id,
       disabled: !have.has(t.id),
       onclick: () => { tense = t.id; draw(); },
     }, t.label + (have.has(t.id) ? '' : ' · sắp có'))));
-    const found = tense ? searchVerbs(filterLevels(verbs, picker.state.levels), query, tense) : [];
+    memo.tense = tense; memo.query = query;
+    found = tense ? searchVerbs(filterLevels(verbs, picker.state.levels), query, tense) : [];
     count.textContent = found.length ? `${found.length} / ${verbs.length} động từ` : 'Không tìm thấy động từ nào. Thử gõ không dấu hoặc một phần của từ.';
     list.replaceChildren(...found.flatMap((v) => [verbCard(v, tense), askAiBox(() => verbPrompt(v), `Hỏi AI về động từ ${v.inf}`)]));
   }

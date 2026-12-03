@@ -230,6 +230,17 @@ test('động từ: các thì khớp nhau (imparfait theo gốc nous, passé com
   }
 });
 
+test('động từ: mỗi động từ có câu ví dụ (hiện tại, quá khứ kép) kèm dịch, câu có dùng đúng dạng chia', () => {
+  for (const v of byType('verbs')) {
+    for (const tense of ['present', 'passe_compose']) {
+      const ex = v.examples && v.examples[tense];
+      assert.ok(ex && ex.fr && ex.vi, `${v.inf}: thiếu ví dụ ${tense}`);
+      const sentence = ex.fr.toLowerCase().replace(/’/g, "'");
+      assert.ok(Object.values(v.tenses[tense]).some((f) => sentence.includes(f.toLowerCase())), `${v.inf}: ví dụ ${tense} không chứa dạng chia nào: ${ex.fr}`);
+    }
+  }
+});
+
 test('schema: số từ theo module khớp curriculum (tổng 176)', () => {
   const count = Object.fromEntries(MODULES.map((m) => [m, 0]));
   for (const v of rawVocab) if (v.module in count) count[v.module]++;

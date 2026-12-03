@@ -113,6 +113,28 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('[data-testid=verbs-levels] [data-level=A1]');
   check('bật lại A1 thì hiện đủ động từ', (await page.locator('[data-testid=verb-pick]:visible').count()) === VERB_COUNT);
 
+  // Trang riêng của từng động từ: bấm vào động từ hoặc tìm rồi Enter
+  await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verb-list] table');
+  await page.fill('[data-testid=verb-search]', 'manger');
+  await page.click('[data-testid=verb-open]');
+  await page.waitForSelector('[data-testid=verb-tense]');
+  check('bấm vào động từ mở trang riêng của động từ đó', page.url().endsWith('#/verbs/a1.verb.manger') && (await page.textContent('h1')).startsWith('manger'));
+  check('trang động từ: đủ 5 thì, mỗi thì đủ 6 ngôi', (await page.locator('[data-testid=verb-tense]').count()) === 5 && (await page.locator('[data-testid=verb-tense] tbody tr').count()) === 30);
+  const detailText = await page.textContent('main');
+  check('trang động từ: có nghĩa tạm dịch từng dạng chia', ['Tôi ăn', 'Chúng tôi sắp ăn', 'Bạn đã ăn', 'Họ (khi đó) ăn', 'Các bạn sẽ ăn'].every((t) => detailText.includes(t)), detailText.slice(0, 200));
+  check('trang động từ: có câu ví dụ kèm dịch ở thì hiện tại và quá khứ kép', (await page.locator('[data-testid=verb-example]').count()) === 2 && detailText.includes('Je mange une pomme.') && detailText.includes('Tôi ăn một quả táo.') && detailText.includes('Nous avons mangé du riz.'));
+  await page.click('[data-testid=verb-back]'); await page.waitForSelector('[data-testid=verb-list] table');
+  check('quay lại danh sách vẫn giữ từ khóa đang tìm', (await page.inputValue('[data-testid=verb-search]')) === 'manger' && (await page.locator('[data-testid=verb-list] table').count()) === 1);
+  await page.fill('[data-testid=verb-search]', 'etudier');
+  await page.press('[data-testid=verb-search]', 'Enter');
+  await page.waitForSelector('[data-testid=verb-tense]');
+  check('tìm động từ rồi Enter mở trang động từ đầu tiên', page.url().endsWith('#/verbs/a1.verb.etudier') && (await page.textContent('h1')).startsWith('étudier'));
+  await page.goto(BASE + '#/verbs/a1.verb.khongco');
+  check('mã động từ không tồn tại: báo rõ và có đường về', (await page.textContent('main')).includes('Không tìm thấy động từ') && (await page.locator('[data-testid=verb-back]').count()) === 1);
+  await page.goto(BASE + '#/verbs/a1.verb.selever'); await page.waitForSelector('[data-testid=verb-tense]');
+  check('động từ phản thân: trang riêng hiện ghi chú phản thân và dạng chia có đại từ', (await page.textContent('main')).includes('Động từ phản thân') && (await page.textContent('main')).includes('me lève'));
+  await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verb-list] table');
+
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ
   await page.goto(BASE + '#/flashcards');
   await page.waitForSelector('.fc');
@@ -542,7 +564,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
 
   // Bố cục theo thiết bị mục tiêu
   const shots = [['ipad-ngang', 1194, 834], ['ipad-doc', 834, 1194], ['iphone-doc', 430, 932]];
-  const routes = ['#/', '#/study', '#/flashcards', '#/grammar/a1.grammar.articles', '#/verbs', '#/practice/article', '#/mistakes', '#/retry/all/all', '#/review', '#/today', '#/settings'];
+  const routes = ['#/', '#/study', '#/flashcards', '#/grammar/a1.grammar.articles', '#/verbs', '#/verbs/a1.verb.manger', '#/practice/article', '#/mistakes', '#/retry/all/all', '#/review', '#/today', '#/settings'];
   for (const [name, w, h] of shots) {
     await page.setViewportSize({ width: w, height: h });
     const bad = [];
