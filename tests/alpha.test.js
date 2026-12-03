@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { compareFr, sortAlpha } from '../app/js/core/alpha.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL('../app/content/a1/' + f, import.meta.url), 'utf8')).items;
@@ -23,6 +26,33 @@ test('file dữ liệu từ vựng và động từ đã xếp A–Z (từ thêm
   for (const [file, key] of [['vocab.json', 'fr'], ['verbs.json', 'inf']]) {
     const items = read(file);
     const sorted = sortAlpha(items, key).map((x) => x.id);
-    assert.deepEqual(items.map((x) => x.id), sorted, `${file} chưa xếp A–Z: hãy đặt từ mới đúng vị trí theo "${key}"`);
+    assert.deepEqual(items.map((x) => x.id), sorted, `${file} chưa xếp A–Z: chạy: npm run sort-content`);
   }
+});
+
+test('npm run sort-content: mục thêm sai chỗ được xếp lại, nội dung giữ nguyên, chạy lại không đổi', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fr-content-'));
+  try {
+    cpSync(new URL('../app/content/', import.meta.url), dir, { recursive: true });
+    const vocabFile = join(dir, 'a1', 'vocab.json');
+    const lines = readFileSync(vocabFile, 'utf8').split('\n');
+    const at = lines.findIndex((l) => l.trim().startsWith('{ "id"'));
+    const last = lines.map((l, i) => (l.trim().startsWith('{ "id"') ? i : -1)).filter((i) => i >= 0).pop();
+    const extra = '    { "id": "a1.vocab.zzz-test", "fr": "abeille", "article": "la", "gender": "f", "pos": "n", "vi": "con ong", "example": { "fr": "Une abeille.", "vi": "Một con ong." }, "level": "A1" }';
+    lines[last] += ',';
+    lines.splice(last + 1, 0, extra); // thêm ở cuối, sai chỗ
+    writeFileSync(vocabFile, lines.join('\n'));
+    const before = JSON.parse(readFileSync(vocabFile, 'utf8')).items;
+    assert.notDeepEqual(before.map((x) => x.id), sortAlpha(before, 'fr').map((x) => x.id));
+    const run = () => execFileSync(process.execPath, [new URL('../scripts/sort-content.mjs', import.meta.url).pathname, dir], { encoding: 'utf8' });
+    assert.match(run(), /Đã xếp lại a1\/vocab\.json/);
+    const after = JSON.parse(readFileSync(vocabFile, 'utf8')).items;
+    assert.deepEqual(after.map((x) => x.id), sortAlpha(before, 'fr').map((x) => x.id));
+    assert.equal(after.length, before.length);
+    assert.deepEqual(Object.fromEntries(after.map((x) => [x.id, x])), Object.fromEntries(before.map((x) => [x.id, x])));
+    const text = readFileSync(vocabFile, 'utf8');
+    assert.match(run(), /không đổi gì/);
+    assert.equal(readFileSync(vocabFile, 'utf8'), text);
+    assert.ok(at >= 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -2,9 +2,10 @@
   "name": "french-a1",
   "private": true,
   "type": "module",
-  "description": "Ứng dụng tự học tiếng Pháp cá nhân. Không có thư viện phụ thuộc; app chạy trực tiếp từ thư mục app/.",
+  "description": "\u1ee8ng d\u1ee5ng t\u1ef1 h\u1ecdc ti\u1ebfng Ph\u00e1p c\u00e1 nh\u00e2n. Kh\u00f4ng c\u00f3 th\u01b0 vi\u1ec7n ph\u1ee5 thu\u1ed9c; app ch\u1ea1y tr\u1ef1c ti\u1ebfp t\u1eeb th\u01b0 m\u1ee5c app/.",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "serve": "python3 -m http.server 8123 --directory app"
+    "serve": "python3 -m http.server 8123 --directory app",
+    "sort-content": "node scripts/sort-content.mjs"
   }
 }
