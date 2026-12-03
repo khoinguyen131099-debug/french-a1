@@ -28,6 +28,14 @@
           "nous": "avons été",
           "vous": "avez été",
           "ils": "ont été"
+        },
+        "imparfait": {
+          "je": "étais",
+          "tu": "étais",
+          "il": "était",
+          "nous": "étions",
+          "vous": "étiez",
+          "ils": "étaient"
         }
       },
       "aux": "avoir",
@@ -61,6 +69,14 @@
           "nous": "avons eu",
           "vous": "avez eu",
           "ils": "ont eu"
+        },
+        "imparfait": {
+          "je": "avais",
+          "tu": "avais",
+          "il": "avait",
+          "nous": "avions",
+          "vous": "aviez",
+          "ils": "avaient"
         }
       },
       "aux": "avoir",
@@ -94,6 +110,14 @@
           "nous": "sommes allé",
           "vous": "êtes allé",
           "ils": "sont allé"
+        },
+        "imparfait": {
+          "je": "allais",
+          "tu": "allais",
+          "il": "allait",
+          "nous": "allions",
+          "vous": "alliez",
+          "ils": "allaient"
         }
       },
       "aux": "etre",
@@ -127,6 +151,14 @@
           "nous": "avons fait",
           "vous": "avez fait",
           "ils": "ont fait"
+        },
+        "imparfait": {
+          "je": "faisais",
+          "tu": "faisais",
+          "il": "faisait",
+          "nous": "faisions",
+          "vous": "faisiez",
+          "ils": "faisaient"
         }
       },
       "aux": "avoir",
@@ -160,6 +192,14 @@
           "nous": "sommes venu",
           "vous": "êtes venu",
           "ils": "sont venu"
+        },
+        "imparfait": {
+          "je": "venais",
+          "tu": "venais",
+          "il": "venait",
+          "nous": "venions",
+          "vous": "veniez",
+          "ils": "venaient"
         }
       },
       "aux": "etre",
@@ -193,6 +233,14 @@
           "nous": "avons pris",
           "vous": "avez pris",
           "ils": "ont pris"
+        },
+        "imparfait": {
+          "je": "prenais",
+          "tu": "prenais",
+          "il": "prenait",
+          "nous": "prenions",
+          "vous": "preniez",
+          "ils": "prenaient"
         }
       },
       "aux": "avoir",
@@ -226,6 +274,14 @@
           "nous": "avons voulu",
           "vous": "avez voulu",
           "ils": "ont voulu"
+        },
+        "imparfait": {
+          "je": "voulais",
+          "tu": "voulais",
+          "il": "voulait",
+          "nous": "voulions",
+          "vous": "vouliez",
+          "ils": "voulaient"
         }
       },
       "aux": "avoir",
@@ -259,6 +315,14 @@
           "nous": "avons pu",
           "vous": "avez pu",
           "ils": "ont pu"
+        },
+        "imparfait": {
+          "je": "pouvais",
+          "tu": "pouvais",
+          "il": "pouvait",
+          "nous": "pouvions",
+          "vous": "pouviez",
+          "ils": "pouvaient"
         }
       },
       "aux": "avoir",
@@ -292,6 +356,14 @@
           "nous": "avons bu",
           "vous": "avez bu",
           "ils": "ont bu"
+        },
+        "imparfait": {
+          "je": "buvais",
+          "tu": "buvais",
+          "il": "buvait",
+          "nous": "buvions",
+          "vous": "buviez",
+          "ils": "buvaient"
         }
       },
       "aux": "avoir",
@@ -325,6 +397,14 @@
           "nous": "avons parlé",
           "vous": "avez parlé",
           "ils": "ont parlé"
+        },
+        "imparfait": {
+          "je": "parlais",
+          "tu": "parlais",
+          "il": "parlait",
+          "nous": "parlions",
+          "vous": "parliez",
+          "ils": "parlaient"
         }
       },
       "aux": "avoir",
@@ -358,6 +438,14 @@
           "nous": "avons habité",
           "vous": "avez habité",
           "ils": "ont habité"
+        },
+        "imparfait": {
+          "je": "habitais",
+          "tu": "habitais",
+          "il": "habitait",
+          "nous": "habitions",
+          "vous": "habitiez",
+          "ils": "habitaient"
         }
       },
       "aux": "avoir",
@@ -391,6 +479,14 @@
           "nous": "avons aimé",
           "vous": "avez aimé",
           "ils": "ont aimé"
+        },
+        "imparfait": {
+          "je": "aimais",
+          "tu": "aimais",
+          "il": "aimait",
+          "nous": "aimions",
+          "vous": "aimiez",
+          "ils": "aimaient"
         }
       },
       "aux": "avoir",
@@ -424,6 +520,14 @@
           "nous": "avons mangé",
           "vous": "avez mangé",
           "ils": "ont mangé"
+        },
+        "imparfait": {
+          "je": "mangeais",
+          "tu": "mangeais",
+          "il": "mangeait",
+          "nous": "mangions",
+          "vous": "mangiez",
+          "ils": "mangeaient"
         }
       },
       "aux": "avoir",
@@ -457,6 +561,14 @@
           "nous": "avons travaillé",
           "vous": "avez travaillé",
           "ils": "ont travaillé"
+        },
+        "imparfait": {
+          "je": "travaillais",
+          "tu": "travaillais",
+          "il": "travaillait",
+          "nous": "travaillions",
+          "vous": "travailliez",
+          "ils": "travaillaient"
         }
       },
       "aux": "avoir",
@@ -490,6 +602,14 @@
           "nous": "avons étudié",
           "vous": "avez étudié",
           "ils": "ont étudié"
+        },
+        "imparfait": {
+          "je": "étudiais",
+          "tu": "étudiais",
+          "il": "étudiait",
+          "nous": "étudiions",
+          "vous": "étudiiez",
+          "ils": "étudiaient"
         }
       },
       "aux": "avoir",
@@ -523,6 +643,14 @@
           "nous": "avons fini",
           "vous": "avez fini",
           "ils": "ont fini"
+        },
+        "imparfait": {
+          "je": "finissais",
+          "tu": "finissais",
+          "il": "finissait",
+          "nous": "finissions",
+          "vous": "finissiez",
+          "ils": "finissaient"
         }
       },
       "aux": "avoir",
@@ -556,6 +684,14 @@
           "nous": "avons choisi",
           "vous": "avez choisi",
           "ils": "ont choisi"
+        },
+        "imparfait": {
+          "je": "choisissais",
+          "tu": "choisissais",
+          "il": "choisissait",
+          "nous": "choisissions",
+          "vous": "choisissiez",
+          "ils": "choisissaient"
         }
       },
       "aux": "avoir",

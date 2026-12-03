@@ -292,7 +292,7 @@ test('futur proche: aller + nguyên mẫu cho mọi động từ, có lỗi thư
   const r = grade(byId['a1.verb.finir.futur_proche.tu'], 'finis');
   assert.equal(r.status, 'wrong');
   assert.equal(r.category, 'grammar');
-  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 12 + verbs.length * 6);
+  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 24);
 });
 
 test('passé composé: avoir/être + participe passé, hợp giống số với être', () => {
@@ -317,4 +317,29 @@ test('passé composé: avoir/être + participe passé, hợp giống số với 
   assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'fini').category, 'grammar');
   assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'finis').category, 'grammar');
   assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'as fini').status, 'correct');
+});
+
+test('imparfait: gốc nous présent + đuôi, ngoại lệ être, manger/étudier', () => {
+  const verbs = byType('verbs');
+  const ex = verbExercises(verbs, 'imparfait');
+  assert.equal(ex.length, verbs.length * 6);
+  const by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  const ok = (id, s) => grade(by['a1.verb.' + id], s).status;
+  assert.equal(ok('etre.imparfait.je', "j'étais"), 'correct');
+  assert.equal(ok('etre.imparfait.nous', 'nous étions'), 'correct');
+  assert.equal(ok('avoir.imparfait.je', "j'avais"), 'correct');
+  assert.equal(ok('faire.imparfait.il', 'elle faisait'), 'correct');
+  assert.equal(ok('manger.imparfait.je', 'mangeais'), 'correct');
+  assert.equal(ok('manger.imparfait.nous', 'mangions'), 'correct');
+  assert.equal(ok('etudier.imparfait.vous', 'étudiiez'), 'correct');
+  assert.equal(ok('finir.imparfait.ils', 'finissaient'), 'correct');
+  assert.equal(ok('etre.imparfait.tu', 'etais'), 'accent');
+  const bad = grade(by['a1.verb.parler.imparfait.nous'], 'parlons');
+  assert.equal(bad.status, 'wrong'); assert.equal(bad.category, 'grammar');
+  // mỗi dạng bằng gốc của nous (présent) + đuôi, trừ être
+  for (const v of verbs.filter((x) => x.id !== 'a1.verb.etre' && x.id !== 'a1.verb.manger')) {
+    const stem = v.tenses.present.nous.replace(/ons$/, '');
+    assert.equal(v.tenses.imparfait.je, stem + 'ais', v.id);
+    assert.equal(v.tenses.imparfait.ils, stem + 'aient', v.id);
+  }
 });

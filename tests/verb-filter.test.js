@@ -20,8 +20,8 @@ test('tìm động từ: nguyên mẫu, nghĩa, dạng chia, không phân biệt
   assert.deepEqual(ids('vais parler'), []);
 });
 
-test('phân loại thì: présent, futur proche và passé composé có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
-  assert.deepEqual([...tensesAvailable(verbs)].sort(), ['futur_proche', 'passe_compose', 'present']);
+test('phân loại thì: présent, futur proche, passé composé và imparfait có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
+  assert.deepEqual([...tensesAvailable(verbs)].sort(), ['futur_proche', 'imparfait', 'passe_compose', 'present']);
   assert.equal(new Set(TENSE_CATALOG.map((t) => t.id)).size, TENSE_CATALOG.length);
   assert.equal(TENSE_CATALOG[0].id, 'present');
 });
@@ -32,7 +32,7 @@ test('chọn động từ cần luyện: lọc bài theo verbId, null = tất c�
   assert.ok(pool.every((e) => e.verbId && e.id.startsWith(e.verbId + '.')));
   assert.equal(exercisesForVerbs(pool, null).length, pool.length);
   const some = exercisesForVerbs(pool, ['a1.verb.aller', 'a1.verb.finir']);
-  assert.equal(some.length, 2 * 18);
+  assert.equal(some.length, 2 * 24);
   assert.ok(some.every((e) => ['a1.verb.aller', 'a1.verb.finir'].includes(e.verbId)));
   assert.deepEqual(exercisesForVerbs(pool, []), []);
 });

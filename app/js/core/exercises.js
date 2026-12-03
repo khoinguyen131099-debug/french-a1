@@ -3,7 +3,7 @@
 const GENDER_VI = { m: 'giống đực', f: 'giống cái' };
 const PERSON_LABEL = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 const PERSON_PRONOUNS = { je: ['je'], tu: ['tu'], il: ['il', 'elle', 'on'], nous: ['nous'], vous: ['vous'], ils: ['ils', 'elles'] };
-export const TENSE_VI = { present: 'hiện tại', futur_proche: 'tương lai gần', passe_compose: 'quá khứ kép' };
+export const TENSE_VI = { present: 'hiện tại', futur_proche: 'tương lai gần', passe_compose: 'quá khứ kép', imparfait: 'quá khứ chưa hoàn thành' };
 
 export function withArticle(article, word) {
   return article.endsWith("'") ? article + word : article + ' ' + word;
@@ -91,6 +91,10 @@ export function verbExercises(verbs, tense = 'present') {
         const bare = v.tenses.present && v.tenses.present[p];
         if (bare && bare !== form) wrong[bare] = { kind: 'grammar', why: `"${bare}" là thì hiện tại. Tương lai gần = aller chia theo ngôi + động từ nguyên mẫu: "${form}".` };
       }
+      if (tense === 'imparfait') {
+        const pres = v.tenses.present && v.tenses.present[p];
+        if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Imparfait: lấy dạng nous của thì hiện tại, bỏ -ons, thêm đuôi (-ais, -ais, -ait, -ions, -iez, -aient): "${form}".` };
+      }
       let accepted = [form, ...PERSON_PRONOUNS[p].map((pr) => withPronoun(pr, form))];
       if (tense === 'passe_compose' && v.pp) {
         const pres = v.tenses.present && v.tenses.present[p];
@@ -135,7 +139,7 @@ export function sentenceExercises(items) {
 export function buildExercises(content) {
   return {
     article: articleExercises(content.items({ type: 'vocab' })),
-    verb: ['present', 'futur_proche', 'passe_compose'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
+    verb: ['present', 'futur_proche', 'passe_compose', 'imparfait'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
     sentence: sentenceExercises(content.items({ type: 'exercises' })),
     retired: articleExercises(content.items({ type: 'vocab' }), true), // chỉ để luyện lại lỗi cũ, không vào bài mới, lịch ôn
   };
