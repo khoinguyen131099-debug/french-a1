@@ -20,8 +20,18 @@
           "nous": "allons être",
           "vous": "allez être",
           "ils": "vont être"
+        },
+        "passe_compose": {
+          "je": "ai été",
+          "tu": "as été",
+          "il": "a été",
+          "nous": "avons été",
+          "vous": "avez été",
+          "ils": "ont été"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "été"
     },
     {
       "id": "a1.verb.avoir",
@@ -43,8 +53,18 @@
           "nous": "allons avoir",
           "vous": "allez avoir",
           "ils": "vont avoir"
+        },
+        "passe_compose": {
+          "je": "ai eu",
+          "tu": "as eu",
+          "il": "a eu",
+          "nous": "avons eu",
+          "vous": "avez eu",
+          "ils": "ont eu"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "eu"
     },
     {
       "id": "a1.verb.aller",
@@ -66,8 +86,18 @@
           "nous": "allons aller",
           "vous": "allez aller",
           "ils": "vont aller"
+        },
+        "passe_compose": {
+          "je": "suis allé",
+          "tu": "es allé",
+          "il": "est allé",
+          "nous": "sommes allé",
+          "vous": "êtes allé",
+          "ils": "sont allé"
         }
-      }
+      },
+      "aux": "etre",
+      "pp": "allé"
     },
     {
       "id": "a1.verb.faire",
@@ -89,8 +119,18 @@
           "nous": "allons faire",
           "vous": "allez faire",
           "ils": "vont faire"
+        },
+        "passe_compose": {
+          "je": "ai fait",
+          "tu": "as fait",
+          "il": "a fait",
+          "nous": "avons fait",
+          "vous": "avez fait",
+          "ils": "ont fait"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "fait"
     },
     {
       "id": "a1.verb.venir",
@@ -112,8 +152,18 @@
           "nous": "allons venir",
           "vous": "allez venir",
           "ils": "vont venir"
+        },
+        "passe_compose": {
+          "je": "suis venu",
+          "tu": "es venu",
+          "il": "est venu",
+          "nous": "sommes venu",
+          "vous": "êtes venu",
+          "ils": "sont venu"
         }
-      }
+      },
+      "aux": "etre",
+      "pp": "venu"
     },
     {
       "id": "a1.verb.prendre",
@@ -135,8 +185,18 @@
           "nous": "allons prendre",
           "vous": "allez prendre",
           "ils": "vont prendre"
+        },
+        "passe_compose": {
+          "je": "ai pris",
+          "tu": "as pris",
+          "il": "a pris",
+          "nous": "avons pris",
+          "vous": "avez pris",
+          "ils": "ont pris"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "pris"
     },
     {
       "id": "a1.verb.vouloir",
@@ -158,8 +218,18 @@
           "nous": "allons vouloir",
           "vous": "allez vouloir",
           "ils": "vont vouloir"
+        },
+        "passe_compose": {
+          "je": "ai voulu",
+          "tu": "as voulu",
+          "il": "a voulu",
+          "nous": "avons voulu",
+          "vous": "avez voulu",
+          "ils": "ont voulu"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "voulu"
     },
     {
       "id": "a1.verb.pouvoir",
@@ -181,8 +251,18 @@
           "nous": "allons pouvoir",
           "vous": "allez pouvoir",
           "ils": "vont pouvoir"
+        },
+        "passe_compose": {
+          "je": "ai pu",
+          "tu": "as pu",
+          "il": "a pu",
+          "nous": "avons pu",
+          "vous": "avez pu",
+          "ils": "ont pu"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "pu"
     },
     {
       "id": "a1.verb.boire",
@@ -204,8 +284,18 @@
           "nous": "allons boire",
           "vous": "allez boire",
           "ils": "vont boire"
+        },
+        "passe_compose": {
+          "je": "ai bu",
+          "tu": "as bu",
+          "il": "a bu",
+          "nous": "avons bu",
+          "vous": "avez bu",
+          "ils": "ont bu"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "bu"
     },
     {
       "id": "a1.verb.parler",
@@ -227,8 +317,18 @@
           "nous": "allons parler",
           "vous": "allez parler",
           "ils": "vont parler"
+        },
+        "passe_compose": {
+          "je": "ai parlé",
+          "tu": "as parlé",
+          "il": "a parlé",
+          "nous": "avons parlé",
+          "vous": "avez parlé",
+          "ils": "ont parlé"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "parlé"
     },
     {
       "id": "a1.verb.habiter",
@@ -250,8 +350,18 @@
           "nous": "allons habiter",
           "vous": "allez habiter",
           "ils": "vont habiter"
+        },
+        "passe_compose": {
+          "je": "ai habité",
+          "tu": "as habité",
+          "il": "a habité",
+          "nous": "avons habité",
+          "vous": "avez habité",
+          "ils": "ont habité"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "habité"
     },
     {
       "id": "a1.verb.aimer",
@@ -273,8 +383,18 @@
           "nous": "allons aimer",
           "vous": "allez aimer",
           "ils": "vont aimer"
+        },
+        "passe_compose": {
+          "je": "ai aimé",
+          "tu": "as aimé",
+          "il": "a aimé",
+          "nous": "avons aimé",
+          "vous": "avez aimé",
+          "ils": "ont aimé"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "aimé"
     },
     {
       "id": "a1.verb.manger",
@@ -296,8 +416,18 @@
           "nous": "allons manger",
           "vous": "allez manger",
           "ils": "vont manger"
+        },
+        "passe_compose": {
+          "je": "ai mangé",
+          "tu": "as mangé",
+          "il": "a mangé",
+          "nous": "avons mangé",
+          "vous": "avez mangé",
+          "ils": "ont mangé"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "mangé"
     },
     {
       "id": "a1.verb.travailler",
@@ -319,8 +449,18 @@
           "nous": "allons travailler",
           "vous": "allez travailler",
           "ils": "vont travailler"
+        },
+        "passe_compose": {
+          "je": "ai travaillé",
+          "tu": "as travaillé",
+          "il": "a travaillé",
+          "nous": "avons travaillé",
+          "vous": "avez travaillé",
+          "ils": "ont travaillé"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "travaillé"
     },
     {
       "id": "a1.verb.etudier",
@@ -342,8 +482,18 @@
           "nous": "allons étudier",
           "vous": "allez étudier",
           "ils": "vont étudier"
+        },
+        "passe_compose": {
+          "je": "ai étudié",
+          "tu": "as étudié",
+          "il": "a étudié",
+          "nous": "avons étudié",
+          "vous": "avez étudié",
+          "ils": "ont étudié"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "étudié"
     },
     {
       "id": "a1.verb.finir",
@@ -365,8 +515,18 @@
           "nous": "allons finir",
           "vous": "allez finir",
           "ils": "vont finir"
+        },
+        "passe_compose": {
+          "je": "ai fini",
+          "tu": "as fini",
+          "il": "a fini",
+          "nous": "avons fini",
+          "vous": "avez fini",
+          "ils": "ont fini"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "fini"
     },
     {
       "id": "a1.verb.choisir",
@@ -388,8 +548,18 @@
           "nous": "allons choisir",
           "vous": "allez choisir",
           "ils": "vont choisir"
+        },
+        "passe_compose": {
+          "je": "ai choisi",
+          "tu": "as choisi",
+          "il": "a choisi",
+          "nous": "avons choisi",
+          "vous": "avez choisi",
+          "ils": "ont choisi"
         }
-      }
+      },
+      "aux": "avoir",
+      "pp": "choisi"
     }
   ]
 }

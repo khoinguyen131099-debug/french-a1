@@ -292,5 +292,29 @@ test('futur proche: aller + nguyên mẫu cho mọi động từ, có lỗi thư
   const r = grade(byId['a1.verb.finir.futur_proche.tu'], 'finis');
   assert.equal(r.status, 'wrong');
   assert.equal(r.category, 'grammar');
-  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 12);
+  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 12 + verbs.length * 6);
+});
+
+test('passé composé: avoir/être + participe passé, hợp giống số với être', () => {
+  const verbs = byType('verbs');
+  const ex = verbExercises(verbs, 'passe_compose');
+  assert.equal(ex.length, verbs.length * 6);
+  const by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  const ok = (id, s) => grade(by['a1.verb.' + id], s).status;
+  assert.equal(ok('parler.passe_compose.je', "j'ai parlé"), 'correct');
+  assert.equal(ok('parler.passe_compose.je', 'ai parlé'), 'correct');
+  assert.equal(ok('etre.passe_compose.il', 'a été'), 'correct');
+  assert.equal(ok('aller.passe_compose.je', 'suis allé'), 'correct');
+  assert.equal(ok('aller.passe_compose.je', 'je suis allée'), 'correct');
+  assert.equal(ok('aller.passe_compose.il', 'elle est allée'), 'correct');
+  assert.equal(ok('aller.passe_compose.nous', 'nous sommes allés'), 'correct');
+  assert.equal(ok('aller.passe_compose.nous', 'sommes allées'), 'correct');
+  assert.equal(ok('aller.passe_compose.ils', 'elles sont allées'), 'correct');
+  assert.equal(ok('venir.passe_compose.vous', 'vous êtes venue'), 'correct');
+  assert.equal(ok('aller.passe_compose.tu', 'es alle'), 'accent');
+  const bad = grade(by['a1.verb.aller.passe_compose.je'], "j'ai allé");
+  assert.equal(bad.status, 'wrong'); assert.equal(bad.category, 'grammar');
+  assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'fini').category, 'grammar');
+  assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'finis').category, 'grammar');
+  assert.equal(grade(by['a1.verb.finir.passe_compose.tu'], 'as fini').status, 'correct');
 });

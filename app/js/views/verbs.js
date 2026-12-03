@@ -15,6 +15,7 @@ function verbCard(v, tense) {
     Object.entries(v.tenses).filter(([t]) => t === tense).map(([t, forms]) =>
       h('div', {},
         h('p', { class: 'muted' }, 'Thì ' + (TENSE_VI[t] || t)),
+        t === 'passe_compose' ? h('p', { class: 'muted' }, v.aux === 'etre' ? `Chia với être: ${v.pp} hợp giống và số với chủ ngữ (${v.pp}e, ${v.pp}s, ${v.pp}es).` : 'Chia với avoir: participe passé không đổi theo chủ ngữ.') : null,
         h('div', { class: 'table-wrap' }, h('table', {}, h('tbody', {},
           Object.entries(forms).map(([p, form]) => h('tr', {},
             h('td', {}, shown(p, form)),

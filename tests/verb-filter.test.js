@@ -19,8 +19,8 @@ test('tìm động từ: nguyên mẫu, nghĩa, dạng chia, không phân biệt
   assert.deepEqual(ids('vais parler'), []);
 });
 
-test('phân loại thì: présent và futur proche có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
-  assert.deepEqual([...tensesAvailable(verbs)].sort(), ['futur_proche', 'present']);
+test('phân loại thì: présent, futur proche và passé composé có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
+  assert.deepEqual([...tensesAvailable(verbs)].sort(), ['futur_proche', 'passe_compose', 'present']);
   assert.equal(new Set(TENSE_CATALOG.map((t) => t.id)).size, TENSE_CATALOG.length);
   assert.equal(TENSE_CATALOG[0].id, 'present');
 });
