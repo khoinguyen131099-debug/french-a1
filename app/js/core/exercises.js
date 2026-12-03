@@ -69,6 +69,13 @@ export function articleExercises(vocab, retired = false) {
   return out;
 }
 
+// Động từ phản thân (s'appeler): dạng chia gồm cả đại từ phản thân (m'appelle, nous appelons, vais m'appeler).
+// Bỏ đại từ phản thân để tạo "lỗi thiếu me/te/se" và để so sánh gốc chia.
+export function stripReflexive(form) {
+  return form.replace(/(^|\s)(?:me|te|se|nous|vous)\s/, '$1').replace(/(^|\s)[mts]'/, '$1');
+}
+const infBase = (inf) => inf.replace(/^(?:se |s')/, '');
+
 // Động từ chia với être: participe passé hợp giống/số với chủ ngữ (allé, allée, allés, allées).
 const AGREE = { je: [['je', ''], ['je', 'e']], tu: [['tu', ''], ['tu', 'e']], il: [['il', ''], ['on', ''], ['elle', 'e']],
   nous: [['nous', 's'], ['nous', 'es']], vous: [['vous', ''], ['vous', 'e'], ['vous', 's'], ['vous', 'es']], ils: [['ils', 's'], ['elles', 'es']] };
@@ -88,6 +95,10 @@ export function verbExercises(verbs, tense = 'present') {
           wrong[forms[q]] = { kind: 'conjugation', why: `"${forms[q]}" là dạng của ${PERSON_LABEL[q]}. Với ${PERSON_LABEL[p]} phải dùng "${form}".` };
         }
       }
+      if (v.reflexive) {
+        const bareForm = stripReflexive(form);
+        if (bareForm !== form) wrong[bareForm] = { kind: 'grammar', why: `Động từ phản thân cần đại từ phản thân (me, te, se, nous, vous): "${form}".` };
+      }
       if (tense === 'futur_proche') {
         const bare = v.tenses.present && v.tenses.present[p];
         if (bare && bare !== form) wrong[bare] = { kind: 'grammar', why: `"${bare}" là thì hiện tại. Tương lai gần = aller chia theo ngôi + động từ nguyên mẫu: "${form}".` };
@@ -98,11 +109,13 @@ export function verbExercises(verbs, tense = 'present') {
       }
       if (tense === 'futur_simple') {
         const ending = { je: 'ai', tu: 'as', il: 'a', nous: 'ons', vous: 'ez', ils: 'ont' }[p];
-        const regular = (v.inf.endsWith('e') ? v.inf.slice(0, -1) : v.inf) + ending;
+        const base = infBase(v.inf);
+        const core = v.reflexive ? stripReflexive(form) : form; // dạng chia không kể đại từ phản thân
+        const regular = (base.endsWith('e') ? base.slice(0, -1) : base) + ending;
         const pres = v.tenses.present && v.tenses.present[p];
         if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Futur simple = nguyên mẫu (hoặc gốc bất quy tắc) + đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
-        if (v.inf !== form) wrong[v.inf] = { kind: 'grammar', why: `Futur simple không dùng nguyên mẫu trơn. Thêm đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
-        if (regular !== form && !alts.includes(regular)) wrong[regular] = { kind: 'grammar', why: `${v.inf} có gốc bất quy tắc ở futur simple: "${form.slice(0, form.length - ending.length)}-" + ${ending} = "${form}".` };
+        if (base !== core) wrong[base] = { kind: 'grammar', why: `Futur simple không dùng nguyên mẫu trơn. Thêm đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
+        if (regular !== core && !alts.includes(regular)) wrong[regular] = { kind: 'grammar', why: `${v.inf} có gốc bất quy tắc ở futur simple: "${core.slice(0, core.length - ending.length)}-" + ${ending} = "${form}".` };
       }
       let accepted = [form, ...PERSON_PRONOUNS[p].map((pr) => withPronoun(pr, form))];
       if (tense === 'passe_compose' && v.pp) {
@@ -110,11 +123,11 @@ export function verbExercises(verbs, tense = 'present') {
         if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Quá khứ kép = ${v.aux === 'etre' ? 'être' : 'avoir'} chia theo ngôi + participe passé: "${form}".` };
         wrong[v.pp] = { kind: 'grammar', why: `Participe passé "${v.pp}" cần có trợ động từ ${v.aux === 'etre' ? 'être' : 'avoir'} đi trước: "${form}".` };
         if (v.aux === 'etre') {
-          const aux = form.split(' ')[0];
+          const prefix = form.slice(0, form.length - v.pp.length); // phần trước participe passé: "suis ", "me suis "
           const avoirForm = { je: 'ai', tu: 'as', il: 'a', nous: 'avons', vous: 'avez', ils: 'ont' }[p];
-          wrong[`${avoirForm} ${v.pp}`] = { kind: 'grammar', why: `${v.inf} chia với être, không phải avoir: "${form}".` };
-          accepted = AGREE[p].map(([pr, suf]) => withPronoun(pr, `${aux} ${v.pp}${suf}`));
-          accepted = [form, ...AGREE[p].map(([, suf]) => `${aux} ${v.pp}${suf}`), ...accepted];
+          if (!v.reflexive) wrong[`${avoirForm} ${v.pp}`] = { kind: 'grammar', why: `${v.inf} chia với être, không phải avoir: "${form}".` };
+          accepted = AGREE[p].map(([pr, suf]) => withPronoun(pr, `${prefix}${v.pp}${suf}`));
+          accepted = [form, ...AGREE[p].map(([, suf]) => `${prefix}${v.pp}${suf}`), ...accepted];
         }
         for (const [k, info] of Object.entries({ ...wrong })) if (info.kind === 'grammar') wrong[withPronoun(PERSON_PRONOUNS[p][0], k)] = info;
       }
@@ -123,7 +136,7 @@ export function verbExercises(verbs, tense = 'present') {
       out.push({
         id: `${v.id}.${tense}.${p}`, verbId: v.id, tense, kind: 'fill', topic: 'verbs', level: v.level,
         prompt_vi: `Chia động từ ${v.inf} (${TENSE_VI[tense]}) với "${PERSON_LABEL[p]}"`,
-        text: `${PERSON_LABEL[p]} ___`, hint_vi: v.vi,
+        text: `${PERSON_LABEL[p]} ___`, hint_vi: v.vi + (v.reflexive ? ' (phản thân: viết cả me/te/se/nous/vous)' : ''),
         answers: [...new Set(accepted)],
         wrong, explain: spoken, speak: spoken,
       });

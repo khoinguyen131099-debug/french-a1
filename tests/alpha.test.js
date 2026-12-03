@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compareFr, sortAlpha } from '../app/js/core/alpha.js';
+import { ALPHA_KEY } from '../app/js/core/content.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL('../app/content/a1/' + f, import.meta.url), 'utf8')).items;
 
@@ -23,7 +24,7 @@ test('sortAlpha: không đổi mảng gốc, trùng khóa thì theo id', () => {
 });
 
 test('file dữ liệu từ vựng và động từ đã xếp A–Z (từ thêm mới phải đúng chỗ)', () => {
-  for (const [file, key] of [['vocab.json', 'fr'], ['verbs.json', 'inf']]) {
+  for (const [file, key] of [['vocab.json', ALPHA_KEY.vocab], ['verbs.json', ALPHA_KEY.verbs]]) {
     const items = read(file);
     const sorted = sortAlpha(items, key).map((x) => x.id);
     assert.deepEqual(items.map((x) => x.id), sorted, `${file} chưa xếp A–Z: chạy: npm run sort-content`);

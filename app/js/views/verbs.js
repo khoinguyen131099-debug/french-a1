@@ -12,6 +12,7 @@ const shown = (p, form) => (p === 'je' ? withPronoun('je', form).replace(form, '
 function verbCard(v, tense) {
   return h('section', { class: 'card' },
     h('h2', {}, `${v.inf} — ${v.vi}`),
+    v.reflexive ? h('p', { class: 'muted' }, 'Động từ phản thân: luôn đi kèm đại từ me/te/se/nous/vous (je m\'appelle, nous nous appelons).') : null,
     Object.entries(v.tenses).filter(([t]) => t === tense).map(([t, forms]) =>
       h('div', {},
         h('p', { class: 'muted' }, 'Thì ' + (TENSE_VI[t] || t)),

@@ -197,6 +197,57 @@
       "pp": "allé"
     },
     {
+      "id": "a1.verb.sappeler",
+      "inf": "s'appeler",
+      "vi": "tên là, được gọi là",
+      "reflexive": true,
+      "sort": "appeler",
+      "aux": "etre",
+      "pp": "appelé",
+      "tenses": {
+        "present": {
+          "je": "m'appelle",
+          "tu": "t'appelles",
+          "il": "s'appelle",
+          "nous": "nous appelons",
+          "vous": "vous appelez",
+          "ils": "s'appellent"
+        },
+        "futur_proche": {
+          "je": "vais m'appeler",
+          "tu": "vas t'appeler",
+          "il": "va s'appeler",
+          "nous": "allons nous appeler",
+          "vous": "allez vous appeler",
+          "ils": "vont s'appeler"
+        },
+        "passe_compose": {
+          "je": "me suis appelé",
+          "tu": "t'es appelé",
+          "il": "s'est appelé",
+          "nous": "nous sommes appelé",
+          "vous": "vous êtes appelé",
+          "ils": "se sont appelé"
+        },
+        "imparfait": {
+          "je": "m'appelais",
+          "tu": "t'appelais",
+          "il": "s'appelait",
+          "nous": "nous appelions",
+          "vous": "vous appeliez",
+          "ils": "s'appelaient"
+        },
+        "futur_simple": {
+          "je": "m'appellerai",
+          "tu": "t'appelleras",
+          "il": "s'appellera",
+          "nous": "nous appellerons",
+          "vous": "vous appellerez",
+          "ils": "s'appelleront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.avoir",
       "inf": "avoir",
       "vi": "có",
@@ -1296,6 +1347,57 @@
       },
       "aux": "avoir",
       "pp": "pris"
+    },
+    {
+      "id": "a1.verb.sepromener",
+      "inf": "se promener",
+      "vi": "đi dạo",
+      "reflexive": true,
+      "sort": "promener",
+      "aux": "etre",
+      "pp": "promené",
+      "tenses": {
+        "present": {
+          "je": "me promène",
+          "tu": "te promènes",
+          "il": "se promène",
+          "nous": "nous promenons",
+          "vous": "vous promenez",
+          "ils": "se promènent"
+        },
+        "futur_proche": {
+          "je": "vais me promener",
+          "tu": "vas te promener",
+          "il": "va se promener",
+          "nous": "allons nous promener",
+          "vous": "allez vous promener",
+          "ils": "vont se promener"
+        },
+        "passe_compose": {
+          "je": "me suis promené",
+          "tu": "t'es promené",
+          "il": "s'est promené",
+          "nous": "nous sommes promené",
+          "vous": "vous êtes promené",
+          "ils": "se sont promené"
+        },
+        "imparfait": {
+          "je": "me promenais",
+          "tu": "te promenais",
+          "il": "se promenait",
+          "nous": "nous promenions",
+          "vous": "vous promeniez",
+          "ils": "se promenaient"
+        },
+        "futur_simple": {
+          "je": "me promènerai",
+          "tu": "te promèneras",
+          "il": "se promènera",
+          "nous": "nous promènerons",
+          "vous": "vous promènerez",
+          "ils": "se promèneront"
+        }
+      }
     },
     {
       "id": "a1.verb.regarder",

@@ -337,7 +337,7 @@ test('imparfait: gốc nous présent + đuôi, ngoại lệ être, manger/étudi
   const bad = grade(by['a1.verb.parler.imparfait.nous'], 'parlons');
   assert.equal(bad.status, 'wrong'); assert.equal(bad.category, 'grammar');
   // mỗi dạng bằng gốc của nous (présent) + đuôi, trừ être
-  for (const v of verbs.filter((x) => !['a1.verb.etre', 'a1.verb.manger', 'a1.verb.commencer'].includes(x.id))) {
+  for (const v of verbs.filter((x) => !x.reflexive && !['a1.verb.etre', 'a1.verb.manger', 'a1.verb.commencer'].includes(x.id))) {
     const stem = v.tenses.present.nous.replace(/ons$/, '');
     assert.equal(v.tenses.imparfait.je, stem + 'ais', v.id);
     assert.equal(v.tenses.imparfait.ils, stem + 'aient', v.id);
@@ -426,4 +426,47 @@ test('động từ A1 -er theo quy tắc: adorer, chercher, continuer, détester
   assert.equal(by['écouter'].tenses.passe_compose.je, 'ai écouté');
   const ex = Object.fromEntries(verbExercises(byType('verbs'), 'present').map((e) => [e.id, e]));
   assert.equal(grade(ex['a1.verb.ecouter.present.je'], "j'écoute").status, 'correct');
+});
+
+test('động từ phản thân: s\'appeler và se promener', () => {
+  const verbs = byType('verbs');
+  const by = Object.fromEntries(verbs.map((v) => [v.inf, v]));
+  assert.ok(by["s'appeler"].reflexive && by["s'appeler"].aux === 'etre');
+  assert.deepEqual(Object.values(by["s'appeler"].tenses.present), ["m'appelle", "t'appelles", "s'appelle", 'nous appelons', 'vous appelez', "s'appellent"]);
+  assert.equal(by["s'appeler"].tenses.futur_simple.je, "m'appellerai");
+  assert.equal(by['se promener'].tenses.present.il, 'se promène');
+  assert.equal(by['se promener'].tenses.futur_simple.il, 'se promènera');
+  const ex = (t) => Object.fromEntries(verbExercises(verbs, t).map((e) => [e.id, e]));
+  const pre = ex('present'), pc = ex('passe_compose'), fp = ex('futur_proche'), fs = ex('futur_simple'), imp = ex('imparfait');
+  const ok = (m, id, s) => grade(m['a1.verb.' + id], s).status;
+  assert.equal(ok(pre, 'sappeler.present.je', "je m'appelle"), 'correct');
+  assert.equal(ok(pre, 'sappeler.present.je', "m'appelle"), 'correct');
+  assert.equal(ok(pre, 'sappeler.present.nous', 'nous appelons'), 'correct');
+  assert.equal(ok(pre, 'sappeler.present.nous', 'nous nous appelons'), 'correct');
+  assert.equal(ok(pre, 'sappeler.present.il', "elle s'appelle"), 'correct');
+  assert.equal(ok(imp, 'sappeler.imparfait.vous', 'vous vous appeliez'), 'correct');
+  assert.equal(ok(fp, 'sappeler.futur_proche.nous', 'nous allons nous appeler'), 'correct');
+  assert.equal(ok(fp, 'sappeler.futur_proche.je', "je vais m'appeler"), 'correct');
+  assert.equal(ok(fs, 'sappeler.futur_simple.ils', "ils s'appelleront"), 'correct');
+  assert.equal(ok(fs, 'sepromener.futur_simple.je', 'je me promènerai'), 'correct');
+  // passé composé: être + hợp giống/số, kể cả đại từ phản thân
+  assert.equal(ok(pc, 'sappeler.passe_compose.je', 'je me suis appelé'), 'correct');
+  assert.equal(ok(pc, 'sappeler.passe_compose.je', 'je me suis appelée'), 'correct');
+  assert.equal(ok(pc, 'sappeler.passe_compose.il', "elle s'est appelée"), 'correct');
+  assert.equal(ok(pc, 'sappeler.passe_compose.nous', 'nous nous sommes appelés'), 'correct');
+  assert.equal(ok(pc, 'sappeler.passe_compose.ils', 'elles se sont appelées'), 'correct');
+  assert.equal(ok(pc, 'sappeler.passe_compose.tu', "t'es appelé"), 'correct');
+  assert.equal(ok(pc, 'sepromener.passe_compose.vous', 'vous êtes promenées'), 'correct');
+  // lỗi: thiếu đại từ phản thân, hoặc dùng avoir
+  for (const [m, id, bad] of [[pre, 'sappeler.present.je', 'appelle'], [pre, 'sappeler.present.nous', 'appelons'],
+    [pc, 'sappeler.passe_compose.je', 'suis appelé'], [fp, 'sappeler.futur_proche.nous', 'allons appeler'], [fs, 'sappeler.futur_simple.je', 'appellerai']]) {
+    const r = grade(m['a1.verb.' + id], bad);
+    assert.equal(r.status, 'wrong', id + ' ' + bad); assert.equal(r.category, 'grammar', id + ' ' + bad);
+    assert.match(r.message, /phản thân/, id);
+  }
+  assert.match(pre['a1.verb.sappeler.present.je'].hint_vi, /phản thân/);
+  // xếp A–Z theo trường sort: s'appeler đứng cạnh appeler/adorer…, không đứng ở chữ s
+  const order = verbs.map((v) => v.inf);
+  assert.ok(order.indexOf("s'appeler") < order.indexOf('avoir'));
+  assert.ok(order.indexOf('se promener') > order.indexOf('prendre') && order.indexOf('se promener') < order.indexOf('regarder'));
 });

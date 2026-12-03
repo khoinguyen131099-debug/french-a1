@@ -5,7 +5,8 @@
 import { sortAlpha } from './alpha.js';
 
 // Trường dùng để xếp A–Z cho từng loại nội dung (từ vựng theo từ, động từ theo nguyên mẫu).
-export const ALPHA_KEY = { vocab: 'fr', verbs: 'inf' };
+// Động từ có thể khai báo `sort` riêng (s'appeler xếp theo "appeler" để nằm cạnh các từ bắt đầu bằng a).
+export const ALPHA_KEY = { vocab: 'fr', verbs: (v) => v.sort || v.inf };
 
 async function getJson(path) {
   const res = await fetch(path);

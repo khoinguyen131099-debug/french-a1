@@ -154,7 +154,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('[data-testid=verb-practice-link]');
   await page.waitForSelector('[data-testid=verb-pick]');
   check('danh sách động từ xếp A–Z', await page.evaluate(() => {
-    const names = [...document.querySelectorAll('[data-testid=verb-pick]')].map((cb) => cb.closest('label').querySelector('strong').textContent);
+    const names = [...document.querySelectorAll('[data-testid=verb-pick]')].map((cb) => cb.closest('label').querySelector('strong').textContent.replace(/^(se |s')/, '')); // động từ phản thân xếp theo phần sau đại từ
     const c = new Intl.Collator('fr');
     return names.length > 1 && names.every((n, i) => i === 0 || c.compare(names[i - 1], n) <= 0);
   }));
