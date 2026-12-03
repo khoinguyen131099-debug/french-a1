@@ -1,4 +1,4 @@
-# Cấu trúc dữ liệu (Giai đoạn 1)
+# Cấu trúc dữ liệu (Giai đoạn 1–2)
 
 App chạy trực tiếp từ thư mục `app/`, không có bước build và không có thư viện ngoài.
 
@@ -13,11 +13,26 @@ Cập nhật nội dung không bao giờ đụng vào dữ liệu cá nhân.
 ## Nội dung học
 - `content/manifest.json` liệt kê các gói: `{ id, level, type, file, sample? }`. `level` là `A1`, `A2`, sau này `B1`, `B2`. Thêm cấp độ hay loại mới chỉ cần thêm một dòng vào manifest và một file JSON.
 - Mỗi mục có `id` **cố định, không đổi, không trùng** (ví dụ `a1.vocab.bonjour`). Tiến độ tham chiếu tới id này.
-- Gói từ vựng: `{ id, fr, vi, pos, gender, example: { fr, vi } }`.
+- Các loại gói (`type`) hiện có:
+  - `vocab`: `{ id, fr, vi, pos, example: { fr, vi } }`. Danh từ thêm `gender` (`m`/`f`), `article` (`le`/`la`) và `elision: true` nếu bắt đầu bằng nguyên âm/h câm (mạo từ xác định thành `l'`).
+  - `verbs`: `{ id, inf, vi, tenses: { present: { je, tu, il, nous, vous, ils } } }`.
+  - `grammar`: `{ id, title_vi, title_fr, practice, sections: [{ h, p[], table?, examples[] }] }`.
+  - `exercises` (câu tự soạn): `{ id, prompt_vi, answers[], wrong?, explain }`.
+- **Bài tập mạo từ và chia động từ được sinh tự động** từ `vocab` và `verbs` (`js/core/exercises.js`). Thêm một danh từ hay một động từ là có thêm bài tập, kèm giải thích lỗi sai.
 - Khi thêm file nội dung mới: thêm vào manifest. Service worker tự lưu offline các file trong manifest.
 
+## Chấm bài (`js/core/grader.js`)
+Mỗi câu trả lời chỉ rơi vào một loại, kiểm tra theo thứ tự:
+1. Khớp đáp án chấp nhận (bỏ qua hoa/thường, dấu nháy cong, dấu câu cuối): **đúng**, 1 điểm.
+2. Chỉ khác dấu (kể cả `oe` thay `œ`): **lỗi dấu**, 0,5 điểm.
+3. Nằm trong `wrong` của câu hỏi: **sai** kèm giải thích tiếng Việt, loại `conjugation` hoặc `grammar`.
+4. Gần đúng (sai 1 ký tự với từ từ 4 ký tự, 2 ký tự với chuỗi từ 12 ký tự): **lỗi chính tả**.
+5. Còn lại: **sai**.
+
+Lượt trả lời đạt từ 0,5 điểm được ghi là "đúng" vào tiến độ.
+
 ## Dữ liệu cá nhân (IndexedDB)
-- `progress`: khóa `itemId`. Trường: `box` (0–5), `correct`, `wrong`, `lastSeen`, `updatedAt` (mili giây). Lưu ngay sau mỗi câu trả lời.
+- `progress`: khóa `itemId` (mã từ vựng, hoặc mã bài tập như `a1.vocab.livre.def`, `a1.verb.etre.present.je`). Trường: `box` (0–5), `correct`, `wrong`, `lastSeen`, `updatedAt` (mili giây). Lưu ngay sau mỗi câu trả lời.
 - `meta`: `deviceId`, `createdAt`, `lastBackupAt`.
 - `snapshots`: tối đa 3 bản chụp tiến độ, tạo trước mỗi lần nhập sao lưu (dùng để hoàn tác).
 

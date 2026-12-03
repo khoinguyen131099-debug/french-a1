@@ -96,3 +96,34 @@ button:focus-visible, .btn:focus-visible, a:focus-visible { outline: 3px solid v
 .badge.on { color: var(--good); border-color: var(--good); }
 .badge.off { color: var(--red); border-color: var(--red); }
 .brand-bar { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) 0 33%, #fff 33% 66%, var(--red) 66%); border: 1px solid var(--line); }
+
+/* Giai đoạn 2: học và luyện tập */
+.grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+.tile {
+  display: flex; flex-direction: column; gap: 2px; min-height: 76px; justify-content: center;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--fg); text-decoration: none;
+}
+.tile:hover { border-color: var(--accent); }
+.big { font-size: 1.5rem; line-height: 1.3; font-weight: 600; margin: 4px 0 10px; overflow-wrap: anywhere; }
+.fc { text-align: center; padding: 24px 16px; }
+.fc-front { font-size: 2rem; font-weight: 700; margin: 8px 0 14px; }
+.fc-back { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.answer-input {
+  width: 100%; font: inherit; font-size: 1.25rem; padding: 12px 14px; min-height: 52px;
+  border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg);
+}
+.answer-input:focus-visible { outline: none; border-color: var(--accent); }
+.answer-input[readonly] { opacity: 0.8; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; min-width: 260px; }
+th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+.examples { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+a { color: var(--accent); }
+.nav a, .tile, .btn { color: inherit; }
+.nav a { color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--accent); }
+.btn.primary { color: var(--accent-fg); }
+[hidden] { display: none !important; }

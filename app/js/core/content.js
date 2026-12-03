@@ -18,7 +18,7 @@ export async function loadContent() {
       if (!it.id || seen.has(it.id)) throw new Error('Mã nội dung trống hoặc trùng: ' + (it.id || '(trống)') + ' trong ' + meta.file);
       seen.add(it.id);
     }
-    packs.push({ ...meta, items });
+    packs.push({ ...meta, items: items.map((it) => ({ ...it, level: meta.level })) });
   }
   return {
     version: manifest.contentVersion,

@@ -2,20 +2,34 @@ import { openDb, getDeviceId, setMeta, getMeta } from './core/db.js';
 import { loadContent } from './core/content.js';
 import { renderHome } from './views/home.js';
 import { renderSettings } from './views/settings.js';
+import { renderStudy } from './views/study.js';
+import { renderFlashcards } from './views/flashcards.js';
+import { renderGrammar } from './views/grammar.js';
+import { renderVerbs } from './views/verbs.js';
+import { renderPractice } from './views/practice.js';
 
-const routes = { '/': renderHome, '/settings': renderSettings };
+// Đường dẫn dạng #/<tên>/<tham số...>. NAV cho biết thẻ điều hướng nào sáng lên.
+const routes = {
+  '': { view: renderHome, nav: '/' },
+  study: { view: renderStudy, nav: '/study' },
+  flashcards: { view: renderFlashcards, nav: '/study' },
+  grammar: { view: renderGrammar, nav: '/study' },
+  verbs: { view: renderVerbs, nav: '/study' },
+  practice: { view: renderPractice, nav: '/study' },
+  settings: { view: renderSettings, nav: '/settings' },
+};
 const state = { content: null, contentError: null, dbError: null };
 const view = document.getElementById('view');
 
 async function render() {
-  const path = location.hash.slice(1) || '/';
-  const route = routes[path] ? path : '/';
+  const [name = '', ...params] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const route = routes[name] || routes[''];
   for (const a of document.querySelectorAll('.nav a')) {
-    if (a.dataset.route === route) a.setAttribute('aria-current', 'page');
+    if (a.dataset.route === route.nav) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   try {
-    await routes[route](view, state);
+    await route.view(view, state, params);
   } catch (err) {
     view.textContent = 'Có lỗi khi hiển thị: ' + err.message;
   }

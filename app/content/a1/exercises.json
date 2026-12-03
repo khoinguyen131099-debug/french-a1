@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "id": "a1.ex.etre.01", "topic": "verbs", "prompt_vi": "Dịch sang tiếng Pháp: Tôi là sinh viên (nam).", "answers": ["Je suis étudiant"], "explain": "être, ngôi je: suis. Nghề nghiệp, thân phận không dùng mạo từ." },
+    { "id": "a1.ex.etre.02", "topic": "verbs", "prompt_vi": "Dịch sang tiếng Pháp: Chúng tôi ở nhà ga.", "answers": ["Nous sommes à la gare"], "wrong": { "Nous sont à la gare": { "kind": "conjugation", "why": "sont là dạng của ils/elles. Với nous phải dùng sommes." } }, "explain": "être, ngôi nous: sommes. gare là danh từ giống cái nên dùng la." },
+    { "id": "a1.ex.etre.03", "topic": "verbs", "prompt_vi": "Dịch sang tiếng Pháp: Anh ấy là người Pháp.", "answers": ["Il est français"], "explain": "être, ngôi il: est. Quốc tịch giống đực: français." },
+    { "id": "a1.ex.etre.04", "topic": "verbs", "prompt_vi": "Dịch sang tiếng Pháp: Cô ấy là người Pháp.", "answers": ["Elle est française"], "wrong": { "Elle est français": { "kind": "grammar", "why": "Chủ ngữ elle là nữ nên tính từ thêm -e: française." } }, "explain": "Giống cái của français là française." },
+    { "id": "a1.ex.etre.05", "topic": "verbs", "prompt_vi": "Dịch sang tiếng Pháp: Cô ấy là giáo viên.", "answers": ["Elle est professeur", "Elle est professeure"], "explain": "Không dùng mạo từ trước nghề nghiệp: Elle est professeur." },
+    { "id": "a1.ex.etre.06", "topic": "verbs", "prompt_vi": "Điền động từ être: Ils ___ à Paris.", "answers": ["sont", "ils sont", "elles sont"], "wrong": { "est": { "kind": "conjugation", "why": "est là dạng của il/elle/on. Với ils/elles phải dùng sont." } }, "explain": "être, ngôi ils/elles: sont." },
+    { "id": "a1.ex.art.01", "topic": "articles", "prompt_vi": "Dịch sang tiếng Pháp: Đây là một quyển sách.", "answers": ["C'est un livre"], "wrong": { "C'est une livre": { "kind": "grammar", "why": "livre là danh từ giống đực nên dùng un, không dùng une." } }, "explain": "livre giống đực: un livre." },
+    { "id": "a1.ex.art.02", "topic": "articles", "prompt_vi": "Dịch sang tiếng Pháp: Đây là một ngôi nhà.", "answers": ["C'est une maison"], "wrong": { "C'est un maison": { "kind": "grammar", "why": "maison là danh từ giống cái nên dùng une, không dùng un." } }, "explain": "maison giống cái: une maison." },
+    { "id": "a1.ex.art.03", "topic": "articles", "prompt_vi": "Dịch sang tiếng Pháp: Quyển sách ở trên bàn.", "answers": ["Le livre est sur la table"], "explain": "livre giống đực: le livre. table giống cái: la table." }
+  ]
+}

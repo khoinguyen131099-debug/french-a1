@@ -24,12 +24,3 @@ export function recordAnswer(itemId, correct) {
     return rec;
   });
 }
-
-export function deleteByPrefix(prefix) {
-  return run('progress', 'readwrite', async (store) => {
-    const keys = await wrap(store.getAllKeys());
-    const hit = keys.filter((k) => String(k).startsWith(prefix));
-    for (const k of hit) await wrap(store.delete(k));
-    return hit.length;
-  });
-}

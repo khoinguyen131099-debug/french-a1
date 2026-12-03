@@ -16,7 +16,7 @@ export async function renderHome(root, state) {
   const packRows = content
     ? content.packs.flatMap((p) => [
         h('dt', {}, `${p.level} · ${p.type}`),
-        h('dd', {}, `${p.items.length} mục${p.sample ? ' (mẫu)' : ''}`),
+        h('dd', {}, `${p.items.length} mục`),
       ])
     : [];
 
@@ -42,8 +42,6 @@ export async function renderHome(root, state) {
       h('p', {}, `${progress.length} mục đã có dữ liệu học.`),
       h('p', { class: 'muted' }, 'Tiến độ được lưu tự động trên máy này sau mỗi câu trả lời.'),
     ),
-    h('section', { class: 'card' },
-      h('p', { class: 'muted' }, 'Giai đoạn 1: khung ứng dụng, lưu dữ liệu và sao lưu. Các bài học sẽ có ở giai đoạn sau.'),
-    ),
+    h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/study' }, 'Vào học')),
   ));
 }

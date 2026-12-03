@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "a1.grammar.articles",
+      "title_vi": "Giống danh từ và mạo từ",
+      "title_fr": "Le genre et les articles",
+      "practice": "article",
+      "sections": [
+        {
+          "h": "Danh từ có giống",
+          "p": [
+            "Mọi danh từ tiếng Pháp đều thuộc giống đực (masculin) hoặc giống cái (féminin), kể cả đồ vật. Giống không đoán được hoàn toàn từ nghĩa, nên hãy học mỗi danh từ cùng mạo từ của nó: le livre, la maison.",
+            "Đuôi -e hay gặp ở giống cái nhưng có ngoại lệ (le livre, le fromage), nên đừng chỉ dựa vào đuôi."
+          ]
+        },
+        {
+          "h": "Bảng mạo từ",
+          "table": {
+            "head": ["", "Xác định (đã biết)", "Không xác định (một)"],
+            "rows": [
+              ["Giống đực", "le", "un"],
+              ["Giống cái", "la", "une"],
+              ["Trước nguyên âm / h câm", "l'", "un hoặc une"],
+              ["Số nhiều", "les", "des"]
+            ]
+          }
+        },
+        {
+          "h": "Lưu ý về l'",
+          "p": [
+            "L' dùng cho cả giống đực lẫn giống cái, nên không cho biết giống. Hãy học giống cùng với từ: l'ami (nam) và l'amie (nữ) phát âm giống nhau nhưng khác giống."
+          ],
+          "examples": [
+            { "fr": "l'ami / l'amie", "vi": "bạn nam / bạn nữ" },
+            { "fr": "l'école", "vi": "trường học (giống cái)" }
+          ]
+        },
+        {
+          "h": "Ví dụ",
+          "examples": [
+            { "fr": "Le livre est sur la table.", "vi": "Quyển sách ở trên bàn." },
+            { "fr": "J'ai un frère et une sœur.", "vi": "Tôi có một anh/em trai và một chị/em gái." },
+            { "fr": "C'est une pomme.", "vi": "Đó là một quả táo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.etre",
+      "title_vi": "Động từ être (thì, là, ở) ở hiện tại",
+      "title_fr": "Le verbe être au présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "Cách dùng",
+          "p": [
+            "Être dùng để nói bạn là ai, làm nghề gì, quốc tịch, tính chất và vị trí. Trước nghề nghiệp không dùng mạo từ: Je suis professeur.",
+            "Tu dùng với người thân hoặc cùng tuổi. Vous dùng khi nói với một người cần lịch sự, hoặc với nhiều người."
+          ]
+        },
+        {
+          "h": "Bảng chia",
+          "table": {
+            "head": ["Ngôi", "être"],
+            "rows": [
+              ["je", "suis"],
+              ["tu", "es"],
+              ["il / elle / on", "est"],
+              ["nous", "sommes"],
+              ["vous", "êtes"],
+              ["ils / elles", "sont"]
+            ]
+          }
+        },
+        {
+          "h": "Ví dụ",
+          "examples": [
+            { "fr": "Je suis étudiant.", "vi": "Tôi là sinh viên (nam)." },
+            { "fr": "Elle est à Paris.", "vi": "Cô ấy ở Paris." },
+            { "fr": "Nous sommes à la gare.", "vi": "Chúng tôi ở nhà ga." },
+            { "fr": "Ils sont français.", "vi": "Họ là người Pháp." }
+          ]
+        }
+      ]
+    }
+  ]
+}

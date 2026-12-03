@@ -1,12 +1,11 @@
 import { h } from '../ui/dom.js';
 import { APP_VERSION, isStandalone, formatDateTime } from '../core/env.js';
-import { recordAnswer, deleteByPrefix } from '../core/progress.js';
 import {
   exportBackup, copyBackup, importBackupText, undoLastImport, latestSnapshot, backupStatus,
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
 
-export async function renderSettings(root, state, flash = null) {
+export async function renderSettings(root, state, params = [], flash = null) {
   if (state.dbError) {
     root.replaceChildren(h('div', { class: 'content' }, h('h1', {}, 'Cài đặt'),
       h('div', { class: 'notice bad', role: 'alert' }, 'Không mở được kho lưu dữ liệu: ' + state.dbError.message)));
@@ -18,7 +17,7 @@ export async function renderSettings(root, state, flash = null) {
   let current = flash;
   const draw = () => result.replaceChildren(current ? h('div', { class: 'notice ' + current.kind }, ...current.nodes) : '');
   const show = (kind, ...nodes) => { current = { kind, nodes }; draw(); };
-  const refresh = () => renderSettings(root, state, current);
+  const refresh = () => renderSettings(root, state, params, current);
   draw();
 
   const status = await backupStatus();
@@ -68,19 +67,6 @@ export async function renderSettings(root, state, flash = null) {
     } catch (e) { show('bad', 'Hoàn tác thất bại: ' + e.message); }
   }
 
-  async function onAddTest() {
-    const id = 'test.' + Date.now();
-    await recordAnswer(id, true);
-    show('good', 'Đã thêm bản ghi thử ' + id);
-    refresh();
-  }
-
-  async function onClearTest() {
-    const n = await deleteByPrefix('test.');
-    show('good', `Đã xóa ${n} bản ghi thử.`);
-    refresh();
-  }
-
   async function onPersist() {
     const ok = navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : false;
     show(ok ? 'good' : 'warn', ok ? 'Đã yêu cầu lưu bền vững thành công.' : 'Hệ thống chưa cấp quyền lưu bền vững. Hãy sao lưu thường xuyên.');
@@ -120,13 +106,6 @@ export async function renderSettings(root, state, flash = null) {
         h('dt', {}, 'Phiên bản app'), h('dd', {}, APP_VERSION),
         h('dt', {}, 'Nội dung'), h('dd', {}, state.content ? state.content.version : '—'),
         h('dt', {}, 'Chế độ'), h('dd', {}, isStandalone() ? 'App màn hình chính' : 'Trình duyệt'),
-        h('dt', {}, 'Mạng'), h('dd', {}, navigator.onLine ? 'Online' : 'Offline'))),
-
-    h('section', { class: 'card' },
-      h('h2', {}, 'Công cụ kiểm tra (tạm thời)'),
-      h('p', { class: 'muted' }, 'Dùng để thử sao lưu khi chưa có bài học. Sẽ bỏ ở giai đoạn sau. Chỉ xóa các bản ghi có mã bắt đầu bằng "test.".'),
-      h('div', { class: 'row' },
-        h('button', { type: 'button', onclick: onAddTest }, 'Thêm bản ghi thử'),
-        h('button', { class: 'danger', type: 'button', onclick: onClearTest }, 'Xóa bản ghi thử'))),
+        h('dt', {}, 'Mạng'), h('dd', {}, navigator.onLine ? 'Online' : 'Offline')))
   ));
 }

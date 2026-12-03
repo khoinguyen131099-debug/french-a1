@@ -1,7 +1,7 @@
 /* Service Worker: giữ toàn bộ app và nội dung để chạy offline.
    Chiến lược: trả bản đã lưu ngay, đồng thời cập nhật nền cho lần mở sau.
    Khi thêm file mới vào app, thêm vào SHELL. Khi đổi cấu trúc lớn, tăng VERSION. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'french-a1-' + VERSION;
 
 const SHELL = [
@@ -13,12 +13,20 @@ const SHELL = [
   'js/ui/dom.js',
   'js/views/home.js',
   'js/views/settings.js',
+  'js/views/study.js',
+  'js/views/flashcards.js',
+  'js/views/grammar.js',
+  'js/views/verbs.js',
+  'js/views/practice.js',
   'js/core/env.js',
   'js/core/db.js',
   'js/core/progress.js',
   'js/core/content.js',
   'js/core/backup-format.js',
   'js/core/backup.js',
+  'js/core/grader.js',
+  'js/core/exercises.js',
+  'js/core/tts.js',
   'content/manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
