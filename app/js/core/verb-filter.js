@@ -30,3 +30,48 @@ export function searchVerbs(verbs, query, tense) {
     return [v.inf, v.vi, ...forms].some((s) => fold(s).includes(q));
   });
 }
+
+// Chọn động từ cần luyện. `selected` là mảng id; null = chưa chọn gì (mặc định luyện tất cả).
+export const FOCUS_KEY = 'french-a1-verb-focus';
+
+export function exercisesForVerbs(exercises, selected) {
+  if (!Array.isArray(selected)) return exercises;
+  const set = new Set(selected);
+  return exercises.filter((e) => set.has(e.verbId));
+}
+
+// Chỉ giữ id còn tồn tại (động từ có thể bị đổi tên/xóa giữa các phiên bản).
+export function loadFocus(storage, verbs) {
+  try {
+    const raw = JSON.parse(storage.getItem(FOCUS_KEY));
+    if (!Array.isArray(raw)) return null;
+    const known = new Set(verbs.map((v) => v.id));
+    return raw.filter((id) => known.has(id));
+  } catch { return null; }
+}
+
+export function saveFocus(storage, ids) {
+  try { storage.setItem(FOCUS_KEY, JSON.stringify(ids)); return true; } catch { return false; }
+}
+
+// Chọn thì cần luyện (giống chọn động từ). null = chưa chọn gì, mặc định luyện mọi thì đang có dữ liệu.
+export const TENSE_FOCUS_KEY = 'french-a1-tense-focus';
+
+export function exercisesFor(exercises, verbIds, tenseIds) {
+  const vs = Array.isArray(verbIds) ? new Set(verbIds) : null;
+  const ts = Array.isArray(tenseIds) ? new Set(tenseIds) : null;
+  return exercises.filter((e) => (!vs || vs.has(e.verbId)) && (!ts || ts.has(e.tense)));
+}
+
+export function loadTenseFocus(storage, available) {
+  try {
+    const raw = JSON.parse(storage.getItem(TENSE_FOCUS_KEY));
+    if (!Array.isArray(raw)) return null;
+    const known = new Set(available);
+    return raw.filter((id) => known.has(id));
+  } catch { return null; }
+}
+
+export function saveTenseFocus(storage, ids) {
+  try { storage.setItem(TENSE_FOCUS_KEY, JSON.stringify(ids)); return true; } catch { return false; }
+}

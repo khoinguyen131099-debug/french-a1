@@ -7,6 +7,7 @@ import { speak, ttsAvailable } from '../core/tts.js';
 import { shuffle } from './flashcards.js';
 import { askAiBox } from './ask-ai.js';
 import { exercisePrompt } from '../core/ask-ai.js';
+import { TENSE_CATALOG, exercisesFor, loadFocus, saveFocus, loadTenseFocus, saveTenseFocus } from '../core/verb-filter.js';
 
 const SESSION_SIZE = 10;
 const TITLES = { article: 'Mạo từ và giống', verb: 'Chia động từ', sentence: 'Dịch câu' };
@@ -19,11 +20,76 @@ export function renderPractice(root, state, params) {
     root.replaceChildren(h('div', { class: 'content' }, h('a', { href: '#/study' }, '← Học'), h('p', {}, 'Chưa có câu hỏi cho phần này.')));
     return;
   }
+  if (kind === 'verb') return renderVerbSetup(root, state, params, pool);
   startSession(root, {
     queue: shuffle(pool).slice(0, SESSION_SIZE), title: TITLES[kind],
     back: { href: '#/study', label: '← Học', summary: 'Về trang Học' },
     again: () => renderPractice(root, state, params),
   });
+}
+
+function storage() {
+  try { return window.localStorage; } catch { return null; }
+}
+
+// Màn chọn động từ trước khi luyện chia động từ: tích những động từ đang cần học.
+function renderVerbSetup(root, state, params, pool) {
+  const verbs = state.content.items({ type: 'verbs' }).filter((v) => pool.some((e) => e.verbId === v.id));
+  const saved = storage() ? loadFocus(storage(), verbs) : null;
+  const chosen = new Set(saved && saved.length ? saved : verbs.map((v) => v.id));
+  const tenses = TENSE_CATALOG.filter((t) => pool.some((e) => e.tense === t.id));
+  const savedT = storage() ? loadTenseFocus(storage(), tenses.map((t) => t.id)) : null;
+  const chosenT = new Set(savedT && savedT.length ? savedT : tenses.map((t) => t.id));
+  const start = h('button', { class: 'primary', type: 'button', 'data-testid': 'verb-start' }, 'Bắt đầu luyện');
+  const info = h('p', { class: 'muted', 'data-testid': 'verb-picked', 'aria-live': 'polite' });
+  const boxes = verbs.map((v) => {
+    const cb = h('input', { type: 'checkbox', value: v.id, checked: chosen.has(v.id), 'data-testid': 'verb-pick',
+      onchange: () => { cb.checked ? chosen.add(v.id) : chosen.delete(v.id); update(); } });
+    return { v, cb, label: h('label', { class: 'pick' }, cb, ' ', h('strong', {}, v.inf), ' ', h('span', { class: 'muted' }, v.vi)) };
+  });
+  const tenseBoxes = tenses.map((t) => {
+    const cb = h('input', { type: 'checkbox', value: t.id, checked: chosenT.has(t.id), 'data-testid': 'tense-pick',
+      onchange: () => { cb.checked ? chosenT.add(t.id) : chosenT.delete(t.id); update(); } });
+    return h('label', { class: 'pick' }, cb, ' ', h('strong', {}, t.label));
+  });
+  function update() {
+    const n = exercisesFor(pool, [...chosen], [...chosenT]).length;
+    info.textContent = `Đã chọn ${chosen.size} / ${verbs.length} động từ, ${chosenT.size} / ${tenses.length} thì · ${n} câu hỏi`;
+    start.disabled = n === 0;
+    if (chosen.size === 0) info.textContent += '. Hãy chọn ít nhất 1 động từ.';
+    else if (chosenT.size === 0) info.textContent += '. Hãy chọn ít nhất 1 thì.';
+  }
+  function setAll(on) {
+    for (const b of boxes) { b.cb.checked = on; on ? chosen.add(b.v.id) : chosen.delete(b.v.id); }
+    update();
+  }
+  function run() {
+    const ids = verbs.filter((v) => chosen.has(v.id)).map((v) => v.id);
+    const tids = tenses.filter((t) => chosenT.has(t.id)).map((t) => t.id);
+    if (storage()) { saveFocus(storage(), ids); saveTenseFocus(storage(), tids); }
+    const picked = exercisesFor(pool, ids, tids);
+    const go = () => startSession(root, {
+      queue: shuffle(picked).slice(0, SESSION_SIZE), title: TITLES.verb,
+      back: { href: '#/study', label: '← Học', summary: 'Về trang Học' },
+      again: go,
+    });
+    go();
+  }
+  start.addEventListener('click', run);
+  update();
+  root.replaceChildren(h('div', { class: 'content' },
+    h('a', { href: '#/verbs' }, '← Bảng chia động từ'),
+    h('h1', {}, 'Luyện chia động từ'),
+    h('p', { class: 'muted' }, 'Tích thì và những động từ bạn đang cần học. App chỉ ra câu hỏi thuộc các thì và động từ này.'),
+    h('h2', {}, 'Thì'),
+    h('section', { class: 'card pick-grid' }, tenseBoxes),
+    h('h2', {}, 'Động từ'),
+    h('div', { class: 'row' },
+      h('button', { type: 'button', onclick: () => setAll(true) }, 'Chọn tất cả'),
+      h('button', { type: 'button', onclick: () => setAll(false) }, 'Bỏ chọn tất cả')),
+    h('section', { class: 'card pick-grid' }, boxes.map((b) => b.label)),
+    info,
+    h('div', { class: 'row' }, start)));
 }
 
 // Một phiên luyện tập với danh sách câu có sẵn: dùng chung cho luyện thường và luyện lại câu sai.

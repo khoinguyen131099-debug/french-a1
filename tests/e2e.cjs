@@ -46,6 +46,16 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.etre');
   await page.waitForSelector('text=Bảng chia');
   check('trang ngữ pháp có bảng chia être', (await page.textContent('main')).includes('sommes'));
+  await page.goto(BASE + '#/settings');
+  await page.waitForSelector('[data-testid=voice-card]');
+  check('Cài đặt có mục chọn giọng, tốc độ và nút nghe thử', (await page.locator('[data-testid=rate-select]').count()) === 1 && (await page.locator('[data-testid=voice-test]').count()) === 1 && (await page.locator('[data-testid=voice-select]').count()) === 1);
+  await page.selectOption('[data-testid=rate-select]', '0.7');
+  await page.reload(); await page.waitForSelector('[data-testid=voice-card]');
+  check('tốc độ đã chọn được nhớ sau khi tải lại', (await page.inputValue('[data-testid=rate-select]')) === '0.7');
+  await page.evaluate(() => { window.__u = []; speechSynthesis.speak = (u) => window.__u.push({ rate: u.rate, text: u.text }); });
+  await page.click('[data-testid=voice-test]');
+  check('nghe thử đọc với đúng tốc độ đã chọn', await page.evaluate(() => window.__u.length === 1 && Math.abs(window.__u[0].rate - 0.7) < 0.001));
+  await page.selectOption('[data-testid=rate-select]', '0.9');
   await page.goto(BASE + '#/verbs');
   await page.waitForSelector('text=Bảng chia động từ');
   check('bảng chia động từ hiển thị đủ 6 ngôi', (await page.locator('table tr').count()) === 17 * 6);
@@ -124,7 +134,40 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('dịch câu có màn kết quả', (await page.textContent('[data-testid=score]')).includes('/9'));
 
   // Chia động từ: nhầm ngôi được giải thích
+  await page.goto(BASE + '#/verbs');
+  check('nút Luyện chia động từ nằm đầu trang, trước bảng chia', await page.evaluate(() => {
+    const b = document.querySelector('[data-testid=verb-practice-link]'), t = document.querySelector('table');
+    return !!b && !!t && !!(b.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }));
+  await page.click('[data-testid=verb-practice-link]');
+  await page.waitForSelector('[data-testid=verb-pick]');
+  check('màn chọn động từ: 17 ô, mặc định chọn hết', (await page.locator('[data-testid=verb-pick]').count()) === 17 && (await page.locator('[data-testid=verb-pick]:checked').count()) === 17);
+  check('màn chọn thì: 3 thì, mặc định chọn hết', (await page.locator('[data-testid=tense-pick]').count()) === 3 && (await page.locator('[data-testid=tense-pick]:checked').count()) === 3);
+  await page.click('text=Bỏ chọn tất cả');
+  check('bỏ chọn hết thì không bắt đầu được', await page.locator('[data-testid=verb-start]').isDisabled());
+  await page.check('[data-testid=verb-pick][value="a1.verb.aller"]');
+  await page.check('[data-testid=verb-pick][value="a1.verb.finir"]');
+  await page.uncheck('[data-testid=tense-pick][value=present]');
+  await page.uncheck('[data-testid=tense-pick][value=passe_compose]');
+  await page.click('[data-testid=verb-start]');
+  await page.waitForSelector('[data-ex-id]');
+  check('chỉ ra câu thì đã tích (futur proche)', (await page.getAttribute('[data-ex-id]', 'data-ex-id')).includes('.futur_proche.'));
+  const seenVerbs = [];
+  for (let i = 0; i < 6; i++) { // mở phiên mới nhiều lần (không trả lời, để không ghi lỗi) và xem câu đầu
+    seenVerbs.push((await page.getAttribute('[data-ex-id]', 'data-ex-id')).split('.')[2]);
+    await page.goto(BASE + '#/study'); await page.goto(BASE + '#/practice/verb');
+    await page.waitForSelector('[data-testid=verb-start]'); await page.click('[data-testid=verb-start]');
+    await page.waitForSelector('[data-ex-id]');
+  }
+  check('chỉ ra câu của động từ đã tích (aller, finir)', seenVerbs.every((v) => v === 'aller' || v === 'finir'));
+  await page.goto(BASE + '#/study');
   await page.goto(BASE + '#/practice/verb');
+  await page.waitForSelector('[data-testid=verb-pick]');
+  check('lựa chọn được nhớ lần sau', (await page.locator('[data-testid=verb-pick]:checked').count()) === 2 && (await page.locator('[data-testid=tense-pick]:checked').count()) === 1);
+  await page.click('text=Chọn tất cả');
+  await page.check('[data-testid=tense-pick][value=present]');
+  await page.check('[data-testid=tense-pick][value=passe_compose]');
+  await page.click('[data-testid=verb-start]');
   await page.waitForSelector('[data-ex-id]');
   id = await page.getAttribute('[data-ex-id]', 'data-ex-id');
   ex = await exerciseById(id, 'verb');

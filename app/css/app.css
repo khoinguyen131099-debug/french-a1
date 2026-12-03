@@ -143,3 +143,7 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 .chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: 0.95rem; }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .chip:disabled { opacity: 0.55; }
+.pick-grid { display: grid; gap: 4px 16px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .pick-grid { grid-template-columns: 1fr 1fr; } }
+.pick { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.pick input { width: 22px; height: 22px; flex: none; }

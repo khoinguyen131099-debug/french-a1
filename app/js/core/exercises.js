@@ -107,7 +107,7 @@ export function verbExercises(verbs, tense = 'present') {
       }
       const spoken = withPronoun(PERSON_PRONOUNS[p][0], form);
       out.push({
-        id: `${v.id}.${tense}.${p}`, kind: 'fill', topic: 'verbs', level: v.level,
+        id: `${v.id}.${tense}.${p}`, verbId: v.id, tense, kind: 'fill', topic: 'verbs', level: v.level,
         prompt_vi: `Chia động từ ${v.inf} (${TENSE_VI[tense]}) với "${PERSON_LABEL[p]}"`,
         text: `${PERSON_LABEL[p]} ___`, hint_vi: v.vi,
         answers: [...new Set(accepted)],

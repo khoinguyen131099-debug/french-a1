@@ -53,7 +53,7 @@ export function renderVerbs(root, state) {
   root.replaceChildren(h('div', { class: 'content' },
     h('a', { href: '#/study' }, '← Học'),
     h('h1', {}, 'Bảng chia động từ'),
+    h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/practice/verb', 'data-testid': 'verb-practice-link' }, 'Luyện chia động từ')),
     h('p', { class: 'muted' }, 'Chọn thì cần học, rồi tìm động từ theo nguyên mẫu, nghĩa tiếng Việt hoặc dạng chia.'),
-    chips, input, count, list,
-    h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/practice/verb' }, 'Luyện chia động từ'))));
+    chips, input, count, list));
 }
