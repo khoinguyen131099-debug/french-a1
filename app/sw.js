@@ -1,8 +1,24 @@
 /* Service Worker: giữ toàn bộ app và nội dung để chạy offline.
    Chiến lược: trả bản đã lưu ngay, đồng thời cập nhật nền cho lần mở sau.
    Khi thêm file mới vào app, thêm vào SHELL. Khi đổi cấu trúc lớn, tăng VERSION. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'french-a1-' + VERSION;
+
+// Máy chủ (ví dụ Cloudflare) có thể chuyển hướng /index.html về /. Trình duyệt không cho service worker trả lời
+// một lần mở trang bằng phản hồi đã bị chuyển hướng (lỗi "Response served by service worker has redirections"),
+// nên mọi phản hồi trước khi lưu hoặc trả về đều được dựng lại thành phản hồi thường.
+async function clean(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
+async function precache(cache, urls) {
+  await Promise.all(urls.map(async (u) => {
+    const res = await fetch(u, { cache: 'reload' });
+    if (!res.ok) throw new Error('Không tải được ' + u + ' (' + res.status + ')');
+    await cache.put(u, await clean(res));
+  }));
+}
 
 const SHELL = [
   './',
@@ -44,11 +60,11 @@ const SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
+    await precache(cache, SHELL);
     // Các gói nội dung được liệt kê trong manifest; lỗi ở đây làm cài đặt thất bại để thử lại sau.
     const res = await fetch('content/manifest.json', { cache: 'no-store' });
     const manifest = await res.json();
-    await cache.addAll(manifest.packs.map((p) => 'content/' + p.file));
+    await precache(cache, manifest.packs.map((p) => 'content/' + p.file));
     await self.skipWaiting();
   })());
 });
@@ -73,6 +89,7 @@ self.addEventListener('fetch', (event) => {
     const key = isNav ? new URL('index.html', self.registration.scope).href : req;
     const cached = await cache.match(key);
     const network = fetch(isNav ? key : req)
+      .then(clean)
       .then((res) => { if (res && res.ok) cache.put(key, res.clone()); return res; })
       .catch(() => null);
     if (cached) { event.waitUntil(network); return cached; }
