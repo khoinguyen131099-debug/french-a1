@@ -224,6 +224,15 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
   check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
 
+  // Xuất tất cả (cả từ có sẵn)
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-export-all'));
+  const backupBefore = await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'));
+  const [adl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-export-all'))]);
+  const allObj = JSON.parse(require('fs').readFileSync(await adl.path(), 'utf8'));
+  const nVocab = await page.evaluate(async () => (await import('/js/core/content.js')).loadContent().then((c) => c.items({ type: 'vocab' }).length));
+  check('Xuất tất cả: file words + verbs gồm cả từ có sẵn của app', adl.suggestedFilename().includes('tu-vung') && allObj.words.length >= nVocab && allObj.verbs.length >= 73 && !('data' in allObj), `${allObj.words.length}/${allObj.verbs.length}`);
+  check('Xuất tất cả: không đổi mốc sao lưu, báo kết quả', (await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'))) === backupBefore && (await page.textContent(U('user-msg'))).includes('gồm cả từ có sẵn'));
+
   // Ô riêng theo loại từ
   await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-pos'));
   const visibleExtras = async () => page.evaluate(() => [...document.querySelectorAll('[data-testid^=user-extra-]')].filter((e) => !e.hidden && e.offsetParent !== null).map((e) => e.dataset.pos).join(','));

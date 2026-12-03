@@ -6,9 +6,9 @@ import {
   POS_OPTIONS, PERSONS, buildUserVocab, buildUserVerb, itemToForm, suggestCompound, USER_LEVEL,
   ADJ_FORMS, ADJ_FORM_LABEL, POSITIONS, NUM_KINDS, REGISTERS,
 } from '../core/user-content.js';
-import { exportBackup } from '../core/backup.js';
+import { exportBackup, exportWordList } from '../core/backup.js';
 import { allUserItems, saveUserItem, saveUserItems, removeUserItem, refreshUserContent } from '../core/user-items.js';
-import { parseWordFile, WORD_FILE_TEMPLATE, MAX_FILE_BYTES } from '../core/user-import.js';
+import { parseWordFile, WORD_FILE_TEMPLATE, MAX_FILE_BYTES, buildWordFileText } from '../core/user-import.js';
 
 const PERSON_LABEL = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 
@@ -193,6 +193,17 @@ export function userWordsCard(state, onChange = () => {}) {
     } catch (e) { say('bad', 'Không xuất được: ' + e.message); }
   }
 
+  // Xuất toàn bộ từ vựng và động từ (có sẵn + của tôi) ra file JSON đúng dạng file nhập.
+  async function onExportAll() {
+    try {
+      const content = state.content;
+      const vocab = content ? content.items({ type: 'vocab' }) : [];
+      const verbs = content ? content.items({ type: 'verbs' }) : [];
+      const r = await exportWordList(buildWordFileText(vocab, verbs));
+      if (r.ok) say('good', `Đã xuất ${vocab.length} từ vựng và ${verbs.length} động từ (gồm cả từ có sẵn trong app) thành file ${r.name}.`);
+    } catch (e) { say('bad', 'Không xuất được: ' + e.message); }
+  }
+
   function downloadTemplate() {
     const blob = new Blob([JSON.stringify(WORD_FILE_TEMPLATE, null, 2)], { type: 'application/json' });
     const a = h('a', { href: URL.createObjectURL(blob), download: 'french-a1-tu-mau.json' });
@@ -242,7 +253,9 @@ export function userWordsCard(state, onChange = () => {}) {
     h('div', { class: 'row' }, save, cancel), message,
     h('h3', {}, 'Từ của tôi'), listBox,
     h('p', { class: 'muted' }, 'Sao lưu riêng từ của tôi: file chỉ có từ vựng và động từ anh đã thêm, không có tiến độ học. Dùng nút "Nhập sao lưu" ở mục bên dưới để nhập lại (app chỉ gộp, không xóa).'),
-    h('div', { class: 'row' }, h('button', { type: 'button', 'data-testid': 'user-export-words', onclick: onExportWords }, 'Xuất chỉ từ của tôi')),
+    h('div', { class: 'row' }, h('button', { type: 'button', 'data-testid': 'user-export-words', onclick: onExportWords }, 'Xuất chỉ từ của tôi'),
+      h('button', { type: 'button', 'data-testid': 'user-export-all', onclick: onExportAll }, 'Xuất tất cả (cả từ có sẵn)')),
+    h('p', { class: 'muted' }, 'Xuất tất cả: file JSON gồm mọi từ vựng và động từ đang có trong app (có sẵn lẫn của tôi), cùng dạng với file nhập nên có thể dùng làm mẫu hoặc đưa cho AI. Không có tiến độ học và không phải file sao lưu. Nếu nhập lại file này, các từ có sẵn sẽ thành bản sao trong nhóm JSON.'),
     h('h3', {}, 'Thêm từ từ file JSON'),
     h('p', { class: 'muted' }, 'Chọn một hoặc nhiều file JSON tự soạn (hoặc nhờ AI soạn theo file mẫu). Mỗi file có "words" và/hoặc "verbs". Từ đã có thì được cập nhật, không bị nhân đôi; mục lỗi được bỏ qua và báo lại, các mục đúng vẫn được thêm.'),
     h('div', { class: 'row' },

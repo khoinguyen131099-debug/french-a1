@@ -84,3 +84,26 @@ export function parseWordFile(text, existing = [], { now = Date.now() } = {}) {
   verbs.forEach((v, i) => handle(v, `Động từ #${i + 1}`, (raw, o) => buildUserVerb(raw, o)));
   return { items: [...out.values()], added, updated, errors, fatal: null };
 }
+
+// ---- Xuất toàn bộ từ vựng và động từ ra đúng dạng file nhập ({ words, verbs }) ----
+const pick = (src, keys) => Object.fromEntries(keys.filter((k) => src[k] !== undefined && src[k] !== '').map((k) => [k, src[k]]));
+
+export function wordToFileItem(v) {
+  const out = { fr: v.fr, vi: v.vi, pos: v.pos };
+  if (v.article) out.article = v.article;
+  if (v.elision && /^h/i.test(v.fr)) out.hMute = true; // chỉ h câm mới cần ghi; elision do nguyên âm tự suy ra
+  Object.assign(out, pick(v, ['plural', 'feminine', 'forms', 'position', 'digit', 'numKind', 'register', 'note']));
+  if (v.example) out.example = { fr: v.example.fr, vi: v.example.vi };
+  return out;
+}
+
+export function verbToFileItem(v) {
+  const out = { inf: v.inf, vi: v.vi, aux: v.aux, pp: v.pp, tenses: v.tenses };
+  if (v.examples) out.examples = v.examples;
+  return out;
+}
+
+// vocab, verbs: danh sách mục (có sẵn và/hoặc tự thêm). Trả về văn bản JSON, có thể nhập lại bằng parseWordFile.
+export function buildWordFileText(vocab, verbs) {
+  return JSON.stringify({ words: vocab.map(wordToFileItem), verbs: verbs.map(verbToFileItem) }, null, 2);
+}

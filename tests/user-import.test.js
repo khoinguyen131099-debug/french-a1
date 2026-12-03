@@ -75,3 +75,21 @@ test('file JSON nhận các trường riêng theo loại từ; trường sai b�
   assert.equal(bad.errors.length, 1);
   assert.equal(bad.items[0].digit, '5', 'số viết dạng số trong JSON vẫn được chấp nhận');
 });
+
+test('xuất toàn bộ từ vựng + động từ có sẵn rồi nhập lại: không lỗi, đủ số lượng', async () => {
+  const { loadContent } = await import('../app/js/core/content.js');
+  const { buildWordFileText } = await import('../app/js/core/user-import.js');
+  const { readFileSync } = await import('node:fs');
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: true, status: 200, json: async () => JSON.parse(readFileSync(new URL('../app/' + String(p).replace(/^\.?\//, ''), import.meta.url), 'utf8')) });
+  let content;
+  try { content = await loadContent(); } finally { globalThis.fetch = orig; }
+  const vocab = content.items({ type: 'vocab' }), verbs = content.items({ type: 'verbs' });
+  const text = buildWordFileText(vocab, verbs);
+  const r = parseWordFile(text, [], { now: NOW });
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.items.filter((x) => x.id.startsWith('user.vocab.')).length, vocab.length);
+  assert.equal(r.items.filter((x) => x.id.startsWith('user.verbs.')).length, verbs.length);
+  const again = parseWordFile(text, r.items, { now: NOW + 1 });
+  assert.deepEqual([again.added, again.updated], [0, vocab.length + verbs.length], 'nhập lại không nhân đôi');
+});

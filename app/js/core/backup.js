@@ -24,14 +24,11 @@ function fileName(wordsOnly = false) {
 const markBackedUp = () => setMeta('lastBackupAt', Date.now());
 
 // Ưu tiên bảng chia sẻ của iOS (lưu vào Tệp/iCloud Drive); nếu không có thì tải file xuống.
-export async function exportBackup({ wordsOnly = false } = {}) {
-  const text = await createBackupText({ wordsOnly });
-  const name = fileName(wordsOnly);
+async function shareOrDownload(text, name) {
   const file = new File([text], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
-      if (!wordsOnly) await markBackedUp();
       return { ok: true, method: 'share', name };
     } catch (err) {
       if (err && err.name === 'AbortError') return { ok: false, cancelled: true };
@@ -43,8 +40,20 @@ export async function exportBackup({ wordsOnly = false } = {}) {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 15000);
-  if (!wordsOnly) await markBackedUp(); // sao lưu riêng từ vựng không tính là sao lưu đầy đủ (nhắc sao lưu vẫn giữ)
   return { ok: true, method: 'download', name };
+}
+
+export async function exportBackup({ wordsOnly = false } = {}) {
+  const r = await shareOrDownload(await createBackupText({ wordsOnly }), fileName(wordsOnly));
+  if (r.ok && !wordsOnly) await markBackedUp(); // sao lưu riêng từ vựng không tính là sao lưu đầy đủ (nhắc sao lưu vẫn giữ)
+  return r;
+}
+
+// Xuất danh sách từ vựng và động từ (text đã dựng sẵn) thành file JSON; không phải sao lưu, không đổi mốc sao lưu.
+export function exportWordList(text) {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return shareOrDownload(text, `french-a1-tu-vung-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`);
 }
 
 export async function copyBackup() {
