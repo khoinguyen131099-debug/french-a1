@@ -281,3 +281,16 @@ test('động từ présent: 17 động từ, id duy nhất, bài chia sinh đ�
   assert.equal(grade(byId['a1.verb.faire.present.vous'], 'faisez').status === 'correct', false);
   assert.equal(grade(byId['a1.verb.etudier.present.tu'], 'etudies').status, 'accent');
 });
+
+test('futur proche: aller + nguyên mẫu cho mọi động từ, có lỗi thường gặp (dùng hiện tại)', () => {
+  const verbs = byType('verbs');
+  const ex = verbExercises(verbs, 'futur_proche');
+  assert.equal(ex.length, verbs.length * 6);
+  const byId = Object.fromEntries(ex.map((e) => [e.id, e]));
+  assert.equal(grade(byId['a1.verb.parler.futur_proche.je'], 'je vais parler').status, 'correct');
+  assert.equal(grade(byId['a1.verb.etudier.futur_proche.nous'], 'allons etudier').status, 'accent');
+  const r = grade(byId['a1.verb.finir.futur_proche.tu'], 'finis');
+  assert.equal(r.status, 'wrong');
+  assert.equal(r.category, 'grammar');
+  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 12);
+});

@@ -15,10 +15,12 @@ test('tìm động từ: nguyên mẫu, nghĩa, dạng chia, không phân biệt
   assert.equal(ids('').length, verbs.length);
   assert.deepEqual(ids('zzzz'), []);
   assert.deepEqual(ids('vais', 'passe_compose'), []);
+  assert.ok(ids('vais parler', 'futur_proche').includes('a1.verb.parler'));
+  assert.deepEqual(ids('vais parler'), []);
 });
 
-test('phân loại thì: chỉ présent có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
-  assert.deepEqual([...tensesAvailable(verbs)], ['present']);
+test('phân loại thì: présent và futur proche có dữ liệu, danh mục có thứ tự và id duy nhất', () => {
+  assert.deepEqual([...tensesAvailable(verbs)].sort(), ['futur_proche', 'present']);
   assert.equal(new Set(TENSE_CATALOG.map((t) => t.id)).size, TENSE_CATALOG.length);
   assert.equal(TENSE_CATALOG[0].id, 'present');
 });

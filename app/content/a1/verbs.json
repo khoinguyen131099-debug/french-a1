@@ -12,6 +12,14 @@
           "nous": "sommes",
           "vous": "êtes",
           "ils": "sont"
+        },
+        "futur_proche": {
+          "je": "vais être",
+          "tu": "vas être",
+          "il": "va être",
+          "nous": "allons être",
+          "vous": "allez être",
+          "ils": "vont être"
         }
       }
     },
@@ -27,6 +35,14 @@
           "nous": "avons",
           "vous": "avez",
           "ils": "ont"
+        },
+        "futur_proche": {
+          "je": "vais avoir",
+          "tu": "vas avoir",
+          "il": "va avoir",
+          "nous": "allons avoir",
+          "vous": "allez avoir",
+          "ils": "vont avoir"
         }
       }
     },
@@ -42,6 +58,14 @@
           "nous": "allons",
           "vous": "allez",
           "ils": "vont"
+        },
+        "futur_proche": {
+          "je": "vais aller",
+          "tu": "vas aller",
+          "il": "va aller",
+          "nous": "allons aller",
+          "vous": "allez aller",
+          "ils": "vont aller"
         }
       }
     },
@@ -57,6 +81,14 @@
           "nous": "faisons",
           "vous": "faites",
           "ils": "font"
+        },
+        "futur_proche": {
+          "je": "vais faire",
+          "tu": "vas faire",
+          "il": "va faire",
+          "nous": "allons faire",
+          "vous": "allez faire",
+          "ils": "vont faire"
         }
       }
     },
@@ -72,6 +104,14 @@
           "nous": "venons",
           "vous": "venez",
           "ils": "viennent"
+        },
+        "futur_proche": {
+          "je": "vais venir",
+          "tu": "vas venir",
+          "il": "va venir",
+          "nous": "allons venir",
+          "vous": "allez venir",
+          "ils": "vont venir"
         }
       }
     },
@@ -87,6 +127,14 @@
           "nous": "prenons",
           "vous": "prenez",
           "ils": "prennent"
+        },
+        "futur_proche": {
+          "je": "vais prendre",
+          "tu": "vas prendre",
+          "il": "va prendre",
+          "nous": "allons prendre",
+          "vous": "allez prendre",
+          "ils": "vont prendre"
         }
       }
     },
@@ -102,6 +150,14 @@
           "nous": "voulons",
           "vous": "voulez",
           "ils": "veulent"
+        },
+        "futur_proche": {
+          "je": "vais vouloir",
+          "tu": "vas vouloir",
+          "il": "va vouloir",
+          "nous": "allons vouloir",
+          "vous": "allez vouloir",
+          "ils": "vont vouloir"
         }
       }
     },
@@ -117,6 +173,14 @@
           "nous": "pouvons",
           "vous": "pouvez",
           "ils": "peuvent"
+        },
+        "futur_proche": {
+          "je": "vais pouvoir",
+          "tu": "vas pouvoir",
+          "il": "va pouvoir",
+          "nous": "allons pouvoir",
+          "vous": "allez pouvoir",
+          "ils": "vont pouvoir"
         }
       }
     },
@@ -132,6 +196,14 @@
           "nous": "buvons",
           "vous": "buvez",
           "ils": "boivent"
+        },
+        "futur_proche": {
+          "je": "vais boire",
+          "tu": "vas boire",
+          "il": "va boire",
+          "nous": "allons boire",
+          "vous": "allez boire",
+          "ils": "vont boire"
         }
       }
     },
@@ -147,6 +219,14 @@
           "nous": "parlons",
           "vous": "parlez",
           "ils": "parlent"
+        },
+        "futur_proche": {
+          "je": "vais parler",
+          "tu": "vas parler",
+          "il": "va parler",
+          "nous": "allons parler",
+          "vous": "allez parler",
+          "ils": "vont parler"
         }
       }
     },
@@ -162,6 +242,14 @@
           "nous": "habitons",
           "vous": "habitez",
           "ils": "habitent"
+        },
+        "futur_proche": {
+          "je": "vais habiter",
+          "tu": "vas habiter",
+          "il": "va habiter",
+          "nous": "allons habiter",
+          "vous": "allez habiter",
+          "ils": "vont habiter"
         }
       }
     },
@@ -177,6 +265,14 @@
           "nous": "aimons",
           "vous": "aimez",
           "ils": "aiment"
+        },
+        "futur_proche": {
+          "je": "vais aimer",
+          "tu": "vas aimer",
+          "il": "va aimer",
+          "nous": "allons aimer",
+          "vous": "allez aimer",
+          "ils": "vont aimer"
         }
       }
     },
@@ -192,6 +288,14 @@
           "nous": "mangeons",
           "vous": "mangez",
           "ils": "mangent"
+        },
+        "futur_proche": {
+          "je": "vais manger",
+          "tu": "vas manger",
+          "il": "va manger",
+          "nous": "allons manger",
+          "vous": "allez manger",
+          "ils": "vont manger"
         }
       }
     },
@@ -207,6 +311,14 @@
           "nous": "travaillons",
           "vous": "travaillez",
           "ils": "travaillent"
+        },
+        "futur_proche": {
+          "je": "vais travailler",
+          "tu": "vas travailler",
+          "il": "va travailler",
+          "nous": "allons travailler",
+          "vous": "allez travailler",
+          "ils": "vont travailler"
         }
       }
     },
@@ -222,6 +334,14 @@
           "nous": "étudions",
           "vous": "étudiez",
           "ils": "étudient"
+        },
+        "futur_proche": {
+          "je": "vais étudier",
+          "tu": "vas étudier",
+          "il": "va étudier",
+          "nous": "allons étudier",
+          "vous": "allez étudier",
+          "ils": "vont étudier"
         }
       }
     },
@@ -237,6 +357,14 @@
           "nous": "finissons",
           "vous": "finissez",
           "ils": "finissent"
+        },
+        "futur_proche": {
+          "je": "vais finir",
+          "tu": "vas finir",
+          "il": "va finir",
+          "nous": "allons finir",
+          "vous": "allez finir",
+          "ils": "vont finir"
         }
       }
     },
@@ -252,6 +380,14 @@
           "nous": "choisissons",
           "vous": "choisissez",
           "ils": "choisissent"
+        },
+        "futur_proche": {
+          "je": "vais choisir",
+          "tu": "vas choisir",
+          "il": "va choisir",
+          "nous": "allons choisir",
+          "vous": "allez choisir",
+          "ils": "vont choisir"
         }
       }
     }

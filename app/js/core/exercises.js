@@ -3,7 +3,7 @@
 const GENDER_VI = { m: 'giống đực', f: 'giống cái' };
 const PERSON_LABEL = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 const PERSON_PRONOUNS = { je: ['je'], tu: ['tu'], il: ['il', 'elle', 'on'], nous: ['nous'], vous: ['vous'], ils: ['ils', 'elles'] };
-export const TENSE_VI = { present: 'hiện tại' };
+export const TENSE_VI = { present: 'hiện tại', futur_proche: 'tương lai gần' };
 
 export function withArticle(article, word) {
   return article.endsWith("'") ? article + word : article + ' ' + word;
@@ -83,6 +83,10 @@ export function verbExercises(verbs, tense = 'present') {
           wrong[forms[q]] = { kind: 'conjugation', why: `"${forms[q]}" là dạng của ${PERSON_LABEL[q]}. Với ${PERSON_LABEL[p]} phải dùng "${form}".` };
         }
       }
+      if (tense === 'futur_proche') {
+        const bare = v.tenses.present && v.tenses.present[p];
+        if (bare && bare !== form) wrong[bare] = { kind: 'grammar', why: `"${bare}" là thì hiện tại. Tương lai gần = aller chia theo ngôi + động từ nguyên mẫu: "${form}".` };
+      }
       const spoken = withPronoun(PERSON_PRONOUNS[p][0], form);
       out.push({
         id: `${v.id}.${tense}.${p}`, kind: 'fill', topic: 'verbs', level: v.level,
@@ -113,7 +117,7 @@ export function sentenceExercises(items) {
 export function buildExercises(content) {
   return {
     article: articleExercises(content.items({ type: 'vocab' })),
-    verb: verbExercises(content.items({ type: 'verbs' })),
+    verb: ['present', 'futur_proche'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
     sentence: sentenceExercises(content.items({ type: 'exercises' })),
     retired: articleExercises(content.items({ type: 'vocab' }), true), // chỉ để luyện lại lỗi cũ, không vào bài mới, lịch ôn
   };
