@@ -122,7 +122,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('trang động từ: đủ 5 thì, mỗi thì đủ 6 ngôi', (await page.locator('[data-testid=verb-tense]').count()) === 5 && (await page.locator('[data-testid=verb-tense] tbody tr').count()) === 30);
   const detailText = await page.textContent('main');
   check('trang động từ: có nghĩa tạm dịch từng dạng chia', ['Tôi ăn', 'Chúng tôi sắp ăn', 'Bạn đã ăn', 'Họ (khi đó) ăn', 'Các bạn sẽ ăn'].every((t) => detailText.includes(t)), detailText.slice(0, 200));
-  check('trang động từ: có câu ví dụ kèm dịch ở thì hiện tại và quá khứ kép', (await page.locator('[data-testid=verb-example]').count()) === 2 && detailText.includes('Je mange une pomme.') && detailText.includes('Tôi ăn một quả táo.') && detailText.includes('Nous avons mangé du riz.'));
+  check('trang động từ: mỗi thì có câu ví dụ kèm dịch (5 ví dụ)', (await page.locator('[data-testid=verb-example]').count()) === 5 && ['Je mange une pomme.', 'Tôi ăn một quả táo.', 'Nous avons mangé du riz.', 'Je vais manger une pomme.', 'Petit, je mangeais du riz.', 'Hồi nhỏ tôi ăn cơm.', 'Ce soir, nous mangerons du poisson.'].every((t) => detailText.includes(t)));
   await page.click('[data-testid=verb-back]'); await page.waitForSelector('[data-testid=verb-list] table');
   check('quay lại danh sách vẫn giữ từ khóa đang tìm', (await page.inputValue('[data-testid=verb-search]')) === 'manger' && (await page.locator('[data-testid=verb-list] table').count()) === 1);
   await page.fill('[data-testid=verb-search]', 'etudier');

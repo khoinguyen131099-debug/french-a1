@@ -53,9 +53,21 @@
           "fr": "J'achète du pain.",
           "vi": "Tôi mua bánh mì."
         },
+        "futur_proche": {
+          "fr": "Je vais acheter du pain.",
+          "vi": "Tôi sắp mua bánh mì."
+        },
         "passe_compose": {
           "fr": "Elle a acheté un livre.",
           "vi": "Cô ấy đã mua một quyển sách."
+        },
+        "imparfait": {
+          "fr": "Avant, j'achetais du pain ici.",
+          "vi": "Trước đây tôi hay mua bánh mì ở đây."
+        },
+        "futur_simple": {
+          "fr": "Demain, j'achèterai un livre.",
+          "vi": "Ngày mai tôi sẽ mua một quyển sách."
         }
       }
     },
@@ -112,9 +124,21 @@
           "fr": "J'adore le chocolat.",
           "vi": "Tôi rất thích sô-cô-la."
         },
+        "futur_proche": {
+          "fr": "Je vais adorer ce film.",
+          "vi": "Tôi sắp rất thích bộ phim này."
+        },
         "passe_compose": {
           "fr": "Nous avons adoré le film.",
           "vi": "Chúng tôi đã rất thích bộ phim."
+        },
+        "imparfait": {
+          "fr": "Petit, j'adorais le chocolat.",
+          "vi": "Hồi nhỏ tôi rất thích sô-cô-la."
+        },
+        "futur_simple": {
+          "fr": "Tu adoreras cette ville.",
+          "vi": "Bạn sẽ rất thích thành phố này."
         }
       }
     },
@@ -171,9 +195,21 @@
           "fr": "J'aime le café.",
           "vi": "Tôi thích cà phê."
         },
+        "futur_proche": {
+          "fr": "Il va aimer ce café.",
+          "vi": "Anh ấy sắp thích loại cà phê này."
+        },
         "passe_compose": {
           "fr": "Il a aimé le gâteau.",
           "vi": "Anh ấy đã thích chiếc bánh."
+        },
+        "imparfait": {
+          "fr": "Petit, j'aimais les pommes.",
+          "vi": "Hồi nhỏ tôi thích táo."
+        },
+        "futur_simple": {
+          "fr": "Tu aimeras Paris.",
+          "vi": "Bạn sẽ thích Paris."
         }
       }
     },
@@ -230,9 +266,21 @@
           "fr": "Je vais à l'école.",
           "vi": "Tôi đi đến trường."
         },
+        "futur_proche": {
+          "fr": "Je vais aller au marché.",
+          "vi": "Tôi sắp đi chợ."
+        },
         "passe_compose": {
           "fr": "Elle est allée au marché.",
           "vi": "Cô ấy đã đi chợ."
+        },
+        "imparfait": {
+          "fr": "Avant, j'allais à l'école à pied.",
+          "vi": "Trước đây tôi đi bộ đến trường."
+        },
+        "futur_simple": {
+          "fr": "Demain, j'irai à Paris.",
+          "vi": "Ngày mai tôi sẽ đi Paris."
         }
       }
     },
@@ -291,9 +339,21 @@
           "fr": "Je m'appelle Anna.",
           "vi": "Tôi tên là Anna."
         },
+        "futur_proche": {
+          "fr": "Elle va s'appeler Marie.",
+          "vi": "Cô ấy sắp có tên là Marie."
+        },
         "passe_compose": {
           "fr": "Elle s'est appelée Marie dans le film.",
           "vi": "Cô ấy đã tên là Marie trong bộ phim."
+        },
+        "imparfait": {
+          "fr": "Avant, elle s'appelait Anne.",
+          "vi": "Trước đây cô ấy tên là Anne."
+        },
+        "futur_simple": {
+          "fr": "Mon fils s'appellera Paul.",
+          "vi": "Con trai tôi sẽ tên là Paul."
         }
       }
     },
@@ -352,9 +412,21 @@
           "fr": "J'apprends le français.",
           "vi": "Tôi học tiếng Pháp."
         },
+        "futur_proche": {
+          "fr": "Je vais apprendre le français.",
+          "vi": "Tôi sắp học tiếng Pháp."
+        },
         "passe_compose": {
           "fr": "Il a appris une chanson.",
           "vi": "Anh ấy đã học một bài hát."
+        },
+        "imparfait": {
+          "fr": "J'apprenais le français à l'école.",
+          "vi": "Tôi học tiếng Pháp ở trường."
+        },
+        "futur_simple": {
+          "fr": "J'apprendrai une nouvelle chanson.",
+          "vi": "Tôi sẽ học một bài hát mới."
         }
       }
     },
@@ -413,9 +485,21 @@
           "fr": "Le train arrive à midi.",
           "vi": "Tàu đến lúc giữa trưa."
         },
+        "futur_proche": {
+          "fr": "Le train va arriver.",
+          "vi": "Tàu sắp đến."
+        },
         "passe_compose": {
           "fr": "Elle est arrivée hier.",
           "vi": "Cô ấy đã đến hôm qua."
+        },
+        "imparfait": {
+          "fr": "Avant, il arrivait toujours tard.",
+          "vi": "Trước đây anh ấy luôn đến muộn."
+        },
+        "futur_simple": {
+          "fr": "Elle arrivera demain.",
+          "vi": "Ngày mai cô ấy sẽ đến."
         }
       }
     },
@@ -474,9 +558,21 @@
           "fr": "J'attends le bus.",
           "vi": "Tôi chờ xe buýt."
         },
+        "futur_proche": {
+          "fr": "Je vais attendre ici.",
+          "vi": "Tôi sắp chờ ở đây."
+        },
         "passe_compose": {
           "fr": "Nous avons attendu une heure.",
           "vi": "Chúng tôi đã chờ một tiếng."
+        },
+        "imparfait": {
+          "fr": "J'attendais le bus tous les jours.",
+          "vi": "Hằng ngày tôi chờ xe buýt."
+        },
+        "futur_simple": {
+          "fr": "Nous attendrons à la gare.",
+          "vi": "Chúng tôi sẽ chờ ở nhà ga."
         }
       }
     },
@@ -533,9 +629,21 @@
           "fr": "J'ai un chat.",
           "vi": "Tôi có một con mèo."
         },
+        "futur_proche": {
+          "fr": "Je vais avoir un chien.",
+          "vi": "Tôi sắp có một con chó."
+        },
         "passe_compose": {
           "fr": "Il a eu un cadeau.",
           "vi": "Anh ấy đã có một món quà."
+        },
+        "imparfait": {
+          "fr": "Petit, j'avais un chat.",
+          "vi": "Hồi nhỏ tôi có một con mèo."
+        },
+        "futur_simple": {
+          "fr": "Demain, j'aurai du temps.",
+          "vi": "Ngày mai tôi sẽ có thời gian."
         }
       }
     },
@@ -592,9 +700,21 @@
           "fr": "Je bois de l'eau.",
           "vi": "Tôi uống nước."
         },
+        "futur_proche": {
+          "fr": "Je vais boire un thé.",
+          "vi": "Tôi sắp uống trà."
+        },
         "passe_compose": {
           "fr": "Elle a bu du thé.",
           "vi": "Cô ấy đã uống trà."
+        },
+        "imparfait": {
+          "fr": "Avant, je buvais du café.",
+          "vi": "Trước đây tôi hay uống cà phê."
+        },
+        "futur_simple": {
+          "fr": "Ce soir, nous boirons du vin.",
+          "vi": "Tối nay chúng tôi sẽ uống rượu vang."
         }
       }
     },
@@ -651,9 +771,21 @@
           "fr": "Elle chante bien.",
           "vi": "Cô ấy hát hay."
         },
+        "futur_proche": {
+          "fr": "Elle va chanter ce soir.",
+          "vi": "Tối nay cô ấy sắp hát."
+        },
         "passe_compose": {
           "fr": "Nous avons chanté hier.",
           "vi": "Hôm qua chúng tôi đã hát."
+        },
+        "imparfait": {
+          "fr": "Petite, elle chantait tout le temps.",
+          "vi": "Hồi nhỏ cô ấy hát suốt."
+        },
+        "futur_simple": {
+          "fr": "Nous chanterons demain.",
+          "vi": "Ngày mai chúng tôi sẽ hát."
         }
       }
     },
@@ -710,9 +842,21 @@
           "fr": "Je cherche mes clés.",
           "vi": "Tôi tìm chìa khóa của tôi."
         },
+        "futur_proche": {
+          "fr": "Je vais chercher mon sac.",
+          "vi": "Tôi sắp đi tìm cái túi."
+        },
         "passe_compose": {
           "fr": "Il a cherché son sac.",
           "vi": "Anh ấy đã tìm cái túi của mình."
+        },
+        "imparfait": {
+          "fr": "Il cherchait toujours ses clés.",
+          "vi": "Anh ấy lúc nào cũng tìm chìa khóa."
+        },
+        "futur_simple": {
+          "fr": "Je chercherai un hôtel.",
+          "vi": "Tôi sẽ tìm một khách sạn."
         }
       }
     },
@@ -769,9 +913,21 @@
           "fr": "Je choisis une pomme.",
           "vi": "Tôi chọn một quả táo."
         },
+        "futur_proche": {
+          "fr": "Je vais choisir le bleu.",
+          "vi": "Tôi sắp chọn màu xanh."
+        },
         "passe_compose": {
           "fr": "Elle a choisi le rouge.",
           "vi": "Cô ấy đã chọn màu đỏ."
+        },
+        "imparfait": {
+          "fr": "Avant, je choisissais toujours le rouge.",
+          "vi": "Trước đây tôi luôn chọn màu đỏ."
+        },
+        "futur_simple": {
+          "fr": "Tu choisiras demain.",
+          "vi": "Ngày mai bạn sẽ chọn."
         }
       }
     },
@@ -828,9 +984,21 @@
           "fr": "Le cours commence à huit heures.",
           "vi": "Buổi học bắt đầu lúc tám giờ."
         },
+        "futur_proche": {
+          "fr": "Le film va commencer.",
+          "vi": "Bộ phim sắp bắt đầu."
+        },
         "passe_compose": {
           "fr": "Nous avons commencé le travail.",
           "vi": "Chúng tôi đã bắt đầu công việc."
+        },
+        "imparfait": {
+          "fr": "Le cours commençait à huit heures.",
+          "vi": "Hồi đó buổi học bắt đầu lúc tám giờ."
+        },
+        "futur_simple": {
+          "fr": "Nous commencerons demain.",
+          "vi": "Ngày mai chúng ta sẽ bắt đầu."
         }
       }
     },
@@ -889,9 +1057,21 @@
           "fr": "Je comprends la leçon.",
           "vi": "Tôi hiểu bài học."
         },
+        "futur_proche": {
+          "fr": "Je vais comprendre la leçon.",
+          "vi": "Tôi sắp hiểu bài học."
+        },
         "passe_compose": {
           "fr": "Il a compris la question.",
           "vi": "Anh ấy đã hiểu câu hỏi."
+        },
+        "imparfait": {
+          "fr": "Petit, je ne comprenais pas.",
+          "vi": "Hồi nhỏ tôi không hiểu."
+        },
+        "futur_simple": {
+          "fr": "Tu comprendras bientôt.",
+          "vi": "Bạn sẽ sớm hiểu."
         }
       }
     },
@@ -948,9 +1128,21 @@
           "fr": "Je continue le travail.",
           "vi": "Tôi tiếp tục công việc."
         },
+        "futur_proche": {
+          "fr": "Je vais continuer mon travail.",
+          "vi": "Tôi sắp tiếp tục công việc."
+        },
         "passe_compose": {
           "fr": "Elle a continué tout droit.",
           "vi": "Cô ấy đã đi tiếp thẳng."
+        },
+        "imparfait": {
+          "fr": "Il continuait à parler.",
+          "vi": "Anh ấy cứ tiếp tục nói."
+        },
+        "futur_simple": {
+          "fr": "Nous continuerons demain.",
+          "vi": "Ngày mai chúng ta sẽ tiếp tục."
         }
       }
     },
@@ -1011,9 +1203,21 @@
           "fr": "Je me couche à dix heures.",
           "vi": "Tôi đi ngủ lúc mười giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais me coucher.",
+          "vi": "Tôi sắp đi ngủ."
+        },
         "passe_compose": {
           "fr": "Il s'est couché tard.",
           "vi": "Anh ấy đã đi ngủ muộn."
+        },
+        "imparfait": {
+          "fr": "Avant, je me couchais tard.",
+          "vi": "Trước đây tôi đi ngủ muộn."
+        },
+        "futur_simple": {
+          "fr": "Ce soir, je me coucherai tôt.",
+          "vi": "Tối nay tôi sẽ đi ngủ sớm."
         }
       }
     },
@@ -1070,9 +1274,21 @@
           "fr": "Le livre coûte dix euros.",
           "vi": "Quyển sách giá mười euro."
         },
+        "futur_proche": {
+          "fr": "Ça va coûter dix euros.",
+          "vi": "Cái này sắp có giá mười euro."
+        },
         "passe_compose": {
           "fr": "Le billet a coûté vingt euros.",
           "vi": "Tấm vé đã có giá hai mươi euro."
+        },
+        "imparfait": {
+          "fr": "Avant, un café coûtait un euro.",
+          "vi": "Trước đây một ly cà phê giá một euro."
+        },
+        "futur_simple": {
+          "fr": "Le billet coûtera vingt euros.",
+          "vi": "Tấm vé sẽ có giá hai mươi euro."
         }
       }
     },
@@ -1129,9 +1345,21 @@
           "fr": "Je cuisine le dimanche.",
           "vi": "Tôi nấu ăn vào Chủ nhật."
         },
+        "futur_proche": {
+          "fr": "Je vais cuisiner ce soir.",
+          "vi": "Tối nay tôi sắp nấu ăn."
+        },
         "passe_compose": {
           "fr": "Elle a cuisiné du poisson.",
           "vi": "Cô ấy đã nấu món cá."
+        },
+        "imparfait": {
+          "fr": "Ma mère cuisinait bien.",
+          "vi": "Mẹ tôi nấu ăn ngon."
+        },
+        "futur_simple": {
+          "fr": "Demain, je cuisinerai du riz.",
+          "vi": "Ngày mai tôi sẽ nấu cơm."
         }
       }
     },
@@ -1188,9 +1416,21 @@
           "fr": "Ils dansent ensemble.",
           "vi": "Họ nhảy cùng nhau."
         },
+        "futur_proche": {
+          "fr": "Nous allons danser ce soir.",
+          "vi": "Tối nay chúng tôi sắp nhảy."
+        },
         "passe_compose": {
           "fr": "Nous avons dansé toute la nuit.",
           "vi": "Chúng tôi đã nhảy suốt đêm."
+        },
+        "imparfait": {
+          "fr": "Elles dansaient tous les samedis.",
+          "vi": "Họ nhảy vào mỗi thứ Bảy."
+        },
+        "futur_simple": {
+          "fr": "Je danserai avec toi.",
+          "vi": "Tôi sẽ nhảy với bạn."
         }
       }
     },
@@ -1249,9 +1489,21 @@
           "fr": "Je demande l'heure.",
           "vi": "Tôi hỏi giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais demander l'heure.",
+          "vi": "Tôi sắp hỏi giờ."
+        },
         "passe_compose": {
           "fr": "Elle a demandé de l'aide.",
           "vi": "Cô ấy đã nhờ giúp đỡ."
+        },
+        "imparfait": {
+          "fr": "Il demandait toujours de l'aide.",
+          "vi": "Anh ấy luôn nhờ giúp đỡ."
+        },
+        "futur_simple": {
+          "fr": "Je demanderai demain.",
+          "vi": "Ngày mai tôi sẽ hỏi."
         }
       }
     },
@@ -1308,9 +1560,21 @@
           "fr": "Je déteste la pluie.",
           "vi": "Tôi ghét mưa."
         },
+        "futur_proche": {
+          "fr": "Tu vas détester ce film.",
+          "vi": "Bạn sắp ghét bộ phim này."
+        },
         "passe_compose": {
           "fr": "Il a détesté le film.",
           "vi": "Anh ấy đã ghét bộ phim."
+        },
+        "imparfait": {
+          "fr": "Petit, je détestais la soupe.",
+          "vi": "Hồi nhỏ tôi ghét súp."
+        },
+        "futur_simple": {
+          "fr": "Il détestera ça.",
+          "vi": "Anh ấy sẽ ghét cái đó."
         }
       }
     },
@@ -1369,9 +1633,21 @@
           "fr": "Je dois partir.",
           "vi": "Tôi phải đi."
         },
+        "futur_proche": {
+          "fr": "Je vais devoir partir.",
+          "vi": "Tôi sắp phải đi."
+        },
         "passe_compose": {
           "fr": "Elle a dû travailler.",
           "vi": "Cô ấy đã phải làm việc."
+        },
+        "imparfait": {
+          "fr": "Avant, je devais travailler le samedi.",
+          "vi": "Trước đây tôi phải làm việc vào thứ Bảy."
+        },
+        "futur_simple": {
+          "fr": "Tu devras attendre.",
+          "vi": "Bạn sẽ phải chờ."
         }
       }
     },
@@ -1430,9 +1706,21 @@
           "fr": "Je dis bonjour.",
           "vi": "Tôi nói xin chào."
         },
+        "futur_proche": {
+          "fr": "Je vais dire bonjour.",
+          "vi": "Tôi sắp nói xin chào."
+        },
         "passe_compose": {
           "fr": "Il a dit la vérité.",
           "vi": "Anh ấy đã nói sự thật."
+        },
+        "imparfait": {
+          "fr": "Il disait toujours merci.",
+          "vi": "Anh ấy luôn nói cảm ơn."
+        },
+        "futur_simple": {
+          "fr": "Je dirai la vérité.",
+          "vi": "Tôi sẽ nói sự thật."
         }
       }
     },
@@ -1489,9 +1777,21 @@
           "fr": "Je donne un livre à Paul.",
           "vi": "Tôi đưa một quyển sách cho Paul."
         },
+        "futur_proche": {
+          "fr": "Je vais donner un livre à Paul.",
+          "vi": "Tôi sắp đưa một quyển sách cho Paul."
+        },
         "passe_compose": {
           "fr": "Elle a donné son numéro.",
           "vi": "Cô ấy đã cho số của mình."
+        },
+        "imparfait": {
+          "fr": "Elle donnait toujours un cadeau.",
+          "vi": "Cô ấy lúc nào cũng tặng một món quà."
+        },
+        "futur_simple": {
+          "fr": "Je donnerai mon numéro demain.",
+          "vi": "Ngày mai tôi sẽ cho số của tôi."
         }
       }
     },
@@ -1550,9 +1850,21 @@
           "fr": "Le bébé dort.",
           "vi": "Em bé đang ngủ."
         },
+        "futur_proche": {
+          "fr": "Le bébé va dormir.",
+          "vi": "Em bé sắp ngủ."
+        },
         "passe_compose": {
           "fr": "J'ai dormi huit heures.",
           "vi": "Tôi đã ngủ tám tiếng."
+        },
+        "imparfait": {
+          "fr": "Petit, je dormais beaucoup.",
+          "vi": "Hồi nhỏ tôi ngủ nhiều."
+        },
+        "futur_simple": {
+          "fr": "Ce soir, nous dormirons tôt.",
+          "vi": "Tối nay chúng tôi sẽ ngủ sớm."
         }
       }
     },
@@ -1609,9 +1921,21 @@
           "fr": "J'écoute la radio.",
           "vi": "Tôi nghe radio."
         },
+        "futur_proche": {
+          "fr": "Je vais écouter la radio.",
+          "vi": "Tôi sắp nghe radio."
+        },
         "passe_compose": {
           "fr": "Nous avons écouté de la musique.",
           "vi": "Chúng tôi đã nghe nhạc."
+        },
+        "imparfait": {
+          "fr": "J'écoutais de la musique le soir.",
+          "vi": "Buổi tối tôi hay nghe nhạc."
+        },
+        "futur_simple": {
+          "fr": "Nous écouterons le professeur.",
+          "vi": "Chúng tôi sẽ nghe thầy giáo."
         }
       }
     },
@@ -1670,9 +1994,21 @@
           "fr": "J'écris une lettre.",
           "vi": "Tôi viết một lá thư."
         },
+        "futur_proche": {
+          "fr": "Je vais écrire une lettre.",
+          "vi": "Tôi sắp viết một lá thư."
+        },
         "passe_compose": {
           "fr": "Il a écrit un message.",
           "vi": "Anh ấy đã viết một tin nhắn."
+        },
+        "imparfait": {
+          "fr": "Il écrivait tous les jours.",
+          "vi": "Anh ấy viết mỗi ngày."
+        },
+        "futur_simple": {
+          "fr": "J'écrirai demain.",
+          "vi": "Ngày mai tôi sẽ viết."
         }
       }
     },
@@ -1731,9 +2067,21 @@
           "fr": "J'entre dans la cuisine.",
           "vi": "Tôi đi vào bếp."
         },
+        "futur_proche": {
+          "fr": "Je vais entrer dans le magasin.",
+          "vi": "Tôi sắp vào cửa hàng."
+        },
         "passe_compose": {
           "fr": "Elle est entrée dans le magasin.",
           "vi": "Cô ấy đã đi vào cửa hàng."
+        },
+        "imparfait": {
+          "fr": "Elle entrait toujours par la porte.",
+          "vi": "Cô ấy luôn đi vào bằng cửa chính."
+        },
+        "futur_simple": {
+          "fr": "Il entrera à huit heures.",
+          "vi": "Anh ấy sẽ vào lúc tám giờ."
         }
       }
     },
@@ -1792,9 +2140,21 @@
           "fr": "J'envoie une lettre.",
           "vi": "Tôi gửi một lá thư."
         },
+        "futur_proche": {
+          "fr": "Je vais envoyer un message.",
+          "vi": "Tôi sắp gửi một tin nhắn."
+        },
         "passe_compose": {
           "fr": "Il a envoyé un message.",
           "vi": "Anh ấy đã gửi một tin nhắn."
+        },
+        "imparfait": {
+          "fr": "J'envoyais une lettre chaque semaine.",
+          "vi": "Mỗi tuần tôi gửi một lá thư."
+        },
+        "futur_simple": {
+          "fr": "J'enverrai le colis demain.",
+          "vi": "Ngày mai tôi sẽ gửi bưu kiện."
         }
       }
     },
@@ -1887,9 +2247,21 @@
           "fr": "J'essaie une chemise.",
           "vi": "Tôi thử một chiếc áo sơ mi."
         },
+        "futur_proche": {
+          "fr": "Je vais essayer cette chemise.",
+          "vi": "Tôi sắp thử chiếc áo sơ mi này."
+        },
         "passe_compose": {
           "fr": "Elle a essayé de parler français.",
           "vi": "Cô ấy đã cố nói tiếng Pháp."
+        },
+        "imparfait": {
+          "fr": "J'essayais toujours de parler français.",
+          "vi": "Tôi luôn cố nói tiếng Pháp."
+        },
+        "futur_simple": {
+          "fr": "J'essaierai demain.",
+          "vi": "Ngày mai tôi sẽ thử."
         }
       }
     },
@@ -1946,9 +2318,21 @@
           "fr": "Je suis étudiant.",
           "vi": "Tôi là sinh viên."
         },
+        "futur_proche": {
+          "fr": "Je vais être en retard.",
+          "vi": "Tôi sắp bị trễ."
+        },
         "passe_compose": {
           "fr": "J'ai été malade.",
           "vi": "Tôi đã bị ốm."
+        },
+        "imparfait": {
+          "fr": "Petit, j'étais timide.",
+          "vi": "Hồi nhỏ tôi nhút nhát."
+        },
+        "futur_simple": {
+          "fr": "Demain, je serai à Paris.",
+          "vi": "Ngày mai tôi sẽ ở Paris."
         }
       },
       "gloss": "là"
@@ -2006,9 +2390,21 @@
           "fr": "J'étudie le français.",
           "vi": "Tôi học tiếng Pháp."
         },
+        "futur_proche": {
+          "fr": "Je vais étudier ce soir.",
+          "vi": "Tối nay tôi sắp học bài."
+        },
         "passe_compose": {
           "fr": "Il a étudié toute la journée.",
           "vi": "Anh ấy đã học cả ngày."
+        },
+        "imparfait": {
+          "fr": "Avant, j'étudiais à la bibliothèque.",
+          "vi": "Trước đây tôi học ở thư viện."
+        },
+        "futur_simple": {
+          "fr": "Nous étudierons ensemble.",
+          "vi": "Chúng ta sẽ học cùng nhau."
         }
       }
     },
@@ -2065,9 +2461,21 @@
           "fr": "Je fais mes devoirs.",
           "vi": "Tôi làm bài tập."
         },
+        "futur_proche": {
+          "fr": "Je vais faire mes devoirs.",
+          "vi": "Tôi sắp làm bài tập."
+        },
         "passe_compose": {
           "fr": "Elle a fait un gâteau.",
           "vi": "Cô ấy đã làm một chiếc bánh."
+        },
+        "imparfait": {
+          "fr": "Avant, je faisais du sport.",
+          "vi": "Trước đây tôi chơi thể thao."
+        },
+        "futur_simple": {
+          "fr": "Demain, je ferai un gâteau.",
+          "vi": "Ngày mai tôi sẽ làm một chiếc bánh."
         }
       }
     },
@@ -2124,9 +2532,21 @@
           "fr": "Je finis le travail à six heures.",
           "vi": "Tôi xong việc lúc sáu giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais finir le travail.",
+          "vi": "Tôi sắp xong việc."
+        },
         "passe_compose": {
           "fr": "Nous avons fini le repas.",
           "vi": "Chúng tôi đã ăn xong bữa."
+        },
+        "imparfait": {
+          "fr": "Le cours finissait à midi.",
+          "vi": "Hồi đó buổi học kết thúc lúc trưa."
+        },
+        "futur_simple": {
+          "fr": "Nous finirons demain.",
+          "vi": "Ngày mai chúng tôi sẽ xong."
         }
       }
     },
@@ -2187,9 +2607,21 @@
           "fr": "Je m'habille vite.",
           "vi": "Tôi mặc quần áo nhanh."
         },
+        "futur_proche": {
+          "fr": "Je vais m'habiller.",
+          "vi": "Tôi sắp mặc quần áo."
+        },
         "passe_compose": {
           "fr": "Elle s'est habillée en bleu.",
           "vi": "Cô ấy đã mặc đồ màu xanh."
+        },
+        "imparfait": {
+          "fr": "Petit, je m'habillais vite.",
+          "vi": "Hồi nhỏ tôi mặc quần áo nhanh."
+        },
+        "futur_simple": {
+          "fr": "Je m'habillerai en bleu.",
+          "vi": "Tôi sẽ mặc đồ màu xanh."
         }
       }
     },
@@ -2246,9 +2678,21 @@
           "fr": "J'habite à Hanoï.",
           "vi": "Tôi sống ở Hà Nội."
         },
+        "futur_proche": {
+          "fr": "Je vais habiter à Paris.",
+          "vi": "Tôi sắp sống ở Paris."
+        },
         "passe_compose": {
           "fr": "Il a habité à Paris.",
           "vi": "Anh ấy đã sống ở Paris."
+        },
+        "imparfait": {
+          "fr": "J'habitais à Hanoï.",
+          "vi": "Tôi từng sống ở Hà Nội."
+        },
+        "futur_simple": {
+          "fr": "Nous habiterons ici.",
+          "vi": "Chúng tôi sẽ sống ở đây."
         }
       }
     },
@@ -2305,9 +2749,21 @@
           "fr": "Les enfants jouent dans le parc.",
           "vi": "Bọn trẻ chơi trong công viên."
         },
+        "futur_proche": {
+          "fr": "Les enfants vont jouer dans le parc.",
+          "vi": "Bọn trẻ sắp chơi trong công viên."
+        },
         "passe_compose": {
           "fr": "Nous avons joué au football.",
           "vi": "Chúng tôi đã chơi bóng đá."
+        },
+        "imparfait": {
+          "fr": "Petit, je jouais au football.",
+          "vi": "Hồi nhỏ tôi chơi bóng đá."
+        },
+        "futur_simple": {
+          "fr": "Nous jouerons demain.",
+          "vi": "Ngày mai chúng tôi sẽ chơi."
         }
       }
     },
@@ -2368,9 +2824,21 @@
           "fr": "Je me lave les mains.",
           "vi": "Tôi rửa tay."
         },
+        "futur_proche": {
+          "fr": "Je vais me laver les mains.",
+          "vi": "Tôi sắp rửa tay."
+        },
         "passe_compose": {
           "fr": "Il s'est lavé ce matin.",
           "vi": "Anh ấy đã tắm sáng nay."
+        },
+        "imparfait": {
+          "fr": "Avant, je me lavais le matin.",
+          "vi": "Trước đây tôi tắm vào buổi sáng."
+        },
+        "futur_simple": {
+          "fr": "Je me laverai ce soir.",
+          "vi": "Tối nay tôi sẽ tắm."
         }
       }
     },
@@ -2431,9 +2899,21 @@
           "fr": "Je me lève à sept heures.",
           "vi": "Tôi dậy lúc bảy giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais me lever à sept heures.",
+          "vi": "Tôi sắp dậy lúc bảy giờ."
+        },
         "passe_compose": {
           "fr": "Elle s'est levée tôt.",
           "vi": "Cô ấy đã dậy sớm."
+        },
+        "imparfait": {
+          "fr": "Petit, je me levais tôt.",
+          "vi": "Hồi nhỏ tôi dậy sớm."
+        },
+        "futur_simple": {
+          "fr": "Demain, je me lèverai tard.",
+          "vi": "Ngày mai tôi sẽ dậy muộn."
         }
       }
     },
@@ -2492,9 +2972,21 @@
           "fr": "Je lis un livre.",
           "vi": "Tôi đọc một quyển sách."
         },
+        "futur_proche": {
+          "fr": "Je vais lire un livre.",
+          "vi": "Tôi sắp đọc một quyển sách."
+        },
         "passe_compose": {
           "fr": "Il a lu le journal.",
           "vi": "Anh ấy đã đọc báo."
+        },
+        "imparfait": {
+          "fr": "Avant, je lisais le soir.",
+          "vi": "Trước đây tôi đọc sách vào buổi tối."
+        },
+        "futur_simple": {
+          "fr": "Je lirai ce livre.",
+          "vi": "Tôi sẽ đọc quyển sách này."
         }
       }
     },
@@ -2551,9 +3043,21 @@
           "fr": "Je mange une pomme.",
           "vi": "Tôi ăn một quả táo."
         },
+        "futur_proche": {
+          "fr": "Je vais manger une pomme.",
+          "vi": "Tôi sắp ăn một quả táo."
+        },
         "passe_compose": {
           "fr": "Nous avons mangé du riz.",
           "vi": "Chúng tôi đã ăn cơm."
+        },
+        "imparfait": {
+          "fr": "Petit, je mangeais du riz.",
+          "vi": "Hồi nhỏ tôi ăn cơm."
+        },
+        "futur_simple": {
+          "fr": "Ce soir, nous mangerons du poisson.",
+          "vi": "Tối nay chúng tôi sẽ ăn cá."
         }
       }
     },
@@ -2612,9 +3116,21 @@
           "fr": "Je mets mon manteau.",
           "vi": "Tôi mặc áo khoác."
         },
+        "futur_proche": {
+          "fr": "Je vais mettre mon manteau.",
+          "vi": "Tôi sắp mặc áo khoác."
+        },
         "passe_compose": {
           "fr": "Elle a mis le livre sur la table.",
           "vi": "Cô ấy đã đặt quyển sách lên bàn."
+        },
+        "imparfait": {
+          "fr": "Avant, je mettais du sucre.",
+          "vi": "Trước đây tôi cho đường vào."
+        },
+        "futur_simple": {
+          "fr": "Je mettrai le livre sur la table.",
+          "vi": "Tôi sẽ đặt quyển sách lên bàn."
         }
       }
     },
@@ -2671,9 +3187,21 @@
           "fr": "Je nage dans la mer.",
           "vi": "Tôi bơi ở biển."
         },
+        "futur_proche": {
+          "fr": "Je vais nager dans la mer.",
+          "vi": "Tôi sắp bơi ở biển."
+        },
         "passe_compose": {
           "fr": "Il a nagé une heure.",
           "vi": "Anh ấy đã bơi một tiếng."
+        },
+        "imparfait": {
+          "fr": "Petit, je nageais tous les jours.",
+          "vi": "Hồi nhỏ ngày nào tôi cũng bơi."
+        },
+        "futur_simple": {
+          "fr": "Demain, nous nagerons.",
+          "vi": "Ngày mai chúng tôi sẽ bơi."
         }
       }
     },
@@ -2732,9 +3260,21 @@
           "fr": "J'ouvre la fenêtre.",
           "vi": "Tôi mở cửa sổ."
         },
+        "futur_proche": {
+          "fr": "Je vais ouvrir la fenêtre.",
+          "vi": "Tôi sắp mở cửa sổ."
+        },
         "passe_compose": {
           "fr": "Elle a ouvert la porte.",
           "vi": "Cô ấy đã mở cửa."
+        },
+        "imparfait": {
+          "fr": "Le magasin ouvrait à huit heures.",
+          "vi": "Hồi đó cửa hàng mở cửa lúc tám giờ."
+        },
+        "futur_simple": {
+          "fr": "J'ouvrirai la porte.",
+          "vi": "Tôi sẽ mở cửa."
         }
       }
     },
@@ -2791,9 +3331,21 @@
           "fr": "Je parle français.",
           "vi": "Tôi nói tiếng Pháp."
         },
+        "futur_proche": {
+          "fr": "Je vais parler avec Marie.",
+          "vi": "Tôi sắp nói chuyện với Marie."
+        },
         "passe_compose": {
           "fr": "Il a parlé avec Marie.",
           "vi": "Anh ấy đã nói chuyện với Marie."
+        },
+        "imparfait": {
+          "fr": "Petit, je parlais vietnamien.",
+          "vi": "Hồi nhỏ tôi nói tiếng Việt."
+        },
+        "futur_simple": {
+          "fr": "Je parlerai français demain.",
+          "vi": "Ngày mai tôi sẽ nói tiếng Pháp."
         }
       }
     },
@@ -2852,9 +3404,21 @@
           "fr": "Je pars demain.",
           "vi": "Ngày mai tôi đi."
         },
+        "futur_proche": {
+          "fr": "Je vais partir demain.",
+          "vi": "Tôi sắp đi vào ngày mai."
+        },
         "passe_compose": {
           "fr": "Ils sont partis hier.",
           "vi": "Họ đã đi hôm qua."
+        },
+        "imparfait": {
+          "fr": "Avant, il partait à huit heures.",
+          "vi": "Trước đây anh ấy đi lúc tám giờ."
+        },
+        "futur_simple": {
+          "fr": "Nous partirons en juillet.",
+          "vi": "Chúng tôi sẽ đi vào tháng Bảy."
         }
       }
     },
@@ -2947,9 +3511,21 @@
           "fr": "Je paie le café.",
           "vi": "Tôi trả tiền cà phê."
         },
+        "futur_proche": {
+          "fr": "Je vais payer le café.",
+          "vi": "Tôi sắp trả tiền cà phê."
+        },
         "passe_compose": {
           "fr": "Il a payé le billet.",
           "vi": "Anh ấy đã trả tiền vé."
+        },
+        "imparfait": {
+          "fr": "Avant, je payais en espèces.",
+          "vi": "Trước đây tôi trả bằng tiền mặt."
+        },
+        "futur_simple": {
+          "fr": "Je paierai demain.",
+          "vi": "Ngày mai tôi sẽ trả tiền."
         }
       }
     },
@@ -3006,9 +3582,21 @@
           "fr": "Elle porte un chapeau.",
           "vi": "Cô ấy đội một chiếc mũ."
         },
+        "futur_proche": {
+          "fr": "Elle va porter son manteau.",
+          "vi": "Cô ấy sắp mặc áo khoác."
+        },
         "passe_compose": {
           "fr": "J'ai porté ma valise.",
           "vi": "Tôi đã mang va li của mình."
+        },
+        "imparfait": {
+          "fr": "Il portait toujours un chapeau.",
+          "vi": "Anh ấy lúc nào cũng đội mũ."
+        },
+        "futur_simple": {
+          "fr": "Je porterai ma valise.",
+          "vi": "Tôi sẽ mang va li của mình."
         }
       }
     },
@@ -3065,9 +3653,21 @@
           "fr": "Je peux venir.",
           "vi": "Tôi có thể đến."
         },
+        "futur_proche": {
+          "fr": "Je vais pouvoir venir.",
+          "vi": "Tôi sắp có thể đến."
+        },
         "passe_compose": {
           "fr": "Il a pu partir.",
           "vi": "Anh ấy đã có thể đi."
+        },
+        "imparfait": {
+          "fr": "Avant, je pouvais nager longtemps.",
+          "vi": "Trước đây tôi có thể bơi lâu."
+        },
+        "futur_simple": {
+          "fr": "Tu pourras venir demain.",
+          "vi": "Ngày mai bạn sẽ có thể đến."
         }
       }
     },
@@ -3124,9 +3724,21 @@
           "fr": "Je préfère le thé.",
           "vi": "Tôi thích trà hơn."
         },
+        "futur_proche": {
+          "fr": "Je vais préférer le thé.",
+          "vi": "Tôi sắp thích trà hơn."
+        },
         "passe_compose": {
           "fr": "Elle a préféré rester.",
           "vi": "Cô ấy đã thích ở lại hơn."
+        },
+        "imparfait": {
+          "fr": "Petit, je préférais le chocolat.",
+          "vi": "Hồi nhỏ tôi thích sô-cô-la hơn."
+        },
+        "futur_simple": {
+          "fr": "Tu préféreras le rouge.",
+          "vi": "Bạn sẽ thích màu đỏ hơn."
         }
       }
     },
@@ -3183,9 +3795,21 @@
           "fr": "Je prends le bus.",
           "vi": "Tôi đi xe buýt."
         },
+        "futur_proche": {
+          "fr": "Je vais prendre le bus.",
+          "vi": "Tôi sắp đi xe buýt."
+        },
         "passe_compose": {
           "fr": "Il a pris un café.",
           "vi": "Anh ấy đã uống một ly cà phê."
+        },
+        "imparfait": {
+          "fr": "Avant, je prenais le train.",
+          "vi": "Trước đây tôi đi tàu."
+        },
+        "futur_simple": {
+          "fr": "Demain, je prendrai un café.",
+          "vi": "Ngày mai tôi sẽ uống một ly cà phê."
         }
       }
     },
@@ -3244,9 +3868,21 @@
           "fr": "Nous nous promenons dans le parc.",
           "vi": "Chúng tôi đi dạo trong công viên."
         },
+        "futur_proche": {
+          "fr": "Nous allons nous promener.",
+          "vi": "Chúng tôi sắp đi dạo."
+        },
         "passe_compose": {
           "fr": "Ils se sont promenés ce matin.",
           "vi": "Họ đã đi dạo sáng nay."
+        },
+        "imparfait": {
+          "fr": "Le dimanche, nous nous promenions.",
+          "vi": "Chủ nhật chúng tôi hay đi dạo."
+        },
+        "futur_simple": {
+          "fr": "Nous nous promènerons demain.",
+          "vi": "Ngày mai chúng tôi sẽ đi dạo."
         }
       }
     },
@@ -3305,9 +3941,21 @@
           "fr": "Je reçois une lettre.",
           "vi": "Tôi nhận một lá thư."
         },
+        "futur_proche": {
+          "fr": "Je vais recevoir une lettre.",
+          "vi": "Tôi sắp nhận một lá thư."
+        },
         "passe_compose": {
           "fr": "Elle a reçu un cadeau.",
           "vi": "Cô ấy đã nhận một món quà."
+        },
+        "imparfait": {
+          "fr": "Il recevait beaucoup de messages.",
+          "vi": "Anh ấy nhận rất nhiều tin nhắn."
+        },
+        "futur_simple": {
+          "fr": "Je recevrai le colis demain.",
+          "vi": "Ngày mai tôi sẽ nhận bưu kiện."
         }
       }
     },
@@ -3364,9 +4012,21 @@
           "fr": "Je regarde la télévision.",
           "vi": "Tôi xem tivi."
         },
+        "futur_proche": {
+          "fr": "Je vais regarder un film.",
+          "vi": "Tôi sắp xem một bộ phim."
+        },
         "passe_compose": {
           "fr": "Il a regardé un film.",
           "vi": "Anh ấy đã xem một bộ phim."
+        },
+        "imparfait": {
+          "fr": "Petit, je regardais la télévision.",
+          "vi": "Hồi nhỏ tôi xem tivi."
+        },
+        "futur_simple": {
+          "fr": "Nous regarderons le match.",
+          "vi": "Chúng tôi sẽ xem trận đấu."
         }
       }
     },
@@ -3425,9 +4085,21 @@
           "fr": "Je rentre à six heures.",
           "vi": "Tôi về nhà lúc sáu giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais rentrer à six heures.",
+          "vi": "Tôi sắp về nhà lúc sáu giờ."
+        },
         "passe_compose": {
           "fr": "Elle est rentrée tard.",
           "vi": "Cô ấy đã về muộn."
+        },
+        "imparfait": {
+          "fr": "Avant, je rentrais tard.",
+          "vi": "Trước đây tôi về nhà muộn."
+        },
+        "futur_simple": {
+          "fr": "Elle rentrera demain.",
+          "vi": "Ngày mai cô ấy sẽ về nhà."
         }
       }
     },
@@ -3486,9 +4158,21 @@
           "fr": "Je réponds à la question.",
           "vi": "Tôi trả lời câu hỏi."
         },
+        "futur_proche": {
+          "fr": "Je vais répondre à la question.",
+          "vi": "Tôi sắp trả lời câu hỏi."
+        },
         "passe_compose": {
           "fr": "Il a répondu au téléphone.",
           "vi": "Anh ấy đã nghe điện thoại."
+        },
+        "imparfait": {
+          "fr": "Il répondait toujours vite.",
+          "vi": "Anh ấy luôn trả lời nhanh."
+        },
+        "futur_simple": {
+          "fr": "Je répondrai demain.",
+          "vi": "Ngày mai tôi sẽ trả lời."
         }
       }
     },
@@ -3549,9 +4233,21 @@
           "fr": "Je me repose le dimanche.",
           "vi": "Tôi nghỉ ngơi vào Chủ nhật."
         },
+        "futur_proche": {
+          "fr": "Je vais me reposer.",
+          "vi": "Tôi sắp nghỉ ngơi."
+        },
         "passe_compose": {
           "fr": "Nous nous sommes reposés.",
           "vi": "Chúng tôi đã nghỉ ngơi."
+        },
+        "imparfait": {
+          "fr": "Le dimanche, je me reposais.",
+          "vi": "Chủ nhật tôi thường nghỉ ngơi."
+        },
+        "futur_simple": {
+          "fr": "Nous nous reposerons demain.",
+          "vi": "Ngày mai chúng tôi sẽ nghỉ ngơi."
         }
       }
     },
@@ -3610,9 +4306,21 @@
           "fr": "Je reste à la maison.",
           "vi": "Tôi ở nhà."
         },
+        "futur_proche": {
+          "fr": "Je vais rester à la maison.",
+          "vi": "Tôi sắp ở nhà."
+        },
         "passe_compose": {
           "fr": "Elle est restée au lit.",
           "vi": "Cô ấy đã nằm lại trên giường."
+        },
+        "imparfait": {
+          "fr": "Petit, je restais souvent au lit.",
+          "vi": "Hồi nhỏ tôi thường nằm lại trên giường."
+        },
+        "futur_simple": {
+          "fr": "Nous resterons ici.",
+          "vi": "Chúng tôi sẽ ở lại đây."
         }
       }
     },
@@ -3673,9 +4381,21 @@
           "fr": "Je me réveille à six heures.",
           "vi": "Tôi thức dậy lúc sáu giờ."
         },
+        "futur_proche": {
+          "fr": "Je vais me réveiller tôt.",
+          "vi": "Tôi sắp thức dậy sớm."
+        },
         "passe_compose": {
           "fr": "Il s'est réveillé tard.",
           "vi": "Anh ấy đã thức dậy muộn."
+        },
+        "imparfait": {
+          "fr": "Avant, je me réveillais à six heures.",
+          "vi": "Trước đây tôi thức dậy lúc sáu giờ."
+        },
+        "futur_simple": {
+          "fr": "Demain, je me réveillerai tard.",
+          "vi": "Ngày mai tôi sẽ thức dậy muộn."
         }
       }
     },
@@ -3734,9 +4454,21 @@
           "fr": "Je sais nager.",
           "vi": "Tôi biết bơi."
         },
+        "futur_proche": {
+          "fr": "Je vais savoir la réponse.",
+          "vi": "Tôi sắp biết câu trả lời."
+        },
         "passe_compose": {
           "fr": "Elle a su la réponse.",
           "vi": "Cô ấy đã biết câu trả lời."
+        },
+        "imparfait": {
+          "fr": "Petit, je ne savais pas nager.",
+          "vi": "Hồi nhỏ tôi không biết bơi."
+        },
+        "futur_simple": {
+          "fr": "Tu sauras demain.",
+          "vi": "Ngày mai bạn sẽ biết."
         }
       }
     },
@@ -3795,9 +4527,21 @@
           "fr": "Je sors ce soir.",
           "vi": "Tối nay tôi ra ngoài."
         },
+        "futur_proche": {
+          "fr": "Je vais sortir ce soir.",
+          "vi": "Tối nay tôi sắp ra ngoài."
+        },
         "passe_compose": {
           "fr": "Ils sont sortis à huit heures.",
           "vi": "Họ đã ra ngoài lúc tám giờ."
+        },
+        "imparfait": {
+          "fr": "Avant, je sortais souvent.",
+          "vi": "Trước đây tôi hay ra ngoài."
+        },
+        "futur_simple": {
+          "fr": "Nous sortirons samedi.",
+          "vi": "Thứ Bảy chúng tôi sẽ ra ngoài."
         }
       }
     },
@@ -3854,9 +4598,21 @@
           "fr": "Je téléphone à ma mère.",
           "vi": "Tôi gọi điện cho mẹ tôi."
         },
+        "futur_proche": {
+          "fr": "Je vais téléphoner à ma mère.",
+          "vi": "Tôi sắp gọi điện cho mẹ."
+        },
         "passe_compose": {
           "fr": "Il a téléphoné hier.",
           "vi": "Anh ấy đã gọi điện hôm qua."
+        },
+        "imparfait": {
+          "fr": "Il téléphonait tous les soirs.",
+          "vi": "Mỗi tối anh ấy gọi điện."
+        },
+        "futur_simple": {
+          "fr": "Je téléphonerai demain.",
+          "vi": "Ngày mai tôi sẽ gọi điện."
         }
       }
     },
@@ -3913,9 +4669,21 @@
           "fr": "Je tourne à gauche.",
           "vi": "Tôi rẽ trái."
         },
+        "futur_proche": {
+          "fr": "Je vais tourner à gauche.",
+          "vi": "Tôi sắp rẽ trái."
+        },
         "passe_compose": {
           "fr": "Il a tourné à droite.",
           "vi": "Anh ấy đã rẽ phải."
+        },
+        "imparfait": {
+          "fr": "La route tournait à droite.",
+          "vi": "Con đường hồi đó rẽ phải."
+        },
+        "futur_simple": {
+          "fr": "Vous tournerez à gauche.",
+          "vi": "Các bạn sẽ rẽ trái."
         }
       }
     },
@@ -3972,9 +4740,21 @@
           "fr": "Je travaille à la banque.",
           "vi": "Tôi làm việc ở ngân hàng."
         },
+        "futur_proche": {
+          "fr": "Je vais travailler demain.",
+          "vi": "Tôi sắp làm việc vào ngày mai."
+        },
         "passe_compose": {
           "fr": "Nous avons travaillé hier.",
           "vi": "Hôm qua chúng tôi đã làm việc."
+        },
+        "imparfait": {
+          "fr": "Avant, je travaillais à la banque.",
+          "vi": "Trước đây tôi làm việc ở ngân hàng."
+        },
+        "futur_simple": {
+          "fr": "Je travaillerai samedi.",
+          "vi": "Thứ Bảy tôi sẽ làm việc."
         }
       }
     },
@@ -4031,9 +4811,21 @@
           "fr": "Je traverse la rue.",
           "vi": "Tôi băng qua đường."
         },
+        "futur_proche": {
+          "fr": "Je vais traverser la rue.",
+          "vi": "Tôi sắp băng qua đường."
+        },
         "passe_compose": {
           "fr": "Elle a traversé le pont.",
           "vi": "Cô ấy đã băng qua cầu."
+        },
+        "imparfait": {
+          "fr": "Je traversais le pont tous les jours.",
+          "vi": "Ngày nào tôi cũng đi qua cầu."
+        },
+        "futur_simple": {
+          "fr": "Nous traverserons le parc.",
+          "vi": "Chúng tôi sẽ băng qua công viên."
         }
       }
     },
@@ -4092,9 +4884,21 @@
           "fr": "Je trouve ma clé.",
           "vi": "Tôi tìm thấy chìa khóa của tôi."
         },
+        "futur_proche": {
+          "fr": "Je vais trouver un hôtel.",
+          "vi": "Tôi sắp tìm thấy một khách sạn."
+        },
         "passe_compose": {
           "fr": "Il a trouvé un hôtel.",
           "vi": "Anh ấy đã tìm thấy một khách sạn."
+        },
+        "imparfait": {
+          "fr": "Je trouvais ça difficile.",
+          "vi": "Hồi đó tôi thấy cái đó khó."
+        },
+        "futur_simple": {
+          "fr": "Tu trouveras la gare.",
+          "vi": "Bạn sẽ tìm thấy nhà ga."
         }
       }
     },
@@ -4153,9 +4957,21 @@
           "fr": "Il vend des fruits.",
           "vi": "Anh ấy bán trái cây."
         },
+        "futur_proche": {
+          "fr": "Il va vendre sa voiture.",
+          "vi": "Anh ấy sắp bán xe của mình."
+        },
         "passe_compose": {
           "fr": "Elle a vendu sa voiture.",
           "vi": "Cô ấy đã bán xe của mình."
+        },
+        "imparfait": {
+          "fr": "Avant, elle vendait des fruits.",
+          "vi": "Trước đây cô ấy bán trái cây."
+        },
+        "futur_simple": {
+          "fr": "Je vendrai mon vélo.",
+          "vi": "Tôi sẽ bán xe đạp của mình."
         }
       }
     },
@@ -4212,9 +5028,21 @@
           "fr": "Je viens de Hanoï.",
           "vi": "Tôi đến từ Hà Nội."
         },
+        "futur_proche": {
+          "fr": "Je vais venir demain.",
+          "vi": "Tôi sắp đến vào ngày mai."
+        },
         "passe_compose": {
           "fr": "Il est venu hier.",
           "vi": "Anh ấy đã đến hôm qua."
+        },
+        "imparfait": {
+          "fr": "Avant, il venait chaque jour.",
+          "vi": "Trước đây anh ấy đến mỗi ngày."
+        },
+        "futur_simple": {
+          "fr": "Ils viendront samedi.",
+          "vi": "Họ sẽ đến vào thứ Bảy."
         }
       }
     },
@@ -4271,9 +5099,21 @@
           "fr": "Je visite le musée.",
           "vi": "Tôi tham quan bảo tàng."
         },
+        "futur_proche": {
+          "fr": "Je vais visiter le musée.",
+          "vi": "Tôi sắp tham quan bảo tàng."
+        },
         "passe_compose": {
           "fr": "Nous avons visité Paris.",
           "vi": "Chúng tôi đã thăm Paris."
+        },
+        "imparfait": {
+          "fr": "Petit, je visitais souvent Paris.",
+          "vi": "Hồi nhỏ tôi hay thăm Paris."
+        },
+        "futur_simple": {
+          "fr": "Nous visiterons Hanoï.",
+          "vi": "Chúng tôi sẽ thăm Hà Nội."
         }
       }
     },
@@ -4332,9 +5172,21 @@
           "fr": "Je vois la mer.",
           "vi": "Tôi thấy biển."
         },
+        "futur_proche": {
+          "fr": "Je vais voir un film.",
+          "vi": "Tôi sắp xem một bộ phim."
+        },
         "passe_compose": {
           "fr": "Il a vu un film.",
           "vi": "Anh ấy đã xem một bộ phim."
+        },
+        "imparfait": {
+          "fr": "Avant, je voyais la mer.",
+          "vi": "Trước đây tôi nhìn thấy biển."
+        },
+        "futur_simple": {
+          "fr": "Tu verras la mer.",
+          "vi": "Bạn sẽ thấy biển."
         }
       }
     },
@@ -4391,9 +5243,21 @@
           "fr": "Je veux un café.",
           "vi": "Tôi muốn một ly cà phê."
         },
+        "futur_proche": {
+          "fr": "Il va vouloir partir.",
+          "vi": "Anh ấy sắp muốn đi."
+        },
         "passe_compose": {
           "fr": "Elle a voulu partir.",
           "vi": "Cô ấy đã muốn đi."
+        },
+        "imparfait": {
+          "fr": "Petit, je voulais un chien.",
+          "vi": "Hồi nhỏ tôi muốn một con chó."
+        },
+        "futur_simple": {
+          "fr": "Demain, tu voudras partir.",
+          "vi": "Ngày mai bạn sẽ muốn đi."
         }
       }
     },
@@ -4450,9 +5314,21 @@
           "fr": "Je voyage en train.",
           "vi": "Tôi đi du lịch bằng tàu."
         },
+        "futur_proche": {
+          "fr": "Nous allons voyager en train.",
+          "vi": "Chúng tôi sắp đi du lịch bằng tàu."
+        },
         "passe_compose": {
           "fr": "Nous avons voyagé en avion.",
           "vi": "Chúng tôi đã đi bằng máy bay."
+        },
+        "imparfait": {
+          "fr": "Avant, je voyageais en avion.",
+          "vi": "Trước đây tôi đi bằng máy bay."
+        },
+        "futur_simple": {
+          "fr": "Je voyagerai en été.",
+          "vi": "Tôi sẽ đi du lịch vào mùa hè."
         }
       }
     }
