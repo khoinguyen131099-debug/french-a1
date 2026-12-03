@@ -409,3 +409,21 @@ test('dạng viết thay thế (alt): essayer và payer chấp nhận cả -ie/-
   // dạng sai thật vẫn bị báo sai
   assert.equal(grade(pre['a1.verb.payer.present.nous'], 'paions').status, 'wrong');
 });
+
+test('động từ A1 -er theo quy tắc: adorer, chercher, continuer, détester, écouter', () => {
+  const by = Object.fromEntries(byType('verbs').map((v) => [v.inf, v]));
+  for (const inf of ['adorer', 'chercher', 'continuer', 'détester', 'écouter']) {
+    const v = by[inf];
+    assert.ok(v, inf);
+    const stem = inf.slice(0, -2);
+    assert.deepEqual(Object.values(v.tenses.present), ['e', 'es', 'e', 'ons', 'ez', 'ent'].map((e) => stem + e), inf);
+    assert.deepEqual(Object.values(v.tenses.imparfait), ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'].map((e) => stem + e), inf);
+    assert.deepEqual(Object.values(v.tenses.futur_simple), ['ai', 'as', 'a', 'ons', 'ez', 'ont'].map((e) => inf + e), inf);
+    assert.equal(v.pp, stem + 'é');
+    assert.equal(v.aux, 'avoir');
+  }
+  assert.equal(by.continuer.tenses.imparfait.nous, 'continuions');
+  assert.equal(by['écouter'].tenses.passe_compose.je, 'ai écouté');
+  const ex = Object.fromEntries(verbExercises(byType('verbs'), 'present').map((e) => [e.id, e]));
+  assert.equal(grade(ex['a1.verb.ecouter.present.je'], "j'écoute").status, 'correct');
+});

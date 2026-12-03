@@ -50,6 +50,55 @@
       }
     },
     {
+      "id": "a1.verb.adorer",
+      "inf": "adorer",
+      "vi": "rất thích, yêu thích",
+      "aux": "avoir",
+      "pp": "adoré",
+      "tenses": {
+        "present": {
+          "je": "adore",
+          "tu": "adores",
+          "il": "adore",
+          "nous": "adorons",
+          "vous": "adorez",
+          "ils": "adorent"
+        },
+        "futur_proche": {
+          "je": "vais adorer",
+          "tu": "vas adorer",
+          "il": "va adorer",
+          "nous": "allons adorer",
+          "vous": "allez adorer",
+          "ils": "vont adorer"
+        },
+        "passe_compose": {
+          "je": "ai adoré",
+          "tu": "as adoré",
+          "il": "a adoré",
+          "nous": "avons adoré",
+          "vous": "avez adoré",
+          "ils": "ont adoré"
+        },
+        "imparfait": {
+          "je": "adorais",
+          "tu": "adorais",
+          "il": "adorait",
+          "nous": "adorions",
+          "vous": "adoriez",
+          "ils": "adoraient"
+        },
+        "futur_simple": {
+          "je": "adorerai",
+          "tu": "adoreras",
+          "il": "adorera",
+          "nous": "adorerons",
+          "vous": "adorerez",
+          "ils": "adoreront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.aimer",
       "inf": "aimer",
       "vi": "thích, yêu",
@@ -246,6 +295,55 @@
       "pp": "bu"
     },
     {
+      "id": "a1.verb.chercher",
+      "inf": "chercher",
+      "vi": "tìm, tìm kiếm",
+      "aux": "avoir",
+      "pp": "cherché",
+      "tenses": {
+        "present": {
+          "je": "cherche",
+          "tu": "cherches",
+          "il": "cherche",
+          "nous": "cherchons",
+          "vous": "cherchez",
+          "ils": "cherchent"
+        },
+        "futur_proche": {
+          "je": "vais chercher",
+          "tu": "vas chercher",
+          "il": "va chercher",
+          "nous": "allons chercher",
+          "vous": "allez chercher",
+          "ils": "vont chercher"
+        },
+        "passe_compose": {
+          "je": "ai cherché",
+          "tu": "as cherché",
+          "il": "a cherché",
+          "nous": "avons cherché",
+          "vous": "avez cherché",
+          "ils": "ont cherché"
+        },
+        "imparfait": {
+          "je": "cherchais",
+          "tu": "cherchais",
+          "il": "cherchait",
+          "nous": "cherchions",
+          "vous": "cherchiez",
+          "ils": "cherchaient"
+        },
+        "futur_simple": {
+          "je": "chercherai",
+          "tu": "chercheras",
+          "il": "cherchera",
+          "nous": "chercherons",
+          "vous": "chercherez",
+          "ils": "chercheront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.choisir",
       "inf": "choisir",
       "vi": "chọn",
@@ -344,6 +442,55 @@
       }
     },
     {
+      "id": "a1.verb.continuer",
+      "inf": "continuer",
+      "vi": "tiếp tục",
+      "aux": "avoir",
+      "pp": "continué",
+      "tenses": {
+        "present": {
+          "je": "continue",
+          "tu": "continues",
+          "il": "continue",
+          "nous": "continuons",
+          "vous": "continuez",
+          "ils": "continuent"
+        },
+        "futur_proche": {
+          "je": "vais continuer",
+          "tu": "vas continuer",
+          "il": "va continuer",
+          "nous": "allons continuer",
+          "vous": "allez continuer",
+          "ils": "vont continuer"
+        },
+        "passe_compose": {
+          "je": "ai continué",
+          "tu": "as continué",
+          "il": "a continué",
+          "nous": "avons continué",
+          "vous": "avez continué",
+          "ils": "ont continué"
+        },
+        "imparfait": {
+          "je": "continuais",
+          "tu": "continuais",
+          "il": "continuait",
+          "nous": "continuions",
+          "vous": "continuiez",
+          "ils": "continuaient"
+        },
+        "futur_simple": {
+          "je": "continuerai",
+          "tu": "continueras",
+          "il": "continuera",
+          "nous": "continuerons",
+          "vous": "continuerez",
+          "ils": "continueront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.couter",
       "inf": "coûter",
       "vi": "có giá, tốn",
@@ -389,6 +536,104 @@
           "nous": "coûterons",
           "vous": "coûterez",
           "ils": "coûteront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.detester",
+      "inf": "détester",
+      "vi": "ghét",
+      "aux": "avoir",
+      "pp": "détesté",
+      "tenses": {
+        "present": {
+          "je": "déteste",
+          "tu": "détestes",
+          "il": "déteste",
+          "nous": "détestons",
+          "vous": "détestez",
+          "ils": "détestent"
+        },
+        "futur_proche": {
+          "je": "vais détester",
+          "tu": "vas détester",
+          "il": "va détester",
+          "nous": "allons détester",
+          "vous": "allez détester",
+          "ils": "vont détester"
+        },
+        "passe_compose": {
+          "je": "ai détesté",
+          "tu": "as détesté",
+          "il": "a détesté",
+          "nous": "avons détesté",
+          "vous": "avez détesté",
+          "ils": "ont détesté"
+        },
+        "imparfait": {
+          "je": "détestais",
+          "tu": "détestais",
+          "il": "détestait",
+          "nous": "détestions",
+          "vous": "détestiez",
+          "ils": "détestaient"
+        },
+        "futur_simple": {
+          "je": "détesterai",
+          "tu": "détesteras",
+          "il": "détestera",
+          "nous": "détesterons",
+          "vous": "détesterez",
+          "ils": "détesteront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.ecouter",
+      "inf": "écouter",
+      "vi": "nghe",
+      "aux": "avoir",
+      "pp": "écouté",
+      "tenses": {
+        "present": {
+          "je": "écoute",
+          "tu": "écoutes",
+          "il": "écoute",
+          "nous": "écoutons",
+          "vous": "écoutez",
+          "ils": "écoutent"
+        },
+        "futur_proche": {
+          "je": "vais écouter",
+          "tu": "vas écouter",
+          "il": "va écouter",
+          "nous": "allons écouter",
+          "vous": "allez écouter",
+          "ils": "vont écouter"
+        },
+        "passe_compose": {
+          "je": "ai écouté",
+          "tu": "as écouté",
+          "il": "a écouté",
+          "nous": "avons écouté",
+          "vous": "avez écouté",
+          "ils": "ont écouté"
+        },
+        "imparfait": {
+          "je": "écoutais",
+          "tu": "écoutais",
+          "il": "écoutait",
+          "nous": "écoutions",
+          "vous": "écoutiez",
+          "ils": "écoutaient"
+        },
+        "futur_simple": {
+          "je": "écouterai",
+          "tu": "écouteras",
+          "il": "écoutera",
+          "nous": "écouterons",
+          "vous": "écouterez",
+          "ils": "écouteront"
         }
       }
     },
