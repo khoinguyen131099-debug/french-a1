@@ -159,7 +159,14 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
 
   // Cài đặt > Thêm từ của tôi: tự thêm từ vựng và động từ, vào nhóm trình độ JSON
   const U = (id) => `[data-testid=${id}]`;
-  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-words'));
+  const openWords = async () => { await page.waitForSelector(U('user-words-entry')); if (!(await page.isVisible(U('user-word')))) await page.click(U('user-words-open')); await page.waitForSelector(U('user-words-dialog') + '[open]'); };
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-words'));
+  check('Cài đặt chỉ hiện thẻ Từ mới, biểu mẫu nằm trong cửa sổ đã mở', (await page.isVisible(U('user-words-entry'))) && (await page.isVisible(U('user-word'))) === true);
+  await page.click(U('user-words-close'));
+  check('bấm Đóng: cửa sổ ẩn, thẻ Từ mới còn', !(await page.isVisible(U('user-word'))) && (await page.isVisible(U('user-words-open'))));
+  await page.click(U('user-words-open')); await page.waitForSelector(U('user-words-dialog') + '[open]');
   await page.click(U('user-save'));
   check('thêm từ: bỏ trống thì báo lỗi rõ, không lưu', (await page.textContent(U('user-msg'))).includes('Hãy nhập từ tiếng Pháp') && (await page.locator('[data-user-id]').count()) === 0);
   await page.fill(U('user-word'), 'bonbon'); await page.fill(U('user-vi'), 'kẹo'); await page.selectOption(U('user-article'), 'le');
@@ -198,7 +205,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('động từ tự thêm có trong màn chọn luyện chia', (await page.locator('[data-testid=verb-pick][value="user.verbs.rever"]').count()) === 1);
   const backupText = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText());
   check('file sao lưu có từ của tôi', backupText.includes('user.vocab.bonbon') && backupText.includes('user.verbs.rever') && backupText.includes('"userItems"'));
-  await page.goto(BASE + '#/settings'); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
   const wordsText = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText({ wordsOnly: true }));
   const wordsObj = JSON.parse(wordsText);
   check('sao lưu chỉ từ của tôi: có từ, không có tiến độ và sổ lỗi', wordsObj.scope === 'words' && wordsObj.data.userItems.length === 2 && wordsObj.data.progress.length === 0 && wordsObj.data.mistakes.length === 0);
@@ -215,7 +224,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const imp = await page.evaluate(async (text) => (await import('/js/core/backup.js')).importBackupText(text), backupText);
   const restored = await page.evaluate(async () => (await import('/js/core/user-items.js')).allUserItems().then((l) => l.map((x) => x.id).sort().join(',')));
   check('nhập lại file sao lưu: khôi phục từ của tôi đã xóa', imp.ok && restored === 'user.verbs.rever,user.vocab.bonbon', restored);
-  await page.reload(); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  await page.reload(); await page.waitForSelector(U('user-words-open')); await page.click(U('user-words-open')); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
   await page.click('[data-user-id="user.verbs.rever"] [data-testid=user-edit]');
   check('sửa động từ: các ô được điền sẵn, không đổi được loại từ', (await page.inputValue(U('user-word'))) === 'rêver' && (await page.inputValue('[data-t=present][data-p=nous]')) === 'rêvons' && (await page.isDisabled(U('user-pos'))));
   await page.fill(U('user-vi'), 'mơ, mơ ước'); await page.click(U('user-save'));
@@ -244,7 +253,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.evaluate(() => { localStorage.removeItem('french-a1-vocab-mode'); localStorage.removeItem('french-a1-vocab-pos'); localStorage.removeItem('french-a1-level-vocab'); });
 
   // Xuất tất cả (cả từ có sẵn)
-  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-export-all'));
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-export-all'));
   const backupBefore = await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'));
   const [adl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-export-all'))]);
   const allObj = JSON.parse(require('fs').readFileSync(await adl.path(), 'utf8'));
@@ -253,7 +264,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('Xuất tất cả: không đổi mốc sao lưu, báo kết quả', (await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'))) === backupBefore && (await page.textContent(U('user-msg'))).includes('gồm cả từ có sẵn'));
 
   // Ô riêng theo loại từ
-  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-pos'));
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-pos'));
   const visibleExtras = async () => page.evaluate(() => [...document.querySelectorAll('[data-testid^=user-extra-]')].filter((e) => !e.hidden && e.offsetParent !== null).map((e) => e.dataset.pos).join(','));
   await page.selectOption(U('user-pos'), 'adj');
   check('chọn tính từ: hiện ô 4 dạng, không hiện ô của loại khác', (await visibleExtras()) === 'adj');
@@ -274,7 +287,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.waitForSelector('[data-vocab-id="user.vocab.beau"]');
   const det = await page.locator('[data-vocab-id="user.vocab.beau"] [data-testid=vocab-detail]').allTextContents();
   check('danh sách từ vựng hiện 4 dạng, vị trí và ghi chú của tính từ', det.join('|').includes('beau · belle · beaux · belles') && det.join('|').includes('đứng trước danh từ') && det.join('|').includes('bel trước nguyên âm'), det.join('|'));
-  await page.goto(BASE + '#/settings'); await page.waitForSelector('[data-user-id="user.vocab.beau"]');
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector('[data-user-id="user.vocab.beau"]');
   await page.click('[data-user-id="user.vocab.beau"] [data-testid=user-edit]');
   check('sửa tính từ: 4 dạng và vị trí được điền sẵn', (await page.inputValue(U('user-adj-fp'))) === 'belles' && (await page.inputValue(U('user-position'))) === 'before');
   page.once('dialog', (d) => d.accept()); await page.click('[data-user-id="user.vocab.beau"] [data-testid=user-delete]');
@@ -285,7 +300,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const jf = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
   const fileA = jf('a.json', { words: [{ fr: 'chat', vi: 'mèo', article: 'le' }, { fr: 'x' }] });
   const fileB = jf('b.json', { words: [{ fr: 'chat', vi: 'con mèo', article: 'le' }, { fr: 'beau', vi: 'đẹp', pos: 'adj' }], verbs: [{ inf: 'rêver', vi: 'mơ', aux: 'avoir', pp: 'rêvé', tenses: { present: { je: 'rêve', tu: 'rêves', il: 'rêve', nous: 'rêvons', vous: 'rêvez', ils: 'rêvent' } } }] });
-  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-import-files'), { state: 'attached' });
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-import-files'), { state: 'attached' });
   await page.setInputFiles(U('user-import-files'), [fileA, fileB, jf('bad.json', '{oops')]);
   await page.waitForFunction(() => document.querySelector('[data-testid=user-import-report]'));
   const rep = await page.textContent(U('user-import-report'));
@@ -299,7 +316,9 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=level-chip]', { state: 'attached' }).catch(() => {});
   const inFlash = await page.evaluate(async () => (await import('/js/core/user-items.js')).allUserItems().then((l) => l.every((x) => x.level === 'JSON')));
   check('từ nhập từ file thuộc nhóm JSON', inFlash);
-  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-template'));
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-template'));
   const [tdl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-template'))]);
   const tmpl = JSON.parse(require('fs').readFileSync(await tdl.path(), 'utf8'));
   check('tải file mẫu: có words và verbs', Array.isArray(tmpl.words) && Array.isArray(tmpl.verbs));
