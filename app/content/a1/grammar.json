@@ -82,6 +82,612 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.grammar.passecompose",
+      "title_vi": "Passé composé (quá khứ hoàn thành)",
+      "title_fr": "Le passé composé",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Passé composé dùng khi nào?",
+          "p": [
+            "Tiếng Việt không chia động từ theo thì: chỉ cần thêm \"đã\", \"rồi\" hoặc từ chỉ thời gian. Tiếng Pháp thì phải đổi hình thức động từ. Passé composé là thì quá khứ bạn sẽ dùng nhiều nhất khi nói chuyện và viết tin nhắn.",
+            "Dùng khi nói về một việc đã xảy ra và đã xong ở quá khứ. Ví dụ: một hành động có điểm bắt đầu, điểm kết thúc rõ ràng (hôm qua tôi đã ăn), một chuỗi việc nối tiếp nhau (tôi dậy, tôi ăn, tôi đi làm), hay một trải nghiệm (tôi đã từng đến Paris).",
+            "Các từ chỉ thời gian thường đi kèm: hier (hôm qua), ce matin (sáng nay), la semaine dernière (tuần trước), l'année dernière (năm ngoái), il y a deux jours (cách đây 2 ngày), déjà (đã, rồi), jamais (chưa bao giờ).",
+            "Chưa nên lo về sự khác nhau với imparfait (quá khứ tiếp diễn): bạn sẽ học sau. Tạm nhớ: việc đã xong thì dùng passé composé."
+          ],
+          "examples": [
+            {
+              "fr": "Hier, j'ai mangé une pomme.",
+              "vi": "Hôm qua tôi đã ăn một quả táo."
+            },
+            {
+              "fr": "La semaine dernière, nous sommes allés à Hanoï.",
+              "vi": "Tuần trước chúng tôi đã đi Hà Nội."
+            },
+            {
+              "fr": "Il y a deux jours, elle a téléphoné.",
+              "vi": "Cách đây hai ngày cô ấy đã gọi điện."
+            }
+          ]
+        },
+        {
+          "h": "2. Cấu trúc: hai mảnh ghép",
+          "p": [
+            "Passé composé nghĩa là \"thì ghép\", vì động từ gồm 2 phần ghép lại:",
+            "chủ ngữ + trợ động từ (avoir hoặc être, chia ở hiện tại) + participe passé (quá khứ phân từ).",
+            "Trợ động từ cho biết ai làm (chia theo ngôi). Participe passé cho biết làm gì (mang nghĩa của động từ chính, hầu như không đổi theo ngôi). Ví dụ: j'ai + mangé = tôi đã ăn; nous avons + mangé = chúng tôi đã ăn."
+          ],
+          "table": {
+            "head": [
+              "Chủ ngữ",
+              "Trợ động từ (hiện tại)",
+              "Participe passé",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "j'",
+                "ai",
+                "mangé",
+                "tôi đã ăn"
+              ],
+              [
+                "tu",
+                "as",
+                "mangé",
+                "bạn đã ăn"
+              ],
+              [
+                "il / elle / on",
+                "a",
+                "mangé",
+                "anh/cô ấy đã ăn"
+              ],
+              [
+                "nous",
+                "avons",
+                "mangé",
+                "chúng tôi đã ăn"
+              ],
+              [
+                "vous",
+                "avez",
+                "mangé",
+                "các bạn / ngài đã ăn"
+              ],
+              [
+                "ils / elles",
+                "ont",
+                "mangé",
+                "họ đã ăn"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "3. Participe passé: cách tạo",
+          "p": [
+            "Với đa số động từ, bạn chỉ cần biến đổi đuôi nguyên mẫu theo quy tắc dưới đây."
+          ],
+          "table": {
+            "head": [
+              "Đuôi nguyên mẫu",
+              "Cách tạo",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "-er (nhóm 1)",
+                "bỏ -er, thêm é",
+                "parler → parlé, manger → mangé, aimer → aimé"
+              ],
+              [
+                "-ir (nhóm 2, như finir)",
+                "bỏ -ir, thêm i",
+                "finir → fini, choisir → choisi"
+              ],
+              [
+                "-re (nhiều động từ)",
+                "bỏ -re, thêm u",
+                "vendre → vendu, attendre → attendu, répondre → répondu"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'ai parlé avec Marie.",
+              "vi": "Tôi đã nói chuyện với Marie."
+            },
+            {
+              "fr": "Tu as fini ?",
+              "vi": "Bạn xong chưa?"
+            },
+            {
+              "fr": "Il a vendu sa voiture.",
+              "vi": "Anh ấy đã bán xe."
+            }
+          ]
+        },
+        {
+          "h": "4. Participe passé bất quy tắc (cần học thuộc)",
+          "p": [
+            "Nhiều động từ rất thông dụng không theo quy tắc ở mục 3. Hãy học cả cụm \"ngôi + trợ động từ + participe passé\" để dễ nhớ, ví dụ j'ai fait, j'ai pris. Lỗi hay gặp: tự tạo ra dạng sai như \"faisé\" hay \"prendé\"."
+          ],
+          "table": {
+            "head": [
+              "Nguyên mẫu",
+              "Participe passé",
+              "Ví dụ ngắn"
+            ],
+            "rows": [
+              [
+                "avoir (có)",
+                "eu",
+                "j'ai eu"
+              ],
+              [
+                "être (thì, là)",
+                "été",
+                "j'ai été"
+              ],
+              [
+                "faire (làm)",
+                "fait",
+                "j'ai fait"
+              ],
+              [
+                "prendre (lấy)",
+                "pris",
+                "j'ai pris"
+              ],
+              [
+                "apprendre (học)",
+                "appris",
+                "j'ai appris"
+              ],
+              [
+                "comprendre (hiểu)",
+                "compris",
+                "j'ai compris"
+              ],
+              [
+                "mettre (đặt, mặc)",
+                "mis",
+                "j'ai mis"
+              ],
+              [
+                "voir (thấy)",
+                "vu",
+                "j'ai vu"
+              ],
+              [
+                "boire (uống)",
+                "bu",
+                "j'ai bu"
+              ],
+              [
+                "lire (đọc)",
+                "lu",
+                "j'ai lu"
+              ],
+              [
+                "écrire (viết)",
+                "écrit",
+                "j'ai écrit"
+              ],
+              [
+                "dire (nói)",
+                "dit",
+                "j'ai dit"
+              ],
+              [
+                "ouvrir (mở)",
+                "ouvert",
+                "j'ai ouvert"
+              ],
+              [
+                "vouloir (muốn)",
+                "voulu",
+                "j'ai voulu"
+              ],
+              [
+                "pouvoir (có thể)",
+                "pu",
+                "j'ai pu"
+              ],
+              [
+                "devoir (phải)",
+                "dû",
+                "j'ai dû"
+              ],
+              [
+                "savoir (biết)",
+                "su",
+                "j'ai su"
+              ],
+              [
+                "venir (đến)",
+                "venu",
+                "je suis venu (dùng être)"
+              ],
+              [
+                "naître (sinh ra)",
+                "né",
+                "je suis né (dùng être)"
+              ],
+              [
+                "mourir (chết)",
+                "mort",
+                "il est mort (dùng être)"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Qu'est-ce que tu as fait hier ?",
+              "vi": "Hôm qua bạn đã làm gì?"
+            },
+            {
+              "fr": "J'ai pris le bus.",
+              "vi": "Tôi đã đi xe buýt."
+            },
+            {
+              "fr": "Nous avons bu du café.",
+              "vi": "Chúng tôi đã uống cà phê."
+            }
+          ]
+        },
+        {
+          "h": "5. Khẳng định với avoir (trường hợp phổ biến nhất)",
+          "p": [
+            "Khoảng 90% động từ dùng avoir. Cách làm: chia avoir ở hiện tại + participe passé. Participe passé không đổi dù chủ ngữ là nam hay nữ, số ít hay số nhiều.",
+            "Lưu ý: je + ai viết liền thành j'ai (lược bỏ e và dùng dấu nháy)."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "parler (nói)",
+              "finir (kết thúc)",
+              "prendre (lấy)"
+            ],
+            "rows": [
+              [
+                "je",
+                "j'ai parlé",
+                "j'ai fini",
+                "j'ai pris"
+              ],
+              [
+                "tu",
+                "tu as parlé",
+                "tu as fini",
+                "tu as pris"
+              ],
+              [
+                "il / elle / on",
+                "il a parlé",
+                "il a fini",
+                "il a pris"
+              ],
+              [
+                "nous",
+                "nous avons parlé",
+                "nous avons fini",
+                "nous avons pris"
+              ],
+              [
+                "vous",
+                "vous avez parlé",
+                "vous avez fini",
+                "vous avez pris"
+              ],
+              [
+                "ils / elles",
+                "ils ont parlé",
+                "ils ont fini",
+                "ils ont pris"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Elle a mangé une pomme.",
+              "vi": "Cô ấy đã ăn một quả táo."
+            },
+            {
+              "fr": "Ils ont parlé français.",
+              "vi": "Họ đã nói tiếng Pháp."
+            }
+          ]
+        },
+        {
+          "h": "6. Động từ dùng être và quy tắc hợp giống, số",
+          "p": [
+            "Một nhóm nhỏ động từ chỉ sự di chuyển hoặc thay đổi trạng thái dùng être thay cho avoir. Hãy học thuộc danh sách này:",
+            "aller (đi), venir (đến), arriver (tới nơi), partir (rời đi), entrer (vào), sortir (ra), monter (lên), descendre (xuống), rester (ở lại), tomber (ngã), retourner (quay lại), rentrer (về nhà), naître (sinh ra), mourir (chết). Dạng phản thân (se lever, s'appeler, se laver…) cũng luôn dùng être.",
+            "Với être, participe passé hợp với chủ ngữ như một tính từ: chủ ngữ nữ thì thêm -e, số nhiều thì thêm -s, nữ số nhiều thì thêm -es. Chủ ngữ nam số ít thì không thêm gì. Còn với avoir thì không có sự hợp này."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "aller (đi)"
+            ],
+            "rows": [
+              [
+                "je",
+                "suis allé (nam) / suis allée (nữ)"
+              ],
+              [
+                "tu",
+                "es allé / es allée"
+              ],
+              [
+                "il",
+                "est allé"
+              ],
+              [
+                "elle",
+                "est allée"
+              ],
+              [
+                "on",
+                "est allé (thường nói về nhiều người)"
+              ],
+              [
+                "nous",
+                "sommes allés (nam hoặc nam + nữ) / sommes allées (toàn nữ)"
+              ],
+              [
+                "vous",
+                "êtes allé / allée / allés / allées (tùy bạn nói với ai)"
+              ],
+              [
+                "ils",
+                "sont allés"
+              ],
+              [
+                "elles",
+                "sont allées"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je suis allé au marché. (nam)",
+              "vi": "Tôi đã đi chợ."
+            },
+            {
+              "fr": "Marie est arrivée à huit heures.",
+              "vi": "Marie đã đến lúc 8 giờ."
+            },
+            {
+              "fr": "Mes parents sont partis hier.",
+              "vi": "Bố mẹ tôi đã đi hôm qua."
+            },
+            {
+              "fr": "Elles sont restées à la maison.",
+              "vi": "Các cô ấy đã ở nhà."
+            }
+          ]
+        },
+        {
+          "h": "7. Các trường hợp ngoại lệ cần nhớ",
+          "p": [
+            "a) Sortir, monter, descendre, rentrer, retourner thường dùng être, nhưng khi có tân ngữ trực tiếp (người hoặc vật bị tác động, trả lời được cho \"cái gì?\") thì chuyển sang avoir và không hợp giống với chủ ngữ: Elle est sortie (cô ấy đã ra ngoài), nhưng Elle a sorti la voiture (cô ấy đã đưa xe ra).",
+            "b) Nhiều động từ chỉ chuyển động vẫn dùng avoir: marcher (đi bộ), courir (chạy), voyager (du lịch), nager (bơi), travailler (làm việc). Chỉ nhóm động từ ở mục 6 mới dùng être.",
+            "c) Être và avoir dùng chính avoir: j'ai été, j'ai eu. Mẫu j'ai été à Paris (tôi đã từng đến Paris) rất phổ biến trong lời nói, gần nghĩa với je suis allé à Paris.",
+            "d) Với avoir, nếu tân ngữ trực tiếp đứng trước động từ (thường là le, la, l', les) thì participe passé hợp giống, số với tân ngữ đó: Tu as vu Marie ? Oui, je l'ai vue. (l' thay cho Marie, nên thêm -e). Đây là phần nâng cao, bạn gặp thì nhận ra là đủ.",
+            "e) Phản thân: dùng être, đại từ phản thân đứng trước trợ động từ: je me suis levé(e), tu t'es lavé(e), nous nous sommes reposés."
+          ],
+          "examples": [
+            {
+              "fr": "Elle est sortie à six heures.",
+              "vi": "Cô ấy đã ra ngoài lúc 6 giờ."
+            },
+            {
+              "fr": "Elle a sorti la voiture.",
+              "vi": "Cô ấy đã đưa xe ra."
+            },
+            {
+              "fr": "J'ai été à Paris l'année dernière.",
+              "vi": "Năm ngoái tôi đã đến Paris."
+            },
+            {
+              "fr": "Je me suis levé à sept heures.",
+              "vi": "Tôi đã dậy lúc 7 giờ."
+            }
+          ]
+        },
+        {
+          "h": "8. Phủ định",
+          "p": [
+            "Ghép ne … pas quanh trợ động từ (không phải quanh participe passé): chủ ngữ + ne + trợ động từ + pas + participe passé. Trước nguyên âm hoặc h câm, ne rút gọn thành n'.",
+            "Với động từ phản thân: je ne me suis pas levé (ne đứng trước đại từ me).",
+            "Các từ phủ định khác dùng cùng vị trí như pas: ne … jamais (chưa bao giờ), ne … plus (không còn nữa), ne … rien (không gì cả). Riêng ne … personne (không ai) thì personne đứng sau participe passé."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "J'ai mangé.",
+                "Je n'ai pas mangé."
+              ],
+              [
+                "Tu as fini.",
+                "Tu n'as pas fini."
+              ],
+              [
+                "Elle est allée à Paris.",
+                "Elle n'est pas allée à Paris."
+              ],
+              [
+                "Nous avons vu quelqu'un.",
+                "Nous n'avons vu personne."
+              ],
+              [
+                "J'ai tout compris.",
+                "Je n'ai rien compris."
+              ],
+              [
+                "Il est venu.",
+                "Il n'est jamais venu."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je n'ai pas dormi.",
+              "vi": "Tôi đã không ngủ."
+            },
+            {
+              "fr": "Ils ne sont pas venus.",
+              "vi": "Họ đã không đến."
+            },
+            {
+              "fr": "Je n'ai jamais mangé de sushi.",
+              "vi": "Tôi chưa từng ăn sushi."
+            },
+            {
+              "fr": "Je ne me suis pas réveillé.",
+              "vi": "Tôi đã không thức dậy."
+            }
+          ]
+        },
+        {
+          "h": "9. Vị trí của trạng từ ngắn",
+          "p": [
+            "Các trạng từ ngắn như déjà (đã, rồi), encore (còn, nữa), bien (tốt), beaucoup (nhiều), souvent (thường) thường đứng giữa trợ động từ và participe passé: j'ai déjà mangé, il a beaucoup travaillé, nous avons bien dormi.",
+            "Từ chỉ thời gian dài như hier, ce matin, la semaine dernière thì đứng đầu hoặc cuối câu."
+          ],
+          "examples": [
+            {
+              "fr": "J'ai déjà mangé.",
+              "vi": "Tôi ăn rồi."
+            },
+            {
+              "fr": "Il a beaucoup travaillé.",
+              "vi": "Anh ấy đã làm việc nhiều."
+            },
+            {
+              "fr": "Nous avons bien dormi.",
+              "vi": "Chúng tôi đã ngủ ngon."
+            }
+          ]
+        },
+        {
+          "h": "10. Nghi vấn (đặt câu hỏi)",
+          "p": [
+            "Có ba cách, từ thân mật đến trang trọng. Người mới học nên dùng cách 1 và 2 trước.",
+            "Cách 1, lên giọng: giữ nguyên câu khẳng định và lên giọng ở cuối (viết thêm dấu ?). Tu as mangé ?",
+            "Cách 2, est-ce que: đặt Est-ce que (hoặc Est-ce qu' trước nguyên âm) ở đầu câu. Est-ce que tu as mangé ?",
+            "Cách 3, đảo chủ ngữ: đảo vị trí trợ động từ và chủ ngữ, nối bằng dấu gạch ngang. As-tu mangé ? Vì il, elle, on đi sau a nên thêm -t- để dễ đọc: A-t-il mangé ? A-t-elle mangé ?. Với être: Es-tu allé ? Est-elle allée ?",
+            "Có từ để hỏi (où, quand, pourquoi, comment, qu'est-ce que…) thì đặt ở đầu câu, rồi tiếp tục theo cách 2 hoặc 3.",
+            "Câu hỏi phủ định: ne … pas vẫn quanh trợ động từ: Tu n'as pas mangé ? Est-ce que tu n'as pas mangé ? N'as-tu pas mangé ? Khi trả lời \"có\" cho câu hỏi phủ định, người Pháp dùng si thay cho oui: Tu n'as pas mangé ? Si, j'ai mangé. (Không, tôi đã ăn rồi.)"
+          ],
+          "table": {
+            "head": [
+              "Cách",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu as fini ?",
+                "Bạn xong chưa?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu as fini ?",
+                "Bạn xong chưa?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "As-tu fini ?",
+                "Bạn xong chưa?"
+              ],
+              [
+                "Đảo (il/elle/on)",
+                "A-t-il fini ?",
+                "Anh ấy xong chưa?"
+              ],
+              [
+                "Với être (đảo)",
+                "Es-tu allé au marché ?",
+                "Bạn đã đi chợ chưa?"
+              ],
+              [
+                "Từ để hỏi",
+                "Qu'est-ce que tu as fait hier ?",
+                "Hôm qua bạn đã làm gì?"
+              ],
+              [
+                "Từ để hỏi (đảo)",
+                "Où es-tu allé ?",
+                "Bạn đã đi đâu?"
+              ],
+              [
+                "Phủ định",
+                "N'as-tu pas mangé ?",
+                "Bạn chưa ăn à?"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "11. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Quên trợ động từ: viết \"Je mangé\" vì tiếng Việt không cần. Phải có cả hai phần: j'ai mangé.",
+            "Dùng nguyên mẫu thay participe passé: \"J'ai manger\" sai, phải là j'ai mangé. Mẹo: -er thì đổi thành é.",
+            "Dùng avoir cho động từ chuyển động: \"J'ai allé\" sai, phải là je suis allé.",
+            "Quên hợp giống, số khi dùng être: Elle est allé sai, phải là Elle est allée. Mẹo: với être, participe passé hợp như một tính từ.",
+            "Quên n' hoặc quên đặt pas quanh trợ động từ: \"Je ne mangé pas\" và \"J'ai pas mangé\" đều thiếu sót. Đúng là Je n'ai pas mangé.",
+            "Mẹo tổng hợp: hãy hỏi mình ba câu theo thứ tự. (1) Động từ nào? (2) Dùng avoir hay être? (3) Participe passé là gì, có cần hợp giống, số không?"
+          ]
+        },
+        {
+          "h": "12. Ví dụ tổng hợp",
+          "examples": [
+            {
+              "fr": "Hier, j'ai mangé une pomme.",
+              "vi": "Khẳng định: Hôm qua tôi đã ăn một quả táo."
+            },
+            {
+              "fr": "Je n'ai pas mangé de pomme.",
+              "vi": "Phủ định: Tôi đã không ăn quả táo nào."
+            },
+            {
+              "fr": "Est-ce que tu as mangé une pomme ?",
+              "vi": "Nghi vấn: Bạn đã ăn táo chưa?"
+            },
+            {
+              "fr": "Elle est allée à Paris.",
+              "vi": "Khẳng định (être): Cô ấy đã đi Paris."
+            },
+            {
+              "fr": "Elle n'est pas allée à Paris.",
+              "vi": "Phủ định (être): Cô ấy đã không đi Paris."
+            },
+            {
+              "fr": "Est-elle allée à Paris ?",
+              "vi": "Nghi vấn (đảo): Cô ấy đã đi Paris chưa?"
+            },
+            {
+              "fr": "Nous avons fini le travail.",
+              "vi": "Chúng tôi đã làm xong việc."
+            },
+            {
+              "fr": "Ils ne sont jamais venus ici.",
+              "vi": "Họ chưa từng đến đây."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
