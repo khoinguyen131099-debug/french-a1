@@ -6,7 +6,7 @@ export const TENSE_CATALOG = [
   { id: 'present', label: 'Hiện tại (présent)', note: 'A1' },
   { id: 'futur_proche', label: 'Tương lai gần (futur proche)', note: 'A1.9' },
   { id: 'passe_compose', label: 'Quá khứ kép (passé composé)', note: 'A2.2' },
-  { id: 'imparfait', label: 'Quá khứ chưa hoàn thành (imparfait)', note: 'A2.8' },
+  { id: 'imparfait', label: 'Quá khứ tiếp diễn (imparfait)', note: 'A2.8' },
   { id: 'futur_simple', label: 'Tương lai đơn (futur simple)', note: 'A2.9' },
 ];
 
@@ -26,7 +26,8 @@ export function searchVerbs(verbs, query, tense) {
   return verbs.filter((v) => {
     if (tense && !(v.tenses && v.tenses[tense])) return false;
     if (!q) return true;
-    const forms = Object.values((v.tenses && v.tenses[tense]) || {});
+    // Có chỉ định thì: tìm trong dạng chia của thì đó; không chỉ định: tìm trong dạng chia ở mọi thì.
+    const forms = tense ? Object.values((v.tenses && v.tenses[tense]) || {}) : Object.values(v.tenses || {}).flatMap((f) => Object.values(f));
     return [v.inf, v.vi, ...forms].some((s) => fold(s).includes(q));
   });
 }

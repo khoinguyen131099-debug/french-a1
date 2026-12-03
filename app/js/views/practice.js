@@ -7,7 +7,7 @@ import { speak, ttsAvailable } from '../core/tts.js';
 import { shuffle } from './flashcards.js';
 import { askAiBox } from './ask-ai.js';
 import { exercisePrompt } from '../core/ask-ai.js';
-import { TENSE_CATALOG, exercisesFor, loadFocus, saveFocus, loadTenseFocus, saveTenseFocus } from '../core/verb-filter.js';
+import { TENSE_CATALOG, searchVerbs, exercisesFor, loadFocus, saveFocus, loadTenseFocus, saveTenseFocus } from '../core/verb-filter.js';
 
 const SESSION_SIZE = 10;
 const TITLES = { article: 'Mạo từ và giống', verb: 'Chia động từ', sentence: 'Dịch câu' };
@@ -59,10 +59,35 @@ function renderVerbSetup(root, state, params, pool) {
     if (chosen.size === 0) info.textContent += '. Hãy chọn ít nhất 1 động từ.';
     else if (chosenT.size === 0) info.textContent += '. Hãy chọn ít nhất 1 thì.';
   }
+  // Ô tìm chỉ ẩn/hiện danh sách; động từ đã tích mà đang bị ẩn vẫn được giữ.
+  let query = '';
+  const shownNote = h('p', { class: 'muted', 'data-testid': 'verb-shown', 'aria-live': 'polite' });
+  const allBtn = h('button', { type: 'button', 'data-testid': 'verb-all' }, 'Chọn tất cả');
+  const noneBtn = h('button', { type: 'button', 'data-testid': 'verb-none' }, 'Bỏ chọn tất cả');
+  function visible() { return new Set(searchVerbs(verbs, query).map((v) => v.id)); }
+  function applyFilter() {
+    const show = visible();
+    for (const b of boxes) b.label.hidden = !show.has(b.v.id);
+    const filtering = query.trim() !== '';
+    allBtn.textContent = filtering ? 'Chọn các từ đang hiện' : 'Chọn tất cả';
+    noneBtn.textContent = filtering ? 'Bỏ chọn các từ đang hiện' : 'Bỏ chọn tất cả';
+    shownNote.textContent = show.size ? (filtering ? `Hiện ${show.size} / ${verbs.length} động từ` : '') : 'Không tìm thấy động từ nào. Thử gõ không dấu hoặc một phần của từ.';
+  }
+  const search = h('input', {
+    type: 'search', class: 'answer-input', placeholder: 'Tìm động từ: être, ăn, vais…', 'aria-label': 'Tìm động từ cần chọn',
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'verb-pick-search',
+    oninput: (e) => { query = e.target.value; applyFilter(); },
+  });
   function setAll(on) {
-    for (const b of boxes) { b.cb.checked = on; on ? chosen.add(b.v.id) : chosen.delete(b.v.id); }
+    const show = visible();
+    for (const b of boxes) {
+      if (!show.has(b.v.id)) continue;
+      b.cb.checked = on; on ? chosen.add(b.v.id) : chosen.delete(b.v.id);
+    }
     update();
   }
+  allBtn.addEventListener('click', () => setAll(true));
+  noneBtn.addEventListener('click', () => setAll(false));
   function run() {
     const ids = verbs.filter((v) => chosen.has(v.id)).map((v) => v.id);
     const tids = tenses.filter((t) => chosenT.has(t.id)).map((t) => t.id);
@@ -84,9 +109,9 @@ function renderVerbSetup(root, state, params, pool) {
     h('h2', {}, 'Thì'),
     h('section', { class: 'card pick-grid' }, tenseBoxes),
     h('h2', {}, 'Động từ'),
-    h('div', { class: 'row' },
-      h('button', { type: 'button', onclick: () => setAll(true) }, 'Chọn tất cả'),
-      h('button', { type: 'button', onclick: () => setAll(false) }, 'Bỏ chọn tất cả')),
+    search,
+    h('div', { class: 'row' }, allBtn, noneBtn),
+    shownNote,
     h('section', { class: 'card pick-grid' }, boxes.map((b) => b.label)),
     info,
     h('div', { class: 'row' }, start)));
