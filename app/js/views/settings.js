@@ -4,6 +4,52 @@ import {
   exportBackup, copyBackup, importBackupText, undoLastImport, latestSnapshot, backupStatus,
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
+import { ttsAvailable, speak, getPrefs, setPrefs, listFrenchVoices } from '../core/tts.js';
+import { RATES, autoVoice } from '../core/tts-prefs.js';
+
+const SAMPLE = "Bonjour, je m'appelle Claire. J'habite à Paris.";
+
+// Chọn giọng đọc và tốc độ; danh sách giọng nạp bất đồng bộ nên vẽ lại khi trình duyệt báo có giọng mới.
+function voiceCard() {
+  const card = h('section', { class: 'card', 'data-testid': 'voice-card' });
+  const draw = () => {
+    if (!ttsAvailable()) {
+      card.replaceChildren(h('h2', {}, 'Giọng đọc'), h('p', { class: 'muted' }, 'Trình duyệt này không hỗ trợ đọc thành tiếng.'));
+      return;
+    }
+    const voices = listFrenchVoices();
+    const prefs = getPrefs();
+    const auto = autoVoice(voices);
+    const voiceSel = h('select', {
+      class: 'answer-input', 'aria-label': 'Giọng đọc', 'data-testid': 'voice-select',
+      onchange: (e) => setPrefs({ voiceURI: e.target.value || null }),
+    },
+    h('option', { value: '' }, 'Tự động' + (auto ? ` (${auto.name})` : '')),
+    voices.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === prefs.voiceURI },
+      `${v.name} (${v.lang})${v.localService ? '' : ' · cần mạng'}`)));
+    const rateSel = h('select', {
+      class: 'answer-input', 'aria-label': 'Tốc độ đọc', 'data-testid': 'rate-select',
+      onchange: (e) => setPrefs({ rate: Number(e.target.value) }),
+    }, RATES.map((r) => h('option', { value: String(r.value), selected: r.value === prefs.rate }, r.label)));
+    card.replaceChildren(
+      h('h2', {}, 'Giọng đọc'),
+      voices.length ? null : h('div', { class: 'notice warn' },
+        'Chưa thấy giọng tiếng Pháp trên máy. Trên iPad/iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Pháp, tải một giọng rồi mở lại app.'),
+      h('label', { class: 'muted' }, 'Giọng'), voiceSel,
+      h('label', { class: 'muted', style: 'display:block;margin-top:10px' }, 'Tốc độ'), rateSel,
+      h('p', { class: 'muted', style: 'margin-top:10px' }, 'Giọng đánh dấu "cần mạng" sẽ không đọc được khi offline. Chọn giọng cài sẵn trên máy để dùng offline.'),
+      h('div', { class: 'row' }, h('button', { type: 'button', 'data-testid': 'voice-test', onclick: () => speak(SAMPLE) }, 'Nghe thử')));
+  };
+  draw();
+  if (ttsAvailable()) {
+    const onVoices = () => {
+      if (!card.isConnected) return speechSynthesis.removeEventListener('voiceschanged', onVoices);
+      draw();
+    };
+    speechSynthesis.addEventListener('voiceschanged', onVoices);
+  }
+  return card;
+}
 
 export async function renderSettings(root, state, params = [], flash = null) {
   if (state.dbError) {
@@ -99,6 +145,8 @@ export async function renderSettings(root, state, params = [], flash = null) {
       h('p', { class: 'muted', style: 'margin-top:10px' },
         'iOS có thể xóa dữ liệu web nếu máy thiếu bộ nhớ. Cài app ra màn hình chính và sao lưu định kỳ để an toàn.'),
       persisted === false && h('div', { class: 'row' }, h('button', { type: 'button', onclick: onPersist }, 'Yêu cầu lưu bền vững'))),
+
+    voiceCard(),
 
     h('section', { class: 'card' },
       h('h2', {}, 'Thông tin'),

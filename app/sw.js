@@ -1,7 +1,7 @@
 /* Service Worker: giữ toàn bộ app và nội dung để chạy offline.
    Chiến lược: trả bản đã lưu ngay, đồng thời cập nhật nền cho lần mở sau.
    Khi thêm file mới vào app, thêm vào SHELL. Khi đổi cấu trúc lớn, tăng VERSION. */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'french-a1-' + VERSION;
 
 // Máy chủ (ví dụ Cloudflare) có thể chuyển hướng /index.html về /. Trình duyệt không cho service worker trả lời
@@ -51,6 +51,7 @@ const SHELL = [
   'js/core/tts.js',
   'js/core/ask-ai.js',
   'js/core/verb-filter.js',
+  'js/core/tts-prefs.js',
   'js/views/ask-ai.js',
   'content/manifest.json',
   'icons/icon-192.png',
