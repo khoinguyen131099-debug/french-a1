@@ -3,7 +3,7 @@
 const GENDER_VI = { m: 'giống đực', f: 'giống cái' };
 const PERSON_LABEL = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 const PERSON_PRONOUNS = { je: ['je'], tu: ['tu'], il: ['il', 'elle', 'on'], nous: ['nous'], vous: ['vous'], ils: ['ils', 'elles'] };
-export const TENSE_VI = { present: 'hiện tại', futur_proche: 'tương lai gần', passe_compose: 'quá khứ kép', imparfait: 'quá khứ chưa hoàn thành' };
+export const TENSE_VI = { present: 'hiện tại', futur_proche: 'tương lai gần', passe_compose: 'quá khứ kép', imparfait: 'quá khứ tiếp diễn', futur_simple: 'tương lai đơn' };
 
 export function withArticle(article, word) {
   return article.endsWith("'") ? article + word : article + ' ' + word;
@@ -95,6 +95,14 @@ export function verbExercises(verbs, tense = 'present') {
         const pres = v.tenses.present && v.tenses.present[p];
         if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Imparfait: lấy dạng nous của thì hiện tại, bỏ -ons, thêm đuôi (-ais, -ais, -ait, -ions, -iez, -aient): "${form}".` };
       }
+      if (tense === 'futur_simple') {
+        const ending = { je: 'ai', tu: 'as', il: 'a', nous: 'ons', vous: 'ez', ils: 'ont' }[p];
+        const regular = (v.inf.endsWith('e') ? v.inf.slice(0, -1) : v.inf) + ending;
+        const pres = v.tenses.present && v.tenses.present[p];
+        if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Futur simple = nguyên mẫu (hoặc gốc bất quy tắc) + đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
+        if (v.inf !== form) wrong[v.inf] = { kind: 'grammar', why: `Futur simple không dùng nguyên mẫu trơn. Thêm đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
+        if (regular !== form) wrong[regular] = { kind: 'grammar', why: `${v.inf} có gốc bất quy tắc ở futur simple: "${form.slice(0, form.length - ending.length)}-" + ${ending} = "${form}".` };
+      }
       let accepted = [form, ...PERSON_PRONOUNS[p].map((pr) => withPronoun(pr, form))];
       if (tense === 'passe_compose' && v.pp) {
         const pres = v.tenses.present && v.tenses.present[p];
@@ -139,7 +147,7 @@ export function sentenceExercises(items) {
 export function buildExercises(content) {
   return {
     article: articleExercises(content.items({ type: 'vocab' })),
-    verb: ['present', 'futur_proche', 'passe_compose', 'imparfait'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
+    verb: ['present', 'futur_proche', 'passe_compose', 'imparfait', 'futur_simple'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
     sentence: sentenceExercises(content.items({ type: 'exercises' })),
     retired: articleExercises(content.items({ type: 'vocab' }), true), // chỉ để luyện lại lỗi cũ, không vào bài mới, lịch ôn
   };

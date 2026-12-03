@@ -292,7 +292,7 @@ test('futur proche: aller + nguyên mẫu cho mọi động từ, có lỗi thư
   const r = grade(byId['a1.verb.finir.futur_proche.tu'], 'finis');
   assert.equal(r.status, 'wrong');
   assert.equal(r.category, 'grammar');
-  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 24);
+  assert.ok(buildExercises({ items: ({ type }) => (type === 'verbs' ? verbs : []) }).verb.length === verbs.length * 30);
 });
 
 test('passé composé: avoir/être + participe passé, hợp giống số với être', () => {
@@ -342,4 +342,30 @@ test('imparfait: gốc nous présent + đuôi, ngoại lệ être, manger/étudi
     assert.equal(v.tenses.imparfait.je, stem + 'ais', v.id);
     assert.equal(v.tenses.imparfait.ils, stem + 'aient', v.id);
   }
+});
+
+test('futur simple: nguyên mẫu (bỏ -e) + đuôi, gốc bất quy tắc có giải thích', () => {
+  const verbs = byType('verbs');
+  const ex = verbExercises(verbs, 'futur_simple');
+  assert.equal(ex.length, verbs.length * 6);
+  const by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  const ok = (id, s) => grade(by['a1.verb.' + id], s).status;
+  assert.equal(ok('etre.futur_simple.je', 'je serai'), 'correct');
+  assert.equal(ok('avoir.futur_simple.nous', 'aurons'), 'correct');
+  assert.equal(ok('aller.futur_simple.il', 'elle ira'), 'correct');
+  assert.equal(ok('faire.futur_simple.ils', 'ils feront'), 'correct');
+  assert.equal(ok('venir.futur_simple.tu', 'viendras'), 'correct');
+  assert.equal(ok('pouvoir.futur_simple.vous', 'pourrez'), 'correct');
+  assert.equal(ok('prendre.futur_simple.je', 'prendrai'), 'correct');
+  assert.equal(ok('boire.futur_simple.je', 'boirai'), 'correct');
+  assert.equal(ok('parler.futur_simple.nous', 'parlerons'), 'correct');
+  assert.equal(ok('etudier.futur_simple.il', 'etudiera'), 'accent');
+  // lỗi thường gặp: dùng gốc thường cho động từ bất quy tắc, nguyên mẫu trơn, thì hiện tại
+  const irr = grade(by['a1.verb.aller.futur_simple.je'], 'allerai');
+  assert.equal(irr.category, 'grammar'); assert.match(irr.message, /bất quy tắc/);
+  assert.equal(grade(by['a1.verb.parler.futur_simple.je'], 'parler').category, 'grammar');
+  assert.equal(grade(by['a1.verb.parler.futur_simple.je'], 'parle').category, 'grammar');
+  // mọi dạng kết thúc đúng đuôi theo ngôi
+  const END = { je: 'ai', tu: 'as', il: 'a', nous: 'ons', vous: 'ez', ils: 'ont' };
+  for (const v of verbs) for (const [p, e] of Object.entries(END)) assert.ok(v.tenses.futur_simple[p].endsWith('r' + e), v.id + ' ' + p);
 });

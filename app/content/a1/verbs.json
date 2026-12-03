@@ -36,6 +36,14 @@
           "nous": "étions",
           "vous": "étiez",
           "ils": "étaient"
+        },
+        "futur_simple": {
+          "je": "serai",
+          "tu": "seras",
+          "il": "sera",
+          "nous": "serons",
+          "vous": "serez",
+          "ils": "seront"
         }
       },
       "aux": "avoir",
@@ -77,6 +85,14 @@
           "nous": "avions",
           "vous": "aviez",
           "ils": "avaient"
+        },
+        "futur_simple": {
+          "je": "aurai",
+          "tu": "auras",
+          "il": "aura",
+          "nous": "aurons",
+          "vous": "aurez",
+          "ils": "auront"
         }
       },
       "aux": "avoir",
@@ -118,6 +134,14 @@
           "nous": "allions",
           "vous": "alliez",
           "ils": "allaient"
+        },
+        "futur_simple": {
+          "je": "irai",
+          "tu": "iras",
+          "il": "ira",
+          "nous": "irons",
+          "vous": "irez",
+          "ils": "iront"
         }
       },
       "aux": "etre",
@@ -159,6 +183,14 @@
           "nous": "faisions",
           "vous": "faisiez",
           "ils": "faisaient"
+        },
+        "futur_simple": {
+          "je": "ferai",
+          "tu": "feras",
+          "il": "fera",
+          "nous": "ferons",
+          "vous": "ferez",
+          "ils": "feront"
         }
       },
       "aux": "avoir",
@@ -200,6 +232,14 @@
           "nous": "venions",
           "vous": "veniez",
           "ils": "venaient"
+        },
+        "futur_simple": {
+          "je": "viendrai",
+          "tu": "viendras",
+          "il": "viendra",
+          "nous": "viendrons",
+          "vous": "viendrez",
+          "ils": "viendront"
         }
       },
       "aux": "etre",
@@ -241,6 +281,14 @@
           "nous": "prenions",
           "vous": "preniez",
           "ils": "prenaient"
+        },
+        "futur_simple": {
+          "je": "prendrai",
+          "tu": "prendras",
+          "il": "prendra",
+          "nous": "prendrons",
+          "vous": "prendrez",
+          "ils": "prendront"
         }
       },
       "aux": "avoir",
@@ -282,6 +330,14 @@
           "nous": "voulions",
           "vous": "vouliez",
           "ils": "voulaient"
+        },
+        "futur_simple": {
+          "je": "voudrai",
+          "tu": "voudras",
+          "il": "voudra",
+          "nous": "voudrons",
+          "vous": "voudrez",
+          "ils": "voudront"
         }
       },
       "aux": "avoir",
@@ -323,6 +379,14 @@
           "nous": "pouvions",
           "vous": "pouviez",
           "ils": "pouvaient"
+        },
+        "futur_simple": {
+          "je": "pourrai",
+          "tu": "pourras",
+          "il": "pourra",
+          "nous": "pourrons",
+          "vous": "pourrez",
+          "ils": "pourront"
         }
       },
       "aux": "avoir",
@@ -364,6 +428,14 @@
           "nous": "buvions",
           "vous": "buviez",
           "ils": "buvaient"
+        },
+        "futur_simple": {
+          "je": "boirai",
+          "tu": "boiras",
+          "il": "boira",
+          "nous": "boirons",
+          "vous": "boirez",
+          "ils": "boiront"
         }
       },
       "aux": "avoir",
@@ -405,6 +477,14 @@
           "nous": "parlions",
           "vous": "parliez",
           "ils": "parlaient"
+        },
+        "futur_simple": {
+          "je": "parlerai",
+          "tu": "parleras",
+          "il": "parlera",
+          "nous": "parlerons",
+          "vous": "parlerez",
+          "ils": "parleront"
         }
       },
       "aux": "avoir",
@@ -446,6 +526,14 @@
           "nous": "habitions",
           "vous": "habitiez",
           "ils": "habitaient"
+        },
+        "futur_simple": {
+          "je": "habiterai",
+          "tu": "habiteras",
+          "il": "habitera",
+          "nous": "habiterons",
+          "vous": "habiterez",
+          "ils": "habiteront"
         }
       },
       "aux": "avoir",
@@ -487,6 +575,14 @@
           "nous": "aimions",
           "vous": "aimiez",
           "ils": "aimaient"
+        },
+        "futur_simple": {
+          "je": "aimerai",
+          "tu": "aimeras",
+          "il": "aimera",
+          "nous": "aimerons",
+          "vous": "aimerez",
+          "ils": "aimeront"
         }
       },
       "aux": "avoir",
@@ -528,6 +624,14 @@
           "nous": "mangions",
           "vous": "mangiez",
           "ils": "mangeaient"
+        },
+        "futur_simple": {
+          "je": "mangerai",
+          "tu": "mangeras",
+          "il": "mangera",
+          "nous": "mangerons",
+          "vous": "mangerez",
+          "ils": "mangeront"
         }
       },
       "aux": "avoir",
@@ -569,6 +673,14 @@
           "nous": "travaillions",
           "vous": "travailliez",
           "ils": "travaillaient"
+        },
+        "futur_simple": {
+          "je": "travaillerai",
+          "tu": "travailleras",
+          "il": "travaillera",
+          "nous": "travaillerons",
+          "vous": "travaillerez",
+          "ils": "travailleront"
         }
       },
       "aux": "avoir",
@@ -610,6 +722,14 @@
           "nous": "étudiions",
           "vous": "étudiiez",
           "ils": "étudiaient"
+        },
+        "futur_simple": {
+          "je": "étudierai",
+          "tu": "étudieras",
+          "il": "étudiera",
+          "nous": "étudierons",
+          "vous": "étudierez",
+          "ils": "étudieront"
         }
       },
       "aux": "avoir",
@@ -651,6 +771,14 @@
           "nous": "finissions",
           "vous": "finissiez",
           "ils": "finissaient"
+        },
+        "futur_simple": {
+          "je": "finirai",
+          "tu": "finiras",
+          "il": "finira",
+          "nous": "finirons",
+          "vous": "finirez",
+          "ils": "finiront"
         }
       },
       "aux": "avoir",
@@ -692,6 +820,14 @@
           "nous": "choisissions",
           "vous": "choisissiez",
           "ils": "choisissaient"
+        },
+        "futur_simple": {
+          "je": "choisirai",
+          "tu": "choisiras",
+          "il": "choisira",
+          "nous": "choisirons",
+          "vous": "choisirez",
+          "ils": "choisiront"
         }
       },
       "aux": "avoir",
