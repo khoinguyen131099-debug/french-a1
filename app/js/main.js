@@ -1,5 +1,6 @@
 import { openDb, getDeviceId, setMeta, getMeta } from './core/db.js';
 import { loadContent } from './core/content.js';
+import { refreshUserContent } from './core/user-items.js';
 import { renderHome } from './views/home.js';
 import { renderSettings } from './views/settings.js';
 import { renderStudy } from './views/study.js';
@@ -59,6 +60,7 @@ async function init() {
   }
   try {
     state.content = await loadContent();
+    if (!state.dbError) await refreshUserContent(state).catch(() => {}); // từ người học tự thêm; lỗi thì vẫn học bằng nội dung có sẵn
   } catch (err) {
     state.contentError = err;
   }

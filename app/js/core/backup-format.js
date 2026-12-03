@@ -1,6 +1,7 @@
 // Định dạng sao lưu JSON: tạo, kiểm tra và gộp. Toàn bộ là hàm thuần, không đụng IndexedDB,
 // nên kiểm thử được bằng Node và dùng chung với app.
 import { validateMistake, cleanMistake } from './mistakes.js';
+import { validateUserItem, cleanUserItem } from './user-content.js';
 
 export const APP_ID = 'french-a1';
 export const FORMAT = 1;
@@ -14,18 +15,20 @@ async function sha256(text) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function buildBackupText({ progress, mistakes = [], deviceId, now = Date.now() }) {
+export async function buildBackupText({ progress, mistakes = [], userItems = [], deviceId, now = Date.now() }) {
   // `mistakes` là phần thêm (vẫn format 1): file cũ không có phần này vẫn nhập được.
   const data = {
     progress: [...progress].sort((a, b) => (a.itemId < b.itemId ? -1 : 1)),
     mistakes: [...mistakes].sort((a, b) => (a.id < b.id ? -1 : 1)),
   };
+  // `userItems` (từ vựng/động từ người học tự thêm) chỉ có khi có mục nào: file không có từ riêng giữ nguyên như trước.
+  if (userItems.length) data.userItems = [...userItems].sort((a, b) => (a.id < b.id ? -1 : 1));
   const backup = {
     app: APP_ID,
     format: FORMAT,
     exportedAt: new Date(now).toISOString(),
     deviceId: deviceId || null,
-    counts: { progress: data.progress.length, mistakes: data.mistakes.length },
+    counts: { progress: data.progress.length, mistakes: data.mistakes.length, ...(userItems.length ? { userItems: userItems.length } : {}) },
     checksum: await sha256(JSON.stringify(data)),
     data,
   };
@@ -65,6 +68,10 @@ export async function parseBackup(text, now = Date.now()) {
   if (!Array.isArray(mlist)) return fail('Phần sổ lỗi không đúng cấu trúc.');
   if (mlist.length > MAX_RECORDS) return fail('Quá nhiều bản ghi.');
 
+  const ulist = obj.data.userItems === undefined ? [] : obj.data.userItems;
+  if (!Array.isArray(ulist)) return fail('Phần từ của tôi không đúng cấu trúc.');
+  if (ulist.length > MAX_RECORDS) return fail('Quá nhiều bản ghi.');
+
   const errors = [];
   const seen = new Set();
   list.forEach((r, i) => {
@@ -80,6 +87,13 @@ export async function parseBackup(text, now = Date.now()) {
     else if (mseen.has(m.id)) errors.push(`Sổ lỗi #${i + 1}: trùng id ${m.id}`);
     else mseen.add(m.id);
   });
+  const useen = new Set();
+  ulist.forEach((u, i) => {
+    const e = validateUserItem(u);
+    if (e) errors.push(`Từ của tôi #${i + 1}: ${e}`);
+    else if (useen.has(u.id)) errors.push(`Từ của tôi #${i + 1}: trùng mã ${u.id}`);
+    else useen.add(u.id);
+  });
   if (errors.length) return { ok: false, errors: errors.slice(0, 5).concat(errors.length > 5 ? [`…và ${errors.length - 5} lỗi nữa`] : []) };
 
   if (obj.checksum !== undefined) {
@@ -91,7 +105,8 @@ export async function parseBackup(text, now = Date.now()) {
     itemId: r.itemId, box: r.box, correct: r.correct, wrong: r.wrong, lastSeen: r.lastSeen, updatedAt: r.updatedAt,
   }));
   const mistakes = mlist.map(cleanMistake);
-  return { ok: true, backup: { ...obj, data: { progress, mistakes } } };
+  const userItems = ulist.map(cleanUserItem);
+  return { ok: true, backup: { ...obj, data: { progress, mistakes, userItems } } };
 }
 
 // Gộp: không bao giờ xóa. Cùng itemId thì bản có updatedAt mới hơn thắng; bằng nhau thì giữ bản hiện tại.

@@ -28,15 +28,24 @@ export async function loadContent() {
     const full = items.map((it) => ({ ...it, level: it.level || meta.level }));
     packs.push({ ...meta, items: ALPHA_KEY[meta.type] ? sortAlpha(full, ALPHA_KEY[meta.type]) : full });
   }
-  return {
+  const base = packs.slice();
+  const content = {
     version: manifest.contentVersion,
     packs,
+    // Mục người học tự thêm (nhóm level JSON): gộp vào cùng loại, xếp A–Z chung với mục có sẵn.
+    setUserItems(userItems = []) {
+      content.packs = [...base, ...['vocab', 'verbs'].map((type) => {
+        const items = userItems.filter((it) => it.id.startsWith('user.' + type + '.'));
+        return { id: 'user-' + type, level: 'JSON', type, file: null, items: sortAlpha(items, ALPHA_KEY[type]) };
+      }).filter((p) => p.items.length)];
+    },
     items(filter = {}) {
-      const list = packs
+      const list = content.packs
         .filter((p) => (!filter.level || p.level === filter.level) && (!filter.type || p.type === filter.type))
         .flatMap((p) => p.items);
       // Nhiều gói cùng loại (A1, A2…) được gộp rồi xếp lại A–Z chung.
       return filter.type && ALPHA_KEY[filter.type] ? sortAlpha(list, ALPHA_KEY[filter.type]) : list;
     },
   };
+  return content;
 }

@@ -1,10 +1,11 @@
 // Lớp truy cập IndexedDB cho DỮ LIỆU CÁ NHÂN (tiến độ, cài đặt, bản chụp trước khi nhập).
 // Nội dung học nằm riêng trong thư mục content/ và không bao giờ được ghi vào đây.
 const DB_NAME = 'french-a1-user';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 // Các kho: progress (mỗi mục học một bản ghi), meta (khóa/giá trị), snapshots (bản chụp để hoàn tác nhập),
-// mistakes (sổ lỗi: câu sai và câu nửa điểm; thêm ở phiên bản 2, không đụng dữ liệu cũ).
-export const STORES = ['progress', 'meta', 'snapshots', 'mistakes'];
+// mistakes (sổ lỗi: câu sai và câu nửa điểm; thêm ở phiên bản 2, không đụng dữ liệu cũ),
+// useritems (từ vựng và động từ người học tự thêm; thêm ở phiên bản 3, không đụng dữ liệu cũ).
+export const STORES = ['progress', 'meta', 'snapshots', 'mistakes', 'useritems'];
 
 let dbPromise = null;
 
@@ -19,6 +20,7 @@ export function openDb() {
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
         if (!db.objectStoreNames.contains('snapshots')) db.createObjectStore('snapshots', { keyPath: 'ts' });
         if (!db.objectStoreNames.contains('mistakes')) db.createObjectStore('mistakes', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('useritems')) db.createObjectStore('useritems', { keyPath: 'id' });
       };
       req.onsuccess = () => {
         const db = req.result;

@@ -160,3 +160,11 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 .vitem { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .vitem p { margin: 4px 0; }
 .vword { font-size: 1.15rem; }
+
+/* Biểu mẫu thêm từ của tôi */
+.field { display: grid; gap: 4px; margin: 10px 0; }
+.field-label { font-weight: 600; }
+select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); padding: 8px 10px; font-size: 1rem; background: var(--card); color: var(--fg); }
+.tense-block { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 10px 0; }
+.tense-block summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }

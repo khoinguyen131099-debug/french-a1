@@ -5,6 +5,8 @@ import {
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
 import { ttsAvailable, speak, getPrefs, setPrefs, listFrenchVoices } from '../core/tts.js';
+import { userWordsCard } from './user-words.js';
+import { refreshUserContent } from '../core/user-items.js';
 import { RATE_STOPS, rateLabel, nearestRateIndex, autoVoice } from '../core/tts-prefs.js';
 
 const SAMPLE = "Bonjour, je m'appelle Claire. J'habite à Paris.";
@@ -112,7 +114,8 @@ export async function renderSettings(root, state, params = [], flash = null) {
         return show('bad', h('strong', {}, 'Không nhập được, dữ liệu hiện tại không bị thay đổi.'),
           h('ul', {}, r.errors.map((e) => h('li', {}, e))));
       }
-      show('good', `Đã gộp ${r.total} bản ghi: thêm mới ${r.stats.added}, cập nhật ${r.stats.updated}, giữ nguyên ${r.stats.kept}.`);
+      await refreshUserContent(state);
+      show('good', `Đã gộp ${r.total} bản ghi: thêm mới ${r.stats.added}, cập nhật ${r.stats.updated}, giữ nguyên ${r.stats.kept}.` + (r.stats.userItems ? ` Từ của tôi: thêm hoặc cập nhật ${r.stats.userItems}.` : ''));
       refresh();
     } catch (e) { show('bad', 'Nhập thất bại, dữ liệu hiện tại không bị thay đổi: ' + e.message); }
   }
@@ -121,6 +124,7 @@ export async function renderSettings(root, state, params = [], flash = null) {
     if (!confirm('Đưa tiến độ về trạng thái trước lần nhập gần nhất?')) return;
     try {
       const r = await undoLastImport();
+      await refreshUserContent(state);
       show(r.ok ? 'good' : 'warn', r.ok ? `Đã hoàn tác. Tiến độ còn ${r.restored} bản ghi.` : 'Không có gì để hoàn tác.');
       refresh();
     } catch (e) { show('bad', 'Hoàn tác thất bại: ' + e.message); }
@@ -134,6 +138,8 @@ export async function renderSettings(root, state, params = [], flash = null) {
 
   root.replaceChildren(h('div', { class: 'content' },
     h('h1', {}, 'Cài đặt'),
+
+    userWordsCard(state),
 
     h('section', { class: 'card' },
       h('h2', {}, 'Sao lưu và khôi phục'),

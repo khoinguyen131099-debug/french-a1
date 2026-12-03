@@ -96,7 +96,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const vocabA2 = levelCount('vocab.json', 'A2'), cardsA2 = Math.min(20, vocabA2), verbA2 = levelCount('verbs.json', 'A2');
   await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-levels] button');
   const lvTexts = await page.locator('[data-testid=vocab-levels] button').allTextContents();
-  check('thẻ từ vựng: có sẵn nhóm A1, A2, B1, B2; nhóm chưa có từ báo "sắp có" và không chọn được', lvTexts.length === 4 && /^A1 · \d+$/.test(lvTexts[0]) && lvTexts[1] === `A2 · ${vocabA2}` && lvTexts[2] === 'B1 · sắp có' && lvTexts[3] === 'B2 · sắp có' && (await page.locator('[data-testid=vocab-levels] [data-level=B1]').isDisabled()), lvTexts.join(','));
+  check('thẻ từ vựng: có sẵn nhóm A1, A2, B1, B2 và JSON; nhóm chưa có từ báo "sắp có"/"chưa có" và không chọn được', lvTexts.length === 5 && /^A1 · \d+$/.test(lvTexts[0]) && lvTexts[1] === `A2 · ${vocabA2}` && lvTexts[2] === 'B1 · sắp có' && lvTexts[3] === 'B2 · sắp có' && lvTexts[4] === 'JSON · chưa có' && (await page.locator('[data-testid=vocab-levels] [data-level=B1]').isDisabled()) && (await page.locator('[data-testid=vocab-levels] [data-level=JSON]').isDisabled()), lvTexts.join(','));
   await page.click('[data-testid=vocab-levels] [data-level=A1]');
   check('bỏ nhóm A1: chỉ còn học từ nhóm A2', (await page.textContent('main')).includes(`Thẻ 1/${cardsA2}`) && (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false');
   await page.click('[data-testid=vocab-levels] [data-level=A2]');
@@ -156,6 +156,65 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('cách xem đã chọn được nhớ sau khi tải lại', (await page.getAttribute('[data-testid=vocab-mode] [data-mode=list]', 'aria-pressed')) === 'true');
   await page.click('[data-testid=vocab-mode] [data-mode=cards]'); await page.waitForSelector('.fc');
   check('chuyển lại dạng thẻ: hiện thẻ như cũ', (await page.locator('[data-card-id]').count()) === 1);
+
+  // Cài đặt > Thêm từ của tôi: tự thêm từ vựng và động từ, vào nhóm trình độ JSON
+  const U = (id) => `[data-testid=${id}]`;
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-words'));
+  await page.click(U('user-save'));
+  check('thêm từ: bỏ trống thì báo lỗi rõ, không lưu', (await page.textContent(U('user-msg'))).includes('Hãy nhập từ tiếng Pháp') && (await page.locator('[data-user-id]').count()) === 0);
+  await page.fill(U('user-word'), 'bonbon'); await page.fill(U('user-vi'), 'kẹo'); await page.selectOption(U('user-article'), 'le');
+  await page.fill(U('user-ex-fr'), 'Le bonbon est bon.'); await page.fill(U('user-ex-vi'), 'Cái kẹo ngon.');
+  await page.click(U('user-save'));
+  await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  check('thêm danh từ: lưu được, báo vào tab Thẻ từ vựng, nhóm JSON', (await page.textContent(U('user-msg'))).includes('Đã lưu "bonbon"') && (await page.textContent(U('user-msg'))).includes('JSON'));
+  await page.selectOption(U('user-pos'), 'verb');
+  check('chọn Động từ: hiện các ô bảng chia, ẩn ô mạo từ', (await page.isVisible(U('user-verb-fields'))) && !(await page.isVisible(U('user-vocab-fields'))));
+  await page.fill(U('user-word'), 'rêver'); await page.fill(U('user-vi'), 'mơ'); await page.fill(U('user-pp'), 'rêvé');
+  await page.evaluate(() => document.querySelectorAll('details.tense-block').forEach((d) => { d.open = true; }));
+  await page.click(U('user-suggest'));
+  check('tự điền futur proche và passé composé', (await page.inputValue('[data-t=futur_proche][data-p=nous]')) === 'allons rêver' && (await page.inputValue('[data-t=passe_compose][data-p=il]')) === 'a rêvé');
+  await page.fill('[data-t=imparfait][data-p=je]', 'rêvais');
+  await page.click(U('user-save'));
+  check('thì điền thiếu ngôi thì báo lỗi, không lưu', (await page.textContent(U('user-msg'))).includes('cần điền đủ 6 ngôi') && (await page.locator('[data-user-id="user.verbs.rever"]').count()) === 0);
+  await page.fill('[data-t=imparfait][data-p=je]', '');
+  for (const [p, f] of [['je', 'rêve'], ['tu', 'rêves'], ['il', 'rêve'], ['nous', 'rêvons'], ['vous', 'rêvez'], ['ils', 'rêvent']]) await page.fill(`[data-t=present][data-p=${p}]`, f);
+  await page.fill(U('user-tense-ex-fr') + '[data-t=present]', 'Je rêve de Paris.'); await page.fill(U('user-tense-ex-vi') + '[data-t=present]', 'Tôi mơ về Paris.');
+  await page.click(U('user-save'));
+  await page.waitForSelector('[data-user-id="user.verbs.rever"]');
+  check('thêm động từ: lưu được vào tab Bảng chia động từ', (await page.textContent(U('user-msg'))).includes('Đã lưu "rêver"') && (await page.locator('[data-user-id]').count()) === 2);
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-mode]');
+  await page.click('[data-testid=vocab-mode] [data-mode=list]'); await page.waitForSelector('[data-testid=vocab-list] li');
+  check('từ vựng tự thêm hiện trong danh sách, nhóm JSON được chọn sẵn', (await page.locator('[data-vocab-id="user.vocab.bonbon"]').count()) === 1 && (await page.getAttribute('[data-testid=vocab-levels] [data-level=JSON]', 'aria-pressed')) === 'true' && (await page.textContent('[data-testid=vocab-levels] [data-level=JSON]')) === 'JSON · 1');
+  await page.click('[data-testid=vocab-levels] [data-level=A1]'); await page.click('[data-testid=vocab-levels] [data-level=A2]');
+  check('chọn riêng nhóm JSON: chỉ còn từ của tôi', (await page.locator('[data-testid=vocab-list] li').count()) === 1);
+  await page.click('[data-testid=vocab-levels] [data-level=A1]'); await page.click('[data-testid=vocab-levels] [data-level=A2]'); await page.click('[data-testid=vocab-levels] [data-level=JSON]');
+  await page.click('[data-testid=vocab-mode] [data-mode=cards]'); await page.waitForSelector('.fc');
+  await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verb-list] table');
+  await page.fill('[data-testid=verb-search]', 'rever');
+  check('động từ tự thêm hiện trong tab Bảng chia động từ', (await page.locator('[data-testid=verb-list] table').count()) === 1 && (await page.textContent('[data-testid=verb-list]')).includes('rêvons'));
+  await page.press('[data-testid=verb-search]', 'Enter'); await page.waitForSelector('[data-testid=verb-tense]');
+  check('trang riêng của động từ tự thêm: các thì đã điền, có ví dụ và nghĩa tạm dịch', page.url().endsWith('#/verbs/user.verbs.rever') && (await page.locator('[data-testid=verb-tense]').count()) === 3 && (await page.textContent('main')).includes('Tôi mơ về Paris.') && (await page.textContent('main')).includes('Tôi sắp mơ'), page.url());
+  await page.goto(BASE + '#/practice/verb'); await page.waitForSelector('[data-testid=verb-pick]');
+  check('động từ tự thêm có trong màn chọn luyện chia', (await page.locator('[data-testid=verb-pick][value="user.verbs.rever"]').count()) === 1);
+  const backupText = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText());
+  check('file sao lưu có từ của tôi', backupText.includes('user.vocab.bonbon') && backupText.includes('user.verbs.rever') && backupText.includes('"userItems"'));
+  await page.goto(BASE + '#/settings'); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-user-id="user.vocab.bonbon"] [data-testid=user-delete]');
+  await page.waitForFunction(() => !document.querySelector('[data-user-id="user.vocab.bonbon"]'));
+  check('xóa từ của tôi: biến mất khỏi danh sách', (await page.locator('[data-user-id]').count()) === 1);
+  const imp = await page.evaluate(async (text) => (await import('/js/core/backup.js')).importBackupText(text), backupText);
+  const restored = await page.evaluate(async () => (await import('/js/core/user-items.js')).allUserItems().then((l) => l.map((x) => x.id).sort().join(',')));
+  check('nhập lại file sao lưu: khôi phục từ của tôi đã xóa', imp.ok && restored === 'user.verbs.rever,user.vocab.bonbon', restored);
+  await page.reload(); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  await page.click('[data-user-id="user.verbs.rever"] [data-testid=user-edit]');
+  check('sửa động từ: các ô được điền sẵn, không đổi được loại từ', (await page.inputValue(U('user-word'))) === 'rêver' && (await page.inputValue('[data-t=present][data-p=nous]')) === 'rêvons' && (await page.isDisabled(U('user-pos'))));
+  await page.fill(U('user-vi'), 'mơ, mơ ước'); await page.click(U('user-save'));
+  await page.waitForFunction(() => document.querySelector('[data-user-id="user.verbs.rever"]') && document.querySelector('[data-testid=user-msg]').textContent.includes('Đã lưu'));
+  check('sửa xong lưu đè cùng mã, không tạo bản trùng', (await page.locator('[data-user-id]').count()) === 2);
+  for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
+  check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
+  await page.evaluate(() => { try { localStorage.removeItem('french-a1-level-vocab'); localStorage.removeItem('french-a1-level-verbs'); localStorage.removeItem('french-a1-vocab-mode'); } catch { /* bỏ qua */ } });
 
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ
   await page.goto(BASE + '#/flashcards');

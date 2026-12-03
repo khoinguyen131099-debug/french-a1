@@ -1,6 +1,6 @@
 // Hàng nút chọn nhóm trình độ (A1, A2…), chọn được nhiều nhóm, luôn giữ ít nhất một nhóm.
 import { h } from '../ui/dom.js';
-import { levelGroups, toggleLevel, loadLevels, saveLevels } from '../core/level-filter.js';
+import { levelGroups, toggleLevel, loadLevels, saveLevels, USER_LEVEL } from '../core/level-filter.js';
 
 function storage() {
   try { return window.localStorage; } catch { return null; }
@@ -18,8 +18,8 @@ export function levelPicker(items, kind, onChange) {
     node.replaceChildren(...groups.map((g) => h('button', {
       type: 'button', class: 'chip' + (state.levels.has(g.level) ? ' on' : ''), 'aria-pressed': String(state.levels.has(g.level)), 'data-level': g.level,
       disabled: g.count === 0,
-      onclick: () => { state.levels = toggleLevel(state.levels, g.level); if (st) saveLevels(st, kind, state.levels); draw(); onChange(state.levels); },
-    }, g.count ? `${g.level} · ${g.count}` : `${g.level} · sắp có`)));
+      onclick: () => { state.levels = toggleLevel(state.levels, g.level); if (st) saveLevels(st, kind, state.levels, ids); draw(); onChange(state.levels); },
+    }, g.count ? `${g.level} · ${g.count}` : `${g.level} · ${g.level === USER_LEVEL ? 'chưa có' : 'sắp có'}`)));
   }
   draw();
   return { state, node, groups, available: ids.length };
