@@ -32,3 +32,22 @@ test('tìm từ vựng: theo mạo từ + từ, l\' + từ, nghĩa tiếng Việ
 test('tìm từ vựng: không có kết quả thì trả mảng rỗng', () => {
   assert.deepEqual(ids('zzzz'), []);
 });
+
+test('lọc theo loại từ: tất cả giữ nguyên, một loại chỉ lấy loại đó', async () => {
+  const { filterPos, posGroups, usablePos } = await import('../app/js/core/vocab-filter.js');
+  const items = [{ pos: 'n' }, { pos: 'n' }, { pos: 'adj' }, { pos: 'num' }, { pos: 'zzz' }];
+  assert.equal(filterPos(items, 'all'), items);
+  assert.equal(filterPos(items, 'n').length, 2);
+  assert.equal(filterPos(items, 'adv').length, 0);
+  const g = posGroups(items);
+  assert.deepEqual(g.map((x) => [x.pos, x.count]), [['all', 5], ['n', 2], ['adj', 1], ['adv', 0], ['num', 1], ['expr', 0], ['interj', 0], ['zzz', 1]]);
+  assert.equal(g[0].label, 'Tất cả');
+  assert.equal(g[1].label, 'Danh từ');
+});
+
+test('loại từ đã lưu mà không còn từ trong phạm vi đang xem thì về "Tất cả"', async () => {
+  const { usablePos } = await import('../app/js/core/vocab-filter.js');
+  assert.equal(usablePos([{ pos: 'n' }], 'adj'), 'all');
+  assert.equal(usablePos([{ pos: 'adj' }], 'adj'), 'adj');
+  assert.equal(usablePos([{ pos: 'n' }], null), 'all');
+});

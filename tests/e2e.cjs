@@ -224,6 +224,25 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
   check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
 
+  // Lọc theo loại từ trong Thẻ từ vựng
+  await page.evaluate(() => { localStorage.setItem('french-a1-vocab-mode', 'list'); localStorage.removeItem('french-a1-level-vocab'); localStorage.removeItem('french-a1-vocab-pos'); });
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-pos] button');
+  const posBtn = (p) => `[data-testid=vocab-pos] [data-pos=${p}]`;
+  const allTxt = await page.textContent(posBtn('all'));
+  check('lọc loại từ: có nút Tất cả và các loại kèm số từ', /^Tất cả · \d+$/.test(allTxt) && (await page.textContent(posBtn('adj'))).startsWith('Tính từ · '));
+  const nAdj = Number((await page.textContent(posBtn('adj'))).split('·')[1]);
+  await page.click(posBtn('adj'));
+  check('chọn Tính từ: danh sách chỉ còn đúng số tính từ', (await page.locator('[data-testid=vocab-list] li').count()) === nAdj && nAdj > 0, String(nAdj));
+  await page.fill('[data-testid=vocab-search]', 'zzzz');
+  check('lọc loại từ kết hợp với tìm kiếm', (await page.locator('[data-testid=vocab-list] li').count()) === 0);
+  await page.fill('[data-testid=vocab-search]', '');
+  await page.reload(); await page.waitForSelector(posBtn('adj'));
+  check('loại từ đã chọn được nhớ sau khi tải lại', (await page.getAttribute(posBtn('adj'), 'aria-pressed')) === 'true');
+  await page.click('[data-testid=vocab-mode] [data-mode=cards]'); await page.waitForSelector('.fc');
+  check('chế độ thẻ cũng lọc theo loại từ (Thẻ x/số tính từ)', (await page.textContent('main')).includes(`Thẻ 1/${Math.min(20, nAdj)}`));
+  await page.click(posBtn('all'));
+  await page.evaluate(() => { localStorage.removeItem('french-a1-vocab-mode'); localStorage.removeItem('french-a1-vocab-pos'); localStorage.removeItem('french-a1-level-vocab'); });
+
   // Xuất tất cả (cả từ có sẵn)
   await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-export-all'));
   const backupBefore = await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'));

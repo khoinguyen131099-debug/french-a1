@@ -7,7 +7,8 @@ import { askAiBox } from './ask-ai.js';
 import { vocabPrompt } from '../core/ask-ai.js';
 import { levelPicker } from './level-chips.js';
 import { filterLevels } from '../core/level-filter.js';
-import { searchVocab, POS_VI } from '../core/vocab-filter.js';
+import { searchVocab, filterPos, POS_VI } from '../core/vocab-filter.js';
+import { posPicker } from './pos-chips.js';
 
 const SESSION_SIZE = 20;
 
@@ -49,7 +50,8 @@ function modeSwitch(root, state, current) {
 
 function renderVocabList(root, state, vocab) {
   let query = '';
-  const picker = levelPicker(vocab, 'vocab', () => draw());
+  const picker = levelPicker(vocab, 'vocab', () => { pos.refresh(); draw(); });
+  const pos = posPicker(() => filterLevels(vocab, picker.state.levels), () => draw());
   const list = h('ul', { class: 'vlist', 'data-testid': 'vocab-list' });
   const count = h('p', { class: 'muted', 'data-testid': 'vocab-count', 'aria-live': 'polite' });
   const input = h('input', {
@@ -58,7 +60,7 @@ function renderVocabList(root, state, vocab) {
     oninput: (e) => { query = e.target.value; draw(); },
   });
   function draw() {
-    const found = searchVocab(filterLevels(vocab, picker.state.levels), query);
+    const found = searchVocab(filterPos(filterLevels(vocab, picker.state.levels), pos.state.pos), query);
     count.textContent = found.length ? `${found.length} / ${vocab.length} từ` : 'Không tìm thấy từ nào. Thử gõ không dấu hoặc một phần của từ.';
     list.replaceChildren(...found.map((v) => h('li', { class: 'vitem', 'data-vocab-id': v.id },
       h('p', { class: 'vword' }, h('strong', {}, label(v)), ' ', listenButton(label(v))),
@@ -73,6 +75,7 @@ function renderVocabList(root, state, vocab) {
     h('h1', {}, 'Từ vựng'),
     modeSwitch(root, state, 'list'),
     h('p', { class: 'muted' }, 'Nhóm trình độ:'), picker.node,
+    h('p', { class: 'muted' }, 'Loại từ:'), pos.node,
     input, count, list));
 }
 
@@ -84,9 +87,11 @@ export function renderFlashcards(root, state) {
   }
   if (loadMode() === 'list') return renderVocabList(root, state, vocab);
   // Nhóm trình độ cần học (A1, A2…): bấm đổi nhóm thì bốc lại thẻ từ các nhóm đã chọn.
-  const picker = levelPicker(vocab, 'vocab', () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); });
-  const deal = () => shuffle(filterLevels(vocab, picker.state.levels)).slice(0, SESSION_SIZE);
-  const pickerBox = h('div', {}, h('p', { class: 'muted' }, 'Nhóm trình độ cần học:'), picker.node);
+  const restart = () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); };
+  const picker = levelPicker(vocab, 'vocab', () => { pos.refresh(); restart(); });
+  const pos = posPicker(() => filterLevels(vocab, picker.state.levels), restart);
+  const deal = () => shuffle(filterPos(filterLevels(vocab, picker.state.levels), pos.state.pos)).slice(0, SESSION_SIZE);
+  const pickerBox = h('div', {}, h('p', { class: 'muted' }, 'Nhóm trình độ cần học:'), picker.node, h('p', { class: 'muted' }, 'Loại từ:'), pos.node);
   let queue = deal();
   let run = { i: 0, known: [], unknown: [] };
   let saveError = false;
