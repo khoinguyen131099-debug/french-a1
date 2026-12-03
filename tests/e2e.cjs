@@ -91,6 +91,28 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('không có kết quả thì báo rõ', (await page.textContent('[data-testid=verb-count]')).includes('Không tìm thấy'));
   await page.fill('[data-testid=verb-search]', '');
 
+  // Nhóm trình độ của từ vựng và động từ: chọn nhóm để học từ mới
+  const levelCount = (file, lv) => JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'content', 'a1', file), 'utf8')).items.filter((x) => (x.level || 'A1') === lv).length;
+  const vocabA2 = levelCount('vocab.json', 'A2'), verbA2 = levelCount('verbs.json', 'A2');
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-levels] button');
+  const lvTexts = await page.locator('[data-testid=vocab-levels] button').allTextContents();
+  check('thẻ từ vựng: có sẵn nhóm A1, A2, B1, B2; nhóm chưa có từ báo "sắp có" và không chọn được', lvTexts.length === 4 && /^A1 · \d+$/.test(lvTexts[0]) && lvTexts[1] === `A2 · ${vocabA2}` && lvTexts[2] === 'B1 · sắp có' && lvTexts[3] === 'B2 · sắp có' && (await page.locator('[data-testid=vocab-levels] [data-level=B1]').isDisabled()), lvTexts.join(','));
+  await page.click('[data-testid=vocab-levels] [data-level=A1]');
+  check('bỏ nhóm A1: chỉ còn học từ nhóm A2', (await page.textContent('main')).includes(`Thẻ 1/${vocabA2}`) && (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false');
+  await page.click('[data-testid=vocab-levels] [data-level=A2]');
+  check('không bỏ được nhóm cuối cùng', (await page.getAttribute('[data-testid=vocab-levels] [data-level=A2]', 'aria-pressed')) === 'true');
+  await page.reload(); await page.waitForSelector('[data-testid=vocab-levels] button');
+  check('nhóm đã chọn được nhớ sau khi tải lại', (await page.getAttribute('[data-testid=vocab-levels] [data-level=A1]', 'aria-pressed')) === 'false' && (await page.textContent('main')).includes(`Thẻ 1/${vocabA2}`));
+  await page.click('[data-testid=vocab-levels] [data-level=A1]');
+  check('chọn lại A1: học cả hai nhóm', (await page.textContent('main')).includes('Thẻ 1/20'));
+  await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=verbs-levels] button');
+  await page.click('[data-testid=verbs-levels] [data-level=A1]');
+  check('bảng chia động từ: chọn nhóm A2 chỉ hiện động từ A2', (await page.textContent('[data-testid=verb-count]')).includes(`${verbA2} / ${VERB_COUNT}`) && (await page.locator('[data-testid=verb-list] table').count()) === verbA2);
+  await page.goto(BASE + '#/practice/verb'); await page.waitForSelector('[data-testid=verbs-levels] button');
+  check('màn chọn động từ luyện: dùng chung nhóm đã chọn, chỉ hiện động từ A2', (await page.locator('[data-testid=verb-pick]:visible').count()) === verbA2);
+  await page.click('[data-testid=verbs-levels] [data-level=A1]');
+  check('bật lại A1 thì hiện đủ động từ', (await page.locator('[data-testid=verb-pick]:visible').count()) === VERB_COUNT);
+
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ
   await page.goto(BASE + '#/flashcards');
   await page.waitForSelector('.fc');

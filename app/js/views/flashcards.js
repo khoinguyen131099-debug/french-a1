@@ -4,6 +4,8 @@ import { withArticle } from '../core/exercises.js';
 import { speak, ttsAvailable, hasFrenchVoice } from '../core/tts.js';
 import { askAiBox } from './ask-ai.js';
 import { vocabPrompt } from '../core/ask-ai.js';
+import { levelPicker } from './level-chips.js';
+import { filterLevels } from '../core/level-filter.js';
 
 const SESSION_SIZE = 20;
 
@@ -29,8 +31,12 @@ export function renderFlashcards(root, state) {
     root.replaceChildren(h('div', { class: 'content' }, h('h1', {}, 'Thẻ từ vựng'), h('p', {}, 'Chưa có từ vựng.')));
     return;
   }
-  const queue = shuffle(vocab).slice(0, SESSION_SIZE);
-  const run = { i: 0, known: [], unknown: [] };
+  // Nhóm trình độ cần học (A1, A2…): bấm đổi nhóm thì bốc lại thẻ từ các nhóm đã chọn.
+  const picker = levelPicker(vocab, 'vocab', () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); });
+  const deal = () => shuffle(filterLevels(vocab, picker.state.levels)).slice(0, SESSION_SIZE);
+  const pickerBox = h('div', {}, h('p', { class: 'muted' }, 'Nhóm trình độ cần học:'), picker.node);
+  let queue = deal();
+  let run = { i: 0, known: [], unknown: [] };
   let saveError = false;
 
   async function answer(card, knew) {
@@ -59,6 +65,7 @@ export function renderFlashcards(root, state) {
     });
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
+      pickerBox,
       h('p', { class: 'muted' }, `Thẻ ${run.i + 1}/${queue.length}`),
       h('section', { class: 'card fc', 'data-card-id': card.id },
         h('p', { class: 'fc-front' }, label(card)),
@@ -78,7 +85,7 @@ export function renderFlashcards(root, state) {
           h('h2', {}, 'Cần ôn thêm'),
           h('ul', {}, run.unknown.map((c) => h('li', {}, `${label(c)}: ${c.vi}`))))),
       h('div', { class: 'row' },
-        h('button', { class: 'primary', type: 'button', onclick: () => renderFlashcards(root, state) }, 'Học tiếp'),
+        h('button', { class: 'primary', type: 'button', onclick: () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); } }, 'Học tiếp'),
         h('a', { class: 'btn', href: '#/study' }, 'Về trang Học'))));
   }
 

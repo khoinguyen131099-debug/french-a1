@@ -3,6 +3,8 @@ import { speak, ttsAvailable } from '../core/tts.js';
 import { TENSE_VI, withPronoun } from '../core/exercises.js';
 import { askAiBox } from './ask-ai.js';
 import { verbPrompt } from '../core/ask-ai.js';
+import { levelPicker } from './level-chips.js';
+import { filterLevels } from '../core/level-filter.js';
 import { TENSE_CATALOG, tensesAvailable, searchVerbs } from '../core/verb-filter.js';
 
 const PERSON = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
@@ -30,6 +32,7 @@ export function renderVerbs(root, state) {
   const have = tensesAvailable(verbs);
   let tense = have.has('present') ? 'present' : (TENSE_CATALOG.find((t) => have.has(t.id)) || {}).id;
   let query = '';
+  const picker = levelPicker(verbs, 'verbs', () => draw());
   const list = h('div', { 'data-testid': 'verb-list' });
   const count = h('p', { class: 'muted', 'data-testid': 'verb-count', 'aria-live': 'polite' });
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Chọn thì' });
@@ -45,7 +48,7 @@ export function renderVerbs(root, state) {
       disabled: !have.has(t.id),
       onclick: () => { tense = t.id; draw(); },
     }, t.label + (have.has(t.id) ? '' : ' · sắp có'))));
-    const found = tense ? searchVerbs(verbs, query, tense) : [];
+    const found = tense ? searchVerbs(filterLevels(verbs, picker.state.levels), query, tense) : [];
     count.textContent = found.length ? `${found.length} / ${verbs.length} động từ` : 'Không tìm thấy động từ nào. Thử gõ không dấu hoặc một phần của từ.';
     list.replaceChildren(...found.flatMap((v) => [verbCard(v, tense), askAiBox(() => verbPrompt(v), `Hỏi AI về động từ ${v.inf}`)]));
   }
@@ -56,5 +59,6 @@ export function renderVerbs(root, state) {
     h('h1', {}, 'Bảng chia động từ'),
     h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/practice/verb', 'data-testid': 'verb-practice-link' }, 'Luyện chia động từ')),
     h('p', { class: 'muted' }, 'Chọn thì cần học, rồi tìm động từ theo nguyên mẫu, nghĩa tiếng Việt hoặc dạng chia.'),
+    h('p', { class: 'muted' }, 'Nhóm trình độ:'), picker.node,
     chips, input, count, list));
 }

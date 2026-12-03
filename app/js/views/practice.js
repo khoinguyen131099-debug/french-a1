@@ -7,6 +7,8 @@ import { speak, ttsAvailable } from '../core/tts.js';
 import { shuffle } from './flashcards.js';
 import { askAiBox } from './ask-ai.js';
 import { exercisePrompt } from '../core/ask-ai.js';
+import { levelPicker } from './level-chips.js';
+import { filterLevels } from '../core/level-filter.js';
 import { TENSE_CATALOG, searchVerbs, exercisesFor, loadFocus, saveFocus, loadTenseFocus, saveTenseFocus } from '../core/verb-filter.js';
 
 const SESSION_SIZE = 10;
@@ -64,11 +66,12 @@ function renderVerbSetup(root, state, params, pool) {
   const shownNote = h('p', { class: 'muted', 'data-testid': 'verb-shown', 'aria-live': 'polite' });
   const allBtn = h('button', { type: 'button', 'data-testid': 'verb-all' }, 'Chọn tất cả');
   const noneBtn = h('button', { type: 'button', 'data-testid': 'verb-none' }, 'Bỏ chọn tất cả');
-  function visible() { return new Set(searchVerbs(verbs, query).map((v) => v.id)); }
+  const picker = levelPicker(verbs, 'verbs', () => applyFilter());
+  function visible() { return new Set(searchVerbs(filterLevels(verbs, picker.state.levels), query).map((v) => v.id)); }
   function applyFilter() {
     const show = visible();
     for (const b of boxes) b.label.hidden = !show.has(b.v.id);
-    const filtering = query.trim() !== '';
+    const filtering = query.trim() !== '' || picker.state.levels.size < picker.available;
     allBtn.textContent = filtering ? 'Chọn các từ đang hiện' : 'Chọn tất cả';
     noneBtn.textContent = filtering ? 'Bỏ chọn các từ đang hiện' : 'Bỏ chọn tất cả';
     shownNote.textContent = show.size ? (filtering ? `Hiện ${show.size} / ${verbs.length} động từ` : '') : 'Không tìm thấy động từ nào. Thử gõ không dấu hoặc một phần của từ.';
@@ -102,6 +105,7 @@ function renderVerbSetup(root, state, params, pool) {
   }
   start.addEventListener('click', run);
   update();
+  applyFilter();
   root.replaceChildren(h('div', { class: 'content' },
     h('a', { href: '#/verbs' }, '← Bảng chia động từ'),
     h('h1', {}, 'Luyện chia động từ'),
@@ -109,6 +113,7 @@ function renderVerbSetup(root, state, params, pool) {
     h('h2', {}, 'Thì'),
     h('section', { class: 'card pick-grid' }, tenseBoxes),
     h('h2', {}, 'Động từ'),
+    h('p', { class: 'muted' }, 'Nhóm trình độ:'), picker.node,
     search,
     h('div', { class: 'row' }, allBtn, noneBtn),
     shownNote,
