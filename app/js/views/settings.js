@@ -5,7 +5,7 @@ import {
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
 import { ttsAvailable, speak, getPrefs, setPrefs, listFrenchVoices } from '../core/tts.js';
-import { RATES, autoVoice } from '../core/tts-prefs.js';
+import { RATE_STOPS, rateLabel, nearestRateIndex, autoVoice } from '../core/tts-prefs.js';
 
 const SAMPLE = "Bonjour, je m'appelle Claire. J'habite à Paris.";
 
@@ -27,16 +27,29 @@ function voiceCard() {
     h('option', { value: '' }, 'Tự động' + (auto ? ` (${auto.name})` : '')),
     voices.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === prefs.voiceURI },
       `${v.name} (${v.lang})${v.localService ? '' : ' · cần mạng'}`)));
-    const rateSel = h('select', {
-      class: 'answer-input', 'aria-label': 'Tốc độ đọc', 'data-testid': 'rate-select',
-      onchange: (e) => setPrefs({ rate: Number(e.target.value) }),
-    }, RATES.map((r) => h('option', { value: String(r.value), selected: r.value === prefs.rate }, r.label)));
+    const idx = nearestRateIndex(prefs.rate);
+    const rateValue = h('strong', { 'data-testid': 'rate-value' }, rateLabel(RATE_STOPS[idx]) + '×');
+    const slider = h('input', {
+      type: 'range', min: '0', max: String(RATE_STOPS.length - 1), step: '1', value: String(idx), list: 'rate-ticks',
+      class: 'rate-slider', 'aria-label': 'Tốc độ đọc', 'data-testid': 'rate-slider',
+      'aria-valuetext': `Tốc độ ${rateLabel(RATE_STOPS[idx])} lần`,
+      oninput: (e) => {
+        const r = RATE_STOPS[Number(e.target.value)];
+        setPrefs({ rate: r });
+        rateValue.textContent = rateLabel(r) + '×';
+        e.target.setAttribute('aria-valuetext', `Tốc độ ${rateLabel(r)} lần`);
+      },
+      onchange: () => speak(SAMPLE), // thả tay ra thì đọc thử bằng tốc độ vừa chọn
+    });
+    const ticks = h('div', { class: 'rate-ticks', 'aria-hidden': 'true' }, RATE_STOPS.map((r) => h('span', {}, rateLabel(r))));
+    const rateBox = h('div', {}, slider,
+      h('datalist', { id: 'rate-ticks' }, RATE_STOPS.map((_, i) => h('option', { value: String(i) }))), ticks);
     card.replaceChildren(
       h('h2', {}, 'Giọng đọc'),
       voices.length ? null : h('div', { class: 'notice warn' },
         'Chưa thấy giọng tiếng Pháp trên máy. Trên iPad/iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Pháp, tải một giọng rồi mở lại app.'),
       h('label', { class: 'muted' }, 'Giọng'), voiceSel,
-      h('label', { class: 'muted', style: 'display:block;margin-top:10px' }, 'Tốc độ'), rateSel,
+      h('label', { class: 'muted', style: 'display:block;margin-top:10px' }, 'Tốc độ: ', rateValue), rateBox,
       h('p', { class: 'muted', style: 'margin-top:10px' }, 'Giọng đánh dấu "cần mạng" sẽ không đọc được khi offline. Chọn giọng cài sẵn trên máy để dùng offline.'),
       h('div', { class: 'row' }, h('button', { type: 'button', 'data-testid': 'voice-test', onclick: () => speak(SAMPLE) }, 'Nghe thử')));
   };

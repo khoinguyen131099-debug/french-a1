@@ -148,3 +148,5 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 .pick { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pick input { width: 22px; height: 22px; flex: none; }
 .pick[hidden] { display: none; }
+.rate-slider { width: 100%; min-height: 44px; margin: 4px 0 0; accent-color: var(--accent); }
+.rate-ticks { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); padding: 0 4px; }
