@@ -1,31 +1,58 @@
 import { h } from '../ui/dom.js';
 import { speak, ttsAvailable } from '../core/tts.js';
-import { TENSE_VI } from '../core/exercises.js';
+import { TENSE_VI, withPronoun } from '../core/exercises.js';
 import { askAiBox } from './ask-ai.js';
 import { verbPrompt } from '../core/ask-ai.js';
+import { TENSE_CATALOG, tensesAvailable, searchVerbs } from '../core/verb-filter.js';
 
 const PERSON = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 const SPOKEN = { je: 'je', tu: 'tu', il: 'il', nous: 'nous', vous: 'vous', ils: 'ils' };
+const shown = (p, form) => (p === 'je' ? withPronoun('je', form).replace(form, '').trim() || 'je' : PERSON[p]);
 
-function verbCard(v) {
+function verbCard(v, tense) {
   return h('section', { class: 'card' },
     h('h2', {}, `${v.inf} — ${v.vi}`),
-    Object.entries(v.tenses).map(([tense, forms]) =>
+    Object.entries(v.tenses).filter(([t]) => t === tense).map(([t, forms]) =>
       h('div', {},
-        h('p', { class: 'muted' }, 'Thì ' + (TENSE_VI[tense] || tense)),
+        h('p', { class: 'muted' }, 'Thì ' + (TENSE_VI[t] || t)),
         h('div', { class: 'table-wrap' }, h('table', {}, h('tbody', {},
           Object.entries(forms).map(([p, form]) => h('tr', {},
-            h('td', {}, PERSON[p]),
+            h('td', {}, shown(p, form)),
             h('td', {}, h('strong', {}, form)),
-            h('td', {}, ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(`${SPOKEN[p]} ${form}`) }, 'Nghe') : null))))))))
+            h('td', {}, ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(withPronoun(SPOKEN[p], form)) }, 'Nghe') : null))))))))
   );
 }
 
 export function renderVerbs(root, state) {
   const verbs = state.content ? state.content.items({ type: 'verbs' }) : [];
+  const have = tensesAvailable(verbs);
+  let tense = have.has('present') ? 'present' : (TENSE_CATALOG.find((t) => have.has(t.id)) || {}).id;
+  let query = '';
+  const list = h('div', { 'data-testid': 'verb-list' });
+  const count = h('p', { class: 'muted', 'data-testid': 'verb-count', 'aria-live': 'polite' });
+  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Chọn thì' });
+  const input = h('input', {
+    type: 'search', class: 'answer-input', placeholder: 'Tìm động từ: être, ăn, vais…', 'aria-label': 'Tìm động từ',
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'verb-search',
+    oninput: (e) => { query = e.target.value; draw(); },
+  });
+
+  function draw() {
+    chips.replaceChildren(...TENSE_CATALOG.map((t) => h('button', {
+      type: 'button', class: 'chip' + (t.id === tense ? ' on' : ''), 'aria-pressed': String(t.id === tense), 'data-tense': t.id,
+      disabled: !have.has(t.id),
+      onclick: () => { tense = t.id; draw(); },
+    }, t.label + (have.has(t.id) ? '' : ' · sắp có'))));
+    const found = tense ? searchVerbs(verbs, query, tense) : [];
+    count.textContent = found.length ? `${found.length} / ${verbs.length} động từ` : 'Không tìm thấy động từ nào. Thử gõ không dấu hoặc một phần của từ.';
+    list.replaceChildren(...found.flatMap((v) => [verbCard(v, tense), askAiBox(() => verbPrompt(v), `Hỏi AI về động từ ${v.inf}`)]));
+  }
+  draw();
+
   root.replaceChildren(h('div', { class: 'content' },
     h('a', { href: '#/study' }, '← Học'),
     h('h1', {}, 'Bảng chia động từ'),
-    verbs.flatMap((v) => [verbCard(v), askAiBox(() => verbPrompt(v), `Hỏi AI về động từ ${v.inf}`)]),
+    h('p', { class: 'muted' }, 'Chọn thì cần học, rồi tìm động từ theo nguyên mẫu, nghĩa tiếng Việt hoặc dạng chia.'),
+    chips, input, count, list,
     h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/practice/verb' }, 'Luyện chia động từ'))));
 }

@@ -48,7 +48,15 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('trang ngữ pháp có bảng chia être', (await page.textContent('main')).includes('sommes'));
   await page.goto(BASE + '#/verbs');
   await page.waitForSelector('text=Bảng chia động từ');
-  check('bảng chia động từ hiển thị đủ 6 ngôi', (await page.locator('table tr').count()) === 6);
+  check('bảng chia động từ hiển thị đủ 6 ngôi', (await page.locator('table tr').count()) === 17 * 6);
+  check('chọn thì: présent được chọn, thì chưa có dữ liệu bị khóa', (await page.locator('[data-tense=present][aria-pressed=true]').count()) === 1 && await page.locator('[data-tense=passe_compose]').isDisabled());
+  await page.fill('[data-testid=verb-search]', 'etudier');
+  check('tìm không dấu ra đúng 1 động từ', (await page.locator('[data-testid=verb-list] table').count()) === 1 && (await page.textContent('[data-testid=verb-count]')).includes('1 / 17'));
+  await page.fill('[data-testid=verb-search]', 'uống');
+  check('tìm theo nghĩa tiếng Việt', (await page.textContent('[data-testid=verb-list]')).includes('boire'));
+  await page.fill('[data-testid=verb-search]', 'zzzz');
+  check('không có kết quả thì báo rõ', (await page.textContent('[data-testid=verb-count]')).includes('Không tìm thấy'));
+  await page.fill('[data-testid=verb-search]', '');
 
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ
   await page.goto(BASE + '#/flashcards');

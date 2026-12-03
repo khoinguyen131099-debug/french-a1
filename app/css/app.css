@@ -139,3 +139,7 @@ button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(
 .mistake-item > .mistake { justify-self: stretch; }
 .review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .review-row { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: 0.95rem; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.chip:disabled { opacity: 0.55; }
