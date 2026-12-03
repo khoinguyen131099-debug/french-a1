@@ -28,7 +28,8 @@ export function searchVerbs(verbs, query, tense) {
     if (!q) return true;
     // Có chỉ định thì: tìm trong dạng chia của thì đó; không chỉ định: tìm trong dạng chia ở mọi thì.
     const forms = tense ? Object.values((v.tenses && v.tenses[tense]) || {}) : Object.values(v.tenses || {}).flatMap((f) => Object.values(f));
-    return [v.inf, v.vi, ...forms].some((s) => fold(s).includes(q));
+    const alts = Object.entries(v.alt || {}).filter(([t]) => !tense || t === tense).flatMap(([, f]) => Object.values(f).flat());
+    return [v.inf, v.vi, ...forms, ...alts].some((s) => fold(s).includes(q));
   });
 }
 

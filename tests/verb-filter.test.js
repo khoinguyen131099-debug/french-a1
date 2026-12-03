@@ -78,3 +78,8 @@ test('tìm khi không chỉ định thì: khớp dạng chia ở mọi thì', ()
   assert.equal(ids('').length, verbs.length);
   assert.deepEqual(ids('zzzz'), []);
 });
+
+test('tìm động từ cả theo dạng viết thay thế (alt)', () => {
+  assert.ok(searchVerbs(verbs, 'essayes', 'present').some((v) => v.id === 'a1.verb.essayer'));
+  assert.ok(searchVerbs(verbs, 'payerai').some((v) => v.id === 'a1.verb.payer'));
+});

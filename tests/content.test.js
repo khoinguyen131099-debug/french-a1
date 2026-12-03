@@ -381,3 +381,31 @@ test('động từ -er có biến đổi chính tả: acheter, commencer, coûte
   assert.equal(grade(ex['a1.verb.acheter.futur_simple.je'], 'acheterai').status, 'accent'); // chỉ thiếu dấu grave: tính là sai dấu
   assert.equal(grade(ex['a1.verb.acheter.futur_simple.je'], "j'achèterai").status, 'correct');
 });
+
+test('dạng viết thay thế (alt): essayer và payer chấp nhận cả -ie/-ye', () => {
+  const verbs = byType('verbs');
+  for (const v of verbs.filter((x) => x.alt)) {
+    for (const [tense, persons] of Object.entries(v.alt)) {
+      for (const [p, list] of Object.entries(persons)) {
+        assert.ok(v.tenses[tense] && v.tenses[tense][p], `${v.id} alt ${tense}.${p} không có dạng chính`);
+        for (const a of list) assert.notEqual(a, v.tenses[tense][p], `${v.id} alt trùng dạng chính`);
+      }
+    }
+  }
+  const ex = (t) => Object.fromEntries(verbExercises(verbs, t).map((e) => [e.id, e]));
+  const pre = ex('present'), fut = ex('futur_simple'), imp = ex('imparfait');
+  const ok = (m, id, s) => grade(m['a1.verb.' + id], s).status;
+  assert.equal(ok(pre, 'essayer.present.je', "j'essaie"), 'correct');
+  assert.equal(ok(pre, 'essayer.present.je', "j'essaye"), 'correct');
+  assert.equal(ok(pre, 'essayer.present.ils', 'essayent'), 'correct');
+  assert.equal(ok(pre, 'payer.present.tu', 'paies'), 'correct');
+  assert.equal(ok(pre, 'payer.present.tu', 'payes'), 'correct');
+  assert.equal(ok(pre, 'payer.present.nous', 'payons'), 'correct');
+  assert.equal(ok(fut, 'payer.futur_simple.je', 'je paierai'), 'correct');
+  assert.equal(ok(fut, 'payer.futur_simple.je', 'je payerai'), 'correct');
+  assert.equal(ok(fut, 'essayer.futur_simple.nous', 'essaierons'), 'correct');
+  assert.equal(ok(imp, 'payer.imparfait.nous', 'payions'), 'correct');
+  assert.equal(ok(imp, 'essayer.imparfait.vous', 'essayiez'), 'correct');
+  // dạng sai thật vẫn bị báo sai
+  assert.equal(grade(pre['a1.verb.payer.present.nous'], 'paions').status, 'wrong');
+});

@@ -393,6 +393,91 @@
       }
     },
     {
+      "id": "a1.verb.essayer",
+      "inf": "essayer",
+      "vi": "thử, cố gắng",
+      "aux": "avoir",
+      "pp": "essayé",
+      "tenses": {
+        "present": {
+          "je": "essaie",
+          "tu": "essaies",
+          "il": "essaie",
+          "nous": "essayons",
+          "vous": "essayez",
+          "ils": "essaient"
+        },
+        "futur_proche": {
+          "je": "vais essayer",
+          "tu": "vas essayer",
+          "il": "va essayer",
+          "nous": "allons essayer",
+          "vous": "allez essayer",
+          "ils": "vont essayer"
+        },
+        "passe_compose": {
+          "je": "ai essayé",
+          "tu": "as essayé",
+          "il": "a essayé",
+          "nous": "avons essayé",
+          "vous": "avez essayé",
+          "ils": "ont essayé"
+        },
+        "imparfait": {
+          "je": "essayais",
+          "tu": "essayais",
+          "il": "essayait",
+          "nous": "essayions",
+          "vous": "essayiez",
+          "ils": "essayaient"
+        },
+        "futur_simple": {
+          "je": "essaierai",
+          "tu": "essaieras",
+          "il": "essaiera",
+          "nous": "essaierons",
+          "vous": "essaierez",
+          "ils": "essaieront"
+        }
+      },
+      "alt": {
+        "present": {
+          "je": [
+            "essaye"
+          ],
+          "tu": [
+            "essayes"
+          ],
+          "il": [
+            "essaye"
+          ],
+          "ils": [
+            "essayent"
+          ]
+        },
+        "futur_simple": {
+          "je": [
+            "essayerai"
+          ],
+          "tu": [
+            "essayeras"
+          ],
+          "il": [
+            "essayera"
+          ],
+          "nous": [
+            "essayerons"
+          ],
+          "vous": [
+            "essayerez"
+          ],
+          "ils": [
+            "essayeront"
+          ]
+        }
+      }
+    },
+    {
       "id": "a1.verb.etre",
       "inf": "être",
       "vi": "thì, là, ở",
@@ -783,6 +868,91 @@
       },
       "aux": "avoir",
       "pp": "parlé"
+    },
+    {
+      "id": "a1.verb.payer",
+      "inf": "payer",
+      "vi": "trả tiền",
+      "aux": "avoir",
+      "pp": "payé",
+      "tenses": {
+        "present": {
+          "je": "paie",
+          "tu": "paies",
+          "il": "paie",
+          "nous": "payons",
+          "vous": "payez",
+          "ils": "paient"
+        },
+        "futur_proche": {
+          "je": "vais payer",
+          "tu": "vas payer",
+          "il": "va payer",
+          "nous": "allons payer",
+          "vous": "allez payer",
+          "ils": "vont payer"
+        },
+        "passe_compose": {
+          "je": "ai payé",
+          "tu": "as payé",
+          "il": "a payé",
+          "nous": "avons payé",
+          "vous": "avez payé",
+          "ils": "ont payé"
+        },
+        "imparfait": {
+          "je": "payais",
+          "tu": "payais",
+          "il": "payait",
+          "nous": "payions",
+          "vous": "payiez",
+          "ils": "payaient"
+        },
+        "futur_simple": {
+          "je": "paierai",
+          "tu": "paieras",
+          "il": "paiera",
+          "nous": "paierons",
+          "vous": "paierez",
+          "ils": "paieront"
+        }
+      },
+      "alt": {
+        "present": {
+          "je": [
+            "paye"
+          ],
+          "tu": [
+            "payes"
+          ],
+          "il": [
+            "paye"
+          ],
+          "ils": [
+            "payent"
+          ]
+        },
+        "futur_simple": {
+          "je": [
+            "payerai"
+          ],
+          "tu": [
+            "payeras"
+          ],
+          "il": [
+            "payera"
+          ],
+          "nous": [
+            "payerons"
+          ],
+          "vous": [
+            "payerez"
+          ],
+          "ils": [
+            "payeront"
+          ]
+        }
+      }
     },
     {
       "id": "a1.verb.pouvoir",

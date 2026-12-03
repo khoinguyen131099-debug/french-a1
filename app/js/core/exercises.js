@@ -81,6 +81,7 @@ export function verbExercises(verbs, tense = 'present') {
     const people = Object.keys(forms);
     for (const p of people) {
       const form = forms[p];
+      const alts = (v.alt && v.alt[tense] && v.alt[tense][p]) || []; // dạng viết thay thế cũng đúng (essaie / essaye)
       const wrong = {};
       for (const q of people) {
         if (forms[q] !== form) {
@@ -101,7 +102,7 @@ export function verbExercises(verbs, tense = 'present') {
         const pres = v.tenses.present && v.tenses.present[p];
         if (pres && pres !== form) wrong[pres] = { kind: 'grammar', why: `"${pres}" là thì hiện tại. Futur simple = nguyên mẫu (hoặc gốc bất quy tắc) + đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
         if (v.inf !== form) wrong[v.inf] = { kind: 'grammar', why: `Futur simple không dùng nguyên mẫu trơn. Thêm đuôi -ai, -as, -a, -ons, -ez, -ont: "${form}".` };
-        if (regular !== form) wrong[regular] = { kind: 'grammar', why: `${v.inf} có gốc bất quy tắc ở futur simple: "${form.slice(0, form.length - ending.length)}-" + ${ending} = "${form}".` };
+        if (regular !== form && !alts.includes(regular)) wrong[regular] = { kind: 'grammar', why: `${v.inf} có gốc bất quy tắc ở futur simple: "${form.slice(0, form.length - ending.length)}-" + ${ending} = "${form}".` };
       }
       let accepted = [form, ...PERSON_PRONOUNS[p].map((pr) => withPronoun(pr, form))];
       if (tense === 'passe_compose' && v.pp) {
@@ -117,6 +118,7 @@ export function verbExercises(verbs, tense = 'present') {
         }
         for (const [k, info] of Object.entries({ ...wrong })) if (info.kind === 'grammar') wrong[withPronoun(PERSON_PRONOUNS[p][0], k)] = info;
       }
+      for (const alt of alts) accepted.push(alt, ...PERSON_PRONOUNS[p].map((pr) => withPronoun(pr, alt)));
       const spoken = withPronoun(PERSON_PRONOUNS[p][0], form);
       out.push({
         id: `${v.id}.${tense}.${p}`, verbId: v.id, tense, kind: 'fill', topic: 'verbs', level: v.level,

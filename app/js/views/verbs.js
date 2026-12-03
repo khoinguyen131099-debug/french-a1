@@ -19,7 +19,7 @@ function verbCard(v, tense) {
         h('div', { class: 'table-wrap' }, h('table', {}, h('tbody', {},
           Object.entries(forms).map(([p, form]) => h('tr', {},
             h('td', {}, shown(p, form)),
-            h('td', {}, h('strong', {}, form)),
+            h('td', {}, h('strong', {}, form), ((v.alt && v.alt[t] && v.alt[t][p]) || []).map((x) => h('span', { class: 'muted' }, ' / ' + x))),
             h('td', {}, ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(withPronoun(SPOKEN[p], form)) }, 'Nghe') : null))))))))
   );
 }
