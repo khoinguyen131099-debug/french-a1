@@ -1,4 +1,6 @@
 import { h } from '../ui/dom.js';
+import { askAiBox } from './ask-ai.js';
+import { grammarPrompt } from '../core/ask-ai.js';
 
 function renderSection(s) {
   return h('section', { class: 'card' },
@@ -30,5 +32,6 @@ export function renderGrammar(root, state, params) {
     h('p', { class: 'muted' }, topic.title_fr),
     topic.sections.map(renderSection),
     topic.practice && h('div', { class: 'row' },
-      h('a', { class: 'btn primary', href: '#/practice/' + topic.practice }, 'Luyện tập chủ đề này'))));
+      h('a', { class: 'btn primary', href: '#/practice/' + topic.practice }, 'Luyện tập chủ đề này')),
+    askAiBox(() => grammarPrompt(topic), 'Hỏi AI về chủ đề này')));
 }

@@ -2,6 +2,8 @@ import { h } from '../ui/dom.js';
 import { recordAnswer } from '../core/progress.js';
 import { withArticle } from '../core/exercises.js';
 import { speak, ttsAvailable, hasFrenchVoice } from '../core/tts.js';
+import { askAiBox } from './ask-ai.js';
+import { vocabPrompt } from '../core/ask-ai.js';
 
 const SESSION_SIZE = 20;
 
@@ -45,7 +47,8 @@ export function renderFlashcards(root, state) {
       h('p', { class: 'big' }, card.vi),
       card.gender && h('p', { class: 'muted' }, GENDER[card.gender]),
       card.example && h('p', {}, h('em', {}, card.example.fr), h('br'), h('span', { class: 'muted' }, card.example.vi)),
-      card.example && listenButton(card.example.fr));
+      card.example && listenButton(card.example.fr),
+      askAiBox(() => vocabPrompt(card, label(card)), 'Hỏi AI về từ này'));
     const flipBtn = h('button', { class: 'primary', type: 'button' }, 'Lật thẻ');
     const choices = h('div', { class: 'row', hidden: true },
       h('button', { type: 'button', onclick: () => answer(card, false) }, 'Chưa biết'),

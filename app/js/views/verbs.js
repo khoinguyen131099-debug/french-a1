@@ -1,6 +1,8 @@
 import { h } from '../ui/dom.js';
 import { speak, ttsAvailable } from '../core/tts.js';
 import { TENSE_VI } from '../core/exercises.js';
+import { askAiBox } from './ask-ai.js';
+import { verbPrompt } from '../core/ask-ai.js';
 
 const PERSON = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 const SPOKEN = { je: 'je', tu: 'tu', il: 'il', nous: 'nous', vous: 'vous', ils: 'ils' };
@@ -24,6 +26,6 @@ export function renderVerbs(root, state) {
   root.replaceChildren(h('div', { class: 'content' },
     h('a', { href: '#/study' }, '← Học'),
     h('h1', {}, 'Bảng chia động từ'),
-    verbs.map(verbCard),
+    verbs.flatMap((v) => [verbCard(v), askAiBox(() => verbPrompt(v), `Hỏi AI về động từ ${v.inf}`)]),
     h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/practice/verb' }, 'Luyện chia động từ'))));
 }

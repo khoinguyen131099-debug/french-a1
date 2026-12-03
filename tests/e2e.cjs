@@ -302,6 +302,37 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
     await db.run('mistakes', 'readwrite', async (m) => { await db.wrap(m.clear()); for (const r of rows) await db.wrap(m.put(r)); });
     await db.run('progress', 'readwrite', (s) => db.wrap(s.delete('a1.vocab.lundi.def')));
   }, saved);
+
+  // Hỏi AI: kèm nội dung đang học; liên kết mở tab mới; chỉ sao chép khi bấm, không gọi mạng ra ngoài
+  const saveDb = () => page.evaluate(async () => { const db = await import('/js/core/db.js'); return { progress: await db.getAll('progress'), mistakes: await db.getAll('mistakes') }; });
+  const restoreDb = (snap) => page.evaluate(async (snap) => {
+    const db = await import('/js/core/db.js');
+    for (const k of ['progress', 'mistakes']) await db.run(k, 'readwrite', async (st) => { await db.wrap(st.clear()); for (const r of snap[k]) await db.wrap(st.put(r)); });
+  }, snap);
+  const dbBeforeAi = await saveDb(); // bài luyện trong phần này ghi tiến độ và lỗi; khôi phục sau khi kiểm tra để không ảnh hưởng các kiểm tra phía sau
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(BASE).origin });
+  const clip = () => page.evaluate(() => navigator.clipboard.readText());
+  const copyAi = async (nth = 0) => { await page.locator('[data-testid=ask-ai-copy]').nth(nth).click(); await page.waitForFunction((n) => document.querySelectorAll('[data-testid=ask-ai-status]')[n].textContent.includes('Đã sao chép'), nth); return clip(); };
+  await page.goto(BASE + '#/study'); await page.waitForSelector('[data-testid=ask-ai]');
+  const links = await page.$$eval('[data-testid=ask-ai] a', (as) => as.map((a) => [a.dataset.ai, new URL(a.href).hostname, a.target, a.rel]));
+  check('hỏi AI (Học): có liên kết Gemini và ChatGPT mở tab mới, rel an toàn', JSON.stringify(links.map((l) => l.slice(0, 3))) === JSON.stringify([['gemini', 'gemini.google.com', '_blank'], ['chatgpt', 'chatgpt.com', '_blank']]) && links.every((l) => l[3].includes('noopener')), JSON.stringify(links));
+  check('hỏi AI (Học): sao chép câu hỏi chung', (await copyAi()).includes('A1–A2'));
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-card-id]');
+  const front = await page.textContent('.fc-front'); await page.click('text=Lật thẻ');
+  check('hỏi AI (Thẻ từ vựng): câu hỏi kèm đúng từ đang học', (await copyAi()).includes(front), front);
+  await page.goto(BASE + '#/practice/article'); await page.waitForSelector('#answer');
+  const qText = await page.textContent('[data-testid=text]'); await page.fill('#answer', 'zzz'); await page.click('text=Kiểm tra');
+  await page.waitForSelector('[data-testid=ask-ai]');
+  const aiPrompt = await copyAi();
+  check('hỏi AI (Luyện tập): kèm câu đang làm và câu trả lời của người học', aiPrompt.includes(qText) && aiPrompt.includes('Tôi trả lời: zzz'), aiPrompt);
+  await page.goto(BASE + '#/grammar/a1.grammar.etre'); await page.waitForSelector('[data-testid=ask-ai]');
+  check('hỏi AI (Ngữ pháp): kèm tên chủ đề đang xem', (await copyAi()).includes('Động từ être'));
+  await page.goto(BASE + '#/verbs'); await page.waitForSelector('[data-testid=ask-ai]');
+  check('hỏi AI (Động từ): kèm bảng chia đang xem', (await copyAi()).includes('je suis'));
+  await page.goto(BASE + '#/mistakes'); await page.waitForSelector('[data-testid=ask-ai]');
+  const shownGiven = await page.locator('.mistake-item').first().locator('summary strong').first().textContent();
+  check('hỏi AI (Sổ lỗi): kèm câu trả lời đã lưu của lỗi đang xem', (await copyAi()).includes('Tôi trả lời: ' + shownGiven), shownGiven);
+  await restoreDb(dbBeforeAi);
   const pSnap = JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]);
   await page.reload(); await page.waitForSelector('[data-testid=score], [data-ex-id], h1');
   check('sau reload tiến độ và lỗi vẫn còn', JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]) === pSnap && JSON.stringify(await mrec()) === JSON.stringify(m3));

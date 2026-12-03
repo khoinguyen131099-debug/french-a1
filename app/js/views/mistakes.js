@@ -3,6 +3,8 @@ import { h } from '../ui/dom.js';
 import { allMistakes, CATEGORIES } from '../core/mistakes.js';
 import { formatDateTime } from '../core/env.js';
 import { buildExercises, isRetiredArticleId } from '../core/exercises.js';
+import { askAiBox } from './ask-ai.js';
+import { mistakePrompt } from '../core/ask-ai.js';
 
 export const CATEGORY_LABEL = {
   accent: 'Sai dấu', spelling: 'Sai chính tả', conjugation: 'Sai chia động từ', grammar: 'Sai ngữ pháp', wrong: 'Chưa phân loại',
@@ -75,6 +77,7 @@ export async function renderMistakes(root, state) {
         h('dt', {}, 'Đáp án đúng'), h('dd', {}, m.expected.join(' / ')),
         m.message && h('dt', {}, 'Lỗi'), m.message && h('dd', {}, m.message),
         m.explain && h('dt', {}, 'Giải thích'), m.explain && h('dd', {}, m.explain))),
+      askAiBox(() => mistakePrompt(m), 'Hỏi AI về lỗi này'),
       canRetry(m) && h('a', { class: 'btn', href: '#/retry/item/' + encodeURIComponent(m.itemId), 'data-retry': m.itemId }, 'Luyện lại'));
   }
 

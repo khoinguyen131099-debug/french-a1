@@ -1,5 +1,7 @@
 import { h } from '../ui/dom.js';
 import { buildExercises } from '../core/exercises.js';
+import { askAiBox } from './ask-ai.js';
+import { generalPrompt } from '../core/ask-ai.js';
 
 export function tile(href, title, desc) {
   return h('a', { class: 'tile', href }, h('strong', {}, title), h('span', { class: 'muted' }, desc));
@@ -28,5 +30,6 @@ export function renderStudy(root, state) {
       tile('#/practice/sentence', 'Dịch câu', `${ex.sentence.length} câu hỏi`)),
     h('h2', {}, 'Ôn lại'),
     h('div', { class: 'grid' }, tile('#/review', 'Ôn tập đến hạn', 'Các câu đã đến lúc ôn lại'), tile('#/mistakes', 'Sổ lỗi sai', 'Các câu sai và câu thiếu dấu đã lưu')),
+    askAiBox(generalPrompt, 'Hỏi AI để tìm hiểu thêm')
   ));
 }

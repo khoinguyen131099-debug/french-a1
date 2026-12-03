@@ -5,6 +5,8 @@ import { recordAnswer } from '../core/progress.js';
 import { recordMistake } from '../core/mistakes.js';
 import { speak, ttsAvailable } from '../core/tts.js';
 import { shuffle } from './flashcards.js';
+import { askAiBox } from './ask-ai.js';
+import { exercisePrompt } from '../core/ask-ai.js';
 
 const SESSION_SIZE = 10;
 const TITLES = { article: 'Mạo từ và giống', verb: 'Chia động từ', sentence: 'Dịch câu' };
@@ -39,6 +41,7 @@ export function startSession(root, { queue, title, back, again }) {
     });
     const feedback = h('div', { role: 'status', 'aria-live': 'polite' });
     const checkBtn = h('button', { class: 'primary', type: 'button' }, 'Kiểm tra');
+    const aiSlot = h('div');
     const nextBtn = h('button', { class: 'primary', type: 'button', hidden: true }, isLast ? 'Xem kết quả' : 'Tiếp');
 
     async function check() {
@@ -54,6 +57,7 @@ export function startSession(root, { queue, title, back, again }) {
       try { await recordMistake(ex, res, input.value, run.sessionId); } catch { run.saveError = true; }
       run.results.push({ ex, res, given: input.value });
       feedback.replaceChildren(feedbackBox(ex, res));
+      aiSlot.replaceChildren(askAiBox(() => exercisePrompt(ex, res, input.value), 'Hỏi AI về câu này'));
       checkBtn.hidden = true;
       nextBtn.hidden = false;
       nextBtn.focus();
@@ -78,7 +82,8 @@ export function startSession(root, { queue, title, back, again }) {
         ex.hint_vi && h('p', { class: 'muted' }, 'Nghĩa: ' + ex.hint_vi),
         input),
       feedback,
-      h('div', { class: 'row' }, checkBtn, nextBtn)));
+      h('div', { class: 'row' }, checkBtn, nextBtn),
+      aiSlot));
     input.focus();
   }
 

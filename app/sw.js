@@ -33,6 +33,8 @@ const SHELL = [
   'js/core/grader.js',
   'js/core/exercises.js',
   'js/core/tts.js',
+  'js/core/ask-ai.js',
+  'js/views/ask-ai.js',
   'content/manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
