@@ -199,6 +199,15 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const backupText = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText());
   check('file sao lưu có từ của tôi', backupText.includes('user.vocab.bonbon') && backupText.includes('user.verbs.rever') && backupText.includes('"userItems"'));
   await page.goto(BASE + '#/settings'); await page.waitForSelector('[data-user-id="user.vocab.bonbon"]');
+  const wordsText = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText({ wordsOnly: true }));
+  const wordsObj = JSON.parse(wordsText);
+  check('sao lưu chỉ từ của tôi: có từ, không có tiến độ và sổ lỗi', wordsObj.scope === 'words' && wordsObj.data.userItems.length === 2 && wordsObj.data.progress.length === 0 && wordsObj.data.mistakes.length === 0);
+  const lastBackupBefore = await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'));
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-export-words'))]);
+  const dlText = require('fs').readFileSync(await dl.path(), 'utf8');
+  check('nút Xuất chỉ từ của tôi: tải file words, nội dung chỉ có từ', dl.suggestedFilename().includes('-words-') && JSON.parse(dlText).data.userItems.length === 2 && JSON.parse(dlText).data.progress.length === 0 && (await page.textContent(U('user-msg'))).includes('không kèm tiến độ'));
+  const lastBackupAfter = await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'));
+  check('sao lưu riêng từ vựng không tính là sao lưu đầy đủ (không đổi mốc sao lưu gần nhất)', lastBackupAfter === lastBackupBefore, `${lastBackupBefore} -> ${lastBackupAfter}`);
   page.once('dialog', (d) => d.accept());
   await page.click('[data-user-id="user.vocab.bonbon"] [data-testid=user-delete]');
   await page.waitForFunction(() => !document.querySelector('[data-user-id="user.vocab.bonbon"]'));
@@ -214,6 +223,32 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('sửa xong lưu đè cùng mã, không tạo bản trùng', (await page.locator('[data-user-id]').count()) === 2);
   for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
   check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
+
+  // Nhập từ từ nhiều file JSON
+  const jf = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
+  const fileA = jf('a.json', { words: [{ fr: 'chat', vi: 'mèo', article: 'le' }, { fr: 'x' }] });
+  const fileB = jf('b.json', { words: [{ fr: 'chat', vi: 'con mèo', article: 'le' }, { fr: 'beau', vi: 'đẹp', pos: 'adj' }], verbs: [{ inf: 'rêver', vi: 'mơ', aux: 'avoir', pp: 'rêvé', tenses: { present: { je: 'rêve', tu: 'rêves', il: 'rêve', nous: 'rêvons', vous: 'rêvez', ils: 'rêvent' } } }] });
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-import-files'), { state: 'attached' });
+  await page.setInputFiles(U('user-import-files'), [fileA, fileB, jf('bad.json', '{oops')]);
+  await page.waitForFunction(() => document.querySelector('[data-testid=user-import-report]'));
+  const rep = await page.textContent(U('user-import-report'));
+  check('nhập 3 file JSON: báo cáo từng file, mục lỗi và file hỏng được nêu', rep.includes('a.json') && rep.includes('bỏ qua 1 mục lỗi') && rep.includes('b.json') && rep.includes('bad.json') && rep.includes('không nhập được'), rep);
+  check('nhập nhiều file: từ trùng giữa các file được gộp (3 mục: chat, beau, rêver)', (await page.locator('[data-user-id]').count()) === 3);
+  const chatVi = await page.evaluate(async () => (await (await import('/js/core/user-items.js')).allUserItems()).find((x) => x.fr === 'chat').vi);
+  check('từ trùng lấy bản của file sau', chatVi === 'con mèo', chatVi);
+  await page.setInputFiles(U('user-import-files'), [fileB]);
+  await page.waitForFunction(() => document.querySelector('[data-testid=user-import-report]').textContent.includes('thêm 0, cập nhật 3'));
+  check('nhập lại cùng file: cập nhật, không nhân đôi', (await page.locator('[data-user-id]').count()) === 3);
+  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=level-chip]', { state: 'attached' }).catch(() => {});
+  const inFlash = await page.evaluate(async () => (await import('/js/core/user-items.js')).allUserItems().then((l) => l.every((x) => x.level === 'JSON')));
+  check('từ nhập từ file thuộc nhóm JSON', inFlash);
+  await page.goto(BASE + '#/settings'); await page.waitForSelector(U('user-template'));
+  const [tdl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-template'))]);
+  const tmpl = JSON.parse(require('fs').readFileSync(await tdl.path(), 'utf8'));
+  check('tải file mẫu: có words và verbs', Array.isArray(tmpl.words) && Array.isArray(tmpl.verbs));
+  await page.waitForSelector('[data-user-id]');
+  for (const id of await page.locator('[data-user-id]').evaluateAll((els) => els.map((e) => e.dataset.userId))) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
+  check('dọn xong sau khi thử nhập file', (await page.locator('[data-user-id]').count()) === 0);
   await page.evaluate(() => { try { localStorage.removeItem('french-a1-level-vocab'); localStorage.removeItem('french-a1-level-verbs'); localStorage.removeItem('french-a1-vocab-mode'); } catch { /* bỏ qua */ } });
 
   // Thẻ từ vựng: lật, chọn Đã biết/Chưa biết, lưu tiến độ

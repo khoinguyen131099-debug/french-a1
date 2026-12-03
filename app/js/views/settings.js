@@ -115,7 +115,9 @@ export async function renderSettings(root, state, params = [], flash = null) {
           h('ul', {}, r.errors.map((e) => h('li', {}, e))));
       }
       await refreshUserContent(state);
-      show('good', `Đã gộp ${r.total} bản ghi: thêm mới ${r.stats.added}, cập nhật ${r.stats.updated}, giữ nguyên ${r.stats.kept}.` + (r.stats.userItems ? ` Từ của tôi: thêm hoặc cập nhật ${r.stats.userItems}.` : ''));
+      show('good', r.total === 0
+        ? `Đã nhập từ của tôi: thêm hoặc cập nhật ${r.stats.userItems || 0} từ. Tiến độ học không thay đổi.`
+        : `Đã gộp ${r.total} bản ghi: thêm mới ${r.stats.added}, cập nhật ${r.stats.updated}, giữ nguyên ${r.stats.kept}.` + (r.stats.userItems ? ` Từ của tôi: thêm hoặc cập nhật ${r.stats.userItems}.` : ''));
       refresh();
     } catch (e) { show('bad', 'Nhập thất bại, dữ liệu hiện tại không bị thay đổi: ' + e.message); }
   }

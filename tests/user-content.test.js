@@ -155,3 +155,16 @@ test('nội dung: từ của tôi gộp vào cùng loại, xếp A–Z, bỏ đi
   assert.equal(c.items({ type: 'vocab' }).length, vocabBefore);
   assert.equal(c.items({ type: 'verbs' }).length, verbsBefore);
 });
+
+test('sao lưu chỉ từ của tôi: không có tiến độ và sổ lỗi, vẫn nhập lại được', async () => {
+  const text = await buildBackupText({ progress: [], mistakes: [], userItems: sampleItems(), now: NOW, scope: 'words' });
+  const obj = JSON.parse(text);
+  assert.equal(obj.scope, 'words');
+  assert.deepEqual([obj.data.progress.length, obj.data.mistakes.length, obj.data.userItems.length], [0, 0, 2]);
+  const parsed = await parseBackup(text, NOW);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.backup.data.progress, []);
+  assert.equal(parsed.backup.data.userItems.length, 2);
+  const full = JSON.parse(await buildBackupText({ progress: [], now: NOW }));
+  assert.ok(!('scope' in full), 'sao lưu đầy đủ không có scope');
+});

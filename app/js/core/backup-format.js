@@ -15,7 +15,7 @@ async function sha256(text) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function buildBackupText({ progress, mistakes = [], userItems = [], deviceId, now = Date.now() }) {
+export async function buildBackupText({ progress, mistakes = [], userItems = [], deviceId, now = Date.now(), scope = null }) {
   // `mistakes` là phần thêm (vẫn format 1): file cũ không có phần này vẫn nhập được.
   const data = {
     progress: [...progress].sort((a, b) => (a.itemId < b.itemId ? -1 : 1)),
@@ -28,6 +28,7 @@ export async function buildBackupText({ progress, mistakes = [], userItems = [],
     format: FORMAT,
     exportedAt: new Date(now).toISOString(),
     deviceId: deviceId || null,
+    ...(scope ? { scope } : {}), // 'words': chỉ có từ của tôi, không có tiến độ và sổ lỗi
     counts: { progress: data.progress.length, mistakes: data.mistakes.length, ...(userItems.length ? { userItems: userItems.length } : {}) },
     checksum: await sha256(JSON.stringify(data)),
     data,

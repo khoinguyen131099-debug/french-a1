@@ -8,27 +8,30 @@ import { buildBackupText, parseBackup, mergeProgress } from './backup-format.js'
 
 const KEEP_SNAPSHOTS = 3;
 
-export async function createBackupText() {
-  return buildBackupText({ progress: await allProgress(), mistakes: await allMistakes(), userItems: await allUserItems(), deviceId: await getDeviceId() });
+// wordsOnly: chỉ từ vựng và động từ người học tự thêm, không có tiến độ học và sổ lỗi.
+export async function createBackupText({ wordsOnly = false } = {}) {
+  const userItems = await allUserItems();
+  if (wordsOnly) return buildBackupText({ progress: [], mistakes: [], userItems, deviceId: await getDeviceId(), scope: 'words' });
+  return buildBackupText({ progress: await allProgress(), mistakes: await allMistakes(), userItems, deviceId: await getDeviceId() });
 }
 
-function fileName() {
+function fileName(wordsOnly = false) {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
-  return `french-a1-backup-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+  return `french-a1-${wordsOnly ? 'words' : 'backup'}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
 }
 
 const markBackedUp = () => setMeta('lastBackupAt', Date.now());
 
 // Ưu tiên bảng chia sẻ của iOS (lưu vào Tệp/iCloud Drive); nếu không có thì tải file xuống.
-export async function exportBackup() {
-  const text = await createBackupText();
-  const name = fileName();
+export async function exportBackup({ wordsOnly = false } = {}) {
+  const text = await createBackupText({ wordsOnly });
+  const name = fileName(wordsOnly);
   const file = new File([text], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
-      await markBackedUp();
+      if (!wordsOnly) await markBackedUp();
       return { ok: true, method: 'share', name };
     } catch (err) {
       if (err && err.name === 'AbortError') return { ok: false, cancelled: true };
@@ -40,7 +43,7 @@ export async function exportBackup() {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 15000);
-  await markBackedUp();
+  if (!wordsOnly) await markBackedUp(); // sao lưu riêng từ vựng không tính là sao lưu đầy đủ (nhắc sao lưu vẫn giữ)
   return { ok: true, method: 'download', name };
 }
 

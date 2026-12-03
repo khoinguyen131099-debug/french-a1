@@ -5,7 +5,9 @@ import { TENSE_CATALOG } from '../core/verb-filter.js';
 import {
   POS_OPTIONS, PERSONS, buildUserVocab, buildUserVerb, itemToForm, suggestCompound, USER_LEVEL,
 } from '../core/user-content.js';
-import { allUserItems, saveUserItem, removeUserItem, refreshUserContent } from '../core/user-items.js';
+import { exportBackup } from '../core/backup.js';
+import { allUserItems, saveUserItem, saveUserItems, removeUserItem, refreshUserContent } from '../core/user-items.js';
+import { parseWordFile, WORD_FILE_TEMPLATE, MAX_FILE_BYTES } from '../core/user-import.js';
 
 const PERSON_LABEL = { je: 'je', tu: 'tu', il: 'il / elle / on', nous: 'nous', vous: 'vous', ils: 'ils / elles' };
 
@@ -154,6 +156,54 @@ export function userWordsCard(state, onChange = () => {}) {
   }
   async function load() { items = await allUserItems(); drawList(); }
 
+  async function onExportWords() {
+    if (!items.length) return say('warn', 'Chưa có từ nào của bạn để sao lưu.');
+    try {
+      const r = await exportBackup({ wordsOnly: true });
+      if (r.ok) say('good', `Đã xuất ${items.length} từ của bạn (không kèm tiến độ học) thành file ${r.name}.`);
+    } catch (e) { say('bad', 'Không xuất được: ' + e.message); }
+  }
+
+  function downloadTemplate() {
+    const blob = new Blob([JSON.stringify(WORD_FILE_TEMPLATE, null, 2)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: 'french-a1-tu-mau.json' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // Nhập một hoặc nhiều file JSON lần lượt; mỗi file xử lý riêng, từ trùng giữa các file được gộp.
+  async function onImportFiles(ev) {
+    const files = [...(ev.target.files || [])];
+    ev.target.value = '';
+    if (!files.length) return;
+    const rows = [];
+    let total = 0;
+    try {
+      let current = await allUserItems();
+      for (const file of files) {
+        if (file.size > MAX_FILE_BYTES) { rows.push({ name: file.name, fatal: 'File quá lớn (tối đa 2 MB).' }); continue; }
+        const r = parseWordFile(await file.text(), current);
+        if (r.fatal) { rows.push({ name: file.name, fatal: r.fatal }); continue; }
+        if (r.items.length) {
+          await saveUserItems(r.items);
+          const ids = new Set(r.items.map((x) => x.id));
+          current = [...current.filter((x) => !ids.has(x.id)), ...r.items];
+        }
+        total += r.added + r.updated;
+        rows.push({ name: file.name, ...r });
+      }
+      await refreshUserContent(state);
+      await load();
+      onChange();
+    } catch (e) { return say('bad', 'Nhập thất bại: ' + e.message); }
+    const kind = rows.every((r) => r.fatal || r.errors.length) ? (total ? 'warn' : 'bad') : 'good';
+    say(kind, h('strong', {}, `Đã xử lý ${files.length} file, thêm hoặc cập nhật ${total} từ vào nhóm ${USER_LEVEL}.`),
+      h('ul', { 'data-testid': 'user-import-report' }, rows.map((r) => h('li', {}, h('strong', {}, r.name), ': ',
+        r.fatal ? 'không nhập được. ' + r.fatal : `thêm ${r.added}, cập nhật ${r.updated}` + (r.errors.length ? `, bỏ qua ${r.errors.length} mục lỗi` : ''),
+        r.errors && r.errors.length ? h('ul', {}, r.errors.slice(0, 5).map((e) => h('li', {}, `${e.where}: ${e.message}`)),
+          r.errors.length > 5 ? h('li', {}, `… và ${r.errors.length - 5} lỗi khác`) : null) : null))));
+  }
+
   sync();
   card.replaceChildren(
     h('h2', {}, 'Thêm từ của tôi'),
@@ -161,7 +211,15 @@ export function userWordsCard(state, onChange = () => {}) {
     field('Loại từ', pos), h('label', { class: 'field' }, wordLabel, word), field('Nghĩa tiếng Việt', vi),
     vocabFields, verbFields,
     h('div', { class: 'row' }, save, cancel), message,
-    h('h3', {}, 'Từ của tôi'), listBox);
+    h('h3', {}, 'Từ của tôi'), listBox,
+    h('p', { class: 'muted' }, 'Sao lưu riêng từ của tôi: file chỉ có từ vựng và động từ anh đã thêm, không có tiến độ học. Dùng nút "Nhập sao lưu" ở mục bên dưới để nhập lại (app chỉ gộp, không xóa).'),
+    h('div', { class: 'row' }, h('button', { type: 'button', 'data-testid': 'user-export-words', onclick: onExportWords }, 'Xuất chỉ từ của tôi')),
+    h('h3', {}, 'Thêm từ từ file JSON'),
+    h('p', { class: 'muted' }, 'Chọn một hoặc nhiều file JSON tự soạn (hoặc nhờ AI soạn theo file mẫu). Mỗi file có "words" và/hoặc "verbs". Từ đã có thì được cập nhật, không bị nhân đôi; mục lỗi được bỏ qua và báo lại, các mục đúng vẫn được thêm.'),
+    h('div', { class: 'row' },
+      h('label', { class: 'btn', for: 'user-import-files' }, 'Chọn file JSON…'),
+      h('input', { id: 'user-import-files', class: 'file-input', type: 'file', multiple: true, accept: '.json,application/json', 'data-testid': 'user-import-files', onchange: onImportFiles }),
+      h('button', { type: 'button', 'data-testid': 'user-template', onclick: downloadTemplate }, 'Tải file mẫu')));
   sync();
   load().catch((e) => say('bad', 'Không đọc được danh sách: ' + e.message));
   return card;
