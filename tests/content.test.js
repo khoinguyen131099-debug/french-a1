@@ -470,3 +470,31 @@ test('động từ phản thân: s\'appeler và se promener', () => {
   assert.ok(order.indexOf("s'appeler") < order.indexOf('avoir'));
   assert.ok(order.indexOf('se promener') > order.indexOf('prendre') && order.indexOf('se promener') < order.indexOf('regarder'));
 });
+
+test('động từ phản thân A2.1: se réveiller, se lever, se laver, s\'habiller, se coucher, se reposer', () => {
+  const verbs = byType('verbs');
+  const by = Object.fromEntries(verbs.map((v) => [v.inf, v]));
+  const names = ['se réveiller', 'se lever', 'se laver', "s'habiller", 'se coucher', 'se reposer'];
+  for (const n of names) {
+    const v = by[n];
+    assert.ok(v, n);
+    assert.ok(v.reflexive && v.aux === 'etre' && v.sort && v.level === 'A2' && v.module === 'A2.1', n);
+    assert.equal(v.tenses.passe_compose.je, 'me suis ' + v.pp, n);
+    assert.match(v.tenses.futur_proche.nous, /^allons nous /, n);
+  }
+  assert.deepEqual(Object.values(by['se lever'].tenses.present), ['me lève', 'te lèves', 'se lève', 'nous levons', 'vous levez', 'se lèvent']);
+  assert.equal(by['se lever'].tenses.futur_simple.je, 'me lèverai');
+  assert.equal(by['se lever'].tenses.imparfait.nous, 'nous levions');
+  assert.deepEqual(Object.values(by["s'habiller"].tenses.present), ["m'habille", "t'habilles", "s'habille", 'nous habillons', 'vous habillez', "s'habillent"]);
+  assert.equal(by["s'habiller"].tenses.futur_proche.je, "vais m'habiller");
+  assert.equal(by["s'habiller"].tenses.imparfait.ils, "s'habillaient");
+  assert.equal(by['se réveiller'].tenses.imparfait.vous, 'vous réveilliez');
+  assert.equal(by['se coucher'].tenses.futur_simple.ils, 'se coucheront');
+  const ex = (t) => Object.fromEntries(verbExercises(verbs, t).map((e) => [e.id, e]));
+  const pre = ex('present'), pc = ex('passe_compose');
+  assert.equal(grade(pre['a1.verb.shabiller.present.je'], "j'm'habille").status === 'correct', false);
+  assert.equal(grade(pre['a1.verb.shabiller.present.je'], "je m'habille").status, 'correct');
+  assert.equal(grade(pre['a1.verb.shabiller.present.il'], "elle s'habille").status, 'correct');
+  assert.equal(grade(pre['a1.verb.shabiller.present.je'], 'habille').category, 'grammar');
+  assert.equal(grade(pc['a1.verb.selever.passe_compose.nous'], 'nous nous sommes levées').status, 'correct');
+});

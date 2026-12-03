@@ -542,6 +542,59 @@
       }
     },
     {
+      "id": "a1.verb.secoucher",
+      "inf": "se coucher",
+      "vi": "đi ngủ, nằm xuống",
+      "reflexive": true,
+      "sort": "coucher",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "couché",
+      "tenses": {
+        "present": {
+          "je": "me couche",
+          "tu": "te couches",
+          "il": "se couche",
+          "nous": "nous couchons",
+          "vous": "vous couchez",
+          "ils": "se couchent"
+        },
+        "futur_proche": {
+          "je": "vais me coucher",
+          "tu": "vas te coucher",
+          "il": "va se coucher",
+          "nous": "allons nous coucher",
+          "vous": "allez vous coucher",
+          "ils": "vont se coucher"
+        },
+        "passe_compose": {
+          "je": "me suis couché",
+          "tu": "t'es couché",
+          "il": "s'est couché",
+          "nous": "nous sommes couché",
+          "vous": "vous êtes couché",
+          "ils": "se sont couché"
+        },
+        "imparfait": {
+          "je": "me couchais",
+          "tu": "te couchais",
+          "il": "se couchait",
+          "nous": "nous couchions",
+          "vous": "vous couchiez",
+          "ils": "se couchaient"
+        },
+        "futur_simple": {
+          "je": "me coucherai",
+          "tu": "te coucheras",
+          "il": "se couchera",
+          "nous": "nous coucherons",
+          "vous": "vous coucherez",
+          "ils": "se coucheront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.couter",
       "inf": "coûter",
       "vi": "có giá, tốn",
@@ -970,6 +1023,59 @@
       "pp": "fini"
     },
     {
+      "id": "a1.verb.shabiller",
+      "inf": "s'habiller",
+      "vi": "mặc quần áo",
+      "reflexive": true,
+      "sort": "habiller",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "habillé",
+      "tenses": {
+        "present": {
+          "je": "m'habille",
+          "tu": "t'habilles",
+          "il": "s'habille",
+          "nous": "nous habillons",
+          "vous": "vous habillez",
+          "ils": "s'habillent"
+        },
+        "futur_proche": {
+          "je": "vais m'habiller",
+          "tu": "vas t'habiller",
+          "il": "va s'habiller",
+          "nous": "allons nous habiller",
+          "vous": "allez vous habiller",
+          "ils": "vont s'habiller"
+        },
+        "passe_compose": {
+          "je": "me suis habillé",
+          "tu": "t'es habillé",
+          "il": "s'est habillé",
+          "nous": "nous sommes habillé",
+          "vous": "vous êtes habillé",
+          "ils": "se sont habillé"
+        },
+        "imparfait": {
+          "je": "m'habillais",
+          "tu": "t'habillais",
+          "il": "s'habillait",
+          "nous": "nous habillions",
+          "vous": "vous habilliez",
+          "ils": "s'habillaient"
+        },
+        "futur_simple": {
+          "je": "m'habillerai",
+          "tu": "t'habilleras",
+          "il": "s'habillera",
+          "nous": "nous habillerons",
+          "vous": "vous habillerez",
+          "ils": "s'habilleront"
+        }
+      }
+    },
+    {
       "id": "a1.verb.habiter",
       "inf": "habiter",
       "vi": "sống, ở",
@@ -1064,6 +1170,112 @@
           "nous": "jouerons",
           "vous": "jouerez",
           "ils": "joueront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.selaver",
+      "inf": "se laver",
+      "vi": "tắm rửa, rửa (người)",
+      "reflexive": true,
+      "sort": "laver",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "lavé",
+      "tenses": {
+        "present": {
+          "je": "me lave",
+          "tu": "te laves",
+          "il": "se lave",
+          "nous": "nous lavons",
+          "vous": "vous lavez",
+          "ils": "se lavent"
+        },
+        "futur_proche": {
+          "je": "vais me laver",
+          "tu": "vas te laver",
+          "il": "va se laver",
+          "nous": "allons nous laver",
+          "vous": "allez vous laver",
+          "ils": "vont se laver"
+        },
+        "passe_compose": {
+          "je": "me suis lavé",
+          "tu": "t'es lavé",
+          "il": "s'est lavé",
+          "nous": "nous sommes lavé",
+          "vous": "vous êtes lavé",
+          "ils": "se sont lavé"
+        },
+        "imparfait": {
+          "je": "me lavais",
+          "tu": "te lavais",
+          "il": "se lavait",
+          "nous": "nous lavions",
+          "vous": "vous laviez",
+          "ils": "se lavaient"
+        },
+        "futur_simple": {
+          "je": "me laverai",
+          "tu": "te laveras",
+          "il": "se lavera",
+          "nous": "nous laverons",
+          "vous": "vous laverez",
+          "ils": "se laveront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.selever",
+      "inf": "se lever",
+      "vi": "dậy, đứng dậy",
+      "reflexive": true,
+      "sort": "lever",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "levé",
+      "tenses": {
+        "present": {
+          "je": "me lève",
+          "tu": "te lèves",
+          "il": "se lève",
+          "nous": "nous levons",
+          "vous": "vous levez",
+          "ils": "se lèvent"
+        },
+        "futur_proche": {
+          "je": "vais me lever",
+          "tu": "vas te lever",
+          "il": "va se lever",
+          "nous": "allons nous lever",
+          "vous": "allez vous lever",
+          "ils": "vont se lever"
+        },
+        "passe_compose": {
+          "je": "me suis levé",
+          "tu": "t'es levé",
+          "il": "s'est levé",
+          "nous": "nous sommes levé",
+          "vous": "vous êtes levé",
+          "ils": "se sont levé"
+        },
+        "imparfait": {
+          "je": "me levais",
+          "tu": "te levais",
+          "il": "se levait",
+          "nous": "nous levions",
+          "vous": "vous leviez",
+          "ils": "se levaient"
+        },
+        "futur_simple": {
+          "je": "me lèverai",
+          "tu": "te lèveras",
+          "il": "se lèvera",
+          "nous": "nous lèverons",
+          "vous": "vous lèverez",
+          "ils": "se lèveront"
         }
       }
     },
@@ -1445,6 +1657,112 @@
           "nous": "regarderons",
           "vous": "regarderez",
           "ils": "regarderont"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.sereposer",
+      "inf": "se reposer",
+      "vi": "nghỉ ngơi",
+      "reflexive": true,
+      "sort": "reposer",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "reposé",
+      "tenses": {
+        "present": {
+          "je": "me repose",
+          "tu": "te reposes",
+          "il": "se repose",
+          "nous": "nous reposons",
+          "vous": "vous reposez",
+          "ils": "se reposent"
+        },
+        "futur_proche": {
+          "je": "vais me reposer",
+          "tu": "vas te reposer",
+          "il": "va se reposer",
+          "nous": "allons nous reposer",
+          "vous": "allez vous reposer",
+          "ils": "vont se reposer"
+        },
+        "passe_compose": {
+          "je": "me suis reposé",
+          "tu": "t'es reposé",
+          "il": "s'est reposé",
+          "nous": "nous sommes reposé",
+          "vous": "vous êtes reposé",
+          "ils": "se sont reposé"
+        },
+        "imparfait": {
+          "je": "me reposais",
+          "tu": "te reposais",
+          "il": "se reposait",
+          "nous": "nous reposions",
+          "vous": "vous reposiez",
+          "ils": "se reposaient"
+        },
+        "futur_simple": {
+          "je": "me reposerai",
+          "tu": "te reposeras",
+          "il": "se reposera",
+          "nous": "nous reposerons",
+          "vous": "vous reposerez",
+          "ils": "se reposeront"
+        }
+      }
+    },
+    {
+      "id": "a1.verb.sereveiller",
+      "inf": "se réveiller",
+      "vi": "thức dậy",
+      "reflexive": true,
+      "sort": "réveiller",
+      "level": "A2",
+      "module": "A2.1",
+      "aux": "etre",
+      "pp": "réveillé",
+      "tenses": {
+        "present": {
+          "je": "me réveille",
+          "tu": "te réveilles",
+          "il": "se réveille",
+          "nous": "nous réveillons",
+          "vous": "vous réveillez",
+          "ils": "se réveillent"
+        },
+        "futur_proche": {
+          "je": "vais me réveiller",
+          "tu": "vas te réveiller",
+          "il": "va se réveiller",
+          "nous": "allons nous réveiller",
+          "vous": "allez vous réveiller",
+          "ils": "vont se réveiller"
+        },
+        "passe_compose": {
+          "je": "me suis réveillé",
+          "tu": "t'es réveillé",
+          "il": "s'est réveillé",
+          "nous": "nous sommes réveillé",
+          "vous": "vous êtes réveillé",
+          "ils": "se sont réveillé"
+        },
+        "imparfait": {
+          "je": "me réveillais",
+          "tu": "te réveillais",
+          "il": "se réveillait",
+          "nous": "nous réveillions",
+          "vous": "vous réveilliez",
+          "ils": "se réveillaient"
+        },
+        "futur_simple": {
+          "je": "me réveillerai",
+          "tu": "te réveilleras",
+          "il": "se réveillera",
+          "nous": "nous réveillerons",
+          "vous": "vous réveillerez",
+          "ils": "se réveilleront"
         }
       }
     },
