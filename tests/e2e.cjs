@@ -58,6 +58,11 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.articles');
   await page.waitForSelector('[data-testid=grammar-practice]');
   check('chủ đề mạo từ cũng có ví dụ mẫu và bài tập', (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
+  await page.goto(BASE + '#/grammar/a1.grammar.imparfait');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  const impText = await page.textContent('main');
+  check('ngữ pháp imparfait: đủ mục (cách dùng, cách tạo, bất quy tắc, phủ định, nghi vấn), có ví dụ mẫu và bài tập', ['Imparfait dùng khi nào', 'Cách tạo', 'Bất quy tắc', 'Phủ định', 'Nghi vấn', 'passé composé'].every((t) => impText.includes(t)) && (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
+  check('trang imparfait không tràn ngang trên màn hình hẹp', await (async () => { await page.setViewportSize({ width: 375, height: 700 }); const w = await page.evaluate(() => document.documentElement.scrollWidth); await page.setViewportSize({ width: 1280, height: 800 }); return w <= 376; })());
   await page.goto(BASE + '#/settings');
   await page.waitForSelector('[data-testid=voice-card]');
   check('Cài đặt có mục chọn giọng, thanh trượt tốc độ 7 mốc và nút nghe thử', (await page.locator('[data-testid=rate-slider]').count()) === 1 && (await page.getAttribute('[data-testid=rate-slider]', 'max')) === '6' && (await page.locator('[data-testid=voice-test]').count()) === 1 && (await page.locator('[data-testid=voice-select]').count()) === 1);

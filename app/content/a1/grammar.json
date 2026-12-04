@@ -688,6 +688,724 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.grammar.imparfait",
+      "title_vi": "Imparfait (quá khứ tiếp diễn)",
+      "title_fr": "L'imparfait",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Imparfait dùng khi nào?",
+          "p": [
+            "Passé composé kể việc đã xảy ra và xong (hôm qua tôi đã ăn). Imparfait thì khác: nó không nói việc đó bắt đầu hay kết thúc lúc nào, mà tả cảnh nền, việc đang diễn ra, hoặc việc lặp đi lặp lại ở quá khứ. Tên gọi \"quá khứ tiếp diễn\" trong app chỉ gần đúng: imparfait nghĩa là \"chưa trọn vẹn\", giống như một khung phim đang chạy chứ không phải một ảnh chụp.",
+            "Tiếng Việt thường dùng \"đang\", \"hồi đó\", \"thường\", \"lúc đó\" để diễn tả ý này. Ví dụ: \"Hồi nhỏ tôi sống ở Hà Nội\", \"Lúc đó trời đang mưa\", \"Mùa hè nào chúng tôi cũng ra biển\".",
+            "Từ chỉ thời gian hay đi kèm imparfait: toujours (luôn luôn), souvent (thường), d'habitude (thường lệ), chaque jour / tous les jours (mỗi ngày), chaque été (mỗi mùa hè), autrefois (ngày xưa), à cette époque (thời đó), quand j'étais petit (khi tôi còn nhỏ), pendant que (trong khi)."
+          ],
+          "examples": [
+            {
+              "fr": "Quand j'étais petit, j'habitais à Hanoï.",
+              "vi": "Khi còn nhỏ, tôi sống ở Hà Nội."
+            },
+            {
+              "fr": "Il pleuvait.",
+              "vi": "Lúc đó trời đang mưa."
+            },
+            {
+              "fr": "Chaque été, nous allions à la mer.",
+              "vi": "Mùa hè nào chúng tôi cũng ra biển."
+            }
+          ]
+        },
+        {
+          "h": "2. Năm cách dùng chính",
+          "p": [
+            "Khi phân vân giữa imparfait và passé composé, hãy xem câu của bạn thuộc cách dùng nào dưới đây. Nếu thuộc một trong năm cách này thì thường dùng imparfait."
+          ],
+          "table": {
+            "head": [
+              "Cách dùng",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Thói quen, việc lặp lại",
+                "Tous les jours, je prenais le bus.",
+                "Ngày nào tôi cũng đi xe buýt."
+              ],
+              [
+                "Mô tả cảnh, thời tiết, người, đồ vật",
+                "Il faisait chaud et le ciel était bleu.",
+                "Trời nóng và bầu trời xanh."
+              ],
+              [
+                "Việc đang diễn ra, kéo dài",
+                "Elle lisait dans sa chambre.",
+                "Cô ấy đang đọc sách trong phòng."
+              ],
+              [
+                "Trạng thái, cảm xúc, suy nghĩ",
+                "J'avais faim et j'étais fatigué.",
+                "Tôi đói và mệt."
+              ],
+              [
+                "Bối cảnh cho một việc xen vào",
+                "Je dormais quand le téléphone a sonné.",
+                "Tôi đang ngủ thì điện thoại reo."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Nous mangions souvent à la maison.",
+              "vi": "Chúng tôi thường ăn ở nhà."
+            },
+            {
+              "fr": "Elle avait dix ans et elle habitait à Paris.",
+              "vi": "Cô ấy mười tuổi và sống ở Paris."
+            },
+            {
+              "fr": "Pendant que je cuisinais, il regardait la télé.",
+              "vi": "Trong khi tôi nấu ăn, anh ấy xem tivi."
+            }
+          ]
+        },
+        {
+          "h": "3. Cách tạo: lấy nous, bỏ -ons, thêm đuôi",
+          "p": [
+            "Imparfait rất dễ tạo, chỉ cần 3 bước. Bước 1: lấy dạng nous ở thì hiện tại. Bước 2: bỏ đuôi -ons để được gốc. Bước 3: thêm đuôi imparfait theo ngôi.",
+            "Ví dụ: nous parlons → gốc parl- → je parlais. nous finissons → gốc finiss- → je finissais. nous prenons → gốc pren- → je prenais. nous faisons → gốc fais- → je faisais.",
+            "Đuôi imparfait của mọi động từ đều giống nhau, kể cả động từ bất quy tắc. Chú ý: bốn ngôi je, tu, il, ils đọc giống nhau (đuôi -ais, -ais, -ait, -aient đều đọc là /ɛ/). Chỉ nous (-ions) và vous (-iez) đọc khác."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "Đuôi",
+              "Ví dụ: parler (gốc parl-)",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "je",
+                "-ais",
+                "je parlais",
+                "tôi (đã) nói / thường nói"
+              ],
+              [
+                "tu",
+                "-ais",
+                "tu parlais",
+                "bạn (đã) nói / thường nói"
+              ],
+              [
+                "il / elle / on",
+                "-ait",
+                "il parlait",
+                "anh/cô ấy (đã) nói / thường nói"
+              ],
+              [
+                "nous",
+                "-ions",
+                "nous parlions",
+                "chúng tôi (đã) nói / thường nói"
+              ],
+              [
+                "vous",
+                "-iez",
+                "vous parliez",
+                "các bạn / ngài (đã) nói / thường nói"
+              ],
+              [
+                "ils / elles",
+                "-aient",
+                "ils parlaient",
+                "họ (đã) nói / thường nói"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je parlais avec ma grand-mère.",
+              "vi": "Tôi đang nói chuyện với bà tôi."
+            },
+            {
+              "fr": "Vous parliez trop vite.",
+              "vi": "Lúc đó các bạn nói quá nhanh."
+            },
+            {
+              "fr": "Elles parlaient français.",
+              "vi": "Hồi đó họ nói tiếng Pháp."
+            }
+          ]
+        },
+        {
+          "h": "4. Bảng chia các động từ mẫu",
+          "p": [
+            "Xem cách tạo gốc từ nous cho bốn nhóm động từ hay gặp. Nhìn cột gốc rồi thêm đuôi."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "parler (nous parlons)",
+              "finir (nous finissons)",
+              "prendre (nous prenons)",
+              "faire (nous faisons)"
+            ],
+            "rows": [
+              [
+                "je",
+                "parlais",
+                "finissais",
+                "prenais",
+                "faisais"
+              ],
+              [
+                "tu",
+                "parlais",
+                "finissais",
+                "prenais",
+                "faisais"
+              ],
+              [
+                "il / elle / on",
+                "parlait",
+                "finissait",
+                "prenait",
+                "faisait"
+              ],
+              [
+                "nous",
+                "parlions",
+                "finissions",
+                "prenions",
+                "faisions"
+              ],
+              [
+                "vous",
+                "parliez",
+                "finissiez",
+                "preniez",
+                "faisiez"
+              ],
+              [
+                "ils / elles",
+                "parlaient",
+                "finissaient",
+                "prenaient",
+                "faisaient"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Tu finissais toujours tôt.",
+              "vi": "Bạn luôn xong sớm."
+            },
+            {
+              "fr": "Nous prenions le métro tous les matins.",
+              "vi": "Sáng nào chúng tôi cũng đi tàu điện ngầm."
+            },
+            {
+              "fr": "Elle faisait ses devoirs chaque soir.",
+              "vi": "Tối nào cô ấy cũng làm bài tập."
+            }
+          ]
+        },
+        {
+          "h": "5. Bất quy tắc: chỉ có être (và nhớ gốc của vài động từ)",
+          "p": [
+            "Về đuôi, imparfait không có ngoại lệ. Động từ duy nhất bất quy tắc là être, vì nous sommes không cho được gốc. Gốc của être là ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient. Đây là động từ bạn sẽ dùng nhiều nhất ở imparfait để tả cảnh và trạng thái.",
+            "Các động từ \"bất quy tắc\" ở hiện tại vẫn tạo bình thường theo quy tắc nous → gốc. Bạn chỉ cần nhớ gốc từ dạng nous của chúng."
+          ],
+          "table": {
+            "head": [
+              "Động từ",
+              "Dạng nous (hiện tại)",
+              "Gốc",
+              "Je (imparfait)"
+            ],
+            "rows": [
+              [
+                "être",
+                "(bất quy tắc)",
+                "ét-",
+                "j'étais"
+              ],
+              [
+                "avoir",
+                "nous avons",
+                "av-",
+                "j'avais"
+              ],
+              [
+                "aller",
+                "nous allons",
+                "all-",
+                "j'allais"
+              ],
+              [
+                "faire",
+                "nous faisons",
+                "fais-",
+                "je faisais"
+              ],
+              [
+                "voir",
+                "nous voyons",
+                "voy-",
+                "je voyais"
+              ],
+              [
+                "pouvoir",
+                "nous pouvons",
+                "pouv-",
+                "je pouvais"
+              ],
+              [
+                "vouloir",
+                "nous voulons",
+                "voul-",
+                "je voulais"
+              ],
+              [
+                "savoir",
+                "nous savons",
+                "sav-",
+                "je savais"
+              ],
+              [
+                "devoir",
+                "nous devons",
+                "dev-",
+                "je devais"
+              ],
+              [
+                "dire",
+                "nous disons",
+                "dis-",
+                "je disais"
+              ],
+              [
+                "boire",
+                "nous buvons",
+                "buv-",
+                "je buvais"
+              ],
+              [
+                "venir",
+                "nous venons",
+                "ven-",
+                "je venais"
+              ],
+              [
+                "écrire",
+                "nous écrivons",
+                "écriv-",
+                "j'écrivais"
+              ],
+              [
+                "lire",
+                "nous lisons",
+                "lis-",
+                "je lisais"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'étais fatigué.",
+              "vi": "Tôi (lúc đó) mệt."
+            },
+            {
+              "fr": "Nous avions un petit chien.",
+              "vi": "Hồi đó chúng tôi có một chú chó nhỏ."
+            },
+            {
+              "fr": "Elle voulait voir la mer.",
+              "vi": "Cô ấy muốn ngắm biển."
+            }
+          ]
+        },
+        {
+          "h": "6. Ngoại lệ về chính tả",
+          "p": [
+            "Chữ viết của gốc có thể thay đổi một chút để giữ nguyên cách đọc. Bốn trường hợp bạn cần nhớ:",
+            "(1) Động từ đuôi -ger (manger, voyager, nager): giữ e trước a, nên je mangeais, il mangeait, ils mangeaient. Với nous và vous thì sau g là i, không cần e: nous mangions, vous mangiez.",
+            "(2) Động từ đuôi -cer (commencer, lancer): thêm ç trước a, nên je commençais, il commençait, ils commençaient. Với nous và vous thì viết c bình thường: nous commencions, vous commenciez.",
+            "(3) Động từ đuôi -ier (étudier, oublier, apprécier): gốc đã có i, nên ở nous và vous có hai chữ i liên tiếp: nous étudiions, vous étudiiez. Đừng bỏ bớt một chữ i.",
+            "(4) Động từ đuôi -yer (payer, essayer, envoyer, nettoyer): ở nous và vous có y rồi đến i: nous payions, vous payiez, nous envoyions. Ở các ngôi còn lại vẫn giữ y: je payais, il envoyait.",
+            "Ngoài ra, động từ nhóm -ir như finir chèn -ss- ở mọi ngôi (je finissais, nous finissions), và động từ phản thân vẫn đặt đại từ phản thân trước động từ: je me levais, nous nous couchions."
+          ],
+          "table": {
+            "head": [
+              "Đuôi",
+              "Hiện tại (nous)",
+              "Imparfait (je)",
+              "Imparfait (nous)"
+            ],
+            "rows": [
+              [
+                "-ger",
+                "nous mangeons",
+                "je mangeais",
+                "nous mangions"
+              ],
+              [
+                "-cer",
+                "nous commençons",
+                "je commençais",
+                "nous commencions"
+              ],
+              [
+                "-ier",
+                "nous étudions",
+                "j'étudiais",
+                "nous étudiions"
+              ],
+              [
+                "-yer",
+                "nous payons",
+                "je payais",
+                "nous payions"
+              ],
+              [
+                "-ir (finir)",
+                "nous finissons",
+                "je finissais",
+                "nous finissions"
+              ],
+              [
+                "phản thân",
+                "nous nous levons",
+                "je me levais",
+                "nous nous levions"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je mangeais des fruits tous les jours.",
+              "vi": "Ngày nào tôi cũng ăn trái cây."
+            },
+            {
+              "fr": "Le cours commençait à huit heures.",
+              "vi": "Buổi học bắt đầu lúc tám giờ."
+            },
+            {
+              "fr": "Nous étudiions le soir.",
+              "vi": "Chúng tôi học vào buổi tối."
+            },
+            {
+              "fr": "Je me levais tôt.",
+              "vi": "Tôi thường dậy sớm."
+            }
+          ]
+        },
+        {
+          "h": "7. Câu khẳng định",
+          "p": [
+            "Thứ tự giống thì hiện tại: chủ ngữ + động từ chia imparfait + phần còn lại. Chỉ có một từ động từ, không cần trợ động từ như passé composé.",
+            "Đại từ rút gọn như hiện tại: je + nguyên âm → j' (j'avais, j'étais). Một câu imparfait có thể dịch bằng \"đang\", \"thường\" hoặc \"hồi đó\" tùy ngữ cảnh."
+          ],
+          "table": {
+            "head": [
+              "Câu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "J'habitais à la campagne.",
+                "Hồi đó tôi sống ở nông thôn."
+              ],
+              [
+                "Tu travaillais beaucoup.",
+                "Bạn làm việc nhiều."
+              ],
+              [
+                "Il y avait beaucoup de monde.",
+                "Lúc đó có rất nhiều người."
+              ],
+              [
+                "Nous écoutions de la musique.",
+                "Chúng tôi đang nghe nhạc."
+              ],
+              [
+                "Vous étiez contents.",
+                "Các bạn đã vui."
+              ],
+              [
+                "Ils jouaient dans le jardin.",
+                "Họ đang chơi trong vườn."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Elle avait peur du chien.",
+              "vi": "Cô ấy sợ con chó."
+            },
+            {
+              "fr": "Il y avait un grand arbre devant la maison.",
+              "vi": "Trước nhà có một cây to."
+            },
+            {
+              "fr": "Mon père travaillait dans une banque.",
+              "vi": "Bố tôi làm việc ở một ngân hàng."
+            }
+          ]
+        },
+        {
+          "h": "8. Phủ định",
+          "p": [
+            "Ghép ne … pas quanh động từ chia: chủ ngữ + ne + động từ + pas. Imparfait chỉ có một từ động từ nên đơn giản hơn passé composé. Trước nguyên âm hoặc h câm, ne rút gọn thành n'.",
+            "Động từ phản thân: je ne me levais pas (ne đứng trước đại từ me).",
+            "Các từ phủ định khác đứng cùng vị trí như pas: ne … jamais (không bao giờ), ne … plus (không còn nữa), ne … rien (không gì cả), ne … personne (không ai). Với imparfait, personne cũng đứng ngay sau động từ chia."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je parlais.",
+                "Je ne parlais pas."
+              ],
+              [
+                "Il avait faim.",
+                "Il n'avait pas faim."
+              ],
+              [
+                "Nous habitions à Paris.",
+                "Nous n'habitions plus à Paris."
+              ],
+              [
+                "Elle voyait quelqu'un.",
+                "Elle ne voyait personne."
+              ],
+              [
+                "Je comprenais tout.",
+                "Je ne comprenais rien."
+              ],
+              [
+                "Il venait souvent.",
+                "Il ne venait jamais."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne dormais pas.",
+              "vi": "Tôi đã không ngủ."
+            },
+            {
+              "fr": "Ils n'étaient pas à la maison.",
+              "vi": "Họ đã không ở nhà."
+            },
+            {
+              "fr": "Elle ne mangeait jamais de viande.",
+              "vi": "Cô ấy không bao giờ ăn thịt."
+            },
+            {
+              "fr": "Je ne me levais pas tôt.",
+              "vi": "Tôi không dậy sớm."
+            }
+          ]
+        },
+        {
+          "h": "9. Nghi vấn (đặt câu hỏi)",
+          "p": [
+            "Có ba cách, từ thân mật đến trang trọng. Người mới học nên dùng cách 1 và 2 trước.",
+            "Cách 1, lên giọng: giữ nguyên câu khẳng định và lên giọng ở cuối (viết thêm dấu ?). Tu travaillais ?",
+            "Cách 2, est-ce que: đặt Est-ce que (hoặc Est-ce qu' trước nguyên âm) ở đầu câu. Est-ce que tu travaillais ?",
+            "Cách 3, đảo chủ ngữ: đặt chủ ngữ sau động từ, nối bằng dấu gạch ngang. Travaillais-tu ? Avait-il faim ? Habitiez-vous à Paris ? Với il, elle, on: động từ imparfait đã tận cùng bằng -t nên không cần thêm -t- (khác thì hiện tại): Parlait-il ? Chantait-elle ?",
+            "Có từ để hỏi (où, quand, pourquoi, comment, qu'est-ce que…) thì đặt ở đầu câu, rồi tiếp tục theo cách 2 hoặc 3.",
+            "Câu hỏi phủ định: ne … pas vẫn quanh động từ: Tu ne travaillais pas ? Est-ce que tu ne travaillais pas ? Ne travaillais-tu pas ? Khi trả lời \"có\" cho câu hỏi phủ định, dùng si thay cho oui."
+          ],
+          "table": {
+            "head": [
+              "Cách",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu habitais à Paris ?",
+                "Bạn sống ở Paris à?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu habitais à Paris ?",
+                "Bạn (hồi đó) sống ở Paris à?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Habitais-tu à Paris ?",
+                "Bạn (hồi đó) sống ở Paris à?"
+              ],
+              [
+                "Đảo (il/elle/on)",
+                "Avait-il faim ?",
+                "Anh ấy có đói không?"
+              ],
+              [
+                "Từ để hỏi",
+                "Qu'est-ce que tu faisais ?",
+                "Lúc đó bạn đang làm gì?"
+              ],
+              [
+                "Từ để hỏi (đảo)",
+                "Où habitiez-vous ?",
+                "Hồi đó các bạn sống ở đâu?"
+              ],
+              [
+                "Phủ định",
+                "Ne dormais-tu pas ?",
+                "Bạn đã không ngủ à?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pourquoi pleurais-tu ?",
+              "vi": "Tại sao lúc đó bạn khóc?"
+            },
+            {
+              "fr": "Qu'est-ce que vous faisiez hier soir ?",
+              "vi": "Tối qua các bạn đang làm gì?"
+            },
+            {
+              "fr": "Tu ne dormais pas ? — Si, je dormais.",
+              "vi": "Bạn không ngủ à? — Có chứ, tôi đang ngủ."
+            }
+          ]
+        },
+        {
+          "h": "10. Imparfait và passé composé: đừng lẫn",
+          "p": [
+            "Mẹo dễ nhớ: imparfait là phông nền (cảnh, thời tiết, trạng thái, việc đang diễn ra hay lặp lại), passé composé là sự kiện (một việc xảy ra, có đầu có cuối). Thường hai thì xuất hiện cùng một câu: việc nền ở imparfait, việc xen vào ở passé composé.",
+            "Dấu hiệu của passé composé: hier, un jour (một hôm), soudain / tout à coup (bỗng nhiên), une fois (một lần), à huit heures (lúc đúng tám giờ). Dấu hiệu của imparfait: toujours, souvent, tous les jours, d'habitude, autrefois, pendant que.",
+            "Các động từ chỉ trạng thái (être, avoir, aimer, vouloir, pouvoir, savoir, penser) thường để ở imparfait khi tả quá khứ: Il était content. Khi nói trạng thái bất chợt xảy ra, kết thúc rõ ràng thì mới dùng passé composé: Tout à coup, j'ai eu peur."
+          ],
+          "table": {
+            "head": [
+              "Câu",
+              "Thì",
+              "Vì sao"
+            ],
+            "rows": [
+              [
+                "Il pleuvait quand je suis sorti.",
+                "pleuvait: imparfait; suis sorti: passé composé",
+                "Mưa là bối cảnh, ra khỏi nhà là việc xen vào."
+              ],
+              [
+                "Hier, j'ai mangé une pomme.",
+                "passé composé",
+                "Một việc đã xong, có từ hier."
+              ],
+              [
+                "Chaque jour, je mangeais une pomme.",
+                "imparfait",
+                "Việc lặp lại, có từ chaque jour."
+              ],
+              [
+                "Il faisait beau. Nous sommes allés à la plage.",
+                "faisait: imparfait; sommes allés: passé composé",
+                "Trời đẹp là cảnh nền, đi biển là sự kiện."
+              ],
+              [
+                "Pendant que je lisais, il dormait.",
+                "imparfait cả hai",
+                "Hai việc diễn ra song song."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je dormais quand le téléphone a sonné.",
+              "vi": "Tôi đang ngủ thì điện thoại reo."
+            },
+            {
+              "fr": "Il faisait froid, alors j'ai mis un pull.",
+              "vi": "Trời lạnh nên tôi đã mặc áo len."
+            },
+            {
+              "fr": "Elle était triste parce qu'elle avait perdu son chat.",
+              "vi": "Cô ấy buồn vì đã mất con mèo."
+            }
+          ]
+        },
+        {
+          "h": "11. Vài mẫu câu hữu ích",
+          "p": [
+            "Être en train de + nguyên mẫu: nhấn mạnh đang làm việc gì đó ngay lúc đó (tương đương \"đang\"). Chia être ở imparfait: J'étais en train de manger quand tu as appelé.",
+            "Si + imparfait (đề nghị lịch sự): rủ ai làm gì. Si on allait au cinéma ? nghĩa là \"Hay là mình đi xem phim nhé?\".",
+            "Imparfait lịch sự: Je voulais vous demander quelque chose nghĩa là \"Tôi muốn hỏi ông/bà một việc\", nhẹ nhàng hơn Je veux.",
+            "Il y avait nghĩa là \"đã có\", là imparfait của il y a. Il y avait beaucoup de monde nghĩa là \"Có rất nhiều người\"."
+          ],
+          "examples": [
+            {
+              "fr": "J'étais en train de manger.",
+              "vi": "Lúc đó tôi đang ăn."
+            },
+            {
+              "fr": "Si on allait au cinéma ?",
+              "vi": "Hay là mình đi xem phim nhé?"
+            },
+            {
+              "fr": "Je voulais vous demander quelque chose.",
+              "vi": "Tôi muốn hỏi ông/bà một việc."
+            }
+          ]
+        },
+        {
+          "h": "12. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Dùng passé composé cho mọi việc quá khứ: tiếng Việt chỉ dùng \"đã\" nên dễ nghĩ chỉ có một quá khứ. Hãy hỏi: việc này đã xong (sự kiện) hay là cảnh nền, thói quen? Nền và thói quen thì imparfait.",
+            "Quên gốc từ nous: viết \"prendais\" thay vì prenais, \"faissais\" thay vì faisais. Mẹo: luôn nghĩ nous prenons → pren-, nous faisons → fais-.",
+            "Quên -ss- của finir: \"je finais\" sai, phải là je finissais. Quên e của -ger: \"je mangais\" sai, phải là je mangeais. Quên ç của -cer: \"je commencais\" sai, phải là je commençais.",
+            "Quên hai chữ i ở nous và vous của động từ -ier: nous étudiions, vous étudiiez (không phải \"étudions\", đó là hiện tại).",
+            "Nhầm đuôi: \"nous parlons\" (hiện tại) và nous parlions (imparfait) chỉ khác một nét. Đuôi imparfait luôn có -i- ở nous và vous (-ions, -iez).",
+            "Mẹo tổng hợp: hỏi mình ba câu theo thứ tự. (1) Đây là cảnh nền, thói quen hay việc đang diễn ra? (2) Dạng nous ở hiện tại là gì để lấy gốc? (3) Đuôi theo ngôi là gì (-ais, -ais, -ait, -ions, -iez, -aient), có ngoại lệ chính tả nào không?"
+          ]
+        },
+        {
+          "h": "13. Ví dụ tổng hợp",
+          "examples": [
+            {
+              "fr": "Quand j'étais enfant, j'aimais jouer dans le jardin.",
+              "vi": "Khi còn nhỏ, tôi thích chơi trong vườn."
+            },
+            {
+              "fr": "Mon grand-père lisait le journal tous les matins.",
+              "vi": "Sáng nào ông tôi cũng đọc báo."
+            },
+            {
+              "fr": "Il faisait chaud et les enfants nageaient dans la rivière.",
+              "vi": "Trời nóng và bọn trẻ đang bơi dưới sông."
+            },
+            {
+              "fr": "Nous n'avions pas de voiture, alors nous prenions le train.",
+              "vi": "Chúng tôi không có xe nên đi tàu."
+            },
+            {
+              "fr": "Qu'est-ce que tu faisais quand je t'ai appelé ?",
+              "vi": "Bạn đang làm gì khi tôi gọi bạn?"
+            },
+            {
+              "fr": "Je ne me levais jamais avant huit heures.",
+              "vi": "Tôi không bao giờ dậy trước tám giờ."
+            },
+            {
+              "fr": "Où habitiez-vous à cette époque ?",
+              "vi": "Thời đó các bạn sống ở đâu?"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
