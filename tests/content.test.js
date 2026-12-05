@@ -149,16 +149,17 @@ const rawVocab = read('a1/vocab.json').items;
 const LEVELS = ['A1', 'A2'];
 const PRIORITIES = ['active', 'recognition', 'extension'];
 const MODULES = [...Array.from({ length: 10 }, (_, i) => `A1.${i + 1}`), ...Array.from({ length: 9 }, (_, i) => `A2.${i + 1}`)];
-// Số từ hiện có theo module, theo docs/a1-a2-curriculum.md §3.3–3.4 (150 từ gốc + 26 từ A2 thêm sau = 176).
-const EXPECTED_PER_MODULE = { 'A1.1': 25, 'A1.2': 8, 'A1.3': 28, 'A1.4': 14, 'A1.5': 22, 'A1.6': 25, 'A1.7': 7, 'A1.8': 6, 'A1.9': 8, 'A1.10': 0, 'A2.1': 6, 'A2.4': 11, 'A2.5': 4, 'A2.7': 10, 'A2.9': 2 };
+// Số từ hiện có theo module, theo docs/a1-a2-curriculum.md §3.3–3.4 (150 từ gốc + 26 từ A2 + 9 từ chủ đề "avoir envie de" và sửa nhà = 185).
+const EXPECTED_PER_MODULE = { 'A1.1': 25, 'A1.2': 8, 'A1.3': 28, 'A1.4': 14, 'A1.5': 22, 'A1.6': 25, 'A1.7': 7, 'A1.8': 6, 'A1.9': 8, 'A1.10': 0, 'A2.1': 6, 'A2.4': 11, 'A2.5': 11, 'A2.7': 10, 'A2.8': 2, 'A2.9': 2 };
 const RECOGNITION = ['universite', 'pont', 'eglise', 'mairie'].map((w) => 'a1.vocab.' + w);
 const A2_WORDS = { 'a1.vocab.hopital': 'A2.4', ...Object.fromEntries(['arbre', 'ciel', 'soleil', 'lune', 'mer', 'riviere'].map((w) => ['a1.vocab.' + w, 'A2.7'])) };
 // 26 từ A2 thêm sau (chưa duyệt phân loại: priority null), xếp theo module trong lộ trình.
 const A2_ADDED = {
   'A2.1': ['matin', 'soir', 'douche', 'petitdejeuner', 'dejeuner', 'diner'],
   'A2.4': ['tete', 'main', 'bras', 'jambe', 'pied', 'dos', 'dent', 'coeur', 'medecin', 'fievre'],
-  'A2.5': ['etage', 'escalier', 'ascenseur', 'balcon'],
+  'A2.5': ['etage', 'escalier', 'ascenseur', 'balcon', 'changement', 'depense', 'facilement', 'fairebeaucoupdedepenses', 'fairedestravaux', 'meuble', 'cheminee'],
   'A2.7': ['nuage', 'pluie', 'neige', 'vent'],
+  'A2.8': ['avoirenviede', 'envie'],
   'A2.9': ['passeport', 'carte'],
 };
 for (const [mod, words] of Object.entries(A2_ADDED)) for (const w of words) A2_WORDS['a1.vocab.' + w] = mod;
@@ -241,7 +242,7 @@ test('động từ: mỗi động từ có câu ví dụ cho cả 5 thì kèm d�
   }
 });
 
-test('schema: số từ theo module khớp curriculum (tổng 176)', () => {
+test('schema: số từ theo module khớp curriculum (tổng 185)', () => {
   const count = Object.fromEntries(MODULES.map((m) => [m, 0]));
   for (const v of rawVocab) if (v.module in count) count[v.module]++;
   for (const m of MODULES) assert.equal(count[m], EXPECTED_PER_MODULE[m] || 0, m);
@@ -310,14 +311,14 @@ test('elision hai chiều: bài mạo từ của từ h aspiré dùng le/la, kh�
   assert.deepEqual(articleExercises([heros])[0].answers, ['le']);
 });
 
-test('content.js với dữ liệu thật: 33 từ A2 giữ level A2, từ A1 giữ A1, tổng 176 mục', async () => {
+test('content.js với dữ liệu thật: 42 từ A2 giữ level A2, từ A1 giữ A1, tổng 185 mục', async () => {
   const files = { 'content/manifest.json': manifest };
   for (const p of manifest.packs) files['content/' + p.file] = read(p.file);
   const c = await loadWithFiles(files);
   const lv = Object.fromEntries(c.items({ type: 'vocab' }).map((v) => [v.id, v.level]));
-  assert.equal(Object.keys(lv).length, 176);
+  assert.equal(Object.keys(lv).length, 185);
   for (const id of Object.keys(A2_WORDS)) assert.equal(lv[id], 'A2', id);
-  assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 33);
+  assert.equal(Object.values(lv).filter((l) => l === 'A2').length, 42);
   assert.equal(lv['a1.vocab.livre'], 'A1');
 });
 

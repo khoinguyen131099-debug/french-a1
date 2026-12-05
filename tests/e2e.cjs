@@ -58,6 +58,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.articles');
   await page.waitForSelector('[data-testid=grammar-practice]');
   check('chủ đề mạo từ cũng có ví dụ mẫu và bài tập', (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
+  await page.goto(BASE + '#/grammar/a1.grammar.avoirenvie');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  const envieText = await page.textContent('main');
+  check('ngữ pháp avoir envie de: đủ mục (cấu trúc, phủ định, nghi vấn, vouloir), có ví dụ mẫu và bài tập', ['Avoir envie de', 'Cấu trúc', 'Phủ định', 'Nghi vấn', 'vouloir', 'des travaux'].every((t) => envieText.includes(t)) && (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
   await page.goto(BASE + '#/grammar/a1.grammar.imparfait');
   await page.waitForSelector('[data-testid=grammar-practice]');
   const impText = await page.textContent('main');

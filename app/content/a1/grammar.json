@@ -1406,6 +1406,673 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.grammar.avoirenvie",
+      "title_vi": "Avoir envie de (muốn, thèm, khao khát)",
+      "title_fr": "Avoir envie de + nom / infinitif",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Avoir envie de nghĩa là gì, dùng khi nào?",
+          "p": [
+            "Avoir envie de dùng để nói mình thèm, muốn hoặc khao khát một thứ gì đó, hay muốn làm một việc gì đó. Tiếng Việt thường nói là \"muốn\", \"thèm\", \"có hứng\", \"khao khát\".",
+            "Nguyên văn, envie là một danh từ giống cái (une envie = một ham muốn). Avoir envie nghĩa đen là \"có một ham muốn\". Vì vậy ta chia động từ avoir theo chủ ngữ, còn envie giữ nguyên.",
+            "Đây là cách nói rất tự nhiên trong giao tiếp hằng ngày: bạn thấy thèm một món ăn, muốn đi đâu đó, muốn đổi một thứ gì trong nhà. Nó nhẹ nhàng và \"mềm\" hơn vouloir (xem mục 11)."
+          ],
+          "examples": [
+            {
+              "fr": "J'ai envie d'un café.",
+              "vi": "Tôi thèm một ly cà phê."
+            },
+            {
+              "fr": "J'ai envie de voyager.",
+              "vi": "Tôi muốn đi du lịch."
+            },
+            {
+              "fr": "Elle a envie d'un changement.",
+              "vi": "Cô ấy muốn có một sự thay đổi."
+            }
+          ]
+        },
+        {
+          "h": "2. Cấu trúc: avoir envie de + danh từ hoặc động từ nguyên mẫu",
+          "p": [
+            "Công thức: chủ ngữ + avoir (chia) + envie + de + (danh từ hoặc động từ nguyên mẫu).",
+            "Sau de có hai khả năng. Nếu thứ bạn muốn là một vật, hãy đặt danh từ (J'ai envie d'un gâteau). Nếu thứ bạn muốn là một hành động, hãy đặt động từ ở nguyên mẫu (J'ai envie de manger). Không chia động từ thứ hai.",
+            "Chỉ có avoir thay đổi theo ngôi. Envie và de giữ nguyên."
+          ],
+          "table": {
+            "head": [
+              "Chủ ngữ",
+              "Avoir envie de",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "je",
+                "j'ai envie de",
+                "J'ai envie de dormir.",
+                "Tôi muốn ngủ."
+              ],
+              [
+                "tu",
+                "tu as envie de",
+                "Tu as envie de sortir.",
+                "Bạn muốn ra ngoài."
+              ],
+              [
+                "il / elle / on",
+                "il a envie de",
+                "Elle a envie de chocolat.",
+                "Cô ấy thèm sô-cô-la."
+              ],
+              [
+                "nous",
+                "nous avons envie de",
+                "Nous avons envie de partir.",
+                "Chúng tôi muốn đi."
+              ],
+              [
+                "vous",
+                "vous avez envie de",
+                "Vous avez envie de manger ?",
+                "Các bạn muốn ăn không?"
+              ],
+              [
+                "ils / elles",
+                "ils ont envie de",
+                "Ils ont envie de danser.",
+                "Họ muốn nhảy."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Nous avons envie de partir.",
+              "vi": "Chúng tôi muốn đi."
+            },
+            {
+              "fr": "Ils ont envie d'une glace.",
+              "vi": "Họ thèm một cây kem."
+            }
+          ]
+        },
+        {
+          "h": "3. Sau \"de\" là danh từ: de, d', du, de la hay không có mạo từ?",
+          "p": [
+            "Phần này người Việt hay bối rối nhất, vì sau de mạo từ có thể đổi hình thức hoặc biến mất. Quy tắc chính:",
+            "(1) Vật nói chung, thường là chất liệu hoặc món không đếm được: không dùng mạo từ. J'ai envie de chocolat. J'ai envie de vacances.",
+            "(2) Một vật cụ thể, một món, một suất: un hoặc une ghép với de thành d'un, d'une. J'ai envie d'un café. J'ai envie d'une glace.",
+            "(3) Một vật đã xác định (có le, la, l', les): le ghép với de thành du, les ghép với de thành des; la giữ de la; l' giữ de l'. J'ai envie du gâteau de ma mère. J'ai envie de la mer.",
+            "Trước nguyên âm hoặc h câm, de rút gọn thành d': d'un, d'une, d'un ami, d'aller."
+          ],
+          "table": {
+            "head": [
+              "Trường hợp",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "de + danh từ nói chung (không mạo từ)",
+                "J'ai envie de chocolat.",
+                "Tôi thèm sô-cô-la."
+              ],
+              [
+                "de + un → d'un",
+                "J'ai envie d'un café.",
+                "Tôi thèm một ly cà phê."
+              ],
+              [
+                "de + une → d'une",
+                "J'ai envie d'une glace.",
+                "Tôi thèm một cây kem."
+              ],
+              [
+                "de + le → du",
+                "J'ai envie du gâteau de ma mère.",
+                "Tôi thèm chiếc bánh của mẹ."
+              ],
+              [
+                "de + la (giữ nguyên)",
+                "J'ai envie de la mer.",
+                "Tôi nhớ biển, muốn ra biển."
+              ],
+              [
+                "de + les → des",
+                "J'ai envie des fruits du marché.",
+                "Tôi thèm trái cây ở chợ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'ai envie de vacances.",
+              "vi": "Tôi muốn đi nghỉ."
+            },
+            {
+              "fr": "Il a envie d'un changement.",
+              "vi": "Anh ấy muốn có một sự thay đổi."
+            },
+            {
+              "fr": "Nous avons envie d'une cheminée.",
+              "vi": "Chúng tôi muốn có một lò sưởi."
+            }
+          ]
+        },
+        {
+          "h": "4. Sau \"de\" là động từ nguyên mẫu: d' trước nguyên âm, đại từ phản thân",
+          "p": [
+            "Động từ sau de luôn ở nguyên mẫu: avoir envie de manger, de partir, de dormir.",
+            "Nếu động từ nguyên mẫu bắt đầu bằng nguyên âm hoặc h câm thì de rút gọn thành d': avoir envie d'aller, d'inviter, d'habiter, d'écouter.",
+            "Với động từ phản thân, đại từ phản thân phải theo chủ ngữ của avoir: J'ai envie de me reposer. Tu as envie de te promener. Nous avons envie de nous coucher. Đừng viết \"de se reposer\" khi chủ ngữ là je hoặc nous.",
+            "Quan trọng: động từ nguyên mẫu chỉ dùng khi người muốn và người làm là cùng một người (J'ai envie de partir = tôi muốn và tôi đi). Nếu hai người khác nhau (tôi muốn bạn đến) thì cần subjonctif, bạn sẽ học sau."
+          ],
+          "table": {
+            "head": [
+              "Động từ nguyên mẫu",
+              "Dạng đúng",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "bắt đầu bằng phụ âm: manger",
+                "avoir envie de manger",
+                "muốn ăn"
+              ],
+              [
+                "bắt đầu bằng nguyên âm: aller",
+                "avoir envie d'aller",
+                "muốn đi"
+              ],
+              [
+                "bắt đầu bằng h câm: habiter",
+                "avoir envie d'habiter",
+                "muốn sống ở"
+              ],
+              [
+                "phản thân: se reposer (je)",
+                "J'ai envie de me reposer.",
+                "Tôi muốn nghỉ ngơi."
+              ],
+              [
+                "phản thân: se promener (nous)",
+                "Nous avons envie de nous promener.",
+                "Chúng tôi muốn đi dạo."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'ai envie d'aller au cinéma.",
+              "vi": "Tôi muốn đi xem phim."
+            },
+            {
+              "fr": "Tu as envie de te promener ?",
+              "vi": "Bạn có muốn đi dạo không?"
+            },
+            {
+              "fr": "Nous avons envie de nous reposer.",
+              "vi": "Chúng tôi muốn nghỉ ngơi."
+            }
+          ]
+        },
+        {
+          "h": "5. Nhấn mạnh mức độ: très, vraiment, bien, tellement",
+          "p": [
+            "Muốn nói rất muốn hay không thật sự muốn, đặt trạng từ vào giữa avoir và envie: avoir très envie de (rất muốn), avoir vraiment envie de (thực sự muốn), avoir bien envie de (khá muốn, cũng muốn), avoir tellement envie de (muốn quá).",
+            "Không viết \"avoir envie très de\". Trạng từ luôn nằm giữa hai từ này.",
+            "Có thể dùng thêm danh từ envie với tính từ: avoir une grande envie de (rất khao khát), avoir une petite envie de (hơi thèm). Khi đó phải có une."
+          ],
+          "table": {
+            "head": [
+              "Cấu trúc",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "avoir très envie de",
+                "J'ai très envie de voyager.",
+                "Tôi rất muốn đi du lịch."
+              ],
+              [
+                "avoir vraiment envie de",
+                "Il a vraiment envie de changer.",
+                "Anh ấy thực sự muốn thay đổi."
+              ],
+              [
+                "avoir bien envie de",
+                "Nous avons bien envie de partir.",
+                "Chúng tôi cũng khá muốn đi."
+              ],
+              [
+                "avoir tellement envie de",
+                "Elle a tellement envie de dormir.",
+                "Cô ấy buồn ngủ quá."
+              ],
+              [
+                "avoir une grande envie de",
+                "J'ai une grande envie de vacances.",
+                "Tôi rất khao khát một kỳ nghỉ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'ai très envie de voyager.",
+              "vi": "Tôi rất muốn đi du lịch."
+            },
+            {
+              "fr": "Il a vraiment envie d'un changement.",
+              "vi": "Anh ấy thực sự muốn có một sự thay đổi."
+            }
+          ]
+        },
+        {
+          "h": "6. Câu khẳng định",
+          "p": [
+            "Khẳng định theo đúng thứ tự: chủ ngữ + avoir + envie + de + danh từ hoặc nguyên mẫu. Đây là dạng đơn giản nhất.",
+            "Lưu ý nhỏ: j' + ai = j'ai, và avoir envie d' khi từ sau bắt đầu bằng nguyên âm."
+          ],
+          "table": {
+            "head": [
+              "Câu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "J'ai envie d'un changement.",
+                "Tôi muốn có một sự thay đổi."
+              ],
+              [
+                "Tu as envie de faire des travaux ?",
+                "Bạn có muốn sửa sang nhà không?"
+              ],
+              [
+                "Elle a envie d'installer une cheminée.",
+                "Cô ấy muốn lắp một lò sưởi."
+              ],
+              [
+                "Nous avons envie de changer les meubles.",
+                "Chúng tôi muốn thay đồ nội thất."
+              ],
+              [
+                "Ils ont envie de supprimer le balcon.",
+                "Họ muốn phá bỏ ban công."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Nous avons envie de faire des travaux.",
+              "vi": "Chúng tôi muốn sửa sang nhà."
+            },
+            {
+              "fr": "Elle a envie de changer les meubles.",
+              "vi": "Cô ấy muốn thay đồ nội thất."
+            }
+          ]
+        },
+        {
+          "h": "7. Phủ định",
+          "p": [
+            "Ghép ne … pas quanh avoir (không đặt quanh envie): je n'ai pas envie de sortir. Trước nguyên âm hoặc h câm, ne rút gọn thành n'.",
+            "Điểm đặc biệt: sau câu phủ định, un/une/du/de la sau de không đổi. Bình thường j'ai un café đổi thành je n'ai pas de café, nhưng với avoir envie de thì \"je n'ai pas envie d'un café\" vẫn giữ d'un. Lý do: un thuộc về envie de, không phải tân ngữ trực tiếp của avoir.",
+            "Các từ phủ định khác đứng cùng vị trí: ne … plus (không còn nữa), ne … jamais (không bao giờ), ne … pas du tout (hoàn toàn không). Có thể dùng aucune envie (không có chút nào): je n'ai aucune envie de sortir."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "J'ai envie de sortir.",
+                "Je n'ai pas envie de sortir."
+              ],
+              [
+                "Il a envie d'un café.",
+                "Il n'a pas envie d'un café."
+              ],
+              [
+                "Nous avons envie de changer.",
+                "Nous n'avons plus envie de changer."
+              ],
+              [
+                "Tu as envie de travailler.",
+                "Tu n'as jamais envie de travailler."
+              ],
+              [
+                "J'ai envie de partir.",
+                "Je n'ai pas du tout envie de partir."
+              ],
+              [
+                "J'ai envie de sortir.",
+                "Je n'ai aucune envie de sortir."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je n'ai pas envie de manger.",
+              "vi": "Tôi không muốn ăn."
+            },
+            {
+              "fr": "Elle n'a pas envie d'un café.",
+              "vi": "Cô ấy không thèm cà phê."
+            },
+            {
+              "fr": "Nous n'avons plus envie de changer.",
+              "vi": "Chúng tôi không còn muốn thay đổi nữa."
+            }
+          ]
+        },
+        {
+          "h": "8. Nghi vấn (đặt câu hỏi)",
+          "p": [
+            "Ba cách, từ thân mật đến trang trọng. Người mới học nên dùng cách 1 và 2.",
+            "Cách 1, lên giọng: Tu as envie de venir ?",
+            "Cách 2, est-ce que: Est-ce que tu as envie de venir ?",
+            "Cách 3, đảo chủ ngữ: Avez-vous envie de venir ? Với il/elle/on, thêm -t- nếu avoir kết thúc bằng nguyên âm: A-t-il envie de venir ?",
+            "Hỏi bằng từ để hỏi: Qu'est-ce que tu as envie de manger ? (Bạn thèm ăn gì?), Tu as envie de quoi ?, De quoi as-tu envie ? Chú ý de không được bỏ đi, và nó đứng cùng cụm với envie, nên khi hỏi bằng quoi, de đi theo.",
+            "Trả lời ngắn: thay de + danh từ hoặc nguyên mẫu bằng en. Tu as envie de venir ? — Oui, j'en ai envie. Non, je n'en ai pas envie. En đặt trước avoir."
+          ],
+          "table": {
+            "head": [
+              "Cách",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu as envie de sortir ?",
+                "Bạn muốn ra ngoài không?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu as envie de sortir ?",
+                "Bạn muốn ra ngoài không?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Avez-vous envie de sortir ?",
+                "Các bạn muốn ra ngoài không?"
+              ],
+              [
+                "Đảo (il/elle/on)",
+                "A-t-elle envie de sortir ?",
+                "Cô ấy có muốn ra ngoài không?"
+              ],
+              [
+                "Từ để hỏi",
+                "Qu'est-ce que tu as envie de manger ?",
+                "Bạn thèm ăn gì?"
+              ],
+              [
+                "Từ để hỏi (cuối câu)",
+                "Tu as envie de quoi ?",
+                "Bạn thèm gì?"
+              ],
+              [
+                "Từ để hỏi (đảo)",
+                "De quoi as-tu envie ?",
+                "Bạn thèm gì?"
+              ],
+              [
+                "Trả lời với en",
+                "Oui, j'en ai envie.",
+                "Có, tôi muốn."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Est-ce que tu as envie de venir avec nous ?",
+              "vi": "Bạn có muốn đi cùng chúng tôi không?"
+            },
+            {
+              "fr": "Tu as envie de quoi ?",
+              "vi": "Bạn thèm gì?"
+            },
+            {
+              "fr": "Tu as envie de venir ? — Oui, j'en ai envie.",
+              "vi": "Bạn có muốn đến không? — Có, tôi muốn."
+            }
+          ]
+        },
+        {
+          "h": "9. Các thì khác của avoir envie de",
+          "p": [
+            "Bạn chỉ cần chia avoir ở thì mong muốn. Envie và de giữ nguyên.",
+            "Imparfait (j'avais envie de) nói một mong muốn kéo dài hoặc một thói quen trong quá khứ: Quand j'étais petit, j'avais envie d'un chien (hồi nhỏ tôi muốn có một con chó).",
+            "Passé composé (j'ai eu envie de) nói một mong muốn bỗng xuất hiện ở một thời điểm: Hier soir, j'ai eu envie de pleurer (tối qua tôi bỗng muốn khóc). Participe passé của avoir là eu.",
+            "Futur proche và futur simple: Je vais avoir envie de dormir. Tu auras envie de partir. Nhận ra khuôn mẫu này khi nghe và đọc là đủ ở trình độ này."
+          ],
+          "table": {
+            "head": [
+              "Thì",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Hiện tại",
+                "J'ai envie de voyager.",
+                "Tôi muốn đi du lịch."
+              ],
+              [
+                "Imparfait",
+                "J'avais envie d'un chien.",
+                "Hồi đó tôi muốn có một con chó."
+              ],
+              [
+                "Passé composé",
+                "J'ai eu envie de pleurer.",
+                "Tôi bỗng muốn khóc."
+              ],
+              [
+                "Futur proche",
+                "Je vais avoir envie de dormir.",
+                "Tôi sắp buồn ngủ."
+              ],
+              [
+                "Futur simple",
+                "Tu auras envie de partir.",
+                "Bạn sẽ muốn đi."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand j'étais petit, j'avais envie d'un chien.",
+              "vi": "Hồi nhỏ tôi muốn có một con chó."
+            },
+            {
+              "fr": "Hier soir, j'ai eu envie de pleurer.",
+              "vi": "Tối qua tôi bỗng muốn khóc."
+            }
+          ]
+        },
+        {
+          "h": "10. Avoir envie de và vouloir: khác nhau thế nào?",
+          "p": [
+            "Cả hai đều nghĩa là muốn, nhưng sắc thái khác nhau. Vouloir nói ý muốn rõ ràng, quyết định, trực tiếp (có thể nghe hơi cộc khi gọi món). Avoir envie de nói cảm giác thèm, mong muốn đến từ cảm xúc, nhẹ và tự nhiên hơn.",
+            "Khi gọi món hoặc xin điều gì lịch sự, người Pháp thường nói je voudrais (tôi muốn, lịch sự), không dùng je veux. Avoir envie de phù hợp khi nói với bạn bè về cảm giác của mình.",
+            "Một khác biệt ngữ pháp: vouloir đi thẳng với danh từ (je veux un café), còn avoir envie phải có de (j'ai envie d'un café)."
+          ],
+          "table": {
+            "head": [
+              "Cách nói",
+              "Sắc thái",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Je veux un café.",
+                "Muốn rõ ràng, trực tiếp",
+                "Je veux un café, s'il vous plaît."
+              ],
+              [
+                "Je voudrais un café.",
+                "Lịch sự khi gọi món",
+                "Je voudrais un café."
+              ],
+              [
+                "J'ai envie d'un café.",
+                "Thèm, cảm giác nhẹ nhàng",
+                "J'ai envie d'un café."
+              ]
+            ]
+          }
+        },
+        {
+          "h": "11. Cụm liên quan: donner envie de, faire envie, une envie de",
+          "p": [
+            "Donner envie de + nguyên mẫu: làm ai thấy muốn. Ce film me donne envie de voyager (bộ phim này làm tôi muốn đi du lịch). Đại từ me/te/lui/nous/vous/leur đứng trước donner.",
+            "Faire envie: làm ai thèm hoặc ao ước một thứ. Ce gâteau me fait envie (chiếc bánh này làm tôi thèm).",
+            "Danh từ une envie de: một ham muốn. J'ai une envie de changement. Dùng được khi bạn muốn viết trang trọng hơn."
+          ],
+          "examples": [
+            {
+              "fr": "Ce film me donne envie de voyager.",
+              "vi": "Bộ phim này làm tôi muốn đi du lịch."
+            },
+            {
+              "fr": "Ce gâteau me fait envie.",
+              "vi": "Chiếc bánh này làm tôi thèm."
+            }
+          ]
+        },
+        {
+          "h": "12. Từ vựng trong ngữ cảnh: muốn đổi mới nhà cửa",
+          "p": [
+            "Đoạn từ vựng đi kèm với avoir envie de trong bài mẫu: muốn thay đổi nhà cửa, sửa sang, lắp đặt, tốn chi phí. Các từ này đã được thêm vào Thẻ từ vựng và Bảng chia động từ, nhóm trình độ A2."
+          ],
+          "table": {
+            "head": [
+              "Tiếng Pháp",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "avoir envie de + nom / inf",
+                "khao khát, muốn, thèm"
+              ],
+              [
+                "un changement",
+                "sự thay đổi"
+              ],
+              [
+                "faire des travaux",
+                "sửa sang nhà cửa"
+              ],
+              [
+                "supprimer",
+                "phá bỏ, loại bỏ"
+              ],
+              [
+                "facilement",
+                "một cách dễ dàng"
+              ],
+              [
+                "mettre",
+                "đặt, để"
+              ],
+              [
+                "des meubles (un meuble)",
+                "đồ nội thất"
+              ],
+              [
+                "installer une cheminée",
+                "lắp đặt lò sưởi"
+              ],
+              [
+                "changer",
+                "thay đổi"
+              ],
+              [
+                "faire beaucoup de dépenses",
+                "chi tiêu nhiều, tốn nhiều chi phí"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Nous avons envie d'un changement.",
+              "vi": "Chúng tôi muốn có một sự thay đổi."
+            },
+            {
+              "fr": "Nous allons faire des travaux dans la maison.",
+              "vi": "Chúng tôi sắp sửa sang nhà."
+            },
+            {
+              "fr": "On supprime le balcon et on met des meubles dans le salon.",
+              "vi": "Người ta bỏ ban công và đặt đồ nội thất vào phòng khách."
+            },
+            {
+              "fr": "Nous installons une cheminée.",
+              "vi": "Chúng tôi lắp một lò sưởi."
+            },
+            {
+              "fr": "On change la porte facilement.",
+              "vi": "Người ta thay cửa một cách dễ dàng."
+            },
+            {
+              "fr": "Nous faisons beaucoup de dépenses pour la maison.",
+              "vi": "Chúng tôi chi tiêu rất nhiều cho ngôi nhà."
+            }
+          ]
+        },
+        {
+          "h": "13. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Quên de: \"J'ai envie manger\" hoặc \"J'ai envie un café\" đều sai. Phải có de: j'ai envie de manger, j'ai envie d'un café.",
+            "Quên d' trước nguyên âm: \"envie de aller\" sai, phải là envie d'aller. Hoặc quên de + un thành d'un.",
+            "Chia động từ thứ hai: \"J'ai envie de mange\" sai. Sau de luôn là nguyên mẫu.",
+            "Đặt từ nhấn mạnh sai chỗ: \"J'ai envie très de\" sai, phải là j'ai très envie de.",
+            "Dùng nguyên mẫu khi hai chủ ngữ khác nhau: \"J'ai envie que tu viennes\" cần subjonctif (chưa học). Tạm thời, chỉ dùng cùng một chủ ngữ.",
+            "Đặt ne … pas quanh envie: \"J'ai n'envie pas\" sai. Phải đặt quanh avoir: je n'ai pas envie.",
+            "Mẹo nhớ: nghĩ \"avoir envie\" là một cụm cố định, avoir chia, envie giữ nguyên, rồi lúc nào cũng dùng de nối với thứ bạn muốn."
+          ]
+        },
+        {
+          "h": "14. Ví dụ tổng hợp",
+          "examples": [
+            {
+              "fr": "J'ai envie d'un café.",
+              "vi": "Tôi thèm một ly cà phê."
+            },
+            {
+              "fr": "Tu as envie de sortir ce soir ?",
+              "vi": "Tối nay bạn có muốn ra ngoài không?"
+            },
+            {
+              "fr": "Elle a très envie de voyager.",
+              "vi": "Cô ấy rất muốn đi du lịch."
+            },
+            {
+              "fr": "Nous n'avons pas envie de rester à la maison.",
+              "vi": "Chúng tôi không muốn ở nhà."
+            },
+            {
+              "fr": "Est-ce que vous avez envie d'un changement ?",
+              "vi": "Các bạn có muốn một sự thay đổi không?"
+            },
+            {
+              "fr": "Qu'est-ce que tu as envie de manger ?",
+              "vi": "Bạn thèm ăn gì?"
+            },
+            {
+              "fr": "Hier, j'ai eu envie de partir.",
+              "vi": "Hôm qua tôi bỗng muốn đi."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -719,6 +719,79 @@
       }
     },
     {
+      "id": "a1.verb.changer",
+      "inf": "changer",
+      "vi": "thay đổi, đổi",
+      "level": "A2",
+      "module": "A2.5",
+      "aux": "avoir",
+      "pp": "changé",
+      "tenses": {
+        "present": {
+          "je": "change",
+          "tu": "changes",
+          "il": "change",
+          "nous": "changeons",
+          "vous": "changez",
+          "ils": "changent"
+        },
+        "futur_proche": {
+          "je": "vais changer",
+          "tu": "vas changer",
+          "il": "va changer",
+          "nous": "allons changer",
+          "vous": "allez changer",
+          "ils": "vont changer"
+        },
+        "passe_compose": {
+          "je": "ai changé",
+          "tu": "as changé",
+          "il": "a changé",
+          "nous": "avons changé",
+          "vous": "avez changé",
+          "ils": "ont changé"
+        },
+        "imparfait": {
+          "je": "changeais",
+          "tu": "changeais",
+          "il": "changeait",
+          "nous": "changions",
+          "vous": "changiez",
+          "ils": "changeaient"
+        },
+        "futur_simple": {
+          "je": "changerai",
+          "tu": "changeras",
+          "il": "changera",
+          "nous": "changerons",
+          "vous": "changerez",
+          "ils": "changeront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Nous changeons les meubles.",
+          "vi": "Chúng tôi thay đồ nội thất."
+        },
+        "futur_proche": {
+          "fr": "Je vais changer la couleur du salon.",
+          "vi": "Tôi sắp đổi màu phòng khách."
+        },
+        "passe_compose": {
+          "fr": "Elle a changé de travail.",
+          "vi": "Cô ấy đã đổi việc."
+        },
+        "imparfait": {
+          "fr": "Avant, je changeais souvent de place.",
+          "vi": "Trước đây tôi thường đổi chỗ."
+        },
+        "futur_simple": {
+          "fr": "Nous changerons la fenêtre.",
+          "vi": "Chúng tôi sẽ thay cửa sổ."
+        }
+      }
+    },
+    {
       "id": "a1.verb.chanter",
       "inf": "chanter",
       "vi": "hát",
@@ -2697,6 +2770,79 @@
       }
     },
     {
+      "id": "a1.verb.installer",
+      "inf": "installer",
+      "vi": "lắp đặt, cài đặt",
+      "level": "A2",
+      "module": "A2.5",
+      "aux": "avoir",
+      "pp": "installé",
+      "tenses": {
+        "present": {
+          "je": "installe",
+          "tu": "installes",
+          "il": "installe",
+          "nous": "installons",
+          "vous": "installez",
+          "ils": "installent"
+        },
+        "futur_proche": {
+          "je": "vais installer",
+          "tu": "vas installer",
+          "il": "va installer",
+          "nous": "allons installer",
+          "vous": "allez installer",
+          "ils": "vont installer"
+        },
+        "passe_compose": {
+          "je": "ai installé",
+          "tu": "as installé",
+          "il": "a installé",
+          "nous": "avons installé",
+          "vous": "avez installé",
+          "ils": "ont installé"
+        },
+        "imparfait": {
+          "je": "installais",
+          "tu": "installais",
+          "il": "installait",
+          "nous": "installions",
+          "vous": "installiez",
+          "ils": "installaient"
+        },
+        "futur_simple": {
+          "je": "installerai",
+          "tu": "installeras",
+          "il": "installera",
+          "nous": "installerons",
+          "vous": "installerez",
+          "ils": "installeront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "J'installe une cheminée dans le salon.",
+          "vi": "Tôi lắp một lò sưởi trong phòng khách."
+        },
+        "futur_proche": {
+          "fr": "Nous allons installer une cheminée.",
+          "vi": "Chúng tôi sắp lắp một lò sưởi."
+        },
+        "passe_compose": {
+          "fr": "Il a installé les meubles.",
+          "vi": "Anh ấy đã lắp đặt đồ nội thất."
+        },
+        "imparfait": {
+          "fr": "Autrefois, il installait les meubles lui-même.",
+          "vi": "Ngày xưa anh ấy tự lắp đồ nội thất."
+        },
+        "futur_simple": {
+          "fr": "Ils installeront une cheminée.",
+          "vi": "Họ sẽ lắp một lò sưởi."
+        }
+      }
+    },
+    {
       "id": "a1.verb.jouer",
       "inf": "jouer",
       "vi": "chơi",
@@ -4542,6 +4688,79 @@
         "futur_simple": {
           "fr": "Nous sortirons samedi.",
           "vi": "Thứ Bảy chúng tôi sẽ ra ngoài."
+        }
+      }
+    },
+    {
+      "id": "a1.verb.supprimer",
+      "inf": "supprimer",
+      "vi": "phá bỏ, loại bỏ",
+      "level": "A2",
+      "module": "A2.5",
+      "aux": "avoir",
+      "pp": "supprimé",
+      "tenses": {
+        "present": {
+          "je": "supprime",
+          "tu": "supprimes",
+          "il": "supprime",
+          "nous": "supprimons",
+          "vous": "supprimez",
+          "ils": "suppriment"
+        },
+        "futur_proche": {
+          "je": "vais supprimer",
+          "tu": "vas supprimer",
+          "il": "va supprimer",
+          "nous": "allons supprimer",
+          "vous": "allez supprimer",
+          "ils": "vont supprimer"
+        },
+        "passe_compose": {
+          "je": "ai supprimé",
+          "tu": "as supprimé",
+          "il": "a supprimé",
+          "nous": "avons supprimé",
+          "vous": "avez supprimé",
+          "ils": "ont supprimé"
+        },
+        "imparfait": {
+          "je": "supprimais",
+          "tu": "supprimais",
+          "il": "supprimait",
+          "nous": "supprimions",
+          "vous": "supprimiez",
+          "ils": "supprimaient"
+        },
+        "futur_simple": {
+          "je": "supprimerai",
+          "tu": "supprimeras",
+          "il": "supprimera",
+          "nous": "supprimerons",
+          "vous": "supprimerez",
+          "ils": "supprimeront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Nous supprimons le balcon.",
+          "vi": "Chúng tôi bỏ ban công."
+        },
+        "futur_proche": {
+          "fr": "Il va supprimer le balcon.",
+          "vi": "Anh ấy sắp phá bỏ ban công."
+        },
+        "passe_compose": {
+          "fr": "Elle a supprimé une dépense.",
+          "vi": "Cô ấy đã cắt bỏ một khoản chi."
+        },
+        "imparfait": {
+          "fr": "On supprimait les vieux meubles.",
+          "vi": "Người ta thường bỏ đồ nội thất cũ."
+        },
+        "futur_simple": {
+          "fr": "Je supprimerai cette dépense.",
+          "vi": "Tôi sẽ cắt bỏ khoản chi này."
         }
       }
     },
