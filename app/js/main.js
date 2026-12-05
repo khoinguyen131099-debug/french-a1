@@ -14,6 +14,7 @@ import { renderReview } from './views/review.js';
 import { renderRetry } from './views/retry.js';
 import { renderMistakes } from './views/mistakes.js';
 import { mountSearch } from './views/search.js';
+import { openAI } from './views/ai-chat.js';
 
 // Đường dẫn dạng #/<tên>/<tham số...>. NAV cho biết thẻ điều hướng nào sáng lên.
 const routes = {
@@ -70,6 +71,8 @@ async function init() {
   window.addEventListener('hashchange', render);
   const searchButton = document.querySelector('.search-btn');
   if (searchButton) mountSearch(state, searchButton);
+  const aiButton = document.querySelector('.ai-btn');
+  if (aiButton) aiButton.addEventListener('click', () => openAI());
   render();
 }
 

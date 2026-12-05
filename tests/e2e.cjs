@@ -718,6 +718,31 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/mistakes'); await page.waitForSelector('[data-testid=ask-ai]');
   const shownGiven = await page.locator('.mistake-item').first().locator('summary strong').first().textContent();
   check('hỏi AI (Sổ lỗi): kèm câu trả lời đã lưu của lỗi đang xem', (await copyAi()).includes('Tôi trả lời: ' + shownGiven), shownGiven);
+  // Khung chat Hỏi AI (kiểu Gemini): giả lập máy chủ Google, không gọi mạng thật
+  const aiNet = [];
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    const url = route.request().url(); aiNet.push(url);
+    if (url.includes('/models?')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: [{ name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] }] }) });
+    const part = (t) => 'data: ' + JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] }) + '\n\n';
+    return route.fulfill({ status: 200, contentType: 'text/event-stream', body: part('Bonjour ') + part('**le monde**\n\n| fr | vi |\n|---|---|\n| salut | chào |') });
+  });
+  await page.goto(BASE + '#/study'); await page.waitForSelector('[data-testid=ask-ai]');
+  await page.click('[data-testid=ask-ai-open]'); await page.waitForSelector('[data-testid=ai-sheet]');
+  check('khung chat AI: mở từ khung Hỏi AI, câu hỏi soạn sẵn nằm trong ô nhập, chưa gửi gì ra mạng', (await page.inputValue('[data-testid=ai-input]')).includes('A1–A2') && aiNet.length === 0);
+  await page.click('[data-testid=ai-send]');
+  check('khung chat AI: chưa có API key thì mở cài đặt, không gọi mạng', (await page.locator('[data-testid=ai-settings]').count()) === 1 && aiNet.length === 0);
+  await page.fill('[data-testid=ai-key]', 'KEY-TEST-123'); await page.click('[data-testid=ai-settings-done]');
+  check('khung chat AI: API key lưu trên máy (IndexedDB)', await page.evaluate(async () => (await (await import('/js/core/db.js')).getMeta('ai-settings')).key.gemini === 'KEY-TEST-123'));
+  const bk = await page.evaluate(async () => (await import('/js/core/backup.js')).createBackupText());
+  check('khung chat AI: API key không nằm trong bản sao lưu', !bk.includes('KEY-TEST-123'));
+  await page.click('[data-testid=ai-send]'); await page.waitForSelector('[data-testid=ai-answer] strong');
+  check('khung chat AI: nhận câu trả lời, vẽ đậm và bảng; key gửi trong header', (await page.textContent('[data-testid=ai-answer] strong')) === 'le monde' && (await page.locator('[data-testid=ai-answer] table td').count()) === 2 && aiNet.every((u) => !u.includes('KEY-TEST-123')) && aiNet.some((u) => u.includes('streamGenerateContent')));
+  check('khung chat AI: dòng thông tin hiện mô hình đã chọn', (await page.textContent('[data-testid=ai-info]')).includes('gemini-2.5-flash'));
+  await page.keyboard.press('Escape'); await page.waitForSelector('[data-testid=ai-sheet]', { state: 'detached' });
+  await page.click('[data-testid=ai-open]'); await page.waitForSelector('[data-testid=ai-sheet]');
+  check('khung chat AI: nút ở góc mở lại khung, cuộc trò chuyện còn nguyên', (await page.locator('[data-testid=ai-answer]').count()) === 1);
+  await page.click('[data-testid=ai-close]'); await page.waitForSelector('[data-testid=ai-sheet]', { state: 'detached' });
+  await page.unroute(/generativelanguage\.googleapis\.com/);
   await restoreDb(dbBeforeAi);
   const pSnap = JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]);
   await page.reload(); await page.waitForSelector('[data-testid=score], [data-ex-id], h1');
