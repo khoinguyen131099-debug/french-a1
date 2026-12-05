@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sapMoi, chenTheoGoiY, chonOf, lamMoiDs, tomTatDs, parseKeyFile, extractKeys, waitFor, maskKey, ghi, NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, kiemTraHanMuc, tomTatKiemTra, giaiThichLoi, msDenNuaDemPT, thoiGian, bamKey, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
+import { sapMoi, chenTheoGoiY, chonOf, lamMoiDs, tomTatDs, parseKeyFile, extractKeys, waitFor, maskKey, ghi, NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, kiemTraHanMuc, tomTatKiemTra, thuMot, giaiThichLoi, msDenNuaDemPT, thoiGian, bamKey, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
 
 const enc = new TextEncoder();
 const sse = (...objs) => new Response(new ReadableStream({ start(c) { for (const o of objs) c.enqueue(enc.encode('data: ' + JSON.stringify(o) + '\n\n')); c.close(); } }), { status: 200 });
@@ -190,10 +190,10 @@ test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
   assert.ok(!maskKey('AIzaSyABCDEFGH1234').includes('AIza'));
 });
 
-test('thời gian chờ chữ đầu mỗi key: Flash mới nhất 2 giây, mô hình kế 2 giây, hai mô hình sau nữa 3 giây, còn lại chờ thường', () => {
+test('thời gian chờ chữ đầu mỗi key theo vị trí: 1-2 chờ 5 giây, 3-4 chờ 10 giây, còn lại chờ thường', () => {
   const ms = ['new', 'm1', 'm2', 'm3', 'm4', 'm5'];
-  assert.deepEqual(ms.map((m) => waitFor(m, ms, 'new')), [3, 3, 5, 5, 0, 0]);
-  assert.deepEqual(['a', 'b', 'c', 'd'].map((m) => waitFor(m, ['a', 'b', 'c', 'd'])), [3, 3, 5, 5]); // không có bản "mới nhất" riêng (ChatGPT)
+  assert.deepEqual(ms.map((m) => waitFor(m, ms, 'new')), [5, 5, 10, 10, 0, 0]);
+  assert.deepEqual(['a', 'b', 'c', 'd'].map((m) => waitFor(m, ['a', 'b', 'c', 'd'])), [5, 5, 10, 10]); // không có bản "mới nhất" riêng (ChatGPT)
 });
 
 const hang = (init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
@@ -344,4 +344,19 @@ test('tự kiểm tra hạn mức: tắt công tắc, đã hỏi thật, hoặc 
   const b = newState(); b.key.gemini = 'A'; b.busy = true; assert.equal(await kiemTraHanMuc(b, { fetch }), null);
   const c = newState(); c.ncc = 'openai'; c.key.openai = 'sk-x'; assert.equal(await kiemTraHanMuc(c, { fetch }), null);
   assert.equal(applySaved(newState(), { kt: false }).kt, false); assert.equal(savedFields(newState()).kt, true);
+});
+
+test('thời gian chờ: Flash mới nhất đứng từ vị trí 3 trở đi chỉ chờ 3 giây', () => {
+  assert.deepEqual(['a', 'b', 'new', 'd'].map((m) => waitFor(m, ['a', 'b', 'new', 'd'], 'new')), [5, 5, 3, 10]);
+});
+
+test('nút Thử lại: một yêu cầu cho một cặp (key, mô hình); thành công thì bỏ nghỉ, lỗi theo ngày thì nghỉ và nhớ', async () => {
+  const goi = []; let moi429 = true;
+  const fetch = async (url, init) => { goi.push(url); return moi429 ? err(429, { error: { status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel' }] }] } }) : ok(gem('1')); };
+  const kho = {}, het = { load: async () => ({ ...kho }), save: async (o) => { for (const k of Object.keys(kho)) delete kho[k]; Object.assign(kho, o); } };
+  const a = newState(); a.key.gemini = 'A';
+  let r = await thuMot(a, 0, 'gemini-2.5-flash', { fetch, het });
+  assert.equal(goi.length, 1); assert.equal(r.lo, 'het'); assert.ok(a.cool['gemini|0|gemini-2.5-flash'] > Date.now() + 3600000); assert.equal(Object.keys(kho).length, 1);
+  moi429 = false; r = await thuMot(a, 0, 'gemini-2.5-flash', { fetch, het });
+  assert.ok(r.ok); assert.equal(a.cool['gemini|0|gemini-2.5-flash'], undefined); assert.equal(Object.keys(kho).length, 0);
 });

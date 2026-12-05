@@ -788,7 +788,12 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('[data-testid=ai-det-err]');
   const errTxt = await page.textContent('[data-testid=ai-err]');
   check('chi tiết lỗi: bấm dòng mô hình lỗi thấy nguyên nhân theo ngày, mã 429, cách sửa', /theo ngày/.test(errTxt) && /429/.test(errTxt) && /Cách sửa/.test(errTxt), errTxt.slice(0, 160));
-  await page.click('[data-testid=ai-err] >> text=Đóng'); await page.click('[data-testid=ai-detail-close]'); await page.click('[data-testid=ai-untick]'); await page.click('[data-testid=ai-settings-done]'); loi25 = false;
+  await page.click('[data-testid=ai-err] >> text=Đóng');
+  const nGoi = aiNet.filter((u) => u.includes(':generateContent')).length;
+  await page.click('[aria-label="Thử lại gemini-2.0-flash với API key 1"]');
+  await page.waitForFunction(() => /dùng được/.test(document.querySelector('[data-testid=ai-detail-list]').textContent));
+  check('nút Thử lại ở Chi tiết key: gửi đúng một yêu cầu thử cho mô hình đó', aiNet.filter((u) => u.includes(':generateContent')).length === nGoi + 1);
+  await page.click('[data-testid=ai-detail-close]'); await page.click('[data-testid=ai-untick]'); await page.click('[data-testid=ai-settings-done]'); loi25 = false;
   await page.click('[data-testid=ai-new]'); await page.waitForSelector('[data-testid=ai-confirm]');
   await page.click('text=Hủy');
   check('khung chat AI: tạo cuộc trò chuyện mới phải xác nhận, Hủy thì giữ nguyên', (await page.locator('[data-testid=ai-answer]').count()) === 3);

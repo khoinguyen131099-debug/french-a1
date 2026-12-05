@@ -3,7 +3,7 @@
 import { h } from '../ui/dom.js';
 import { renderMd } from '../ui/markdown.js';
 import { openMenu, closeMenu, toast } from '../ui/menu.js';
-import { NCC, MUC_CTX, newState, keysOf, askAll, loadModels, rankModels, CAN_TIM, parseKeyFile, maskKey, KEYFILE_MAX_BYTES, sapMoi, chenTheoGoiY, chonOf, lamMoiDs, tomTatDs, giaiThichLoi, LY_DO_LOI, thoiGian, kiemTraHanMuc, tomTatKiemTra } from '../core/ai-chat.js';
+import { NCC, MUC_CTX, newState, keysOf, askAll, loadModels, rankModels, CAN_TIM, parseKeyFile, maskKey, KEYFILE_MAX_BYTES, sapMoi, chenTheoGoiY, chonOf, lamMoiDs, tomTatDs, giaiThichLoi, LY_DO_LOI, thoiGian, kiemTraHanMuc, tomTatKiemTra, thuMot } from '../core/ai-chat.js';
 import { loadAiSettings, saveAiSettings, hetStore } from '../core/ai-store.js';
 
 const MUC = { tudong: 'Tự động', nhanh: 'Nhanh' };
@@ -123,11 +123,17 @@ function detailPanel(a, i, host) {
     const text = ['Lỗi ' + m + ' (key ' + (i + 1) + ')'].concat(dong.map((d) => d[0] + ': ' + d[1]), ['Nguyên nhân: ' + gt[0], gt[1]], l.raw ? ['Dữ liệu thô (rút gọn, đã ẩn key): ' + l.raw] : []).join('\n');
     errPanel(host, 'Chi tiết lỗi', gt, dong, l.raw, text);
   }
-  let sig = '', els = {}, ban = null;
+  let sig = '', els = {}, ban = null; const dangThu = {};
+  async function thu(m) {
+    if (dangThu[m]) return; dangThu[m] = true; sig = ''; draw();
+    let kq = null; try { kq = await thuMot(a, i, m, env); } catch { /* bỏ qua */ }
+    delete dangThu[m]; sig = ''; draw();
+    toast(!kq ? 'Không thử được.' : kq.ok ? m + ' (key ' + (i + 1) + '): dùng được.' : m + ' (key ' + (i + 1) + '): ' + (((a.info || {})[ncc + '|' + i + '|' + m] || {}).why || 'lỗi') + '.', 4000);
+  }
   function draw() {
     const now = Date.now(), keyUntil = a.cool[ncc + '|' + i + '|*'] || 0;
     const tt = ms.map((m) => trangThai(m, now, keyUntil));
-    const khoa = JSON.stringify(tt.map((x) => [x.r.ok, x.r.het, x.r.loi, x.r.why || '', x.nghi, x.r.last ? x.r.last.t : 0])) + (keyUntil > now ? 1 : 0);
+    const khoa = JSON.stringify(tt.map((x) => [x.r.ok, x.r.het, x.r.loi, x.r.why || '', x.nghi, x.r.last ? x.r.last.t : 0])) + (keyUntil > now ? 1 : 0) + JSON.stringify(ms.map((m) => !!dangThu[m]));
     const banTxt = () => 'Key này đang nghỉ (' + ((Object.values(a.info || {}).filter((x) => x.why).sort((x, y) => y.t - x.t)[0] || {}).why || 'lỗi') + '), còn khoảng ' + dem(keyUntil - Date.now()) + '.';
     if (khoa === sig) { // chỉ đổi số đếm ngược tại chỗ, không dựng lại dòng (để bấm được)
       tt.forEach((x, k) => { if (els[ms[k]]) els[ms[k]].textContent = x.text; }); if (ban && keyUntil > now) ban.textContent = banTxt(); return;
@@ -142,8 +148,9 @@ function detailPanel(a, i, host) {
       const row = h('div', { class: 'ai-det-row' + (r.last ? ' clk' : ''), role: r.last ? 'button' : null, tabindex: r.last ? '0' : null, 'data-testid': r.last ? 'ai-det-err' : null },
         h('div', { class: 'ai-det-m' }, m), sEl,
         h('div', { class: 'ai-det-c muted' }, 'Thành công ' + r.ok + ' · hết hạn mức ' + r.het + (r.loi ? ' · lỗi khác ' + r.loi : '')),
-        r.last ? h('div', { class: 'ai-det-more' }, 'Xem lỗi chi tiết ›') : null);
-      if (r.last) { row.addEventListener('click', () => xemLoi(m, r)); row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); xemLoi(m, r); } }); }
+        r.last ? h('div', { class: 'ai-det-more' }, 'Xem lỗi chi tiết ›') : null,
+        ncc === 'gemini' ? h('button', { type: 'button', class: 'small ai-det-retry', 'data-testid': 'ai-det-retry', disabled: !!dangThu[m] || null, 'aria-label': 'Thử lại ' + m + ' với API key ' + (i + 1), onclick: (ev) => { ev.stopPropagation(); thu(m); } }, dangThu[m] ? 'Đang thử…' : 'Thử lại') : null);
+      if (r.last) { row.addEventListener('click', () => xemLoi(m, r)); row.addEventListener('keydown', (e) => { if (e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); xemLoi(m, r); } }); }
       list.append(row);
     });
   }
@@ -209,7 +216,7 @@ function settingsPanel(a, host, done) {
         h('button', { type: 'button', class: 'ai-mv', title: 'Đưa xuống', 'aria-label': 'Đưa ' + m + ' xuống', disabled: i === daTick.length - 1 || null, onclick: () => { const c = chonOf(a, ncc), k = c.indexOf(m); if (k >= 0 && k < c.length - 1) { c.splice(k, 1); c.splice(k + 1, 0, m); luu(); } } }, '▼')) : null);
     bang.append(
       !daTai ? h('p', { class: 'muted ai-hint' }, 'Đây là danh sách đã lưu trên máy. Bấm "Cập nhật danh sách mô hình" để xem thêm các mô hình khác trong tài khoản.') : null,
-      h('p', { class: 'muted ai-hint' }, daTick.length ? 'App chỉ chạy ' + daTick.length + ' mô hình đã tick, chạy từ trên xuống. Mô hình mới tick tự vào vị trí gợi ý (bản mới nhất đến cũ nhất, Lite sau), muốn đổi thì dùng mũi tên mờ ở mép phải mỗi dòng; mô hình 1–2 chờ 3 giây mỗi key, 3–4 chờ 5 giây, còn lại chờ 15 giây rồi chuyển.' : 'Chưa tick mô hình nào: app tự chọn theo mặc định (ưu tiên Flash rồi Flash-Lite).'),
+      h('p', { class: 'muted ai-hint' }, daTick.length ? 'App chỉ chạy ' + daTick.length + ' mô hình đã tick, chạy từ trên xuống. Mô hình mới tick tự vào vị trí gợi ý (bản mới nhất đến cũ nhất, Lite sau), muốn đổi thì dùng mũi tên mờ ở mép phải mỗi dòng; mô hình 1–2 chờ 5 giây mỗi key, 3–4 chờ 10 giây, còn lại chờ 15 giây rồi chuyển.' : 'Chưa tick mô hình nào: app tự chọn theo mặc định (ưu tiên Flash rồi Flash-Lite).'),
       h('div', { class: 'ai-mlist' }, daTick.map((m, i) => hang(m, i)), chua.map((m) => hang(m, -1))),
       mat.length ? h('div', { class: 'ai-mat' }, h('p', { class: 'ai-warn' }, 'Mô hình đã tick nhưng không còn trong tài khoản (bỏ tick để dọn):'), mat.map((m) => h('label', { class: 'ai-mname' }, h('input', { type: 'checkbox', checked: true, 'aria-label': 'Bỏ ' + m, onchange: () => { const c = chonOf(a, ncc), k = c.indexOf(m); if (k >= 0) c.splice(k, 1); luu(); } }), h('span', null, m)))) : null,
       luc ? h('p', { class: 'muted ai-hint' }, 'Danh sách cập nhật lúc ' + new Date(luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + '. Bấm "Cập nhật danh sách mô hình" để lấy mô hình mới nhất từ ' + NCC[ncc].ten + '.') : null,

@@ -8,9 +8,10 @@ export const NCC = {
 };
 // Chế độ Tự động: mỗi key chờ chữ đầu tiên tối đa vài giây; quá hạn thì thử key kế tiếp, hết các key thì xuống mô hình sau (chuyển từ so-tay-bac-si).
 // Bản Flash mới nhất (Gemini): 2 giây; mô hình kế: 2 giây; hai mô hình sau nữa: 3 giây; các mô hình còn lại: 15 giây.
-export const waitFor = (m, models, moi = '') => { // giây chờ mỗi key: mô hình 1-2: 3s, 3-4: 5s, từ 5: chờ như thường
-  const thuTu = (moi && models.includes(moi) ? [moi] : []).concat(models.filter((x) => x !== moi));
-  return [3, 3, 5, 5][thuTu.indexOf(m)] || 0;
+export const waitFor = (m, models, moi = '') => { // giây chờ chữ đầu mỗi key theo vị trí: 1-2: 5s, 3-4: 10s (bản Flash mới nhất đứng từ vị trí 3 trở đi: 3s), từ 5: chờ như thường
+  const pos = models.indexOf(m);
+  if (pos < 0 || pos > 3) return 0;
+  return moi && m === moi && pos >= 2 ? 3 : [5, 5, 10, 10][pos];
 };
 export const MUC_CTX = 7; // chỉ gửi kèm ~6 tin gần nhất để tiết kiệm token
 
@@ -374,6 +375,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
     if (!models.length) throw new Error('Không tìm thấy mô hình phù hợp trong tài khoản. Chọn tay và nhập tên mô hình.');
     if (tuChon) { /* giữ nguyên danh sách và thứ tự đã tick */ } else if (ncc === 'gemini') { const lite = models.filter((m) => /lite/.test(m)), chinh = models.filter((m) => !/lite/.test(m)); moi = chinh[0] || ''; models = chinh.slice(0, 6).concat(lite.slice(0, 3)); } else models = models.slice(0, 7);
   }
+  if (!tay && tuChon && a.dauKT && a.dauKT[ncc] && models.includes(a.dauKT[ncc].m) && Date.now() - a.dauKT[ncc].t < 30 * 60000) { const lan = a.dauKT[ncc].m; models = [lan].concat(models.filter((x) => x !== lan)); } // kết quả test nền (30 phút): bắt đầu tại mô hình đã biết dùng được, kể cả khi dùng danh sách tự tick
   // Mô hình vừa trả lời được (trong 10 phút) thì thử trước.
   if (!tay && !tuChon) { const lan = a.auto[ncc]; if (lan && models.includes(lan) && Date.now() - (a.autoT || 0) < 600000) models = [lan].concat(models.filter((x) => x !== lan)); }
   const thuTu = keys.map((_, i) => i), nhatKy = [], now = () => Date.now(), nghi = (id) => (a.cool[id] || 0) > now();
@@ -515,6 +517,7 @@ export async function kiemTraHanMuc(a, env = {}) {
         }
         const lo = classify(e); ghi(a, ncc, i, m, lo === 'khac' ? 'loi' : lo, e);
         if (lo === 'mang' && typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+        if (e.dauHan) { kqM.push({ i, loi: 'chưa phản hồi kịp trong ' + e.gio + ' giây' }); continue; } // test nền chậm không nói lên mô hình hỏng: KHÔNG cho nghỉ, thử key kế
         const ms = restMs(e, lo === 'khac' ? 'het' : lo);
         if (lo === 'key' || lo === 'key-het') { a.cool[ncc + '|' + i + '|*'] = now() + ms; kqM.push({ i, loi: lo === 'key' ? 'key không hợp lệ' : 'hết hạn mức' }); continue; }
         if (lo === 'tai' || lo === 'mang') { a.cool[ncc + '|*|' + m] = now() + ms; kqM.push({ i, loi: 'máy chủ quá tải hoặc không phản hồi kịp' }); break; } // lỗi theo mô hình: không thử tiếp các key, hạ mô hình
@@ -528,7 +531,7 @@ export async function kiemTraHanMuc(a, env = {}) {
     if (a.dungKT) return null;
     if (thang) {
       const dung = thang.kq.filter((x) => x.ok).map((x) => x.i);
-      if (!tuChon) { a.auto[ncc] = thang.m; a.autoT = Date.now(); } // mô hình dùng được tốt nhất: hỏi lần đầu đi thẳng vào đó
+      if (!tuChon) { a.auto[ncc] = thang.m; a.autoT = Date.now(); } else (a.dauKT || (a.dauKT = {}))[ncc] = { m: thang.m, t: Date.now() }; // mô hình dùng được tốt nhất: hỏi lần đầu đi thẳng vào đó
       a.lastKey[ncc] = dung[0];
       return { thang: thang.m, ha: ketQuaMo.filter((x) => x.m !== thang.m).length, hong: thang.kq.filter((x) => x.loi).map((x) => 'key ' + (x.i + 1) + ' ' + x.loi) };
     }
@@ -538,3 +541,25 @@ export async function kiemTraHanMuc(a, env = {}) {
 export const tomTatKiemTra = (r) => !r ? '' : r.khongAi
   ? 'Kiểm tra hạn mức: chưa mô hình nào dùng được với các key hiện có (hết hạn mức hoặc lỗi). Xem "Chi tiết" của từng key.'
   : (r.hong.length || r.ha ? 'Kiểm tra hạn mức: dùng ' + r.thang + (r.ha ? ' (đã hạ qua ' + r.ha + ' mô hình ưu tiên hơn không dùng được)' : '') + (r.hong.length ? '; ' + r.hong.join('; ') : '') + '.' : '');
+
+// Nút "Thử lại" ở Chi tiết key: gửi đúng MỘT yêu cầu thử (cùng nội dung cố định như test nền) cho cặp (key, mô hình), chỉ Gemini.
+export async function thuMot(a, i, m, env = {}) {
+  const ncc = 'gemini', k = keysOf(a, ncc)[i];
+  if (!k || a.ncc !== ncc) return null;
+  a.kh = a.kh || {}; if (!a.kh[k]) a.kh[k] = await bamKey(k);
+  const id = ncc + '|' + i + '|' + m, e = await thamDo(a, k, m, 15, env), now = Date.now(), kx = ncc + '|' + a.kh[k] + '|' + m;
+  if (!e) {
+    if (env.het) { const het = await env.het.load(); if (het[kx]) { delete het[kx]; await env.het.save(het).catch(() => {}); } }
+    delete a.cool[id]; delete a.cool[ncc + '|*|' + m]; delete a.cool[ncc + '|' + i + '|*']; ghi(a, ncc, i, m, 'ok'); return { ok: true };
+  }
+  const lo = classify(e); ghi(a, ncc, i, m, lo, e);
+  if (e.dauHan) return { e, lo }; // chậm chưa nói lên mô hình hỏng: ghi lại nhưng không cho nghỉ
+  const ms = restMs(e, lo === 'khac' ? 'het' : lo);
+  if (lo === 'key' || lo === 'key-het') a.cool[ncc + '|' + i + '|*'] = now + ms;
+  else if (lo === 'tai' || lo === 'mang') a.cool[ncc + '|*|' + m] = now + ms;
+  else {
+    a.cool[id] = now + ms;
+    if (lo === 'het' && ms > 60 * 60000 && env.het) { const het = await env.het.load(); het[kx] = now + ms; await env.het.save(het).catch(() => {}); }
+  }
+  return { e, lo };
+}
