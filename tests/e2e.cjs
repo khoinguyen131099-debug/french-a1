@@ -242,15 +242,45 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   for (const id of ['user.vocab.bonbon', 'user.verbs.rever']) { page.once('dialog', (d) => d.accept()); await page.click(`[data-user-id="${id}"] [data-testid=user-delete]`); await page.waitForFunction((i) => !document.querySelector(`[data-user-id="${i}"]`), id); }
   check('dọn xong: không còn từ của tôi', (await page.locator('[data-user-id]').count()) === 0);
 
+  // Tìm kiếm chung: ở nguyên trang hiện tại, gợi ý khi gõ, Enter mới chuyển tới mục đích
+  const S = (id) => `[data-testid=${id}]`;
+  await page.goto(BASE + '#/grammar/a1.grammar.etre'); await page.waitForSelector(S('grammar-practice'));
+  await page.click(S('search-open'));
+  check('bấm kính lúp: hiện ô tìm kiếm ngay tại trang đang xem, không đổi trang', (await page.isVisible(S('search-panel'))) && page.url().endsWith('#/grammar/a1.grammar.etre'));
+  await page.fill(S('search-input'), 'manger');
+  await page.waitForSelector(S('search-verb'));
+  check('đang gõ: hiện gợi ý thả xuống, vẫn ở trang cũ', (await page.locator('[data-testid=search-suggestions] li').count()) > 0 && page.url().endsWith('#/grammar/a1.grammar.etre'));
+  await page.press(S('search-input'), 'Enter');
+  await page.waitForSelector(S('verb-tense'));
+  check('nhấn Enter: chuyển tới trang động từ khớp nhất, ô tìm kiếm đóng lại', page.url().endsWith('#/verbs/a1.verb.manger') && !(await page.isVisible(S('search-panel'))), page.url());
+  await page.click(S('search-open')); await page.fill(S('search-input'), 'imparfait'); await page.waitForSelector(S('search-grammar'));
+  await page.press(S('search-input'), 'ArrowDown'); await page.press(S('search-input'), 'ArrowUp'); await page.press(S('search-input'), 'Enter');
+  await page.waitForSelector(S('grammar-practice'));
+  check('gợi ý ngữ pháp: Enter mở đúng chủ đề', page.url().includes('#/grammar/a1.grammar.'), page.url());
+  await page.click(S('search-open')); await page.fill(S('search-input'), 'zzzzqq');
+  check('không có kết quả: báo rõ, Enter không chuyển trang', (await page.textContent(S('search-hint'))).includes('Không tìm thấy') && (await (async () => { const u = page.url(); await page.press(S('search-input'), 'Enter'); return page.url() === u; })()));
+  await page.press(S('search-input'), 'Escape');
+  check('nhấn Esc: đóng ô tìm kiếm', !(await page.isVisible(S('search-panel'))));
+  await page.goto(BASE + '#/study'); await page.waitForSelector('.tile');
+  const modeBeforeSearch = await page.evaluate(() => localStorage.getItem('french-a1-vocab-mode'));
+  await page.click(S('search-open')); await page.fill(S('search-input'), 'livre'); await page.waitForSelector(S('search-vocab'));
+  await page.press(S('search-input'), 'Enter');
+  await page.waitForSelector('.vitem-focus');
+  check('chọn từ vựng: mở danh sách từ vựng và nhấn mạnh đúng từ đó (dù đã lọc loại từ khác)', page.url().endsWith('#/flashcards') && (await page.locator('.vitem-focus').count()) === 1 && (await page.textContent('.vitem-focus')).includes('livre'));
+  check('nhảy từ ô tìm kiếm không đổi chế độ xem đã lưu', (await page.evaluate(() => localStorage.getItem('french-a1-vocab-mode'))) === modeBeforeSearch);
+  await page.setViewportSize({ width: 375, height: 700 }); await page.click(S('search-open')); await page.fill(S('search-input'), 'a');
+  check('màn hình hẹp: ô tìm kiếm không tràn ngang', (await page.evaluate(() => document.documentElement.scrollWidth)) <= 376);
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.press(S('search-input'), 'Escape');
+
   // Lọc theo loại từ trong Thẻ từ vựng
   await page.evaluate(() => { localStorage.setItem('french-a1-vocab-mode', 'list'); localStorage.removeItem('french-a1-level-vocab'); localStorage.removeItem('french-a1-vocab-pos'); });
-  await page.goto(BASE + '#/flashcards'); await page.waitForSelector('[data-testid=vocab-pos] button');
+  await page.goto(BASE + '#/flashcards'); await page.reload(); await page.waitForSelector('[data-testid=vocab-pos] button');
   const posBtn = (p) => `[data-testid=vocab-pos] [data-pos=${p}]`;
   const allTxt = await page.textContent(posBtn('all'));
   check('lọc loại từ: có nút Tất cả và các loại kèm số từ', /^Tất cả · \d+$/.test(allTxt) && (await page.textContent(posBtn('adj'))).startsWith('Tính từ · '));
   const nAdj = Number((await page.textContent(posBtn('adj'))).split('·')[1]);
   await page.click(posBtn('adj'));
-  check('chọn Tính từ: danh sách chỉ còn đúng số tính từ', (await page.locator('[data-testid=vocab-list] li').count()) === nAdj && nAdj > 0, String(nAdj));
+  check('chọn Tính từ: danh sách chỉ còn đúng số tính từ', (await page.locator('[data-testid=vocab-list] li').count()) === nAdj && nAdj > 0, nAdj + ' vs ' + (await page.locator('[data-testid=vocab-list] li').count()) + ' ' + (await page.textContent('[data-testid=vocab-count]')) + ' ' + page.url());
   await page.fill('[data-testid=vocab-search]', 'zzzz');
   check('lọc loại từ kết hợp với tìm kiếm', (await page.locator('[data-testid=vocab-list] li').count()) === 0);
   await page.fill('[data-testid=vocab-search]', '');

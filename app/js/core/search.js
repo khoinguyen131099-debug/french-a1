@@ -35,3 +35,42 @@ export function searchAll(content, query) {
   const grammar = searchGrammar(content.items({ type: 'grammar' }), query);
   return { vocab, verbs, grammar, total: vocab.length + verbs.length + grammar.length };
 }
+
+// ---- Gợi ý khi gõ (ô tìm kiếm thả xuống) ----
+const SUGGEST_MAX = 10;
+const withArt = (v) => (v.article ? `${v.elision ? "l'" : v.article + ' '}${v.fr}` : v.fr);
+
+// Độ khớp: 0 = trùng hoàn toàn với tên, 1 = bắt đầu bằng từ khóa, 2 = chỉ chứa từ khóa.
+function rank(names, q) {
+  const f = names.filter(Boolean).map(fold);
+  if (f.some((n) => n === q)) return 0;
+  if (f.some((n) => n.startsWith(q))) return 1;
+  return 2;
+}
+
+// Danh sách phẳng, đã xếp thứ tự: mục đứng đầu là nơi nhấn Enter sẽ đến. Mỗi mục có href để chuyển tới;
+// từ vựng chưa có trang riêng nên kèm focus (mở danh sách từ vựng và nhấn mạnh từ đó).
+export function suggest(content, query, max = SUGGEST_MAX) {
+  const q = fold(query);
+  if (!q) return [];
+  const r = searchAll(content, query);
+  const rows = [
+    ...r.verbs.map((v) => ({ kind: 'verb', id: v.id, title: v.inf, sub: v.vi, href: '#/verbs/' + v.id, score: rank([v.inf, v.sort], q) })),
+    ...r.vocab.map((v) => ({ kind: 'vocab', id: v.id, title: withArt(v), sub: v.vi, href: '#/flashcards', focus: { id: v.id, query: v.fr, level: v.level }, score: rank([v.fr, withArt(v), v.vi], q) })),
+    ...r.grammar.map(({ topic, hint }) => ({ kind: 'grammar', id: topic.id, title: topic.title_vi, sub: hint, href: '#/grammar/' + topic.id, score: rank([topic.title_vi, topic.title_fr], q) })),
+  ];
+  // sort ổn định: cùng độ khớp thì giữ thứ tự động từ, từ vựng, ngữ pháp như đã xếp ở trên
+  return rows.map((row, i) => [row, i]).sort((a, b) => a[0].score - b[0].score || a[1] - b[1]).map(([row]) => row).slice(0, max);
+}
+
+// Từ vựng được chọn từ gợi ý: nhớ một lần cho màn Thẻ từ vựng đọc (qua sessionStorage), đọc xong thì xóa.
+const FOCUS_KEY = 'french-a1-vocab-focus';
+export function setVocabFocus(focus) { try { window.sessionStorage.setItem(FOCUS_KEY, JSON.stringify(focus)); } catch { /* bỏ qua */ } }
+export function takeVocabFocus() {
+  try {
+    const raw = window.sessionStorage.getItem(FOCUS_KEY);
+    window.sessionStorage.removeItem(FOCUS_KEY);
+    const f = raw ? JSON.parse(raw) : null;
+    return f && typeof f.id === 'string' && typeof f.query === 'string' ? f : null;
+  } catch { return null; }
+}

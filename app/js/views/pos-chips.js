@@ -8,8 +8,9 @@ function load() { try { return window.localStorage.getItem(KEY) || ALL_POS; } ca
 function save(pos) { try { window.localStorage.setItem(KEY, pos); } catch { /* không lưu được thì thôi */ } }
 
 // getItems(): các từ trong phạm vi đang xem (đã lọc theo nhóm trình độ). Gọi refresh() khi phạm vi đổi.
-export function posPicker(getItems, onChange) {
-  const state = { pos: usablePos(getItems(), load()) };
+// showAll: mở ở "Tất cả" (không lưu), dùng khi nhảy tới một mục cụ thể từ ô tìm kiếm.
+export function posPicker(getItems, onChange, { showAll = false } = {}) {
+  const state = { pos: showAll ? ALL_POS : usablePos(getItems(), load()) };
   const node = h('div', { class: 'chips', role: 'group', 'aria-label': 'Lọc theo loại từ', 'data-testid': 'vocab-pos' });
   function draw() {
     const items = getItems();

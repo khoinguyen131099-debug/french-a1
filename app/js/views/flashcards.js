@@ -9,6 +9,7 @@ import { levelPicker } from './level-chips.js';
 import { filterLevels } from '../core/level-filter.js';
 import { searchVocab, filterPos, POS_VI } from '../core/vocab-filter.js';
 import { posPicker } from './pos-chips.js';
+import { takeVocabFocus } from '../core/search.js';
 
 const SESSION_SIZE = 20;
 
@@ -48,10 +49,11 @@ function modeSwitch(root, state, current) {
     }, text)));
 }
 
-function renderVocabList(root, state, vocab) {
-  let query = '';
-  const picker = levelPicker(vocab, 'vocab', () => { pos.refresh(); draw(); });
-  const pos = posPicker(() => filterLevels(vocab, picker.state.levels), () => draw());
+// focus: { id, query, level } khi người dùng chọn một từ từ ô tìm kiếm chung: lọc theo từ đó và nhấn mạnh nó.
+function renderVocabList(root, state, vocab, focus = null) {
+  let query = focus ? focus.query : '';
+  const picker = levelPicker(vocab, 'vocab', () => { pos.refresh(); draw(); }, { ensure: focus && focus.level });
+  const pos = posPicker(() => filterLevels(vocab, picker.state.levels), () => draw(), { showAll: Boolean(focus) });
   const list = h('ul', { class: 'vlist', 'data-testid': 'vocab-list' });
   const count = h('p', { class: 'muted', 'data-testid': 'vocab-count', 'aria-live': 'polite' });
   const input = h('input', {
@@ -59,10 +61,11 @@ function renderVocabList(root, state, vocab) {
     autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'vocab-search',
     oninput: (e) => { query = e.target.value; draw(); },
   });
+  input.value = query;
   function draw() {
     const found = searchVocab(filterPos(filterLevels(vocab, picker.state.levels), pos.state.pos), query);
     count.textContent = found.length ? `${found.length} / ${vocab.length} từ` : 'Không tìm thấy từ nào. Thử gõ không dấu hoặc một phần của từ.';
-    list.replaceChildren(...found.map((v) => h('li', { class: 'vitem', 'data-vocab-id': v.id },
+    list.replaceChildren(...found.map((v) => h('li', { class: 'vitem' + (focus && focus.id === v.id ? ' vitem-focus' : ''), 'data-vocab-id': v.id },
       h('p', { class: 'vword' }, h('strong', {}, label(v)), ' ', listenButton(label(v))),
       h('p', {}, v.vi),
       h('p', { class: 'muted' }, [POS_VI[v.pos] || v.pos, v.gender && GENDER[v.gender], v.level + (v.module ? ' · ' + v.module : '')].filter(Boolean).join(' · ')),
@@ -85,7 +88,13 @@ export function renderFlashcards(root, state) {
     root.replaceChildren(h('div', { class: 'content' }, h('h1', {}, 'Thẻ từ vựng'), h('p', {}, 'Chưa có từ vựng.')));
     return;
   }
-  if (loadMode() === 'list') return renderVocabList(root, state, vocab);
+  const focus = takeVocabFocus(); // từ chọn từ ô tìm kiếm chung: mở danh sách (không đổi chế độ đã lưu) và nhấn mạnh từ đó
+  if (focus || loadMode() === 'list') {
+    renderVocabList(root, state, vocab, focus);
+    const target = focus && root.querySelector(`[data-vocab-id="${CSS.escape(focus.id)}"]`);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
+    return;
+  }
   // Nhóm trình độ cần học (A1, A2…): bấm đổi nhóm thì bốc lại thẻ từ các nhóm đã chọn.
   const restart = () => { queue = deal(); run = { i: 0, known: [], unknown: [] }; showCard(); };
   const picker = levelPicker(vocab, 'vocab', () => { pos.refresh(); restart(); });

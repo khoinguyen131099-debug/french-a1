@@ -29,3 +29,29 @@ test('ngữ pháp: khớp trong đoạn giải thích thì có câu trích, kh�
   assert.equal(searchGrammar(grammar, 'articles')[0].hint, '');
   assert.deepEqual(searchGrammar(grammar, 'zzz'), []);
 });
+
+test('gợi ý: mục trùng tên đứng đầu, mỗi mục có đích đến; từ vựng kèm focus', async () => {
+  const { suggest } = await import('../app/js/core/search.js');
+  const vocab2 = [
+    { id: 'v2', fr: 'livre', article: 'le', vi: 'quyển sách', level: 'A1' },
+    { id: 'v3', fr: 'livrer', vi: 'giao hàng', level: 'A2' },
+    { id: 'v4', fr: 'délivrer', vi: 'cấp phát', level: 'B1' },
+  ];
+  const c = { items: ({ type }) => ({ vocab: vocab2, verbs: [], grammar: [] }[type] || []) };
+  const rows = suggest(c, 'livre');
+  assert.deepEqual(rows.map((r) => r.id), ['v2', 'v3', 'v4'], 'trùng tên, rồi bắt đầu bằng, rồi chỉ chứa');
+  assert.deepEqual([rows[0].href, rows[0].focus.id, rows[0].focus.query, rows[0].focus.level], ['#/flashcards', 'v2', 'livre', 'A1']);
+  assert.equal(rows[0].title, 'le livre');
+});
+
+test('gợi ý: động từ và ngữ pháp có href riêng; từ khóa rỗng hoặc không có kết quả thì rỗng; giới hạn số gợi ý', async () => {
+  const { suggest } = await import('../app/js/core/search.js');
+  const r = suggest(content, 'etre');
+  assert.equal(r[0].href, '#/verbs/e');
+  assert.equal(suggest(content, 'mao tu')[0].href, '#/grammar/g1');
+  assert.deepEqual(suggest(content, ''), []);
+  assert.deepEqual(suggest(content, 'zzzz'), []);
+  const many = { items: ({ type }) => (type === 'vocab' ? Array.from({ length: 40 }, (_, i) => ({ id: 'x' + i, fr: 'chat' + i, vi: 'mèo' })) : []) };
+  assert.equal(suggest(many, 'chat').length, 10);
+  assert.equal(suggest(many, 'chat', 3).length, 3);
+});

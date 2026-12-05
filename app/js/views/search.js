@@ -1,52 +1,79 @@
+// Ô tìm kiếm chung: bấm kính lúp thì thả ra một ô ngay tại trang đang xem (không đổi tab).
+// Gõ thì hiện gợi ý bên dưới; nhấn Enter (hoặc bấm một gợi ý) mới chuyển tới mục đó.
 import { h } from '../ui/dom.js';
-import { searchAll } from '../core/search.js';
-import { withArticle } from '../core/exercises.js';
-import { POS_VI } from '../core/vocab-filter.js';
+import { suggest, setVocabFocus } from '../core/search.js';
 
-const MAX = 30; // mỗi nhóm hiện tối đa bấy nhiêu mục, nhiều hơn thì thu hẹp từ khóa
-const label = (v) => (v.article ? withArticle(v.elision ? "l'" : v.article, v.fr) : v.fr);
+const KIND_VI = { vocab: 'Từ vựng', verb: 'Động từ', grammar: 'Ngữ pháp' };
 
-function group(title, total, rows, testid) {
-  if (!total) return null;
-  return h('section', { class: 'card', 'data-testid': testid },
-    h('h2', {}, `${title} (${total})`),
-    h('ul', { class: 'search-list' }, rows),
-    total > rows.length ? h('p', { class: 'muted' }, `Còn ${total - rows.length} mục nữa. Gõ thêm để thu hẹp.`) : null);
+// Chuyển tới địa chỉ; nếu đã đang ở đúng địa chỉ đó thì ép vẽ lại (hashchange không tự bắn khi trùng).
+function go(href) {
+  if (location.hash === href) window.dispatchEvent(new HashChangeEvent('hashchange'));
+  else location.hash = href;
 }
 
-export function renderSearch(root, state) {
-  const content = state.content;
-  const results = h('div', { class: 'content-stack', 'aria-live': 'polite' });
+export function mountSearch(state, button) {
   const input = h('input', {
     type: 'search', class: 'answer-input', placeholder: 'Tìm từ, động từ, ngữ pháp…', 'aria-label': 'Tìm kiếm tất cả',
-    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-testid': 'search-input',
-    oninput: () => draw(),
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false',
+    'aria-controls': 'search-list', 'aria-autocomplete': 'list', 'data-testid': 'search-input',
   });
-  input.value = sessionStorageGet();
+  const list = h('ul', { class: 'search-list', id: 'search-list', role: 'listbox', 'data-testid': 'search-suggestions' });
+  const hint = h('p', { class: 'muted', 'data-testid': 'search-hint', 'aria-live': 'polite' });
+  const panel = h('div', { class: 'search-panel card', id: 'search-panel', hidden: true, 'data-testid': 'search-panel' }, input, hint, list);
+  document.querySelector('.app').append(panel);
+
+  let rows = [];
+  let active = 0;
+
+  function mark() {
+    [...list.children].forEach((li, i) => { li.setAttribute('aria-selected', String(i === active)); li.classList.toggle('on', i === active); });
+    const cur = list.children[active];
+    if (cur) { input.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+  }
+
+  function choose(row) {
+    if (!row) return;
+    if (row.focus) setVocabFocus(row.focus);
+    close();
+    go(row.href);
+  }
 
   function draw() {
     const q = input.value;
-    sessionStorageSet(q);
-    if (!content) { results.replaceChildren(h('p', { class: 'muted' }, 'Chưa tải được nội dung học.')); return; }
-    if (!q.trim()) { results.replaceChildren(h('p', { class: 'muted' }, 'Gõ để tìm trong từ vựng, bảng chia động từ và ngữ pháp. Không cần gõ dấu.')); return; }
-    const r = searchAll(content, q);
-    if (!r.total) { results.replaceChildren(h('p', { class: 'muted', 'data-testid': 'search-empty' }, 'Không tìm thấy gì. Thử gõ không dấu hoặc một phần của từ.')); return; }
-    results.replaceChildren(...[
-      group('Từ vựng', r.vocab.length, r.vocab.slice(0, MAX).map((v) => h('li', { 'data-testid': 'search-vocab' },
-        h('strong', {}, label(v)), ' — ', v.vi, v.pos ? h('span', { class: 'muted' }, ' · ' + (POS_VI[v.pos] || v.pos)) : null,
-        v.example ? h('div', { class: 'muted' }, v.example.fr + ' — ' + v.example.vi) : null)), 'search-vocab-group'),
-      group('Động từ', r.verbs.length, r.verbs.slice(0, MAX).map((v) => h('li', { 'data-testid': 'search-verb' },
-        h('a', { href: '#/verbs/' + v.id }, h('strong', {}, v.inf), ' — ' + v.vi))), 'search-verb-group'),
-      group('Ngữ pháp', r.grammar.length, r.grammar.slice(0, MAX).map(({ topic, hint }) => h('li', { 'data-testid': 'search-grammar' },
-        h('a', { href: '#/grammar/' + topic.id }, h('strong', {}, topic.title_vi)),
-        hint ? h('div', { class: 'muted' }, hint) : null)), 'search-grammar-group')].filter(Boolean));
+    const content = state.content;
+    rows = []; active = 0;
+    if (!content) { list.replaceChildren(); hint.textContent = 'Chưa tải được nội dung học.'; }
+    else if (!q.trim()) { list.replaceChildren(); hint.textContent = 'Gõ để tìm trong từ vựng, bảng chia động từ và ngữ pháp. Không cần gõ dấu.'; }
+    else {
+      rows = suggest(content, q);
+      hint.textContent = rows.length ? 'Nhấn Enter để mở mục đầu tiên, hoặc chọn một gợi ý.' : 'Không tìm thấy gì. Thử gõ không dấu hoặc một phần của từ.';
+      list.replaceChildren(...rows.map((row, i) => h('li', {
+        id: 'search-opt-' + i, role: 'option', class: 'search-item', 'data-testid': 'search-' + row.kind, 'data-href': row.href,
+        onpointerdown: (e) => e.preventDefault(), // giữ tiêu điểm ở ô nhập
+        onclick: () => choose(row),
+      }, h('span', { class: 'search-kind' }, KIND_VI[row.kind]), h('strong', {}, row.title), row.sub ? h('span', { class: 'muted' }, ' — ' + row.sub) : null)));
+    }
+    input.setAttribute('aria-expanded', String(rows.length > 0));
+    mark();
   }
 
-  draw();
-  root.replaceChildren(h('div', { class: 'content' }, h('h1', {}, 'Tìm kiếm'), input, results));
-  input.focus();
-}
+  function open() {
+    panel.hidden = false; button.setAttribute('aria-expanded', 'true');
+    draw(); input.focus(); input.select();
+  }
+  function close() {
+    if (panel.hidden) return;
+    panel.hidden = true; button.setAttribute('aria-expanded', 'false');
+  }
 
-// Nhớ từ khóa trong phiên để quay lại từ một kết quả vẫn thấy danh sách cũ.
-function sessionStorageGet() { try { return window.sessionStorage.getItem('french-a1-search') || ''; } catch { return ''; } }
-function sessionStorageSet(v) { try { window.sessionStorage.setItem('french-a1-search', v); } catch { /* bỏ qua */ } }
+  button.addEventListener('click', () => (panel.hidden ? open() : close()));
+  input.addEventListener('input', draw);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); choose(rows[active]); }
+    else if (e.key === 'ArrowDown' && rows.length) { e.preventDefault(); active = (active + 1) % rows.length; mark(); }
+    else if (e.key === 'ArrowUp' && rows.length) { e.preventDefault(); active = (active - 1 + rows.length) % rows.length; mark(); }
+    else if (e.key === 'Escape') { close(); button.focus(); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) close(); });
+  window.addEventListener('hashchange', close); // đổi trang thì đóng ô tìm kiếm
+}
