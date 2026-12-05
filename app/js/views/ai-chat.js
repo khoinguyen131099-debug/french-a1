@@ -269,7 +269,7 @@ function settingsPanel(a, host, done) {
         ? 'Hết hạn mức ở key này, app tự thử key kế tiếp với cùng mô hình; hết hạn mức ở mọi key thì chuyển sang mô hình khác. Hạn mức miễn phí của Gemini tính theo dự án Google, nên hãy tạo các key ở các dự án khác nhau.'
         : 'Hết hạn mức ở key này, app tự thử key kế tiếp với cùng mô hình; hết hạn mức ở mọi key thì chuyển sang mô hình khác. Key ChatGPT (OpenAI) tính phí theo tài khoản OpenAI của bạn.'),
       h('label', { class: 'pick' }, tuDong, h('span', null, (a.ncc === 'gemini' ? 'Tự động chọn mô hình (khuyên dùng): ưu tiên bản Flash, hết hạn mức thì tự đổi key rồi chuyển sang bản Flash-Lite' : 'Tự động chọn mô hình (khuyên dùng): hết hạn mức thì tự đổi key rồi chuyển sang mô hình khác của ChatGPT'))),
-      a.ncc === 'gemini' ? h('label', { class: 'pick' }, ktChk, h('span', null, 'Tự kiểm tra hạn mức khi mở khung chat: gửi vài yêu cầu rất nhỏ (nội dung cố định "ok", không có nội dung của bạn) để biết key và mô hình nào còn dùng được, lần hỏi đầu không phải chờ chạy thử. Mỗi yêu cầu tính vào hạn mức miễn phí của bạn.')) : null,
+      a.ncc === 'gemini' ? h('label', { class: 'pick' }, ktChk, h('span', null, 'Tự kiểm tra hạn mức khi mở khung chat: gửi vài yêu cầu rất nhỏ (nội dung cố định "1+1=? Chỉ trả lời một chữ số.", không có nội dung của bạn) để biết key và mô hình nào còn dùng được, lần hỏi đầu không phải chờ chạy thử. Mỗi yêu cầu tính vào hạn mức miễn phí của bạn.')) : null,
       dsBtn,
       tuDong.checked ? h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Mô hình app tự chạy (tick để dùng, chạy từ trên xuống)'), bang) : null,
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Mô hình (chỉ dùng khi tắt Tự động)'), modelInp, dl),

@@ -321,7 +321,7 @@ test('lỗi chi tiết: ghi lại lần lỗi gần nhất (đã ẩn key) và g
   assert.match(giaiThichLoi({ status: 404 })[0], /không còn/);
 });
 
-test('tự kiểm tra hạn mức: mô hình 1 với mọi key trước, hết hạn mức thì hạ mô hình; nội dung cố định "ok", không gửi nội dung người học', async () => {
+test('tự kiểm tra hạn mức: mô hình 1 với mọi key trước, hết hạn mức thì hạ mô hình; nội dung cố định là câu hỏi dễ, không gửi nội dung người học', async () => {
   const goi = [], bodies = [];
   const fetch = async (url, init) => {
     if (url.includes('/models?')) return ok(MODELS);
@@ -331,7 +331,7 @@ test('tự kiểm tra hạn mức: mô hình 1 với mọi key trước, hết h
   const a = newState(); a.key.gemini = 'A\nB';
   const r = await kiemTraHanMuc(a, { fetch });
   assert.deepEqual(goi, ['gemini-2.5-flash|A', 'gemini-2.5-flash|B', 'gemini-2.0-flash|A', 'gemini-2.0-flash|B']);
-  assert.ok(bodies.every((b) => JSON.parse(b).contents[0].parts[0].text === 'ok' && JSON.parse(b).generationConfig.maxOutputTokens === 1));
+  assert.ok(bodies.every((b) => JSON.parse(b).contents[0].parts[0].text === '1+1=? Chỉ trả lời một chữ số.' && JSON.parse(b).generationConfig.maxOutputTokens === 1));
   assert.equal(r.thang, 'gemini-2.0-flash'); assert.equal(r.ha, 1);
   assert.match(tomTatKiemTra(r), /dùng gemini-2\.0-flash/);
   assert.equal(a.auto.gemini, 'gemini-2.0-flash'); assert.equal(a.lastKey.gemini, 0);

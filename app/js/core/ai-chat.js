@@ -458,7 +458,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
 }
 
 // ===== Kiểm tra hạn mức khi mở khung chat (chỉ Gemini) =====
-// Mỗi phiên (chưa hỏi lần nào) gửi vài yêu cầu RẤT NHỎ (nội dung cố định "ok", tối đa 1 token) tới chính máy chủ Gemini,
+// Mỗi phiên (chưa hỏi lần nào) gửi vài yêu cầu RẤT NHỎ (nội dung cố định "1+1=? Chỉ trả lời một chữ số.", tối đa 1 token) tới chính máy chủ Gemini,
 // để biết key/mô hình nào còn dùng được. Mô hình 1 với TẤT CẢ key trước, rồi mới hạ xuống mô hình sau, tới khi gặp mô hình dùng được.
 export async function thamDo(a, key, model, giay, env = {}) {
   const fetchFn = env.fetch || globalThis.fetch.bind(globalThis);
@@ -466,7 +466,7 @@ export async function thamDo(a, key, model, giay, env = {}) {
   try {
     const r = await fetchFn('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'ok' }] }], generationConfig: { maxOutputTokens: 1 } }),
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '1+1=? Chỉ trả lời một chữ số.' }] }], generationConfig: { maxOutputTokens: 1 } }),
       signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (r.ok) { try { await r.json(); } catch { /* bỏ qua */ } return null; }
     let raw = '', code = '', detail = '', quota = '';
