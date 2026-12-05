@@ -58,6 +58,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/grammar/a1.grammar.articles');
   await page.waitForSelector('[data-testid=grammar-practice]');
   check('chủ đề mạo từ cũng có ví dụ mẫu và bài tập', (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
+  await page.goto(BASE + '#/grammar/a1.grammar.possessifs');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  const possText = await page.textContent('main');
+  check('ngữ pháp tính từ sở hữu: đủ bảng, ngoại lệ nguyên âm, phủ định, nghi vấn; có ví dụ mẫu và bài tập', ['mon', 'notre', 'leurs', 'nguyên âm', 'Câu phủ định', 'Câu nghi vấn', 'mon amie'].every((t) => possText.includes(t)) && (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
   await page.goto(BASE + '#/grammar/a1.grammar.avoirenvie');
   await page.waitForSelector('[data-testid=grammar-practice]');
   const envieText = await page.textContent('main');

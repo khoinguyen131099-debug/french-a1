@@ -2073,6 +2073,558 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.grammar.possessifs",
+      "title_vi": "Tính từ sở hữu (mon, ma, mes, ton, ta, tes…)",
+      "title_fr": "Les adjectifs possessifs",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Tính từ sở hữu dùng để làm gì?",
+          "p": [
+            "Tính từ sở hữu nói một vật hoặc một người thuộc về ai, hay có quan hệ với ai: sách của tôi, mẹ của bạn, nhà của họ. Tiếng Việt đặt \"của tôi\" sau danh từ. Tiếng Pháp đặt từ sở hữu TRƯỚC danh từ: mon livre (sách của tôi).",
+            "Tính từ sở hữu thay cho mạo từ, không dùng cùng lúc: nói mon livre, không nói \"le mon livre\" hay \"un mon livre\".",
+            "Điểm khác biệt quan trọng với tiếng Anh: từ sở hữu tiếng Pháp hợp (giống, số) với DANH TỪ đi sau, không hợp với người sở hữu. Nghĩa là son père và sa mère đều có thể là \"cha/mẹ của anh ấy\" hoặc \"của cô ấy\": từ son hay sa phụ thuộc vào cha hay mẹ, không phụ thuộc vào anh ấy hay cô ấy."
+          ],
+          "examples": [
+            {
+              "fr": "Voici mon livre.",
+              "vi": "Đây là sách của tôi."
+            },
+            {
+              "fr": "Ta sœur habite à Paris.",
+              "vi": "Chị/em gái của bạn sống ở Paris."
+            },
+            {
+              "fr": "Leurs enfants jouent dans le jardin.",
+              "vi": "Con của họ chơi trong vườn."
+            }
+          ]
+        },
+        {
+          "h": "2. Bảng đầy đủ",
+          "p": [
+            "Đọc bảng theo hàng: chọn hàng theo NGƯỜI sở hữu, rồi chọn cột theo DANH TỪ phía sau (giống đực số ít, giống cái số ít, hay số nhiều). Số nhiều dùng chung cho cả giống đực và cái."
+          ],
+          "table": {
+            "head": [
+              "Chủ sở hữu",
+              "+ giống đực số ít",
+              "+ giống cái số ít",
+              "+ số nhiều",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "je",
+                "mon",
+                "ma",
+                "mes",
+                "của tôi"
+              ],
+              [
+                "tu",
+                "ton",
+                "ta",
+                "tes",
+                "của bạn"
+              ],
+              [
+                "il / elle / on",
+                "son",
+                "sa",
+                "ses",
+                "của anh ấy / cô ấy"
+              ],
+              [
+                "nous",
+                "notre",
+                "notre",
+                "nos",
+                "của chúng tôi"
+              ],
+              [
+                "vous",
+                "votre",
+                "votre",
+                "vos",
+                "của các bạn / ngài"
+              ],
+              [
+                "ils / elles",
+                "leur",
+                "leur",
+                "leurs",
+                "của họ"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Mon père est médecin.",
+              "vi": "Cha tôi là bác sĩ."
+            },
+            {
+              "fr": "Ma mère est professeur.",
+              "vi": "Mẹ tôi là giáo viên."
+            },
+            {
+              "fr": "Mes parents habitent à Hanoï.",
+              "vi": "Bố mẹ tôi sống ở Hà Nội."
+            }
+          ]
+        },
+        {
+          "h": "3. Cách chọn trong 3 bước",
+          "p": [
+            "Bước 1: Ai sở hữu? Tìm người sở hữu (je, tu, il/elle, nous, vous, ils/elles). Việc này cho bạn hàng: mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos, votre/vos, hay leur/leurs.",
+            "Bước 2: Danh từ phía sau là giống gì, số ít hay số nhiều? Đây là cái quyết định cột. Ví dụ: père giống đực số ít, mère giống cái số ít, parents số nhiều.",
+            "Bước 3: Ghép lại: je + père → mon père; je + mère → ma mère; je + parents → mes parents.",
+            "Mẹo nhớ: hàng M-T-S đều theo nhịp ba (mon-ma-mes, ton-ta-tes, son-sa-ses). Ba hàng còn lại (notre-nos, votre-vos, leur-leurs) chỉ có hai dạng, vì không phân biệt giống: một dạng cho số ít, một dạng cho số nhiều."
+          ],
+          "table": {
+            "head": [
+              "Chủ sở hữu",
+              "Danh từ",
+              "Dạng đúng",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "il (nam)",
+                "mère (giống cái)",
+                "sa mère",
+                "mẹ của anh ấy"
+              ],
+              [
+                "elle (nữ)",
+                "père (giống đực)",
+                "son père",
+                "cha của cô ấy"
+              ],
+              [
+                "elle (nữ)",
+                "mère (giống cái)",
+                "sa mère",
+                "mẹ của cô ấy"
+              ],
+              [
+                "nous",
+                "maison (giống cái, số ít)",
+                "notre maison",
+                "nhà của chúng tôi"
+              ],
+              [
+                "nous",
+                "amis (số nhiều)",
+                "nos amis",
+                "bạn bè của chúng tôi"
+              ],
+              [
+                "ils",
+                "chien (giống đực, số ít)",
+                "leur chien",
+                "con chó của họ"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Elle aime son père.",
+              "vi": "Cô ấy yêu cha của cô ấy."
+            },
+            {
+              "fr": "Il aime sa mère.",
+              "vi": "Anh ấy yêu mẹ của anh ấy."
+            },
+            {
+              "fr": "Nous aimons nos amis.",
+              "vi": "Chúng tôi yêu bạn bè của chúng tôi."
+            }
+          ]
+        },
+        {
+          "h": "4. Ngoại lệ chính: danh từ giống cái bắt đầu bằng nguyên âm",
+          "p": [
+            "Với danh từ giống cái số ít bắt đầu bằng nguyên âm hoặc h câm, người Pháp dùng mon, ton, son (dạng giống đực) thay cho ma, ta, sa. Lý do là để tránh hai nguyên âm gặp nhau: \"ma amie\" khó đọc, nên nói mon amie.",
+            "Quy tắc chỉ đổi ở dạng giống cái số ít. Danh từ vẫn là giống cái, chỉ có từ sở hữu mượn dạng giống đực. Số nhiều không đổi: mes amies.",
+            "Nếu có tính từ chen giữa, hãy xét chữ đầu của tính từ chứ không phải của danh từ: ma petite amie (petite bắt đầu bằng phụ âm), nhưng mon ancienne école (ancienne bắt đầu bằng nguyên âm).",
+            "Danh từ bắt đầu bằng h aspiré (h không câm, ví dụ honte) vẫn dùng ma, ta, sa: ma honte."
+          ],
+          "table": {
+            "head": [
+              "Danh từ giống cái",
+              "Sai",
+              "Đúng",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "amie (nguyên âm)",
+                "ma amie",
+                "mon amie",
+                "bạn gái / bạn (nữ) của tôi"
+              ],
+              [
+                "école (nguyên âm)",
+                "ta école",
+                "ton école",
+                "trường của bạn"
+              ],
+              [
+                "adresse (nguyên âm)",
+                "sa adresse",
+                "son adresse",
+                "địa chỉ của anh ấy / cô ấy"
+              ],
+              [
+                "habitude (h câm)",
+                "ma habitude",
+                "mon habitude",
+                "thói quen của tôi"
+              ],
+              [
+                "petite amie (tính từ phụ âm)",
+                "(không đổi)",
+                "ma petite amie",
+                "bạn gái của tôi"
+              ],
+              [
+                "ancienne école (tính từ nguyên âm)",
+                "ma ancienne école",
+                "mon ancienne école",
+                "trường cũ của tôi"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Mon amie s'appelle Marie.",
+              "vi": "Bạn (nữ) của tôi tên là Marie."
+            },
+            {
+              "fr": "Ton école est très grande.",
+              "vi": "Trường của bạn rất lớn."
+            },
+            {
+              "fr": "Mes amies habitent à Lyon.",
+              "vi": "Các bạn (nữ) của tôi sống ở Lyon."
+            }
+          ]
+        },
+        {
+          "h": "5. Nous, vous, leur: không phân biệt giống",
+          "p": [
+            "Ba hàng nous, vous, ils/elles chỉ có hai dạng. Số ít: notre, votre, leur (dùng cho cả giống đực và cái). Số nhiều: nos, vos, leurs.",
+            "Chú ý phân biệt leur và leurs: nhiều người sở hữu nhưng chỉ một vật thì dùng leur (leur chien); nhiều người sở hữu nhiều vật thì dùng leurs (leurs enfants).",
+            "Vous có hai nghĩa: \"các bạn\" (số nhiều) hoặc \"ngài/bạn\" (lịch sự, một người). Cả hai đều dùng votre/vos. Votre père có thể là \"cha của các bạn\" hoặc \"cha của ngài\"."
+          ],
+          "table": {
+            "head": [
+              "Chủ sở hữu",
+              "Một vật",
+              "Nhiều vật"
+            ],
+            "rows": [
+              [
+                "nous",
+                "notre maison",
+                "nos maisons"
+              ],
+              [
+                "vous",
+                "votre voiture",
+                "vos voitures"
+              ],
+              [
+                "ils / elles",
+                "leur chat",
+                "leurs chats"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Notre appartement est petit.",
+              "vi": "Căn hộ của chúng tôi nhỏ."
+            },
+            {
+              "fr": "Vos enfants sont gentils.",
+              "vi": "Các con của các bạn dễ thương."
+            },
+            {
+              "fr": "Leur voiture est rouge.",
+              "vi": "Xe của họ màu đỏ."
+            }
+          ]
+        },
+        {
+          "h": "6. Câu khẳng định",
+          "p": [
+            "Từ sở hữu đứng ngay trước danh từ, sau đó là phần còn lại của câu. Có thể dùng với c'est / voici / voilà, hoặc làm chủ ngữ hay tân ngữ trong câu bình thường."
+          ],
+          "table": {
+            "head": [
+              "Câu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "C'est mon sac.",
+                "Đây là túi của tôi."
+              ],
+              [
+                "Voici ton livre.",
+                "Đây là sách của bạn."
+              ],
+              [
+                "Son frère travaille à Paris.",
+                "Anh trai của cô ấy làm việc ở Paris."
+              ],
+              [
+                "Nous aimons notre ville.",
+                "Chúng tôi yêu thành phố của chúng tôi."
+              ],
+              [
+                "Vous avez votre passeport ?",
+                "Bạn có hộ chiếu của bạn chứ?"
+              ],
+              [
+                "Ils ont leurs clés.",
+                "Họ có chìa khóa của họ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'aime ma famille.",
+              "vi": "Tôi yêu gia đình tôi."
+            },
+            {
+              "fr": "Elle mange avec ses amis.",
+              "vi": "Cô ấy ăn cùng bạn bè của cô ấy."
+            },
+            {
+              "fr": "Nous cherchons notre maison.",
+              "vi": "Chúng tôi tìm nhà của chúng tôi."
+            }
+          ]
+        },
+        {
+          "h": "7. Câu phủ định",
+          "p": [
+            "Phủ định theo ne … pas như thường lệ, và từ sở hữu giữ nguyên, không đổi thành de. Đây khác với mạo từ: je n'ai pas de livre (mạo từ un đổi thành de), nhưng je n'ai pas mon livre (từ sở hữu không đổi).",
+            "Hãy phân biệt hai nghĩa: Je n'ai pas mon passeport nghĩa là \"tôi không có hộ chiếu của tôi (ở đây)\", còn Je n'ai pas de passeport nghĩa là \"tôi không có hộ chiếu nào cả\"."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "C'est mon sac.",
+                "Ce n'est pas mon sac."
+              ],
+              [
+                "J'ai ma clé.",
+                "Je n'ai pas ma clé."
+              ],
+              [
+                "Il aime sa voiture.",
+                "Il n'aime pas sa voiture."
+              ],
+              [
+                "Nous avons nos billets.",
+                "Nous n'avons pas nos billets."
+              ],
+              [
+                "Elle a son téléphone.",
+                "Elle n'a pas son téléphone."
+              ],
+              [
+                "Ce sont leurs enfants.",
+                "Ce ne sont pas leurs enfants."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Ce n'est pas mon livre.",
+              "vi": "Đây không phải sách của tôi."
+            },
+            {
+              "fr": "Je n'ai pas mon passeport.",
+              "vi": "Tôi không có hộ chiếu (của tôi) ở đây."
+            },
+            {
+              "fr": "Elle n'aime pas sa voiture.",
+              "vi": "Cô ấy không thích xe của cô ấy."
+            }
+          ]
+        },
+        {
+          "h": "8. Câu nghi vấn",
+          "p": [
+            "Từ sở hữu vẫn đứng trước danh từ khi đặt câu hỏi. Hai cách hỏi thường dùng: lên giọng (C'est ton livre ?) và est-ce que (Est-ce que c'est ton livre ?).",
+            "Các câu hỏi thường gặp: Où est ton frère ? (Anh trai của bạn ở đâu?), Comment s'appelle ton père ? (Cha của bạn tên là gì?), Quel est ton numéro de téléphone ? (Số điện thoại của bạn là gì?), À qui est ce sac ? (Cái túi này của ai?), trả lời: C'est mon sac."
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "C'est ton livre ?",
+                "Đây là sách của bạn à?"
+              ],
+              [
+                "Est-ce que c'est votre maison ?",
+                "Đây có phải nhà của các bạn không?"
+              ],
+              [
+                "Où est ton frère ?",
+                "Anh trai của bạn ở đâu?"
+              ],
+              [
+                "Comment s'appelle ton père ?",
+                "Cha của bạn tên là gì?"
+              ],
+              [
+                "Quel est ton numéro de téléphone ?",
+                "Số điện thoại của bạn là gì?"
+              ],
+              [
+                "À qui est ce sac ?",
+                "Cái túi này của ai?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Où est ta sœur ?",
+              "vi": "Chị/em gái của bạn ở đâu?"
+            },
+            {
+              "fr": "Est-ce que c'est votre voiture ?",
+              "vi": "Đây có phải xe của bạn không?"
+            },
+            {
+              "fr": "Comment s'appelle ton professeur ?",
+              "vi": "Giáo viên của bạn tên là gì?"
+            }
+          ]
+        },
+        {
+          "h": "9. Bộ phận cơ thể: thường dùng mạo từ, không dùng từ sở hữu",
+          "p": [
+            "Khi nói về bộ phận cơ thể của chính chủ ngữ, tiếng Pháp hay dùng mạo từ le/la/les thay cho từ sở hữu, vì đã rõ là của ai. Tiếng Việt thì nói \"rửa tay của tôi\" hay \"rửa tay\", còn tiếng Pháp nói je me lave les mains (không nói mes mains).",
+            "Mẫu thường gặp: se laver les mains (rửa tay), lever la main (giơ tay), avoir mal à la tête (đau đầu), avoir les yeux bleus (có đôi mắt xanh)."
+          ],
+          "table": {
+            "head": [
+              "Sai thường gặp",
+              "Đúng",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Je me lave mes mains.",
+                "Je me lave les mains.",
+                "Tôi rửa tay."
+              ],
+              [
+                "Il lève sa main.",
+                "Il lève la main.",
+                "Anh ấy giơ tay."
+              ],
+              [
+                "J'ai mal à ma tête.",
+                "J'ai mal à la tête.",
+                "Tôi đau đầu."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je me lave les mains.",
+              "vi": "Tôi rửa tay."
+            },
+            {
+              "fr": "Elle a mal à la tête.",
+              "vi": "Cô ấy đau đầu."
+            }
+          ]
+        },
+        {
+          "h": "10. Mẫu câu hay gặp: un de mes amis",
+          "p": [
+            "Để nói \"một trong những người/vật của tôi\", dùng un / une de + từ sở hữu số nhiều: un de mes amis (một người bạn của tôi), une de mes sœurs (một trong các chị em gái của tôi). Từ sở hữu phải ở số nhiều sau de.",
+            "Nói \"này là của tôi\" (đồ vật thuộc về ai) có thể dùng à moi, à toi: Ce livre est à moi (quyển sách này là của tôi). Đây là cách nói khác, bạn sẽ học thêm ở bài đại từ."
+          ],
+          "examples": [
+            {
+              "fr": "Un de mes amis habite à Hanoï.",
+              "vi": "Một người bạn của tôi sống ở Hà Nội."
+            },
+            {
+              "fr": "Une de ses sœurs est médecin.",
+              "vi": "Một trong các chị/em gái của cô ấy là bác sĩ."
+            },
+            {
+              "fr": "Ce livre est à moi.",
+              "vi": "Quyển sách này là của tôi."
+            }
+          ]
+        },
+        {
+          "h": "11. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Đặt sau danh từ: \"livre mon\" sai (theo tiếng Việt \"sách của tôi\"). Đúng là mon livre. Từ sở hữu luôn đứng trước.",
+            "Dùng thêm mạo từ: \"le mon livre\" hoặc \"un mon ami\" sai. Từ sở hữu đã thay mạo từ.",
+            "Chọn theo giới tính của người sở hữu như tiếng Anh: \"sa père\" cho cô ấy là sai. Hãy chọn theo danh từ phía sau: son père (père giống đực), dù người sở hữu là nữ.",
+            "Quên ngoại lệ nguyên âm: \"ma école\", \"ta amie\" sai. Đúng là mon école, ton amie.",
+            "Nhầm số: \"mon parents\" sai, phải là mes parents. Nhầm leur với leurs, notre với nos: số nhiều phải có s hoặc dùng nos/vos.",
+            "Dùng từ sở hữu cho bộ phận cơ thể: \"je lave mes mains\" nên là je me lave les mains.",
+            "Mẹo nhớ: hai câu hỏi. (1) Ai sở hữu? Chọn hàng. (2) Cái gì được sở hữu: giống gì, một hay nhiều? Chọn cột. Sau đó kiểm tra chữ đầu của danh từ: nguyên âm thì giống cái đổi thành mon/ton/son."
+          ]
+        },
+        {
+          "h": "12. Ví dụ tổng hợp",
+          "examples": [
+            {
+              "fr": "Mon père travaille dans un hôpital.",
+              "vi": "Cha tôi làm việc trong một bệnh viện."
+            },
+            {
+              "fr": "Ma sœur et son mari habitent à Paris.",
+              "vi": "Chị tôi và chồng chị ấy sống ở Paris."
+            },
+            {
+              "fr": "Ton amie est très gentille.",
+              "vi": "Bạn (nữ) của bạn rất dễ thương."
+            },
+            {
+              "fr": "Nous cherchons nos clés.",
+              "vi": "Chúng tôi tìm chìa khóa của chúng tôi."
+            },
+            {
+              "fr": "Vos enfants parlent bien français.",
+              "vi": "Con của các bạn nói tiếng Pháp tốt."
+            },
+            {
+              "fr": "Leurs amis arrivent demain.",
+              "vi": "Bạn bè của họ đến vào ngày mai."
+            },
+            {
+              "fr": "Elle ne trouve pas son passeport.",
+              "vi": "Cô ấy không tìm thấy hộ chiếu của cô ấy."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
