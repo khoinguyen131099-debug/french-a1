@@ -13,6 +13,7 @@ import { renderToday } from './views/today.js';
 import { renderReview } from './views/review.js';
 import { renderRetry } from './views/retry.js';
 import { renderMistakes } from './views/mistakes.js';
+import { renderSearch } from './views/search.js';
 
 // Đường dẫn dạng #/<tên>/<tham số...>. NAV cho biết thẻ điều hướng nào sáng lên.
 const routes = {
@@ -26,6 +27,7 @@ const routes = {
   review: { view: renderReview, nav: '/study' },
   retry: { view: renderRetry, nav: '/study' },
   mistakes: { view: renderMistakes, nav: '/study' },
+  search: { view: renderSearch, nav: null },
   settings: { view: renderSettings, nav: '/settings' },
   words: { view: renderUserWords, nav: '/settings' },
 };

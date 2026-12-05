@@ -168,3 +168,15 @@ select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); p
 .tense-block { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 10px 0; }
 .tense-block summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+/* Tìm kiếm tất cả: nút kính lúp cố định ở góc trên bên phải */
+.search-btn {
+  position: fixed; z-index: 6;
+  top: calc(8px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--accent);
+}
+.search-btn:hover, .search-btn:focus-visible { border-color: var(--accent); outline: none; }
+main { padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.content-stack { display: grid; gap: 14px; }
+.search-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
