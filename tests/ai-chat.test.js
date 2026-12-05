@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
+import { parseKeyFile, maskKey, ghi, NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
 
 const enc = new TextEncoder();
 const sse = (...objs) => new Response(new ReadableStream({ start(c) { for (const o of objs) c.enqueue(enc.encode('data: ' + JSON.stringify(o) + '\n\n')); c.close(); } }), { status: 200 });
@@ -70,13 +70,14 @@ test('Gemini: gọi mô hình tự chọn, nhận chữ theo từng đoạn, key
   const out = await askAll(a, [{ role: 'user', text: 'Salut' }], (t) => chunks.push(t), { fetch });
   assert.equal(out, 'Bonjour'); assert.deepEqual(chunks, ['Bon', 'jour']);
   const gen = calls.find((c) => c.url.includes('streamGenerateContent'));
-  assert.ok(gen.url.includes('gemini-2.5-flash:'));
+  assert.ok(gen.url.includes('gemini-2.0-flash:')); // bỏ bản mới nhất (hạn mức thấp), dùng bản thứ 2 trở đi
   assert.ok(!gen.url.includes('KEY1')); assert.equal(gen.init.headers['x-goog-api-key'], 'KEY1');
   assert.equal(gen.init.credentials, 'omit');
   const body = JSON.parse(gen.init.body);
   assert.equal(body.contents[0].parts[0].text, 'Salut');
   assert.match(body.systemInstruction.parts[0].text, /tiếng Pháp/);
-  assert.equal(a.auto.gemini, 'gemini-2.5-flash');
+  assert.equal(a.auto.gemini, 'gemini-2.0-flash');
+  assert.equal(a.info['gemini|0|gemini-2.0-flash'].ok, 1); // ghi nhận cho phần Chi tiết
 });
 
 test('hết hạn mức key 1 thì tự thử key 2 cùng mô hình', async () => {
@@ -102,11 +103,11 @@ test('hết hạn mức mọi key ở mô hình đầu thì chuyển sang mô h�
   const fetch = async (url) => {
     if (url.includes('/models?')) return ok(MODELS);
     const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m);
-    return m === 'gemini-2.5-flash' ? err(429, {}) : sse(gem('xong'));
+    return m === 'gemini-2.0-flash' ? err(429, {}) : sse(gem('xong'));
   };
   const a = newState(); a.key.gemini = 'A';
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'xong');
-  assert.deepEqual(seen, ['gemini-2.5-flash', 'gemini-2.0-flash']);
+  assert.deepEqual(seen, ['gemini-2.0-flash', 'gemini-2.5-flash-lite']);
 });
 
 test('API key sai: báo rõ, không thử lặp vô ích', async () => {
@@ -136,4 +137,48 @@ test('bấm Dừng: báo "Đã dừng" (dung) thay vì lỗi', async () => {
   const a = newState(); a.key.gemini = 'k'; a.tay.gemini = true;
   const fetch = (url, init) => new Promise((_, rej) => { a.dung = true; init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))); a.ctrl.abort(); });
   await assert.rejects(callOnce(a, [{ role: 'user', text: 'q' }], 'gemini-2.5-flash', null, 'k', { fetch }), (e) => e.dung === true);
+});
+
+test('mô hình trả về rỗng: ghi lý do (finishReason) rồi thử mô hình kế tiếp', async () => {
+  const seen = [];
+  const fetch = async (url) => {
+    if (url.includes('/models?')) return ok(MODELS);
+    const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m);
+    return m === 'gemini-2.0-flash' ? sse({ candidates: [{ finishReason: 'SAFETY' }] }) : sse(gem('được rồi'));
+  };
+  const a = newState(); a.key.gemini = 'A';
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'được rồi');
+  assert.deepEqual(seen, ['gemini-2.0-flash', 'gemini-2.5-flash-lite']);
+  const r = a.info['gemini|0|gemini-2.0-flash'];
+  assert.equal(r.loi, 1); assert.match(r.why, /không trả nội dung \(SAFETY\)/);
+  const e = await callOnce(a, [{ role: 'user', text: 'q' }], 'gemini-2.0-flash', null, 'A', { fetch }).catch((x) => x);
+  assert.equal(e.rong, true); assert.equal(classify(e), 'tai');
+});
+
+test('Chi tiết key: đếm thành công, hết hạn mức (kèm loại hạn mức), lỗi khác', () => {
+  const a = newState();
+  ghi(a, 'gemini', 1, 'm', 'ok'); ghi(a, 'gemini', 1, 'm', 'ok');
+  ghi(a, 'gemini', 1, 'm', 'het', { raw: '"quotaid":"generaterequestsperdayperprojectpermodel"' });
+  ghi(a, 'gemini', 1, 'm', 'tai', {});
+  const r = a.info['gemini|1|m'];
+  assert.deepEqual([r.ok, r.het, r.loi], [2, 1, 1]);
+  assert.equal(r.why, 'máy chủ quá tải');
+  ghi(a, 'gemini', 1, 'm', 'het', { raw: '"quotaid":"requestsperday"' });
+  assert.match(a.info['gemini|1|m'].why, /theo ngày/);
+});
+
+test('nhập key từ tệp .txt: mỗi dòng một key, bỏ trống/ghi chú/trùng/dòng lạ, gộp với key đang có', () => {
+  const txt = '\uFEFF# ghi chú\r\nAIzaKEY00000001\r\n\r\n  AIzaKEY00000002  \nAIzaKEY00000001\ncó khoảng trắng\nngắn\n';
+  const r = parseKeyFile(txt, ['EXISTING-KEY-1']);
+  assert.deepEqual(r.keys, ['EXISTING-KEY-1', 'AIzaKEY00000001', 'AIzaKEY00000002']);
+  assert.deepEqual([r.added, r.dup, r.skipped], [2, 1, 2]);
+  assert.equal(parseKeyFile('EXISTING-KEY-1', ['EXISTING-KEY-1']).added, 0);
+  assert.equal(parseKeyFile('', []).keys.length, 0);
+  const many = Array.from({ length: 30 }, (_, i) => 'KEY-NUMBER-' + String(i).padStart(3, '0')).join('\n');
+  assert.equal(parseKeyFile(many, []).keys.length, 20); // tối đa 20 key
+});
+
+test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
+  assert.equal(maskKey('AIzaSyABCDEFGH1234'), '…1234');
+  assert.ok(!maskKey('AIzaSyABCDEFGH1234').includes('AIza'));
 });

@@ -28,6 +28,25 @@ export function applySaved(a, x) {
   return a;
 }
 
+// Nhập nhanh từ tệp .txt: mỗi dòng một API key. Bỏ dòng trống, dòng bắt đầu bằng # và các dòng có khoảng trắng hoặc quá ngắn.
+// Trả về danh sách key mới (đã gộp với key đang có, không trùng) và số dòng đã bỏ qua. Không bao giờ trả lại nội dung dòng bị bỏ.
+export const KEYFILE_MAX_BYTES = 64 * 1024;
+export const KEYFILE_MAX_KEYS = 20;
+export function parseKeyFile(text, existing = []) {
+  const have = new Set(existing), out = [...existing];
+  let added = 0, dup = 0, skipped = 0;
+  for (const raw of String(text).replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const l = raw.trim();
+    if (!l || l.startsWith('#')) continue;
+    if (/\s/.test(l) || l.length < 8 || l.length > 256) { skipped++; continue; }
+    if (have.has(l)) { dup++; continue; }
+    if (out.length >= KEYFILE_MAX_KEYS) { skipped++; continue; }
+    have.add(l); out.push(l); added++;
+  }
+  return { keys: out, added, dup, skipped };
+}
+export const maskKey = (k) => '…' + String(k).slice(-4);
+
 export function errMsg(status, ncc) {
   const ten = (NCC[ncc] || NCC.gemini).ten;
   if (status === 400) return 'Yêu cầu không hợp lệ (kiểm tra tên mô hình).';
@@ -78,7 +97,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
   const fetchFn = env.fetch || globalThis.fetch.bind(globalThis);
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 180000);
   a.ctrl = ctrl;
-  let out = '', tk = null, web = false, nguon = [], idleT = 0, idleHit = false, got = false;
+  let out = '', tk = null, web = false, nguon = [], idleT = 0, idleHit = false, got = false, ly = ''; // ly: lý do Google ghi khi không trả nội dung
   const giay = () => (got ? (a.web ? 75 : 40) : (a.web ? 45 : 15));
   // không nhận được dữ liệu nào trong một lúc thì coi là mô hình đang kẹt: ngắt để chuyển mô hình khác
   const reset = () => { clearTimeout(idleT); idleT = setTimeout(() => { idleHit = true; ctrl.abort(); }, giay() * 1000); };
@@ -129,6 +148,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
       await readSSE(r, (j) => {
         if (ncc === 'gemini') {
           const c0 = (j.candidates || [])[0] || {};
+          if ((j.promptFeedback || {}).blockReason) ly = 'bị chặn: ' + j.promptFeedback.blockReason; else if (c0.finishReason && c0.finishReason !== 'STOP') ly = c0.finishReason;
           const gc = (c0.groundingMetadata || {}).groundingChunks; if (gc && gc.length) nguon = gc;
         }
         them(textOf(j));
@@ -144,7 +164,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
       });
       if (ds.length) them('\n\n**Nguồn tìm kiếm:**\n' + ds.slice(0, 8).join('\n'));
     }
-    if (!out.trim()) throw new Error('AI không trả về nội dung (có thể bị chặn bởi bộ lọc an toàn).');
+    if (!out.trim()) throw Object.assign(new Error('Mô hình ' + model + ' không trả về nội dung' + (ly ? ' (' + ly + ')' : '') + '.'), { rong: true, ly }); // thử mô hình kế tiếp thay vì dừng
     return out.trim();
   } catch (e) {
     if (e.name === 'AbortError') {
@@ -223,6 +243,7 @@ async function listModelsAny(a, keys, env) {
 export const loadModels = listModelsAny;
 
 export function classify(e) {
+  if (e.rong) return 'tai'; // mô hình trả về rỗng: coi như mô hình đó đang lỗi, sang mô hình kế
   if (e.mang) return 'mang';
   if (e.keyLoi) return 'key';
   if (e.code === 'insufficient_quota') return 'key-het';
@@ -230,6 +251,21 @@ export function classify(e) {
   if (e.status === 404 || e.status === 403) return 'model';
   if (e.status >= 500 && e.status < 600) return 'tai';
   return 'khac';
+}
+export function loaiHan(x) {
+  const q = (x.quota || '') + ' ' + (x.raw || ''), t = [];
+  if (/perday|per_day/.test(q)) t.push('theo ngày'); else if (/perminute|per_minute/.test(q)) t.push('theo phút');
+  if (/inputtoken|tokens/.test(q)) t.push('token'); else if (/request/.test(q)) t.push('số lượt gọi');
+  if (/ground|search/.test(q)) t.push('tìm web');
+  return t.length ? ' (' + t.join(', ') + ')' : '';
+}
+// Ghi nhận từng lần gọi theo (key, mô hình) để hiện trong "Chi tiết" của khung cài đặt (chỉ ở bộ nhớ, không lưu).
+const LY_DO = { key: 'API key không hợp lệ', 'key-het': 'key hết hạn mức', model: 'không dùng được mô hình này', tai: 'máy chủ quá tải', mang: 'mất kết nối' };
+export function ghi(a, ncc, i, m, kq, e) {
+  const t = a.info || (a.info = {}), k = ncc + '|' + i + '|' + m, r = t[k] || (t[k] = { ok: 0, het: 0, loi: 0 });
+  if (kq === 'ok') { r.ok++; r.lastOk = Date.now(); return; }
+  if (kq === 'het') { r.het++; r.why = 'hết hạn mức' + loaiHan(e); } else { r.loi++; r.why = e && e.rong ? 'không trả nội dung' + (e.ly ? ' (' + e.ly + ')' : '') : LY_DO[kq] || 'lỗi'; }
+  r.t = Date.now();
 }
 export function restMs(e, loai) {
   if (loai === 'key' || loai === 'key-het') return 30 * 60000;
@@ -263,7 +299,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
     }
     models = rankModels(ncc, ids, a);
     if (!models.length) throw new Error('Không tìm thấy mô hình phù hợp trong tài khoản. Chọn tay và nhập tên mô hình.');
-    if (ncc === 'gemini') { const lite = models.filter((m) => /lite/.test(m)), chinh = models.filter((m) => !/lite/.test(m)); models = chinh.slice(0, 2).concat(lite.slice(0, 3)); } else models = models.slice(0, 7);
+    if (ncc === 'gemini') { const lite = models.filter((m) => /lite/.test(m)), chinh = models.filter((m) => !/lite/.test(m)); models = (chinh.length > 1 ? chinh.slice(1, 6) : chinh).concat(lite.slice(0, 3)); } // bỏ bản mới nhất (hạn mức thấp) nếu còn bản khác else models = models.slice(0, 7);
   }
   // Mô hình vừa trả lời được (trong 10 phút) thì thử trước.
   if (!tay) { const lan = a.auto[ncc]; if (lan && models.includes(lan) && Date.now() - (a.autoT || 0) < 600000) models = [lan].concat(models.filter((x) => x !== lan)); }
@@ -285,7 +321,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
             await sleep(800); out = await callOnce(a, hist, m, onChunk, keys[i], env);
           }
           const doi = a.lastKey[ncc] !== undefined && a.lastKey[ncc] !== i && keys.length > 1;
-          a.lastKey[ncc] = i; if (!tay) { a.auto[ncc] = m; a.autoT = Date.now(); }
+          ghi(a, ncc, i, m, 'ok'); a.lastKey[ncc] = i; if (!tay) { a.auto[ncc] = m; a.autoT = Date.now(); }
           if (!tay && ncc === 'gemini' && /lite/.test(m) && models.some((x) => !/lite/.test(x))) toast('Đang dùng bản Flash-Lite (Flash hết hạn mức): câu trả lời có thể kém chính xác hơn.');
           (a.loiDem || (a.loiDem = {}))[ncc + '|' + m] = 0;
           if (doi) toast('Đã chuyển sang API key ' + (i + 1) + '/' + keys.length);
@@ -293,7 +329,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
         } catch (e) {
           loi = e; const lo = classify(e);
           if (lo === 'khac') throw e;
-          nhatKy.push({ m, i, e, lo });
+          nhatKy.push({ m, i, e, lo }); ghi(a, ncc, i, m, lo, e);
           if (e.status === 404 && a.ds && a.ds[ncc]) a.ds[ncc] = a.ds[ncc].filter((x) => x !== m);
           if (lo === 'tai' || lo === 'mang') { const d = a.loiDem || (a.loiDem = {}); d[ncc + '|' + m] = (d[ncc + '|' + m] || 0) + 1; }
           if (lo === 'mang') {
@@ -324,7 +360,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
     r = await luot(true); if (r.out !== undefined) return r.out;
   }
   const e = r.loi;
-  const nhan = (x) => (x.keyLoi ? 'API key không hợp lệ' : x.status === 429 || x.code === 'insufficient_quota' ? 'hết hạn mức' : x.status === 404 ? 'không tìm thấy mô hình' : x.status >= 500 ? 'máy chủ lỗi' : x.mang ? 'lỗi mạng' : 'lỗi ' + (x.status || ''));
+  const nhan = (x) => (x.keyLoi ? 'API key không hợp lệ' : x.status === 429 || x.code === 'insufficient_quota' ? 'hết hạn mức' + loaiHan(x) : x.rong ? 'không trả nội dung' + (x.ly ? ' (' + x.ly + ')' : '') : x.status === 404 ? 'không tìm thấy mô hình' : x.status >= 500 ? 'máy chủ lỗi' : x.mang ? 'lỗi mạng' : 'lỗi ' + (x.status || ''));
   const duy = [], thay = new Set();
   for (const t of nhatKy) { const k = t.m + '|' + nhan(t.e); if (!thay.has(k)) { thay.add(k); duy.push('• ' + t.m + ': ' + nhan(t.e)); } }
   if (!e || !nhatKy.length) throw e;

@@ -3,7 +3,7 @@
 import { h } from '../ui/dom.js';
 import { renderMd } from '../ui/markdown.js';
 import { openMenu, closeMenu, toast } from '../ui/menu.js';
-import { NCC, MUC_CTX, newState, keysOf, askAll, loadModels, rankModels, CAN_TIM } from '../core/ai-chat.js';
+import { NCC, MUC_CTX, newState, keysOf, askAll, loadModels, rankModels, CAN_TIM, parseKeyFile, maskKey, KEYFILE_MAX_BYTES } from '../core/ai-chat.js';
 import { loadAiSettings, saveAiSettings } from '../core/ai-store.js';
 
 const MUC = { tudong: 'Tự động', nhanh: 'Nhanh' };
@@ -65,6 +65,50 @@ function fadeTail(root, f) {
   }
 }
 
+// Hộp xác nhận nhỏ nằm trong khung chat. Trả về Promise<boolean>.
+function confirmPanel(host, title, text, okLabel) {
+  return new Promise((done) => {
+    const close = (v) => { box.remove(); done(v); };
+    const box = h('div', { class: 'ai-overlay', role: 'alertdialog', 'aria-label': title, 'data-testid': 'ai-confirm' },
+      h('div', { class: 'ai-overlay-card' }, h('h2', null, title), h('p', null, text),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'danger', 'data-testid': 'ai-confirm-ok', onclick: () => close(true) }, okLabel),
+          h('button', { type: 'button', onclick: () => close(false) }, 'Hủy'))));
+    host.append(box);
+  });
+}
+
+// Chi tiết một key: từng mô hình dùng được hay đang hết hạn mức (kèm đếm ngược) và số lần thành công / hết hạn mức trong phiên.
+function detailPanel(a, i, host) {
+  const ncc = a.ncc, list = h('div', { class: 'ai-det', 'data-testid': 'ai-detail-list' });
+  const ms = [...rankModels(ncc, (a.ds || {})[ncc] || [], a)];
+  for (const k of Object.keys(a.info || {})) { const p = k.split('|'); const m = p.slice(2).join('|'); if (p[0] === ncc && p[1] === String(i) && !ms.includes(m)) ms.push(m); }
+  const dem = (n) => { const g = Math.ceil(n / 1000); return g >= 90 ? Math.round(g / 60) + ' phút' : g + ' giây'; };
+  function draw() {
+    list.replaceChildren();
+    if (!ms.length) { list.append(h('p', { class: 'muted' }, 'Chưa có dữ liệu. Hãy hỏi AI vài câu, hoặc bấm "Tải danh sách mô hình" rồi mở lại.')); return; }
+    const now = Date.now(), keyUntil = a.cool[ncc + '|' + i + '|*'] || 0;
+    if (keyUntil > now) {
+      const last = Object.values(a.info || {}).filter((x) => x.why).sort((x, y) => y.t - x.t)[0] || {};
+      list.append(h('p', { class: 'ai-det-bad' }, 'Key này đang nghỉ (' + (last.why || 'lỗi') + '), còn khoảng ' + dem(keyUntil - now) + '.'));
+    }
+    for (const m of ms) {
+      const r = (a.info || {})[ncc + '|' + i + '|' + m] || { ok: 0, het: 0, loi: 0 };
+      const until = Math.max(a.cool[ncc + '|' + i + '|' + m] || 0, keyUntil, a.cool[ncc + '|*|' + m] || 0), nghi = until > now;
+      list.append(h('div', { class: 'ai-det-row' },
+        h('div', { class: 'ai-det-m' }, m),
+        h('div', { class: 'ai-det-s ' + (nghi ? 'bad' : r.ok ? 'ok' : 'na') }, nghi ? (r.why || 'đang nghỉ') + ' · còn ~' + dem(until - now) : r.ok ? 'dùng được' : 'chưa dùng'),
+        h('div', { class: 'ai-det-c muted' }, 'Thành công ' + r.ok + ' · hết hạn mức ' + r.het + (r.loi ? ' · lỗi khác ' + r.loi : ''))));
+    }
+  }
+  draw(); const tm = setInterval(draw, 1000);
+  const panel = h('div', { class: 'ai-overlay', role: 'dialog', 'aria-label': 'Chi tiết API key', 'data-testid': 'ai-detail' },
+    h('div', { class: 'ai-overlay-card' }, h('h2', null, `Chi tiết API key ${i + 1} (${NCC[ncc].ten})`), list,
+      h('p', { class: 'muted ai-hint' }, 'Số liệu chỉ tính từ lúc mở app (không lưu). "Còn ~" là thời gian app tạm không gọi tổ hợp này; hết giờ app tự thử lại. Hạn mức theo ngày của Google làm mới khoảng 14–15 giờ (giờ Việt Nam).'),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-testid': 'ai-detail-close', onclick: () => { clearInterval(tm); panel.remove(); } }, 'Đóng'))));
+  host.append(panel);
+}
+
 // Hộp cài đặt: nhà cung cấp, API key, mô hình
 function settingsPanel(a, host, done) {
   const keysBox = h('div', { class: 'ai-keys' });
@@ -89,9 +133,34 @@ function settingsPanel(a, host, done) {
     const save = () => { a.key[a.ncc] = arr.join('\n'); a.cool = {}; delete a.lastKey[a.ncc]; persist(); };
     arr.forEach((k, i) => keysBox.append(h('div', { class: 'ai-keyrow' },
       h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'API key ' + (i + 1), placeholder: 'Dán API key ' + (i + 1), value: k, 'data-testid': 'ai-key', oninput: (e) => { arr[i] = e.target.value; save(); } }),
+      h('button', { type: 'button', class: 'small', 'aria-label': 'Chi tiết API key ' + (i + 1), 'data-testid': 'ai-key-detail', onclick: () => detailPanel(a, i, host) }, 'Chi tiết'),
       arr.length > 1 ? h('button', { type: 'button', class: 'small', 'aria-label': 'Xóa API key ' + (i + 1), onclick: () => { arr.splice(i, 1); save(); drawKeys(); } }, 'Xóa') : null)));
     keysBox.append(h('button', { type: 'button', class: 'small', onclick: () => { arr.push(''); save(); drawKeys(); const ins = keysBox.querySelectorAll('input'); ins[ins.length - 1].focus(); } }, '+ Thêm API key'));
   }
+  // Nhập nhanh: chọn hoặc kéo tệp .txt (mỗi dòng một key) vào ô. Tệp chỉ được đọc trên máy, không gửi đi đâu.
+  const dropMsg = h('div', { class: 'ai-drop-msg', role: 'status', 'aria-live': 'polite', 'data-testid': 'ai-drop-msg' });
+  async function importFile(file) {
+    if (!file) return;
+    if (file.size > KEYFILE_MAX_BYTES) { dropMsg.textContent = 'Tệp quá lớn (tối đa 64 KB). Chỉ cần một tệp .txt, mỗi dòng một key.'; return; }
+    if (!/\.txt$/i.test(file.name) && file.type && !file.type.startsWith('text/')) { dropMsg.textContent = 'Chỉ nhận tệp .txt.'; return; }
+    let text;
+    try { text = await file.text(); } catch { dropMsg.textContent = 'Không đọc được tệp.'; return; }
+    const cur = String(a.key[a.ncc] || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const r = parseKeyFile(text, cur);
+    text = '';
+    if (!r.added) { dropMsg.textContent = r.dup ? 'Các key trong tệp đã có sẵn (' + r.dup + ' trùng).' : 'Không tìm thấy key hợp lệ trong tệp (mỗi dòng một key, không có khoảng trắng).'; return; }
+    a.key[a.ncc] = r.keys.join('\n'); a.cool = {}; delete a.lastKey[a.ncc]; persist();
+    draw();
+    dropMsg.textContent = 'Đã thêm ' + r.added + ' key cho ' + NCC[a.ncc].ten + ' (' + r.keys.slice(-r.added).map(maskKey).join(', ') + ')' + (r.dup ? ', bỏ ' + r.dup + ' key trùng' : '') + (r.skipped ? ', bỏ ' + r.skipped + ' dòng không hợp lệ' : '') + '. Nên xóa tệp .txt khỏi máy sau khi nhập.';
+  }
+  const fileInp = h('input', { type: 'file', accept: '.txt,text/plain', class: 'file-input', tabindex: '-1', 'aria-hidden': 'true', 'data-testid': 'ai-keyfile', onchange: (e) => { importFile(e.target.files[0]); e.target.value = ''; } });
+  const dropZone = h('div', { class: 'ai-drop', 'data-testid': 'ai-drop',
+    ondragover: (e) => { e.preventDefault(); dropZone.classList.add('over'); },
+    ondragleave: () => dropZone.classList.remove('over'),
+    ondrop: (e) => { e.preventDefault(); dropZone.classList.remove('over'); importFile(e.dataTransfer && e.dataTransfer.files[0]); },
+  },
+  h('button', { type: 'button', class: 'ai-drop-btn', 'data-testid': 'ai-drop-pick', onclick: () => fileInp.click() }, 'Nhập nhanh từ tệp .txt'),
+  h('span', { class: 'muted' }, 'Chọn hoặc kéo tệp vào đây. Mỗi dòng một API key.'), fileInp);
   function draw() {
     drawKeys(); fillList();
     modelInp.value = a.model[a.ncc] || NCC[a.ncc].model;
@@ -102,10 +171,11 @@ function settingsPanel(a, host, done) {
         type: 'button', class: 'chip' + (a.ncc === k ? ' on' : ''), 'data-ncc': k, onclick: () => { a.ncc = k; persist(); draw(); },
       }, NCC[k].ten))),
       h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'API key ' + NCC[a.ncc].ten + ' (có thể thêm nhiều key)'), keysBox),
+      dropZone, dropMsg,
       h('p', { class: 'muted ai-hint' }, 'Hết hạn mức ở key này, app tự thử key kế tiếp với cùng mô hình; hết hạn mức ở mọi key thì chuyển sang mô hình khác. Với Gemini, hạn mức miễn phí tính theo dự án Google, nên hãy tạo các key ở các dự án khác nhau.'),
       h('label', { class: 'pick' }, tuDong, h('span', null, 'Tự động chọn mô hình (khuyên dùng): ưu tiên bản Flash mới nhất, hết hạn mức thì tự chuyển sang bản khác')),
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Mô hình (chỉ dùng khi tắt Tự động)'), modelInp, dl), dsBtn,
-      h('p', { class: 'ai-warn' }, 'Key chỉ lưu trên máy này (không có trong bản sao lưu). Nội dung bạn gửi sẽ đi tới máy chủ của Google (Gemini) hoặc OpenAI (ChatGPT). Đừng nhập thông tin cá nhân của bạn.'));
+      h('p', { class: 'ai-warn' }, 'Key chỉ lưu trên máy này (không có trong bản sao lưu); tệp .txt chỉ được đọc trên máy, không gửi đi đâu. Nội dung bạn gửi sẽ đi tới máy chủ của Google (Gemini) hoặc OpenAI (ChatGPT). Đừng nhập thông tin cá nhân của bạn.'));
   }
   modelInp.addEventListener('input', () => { a.model[a.ncc] = modelInp.value; persist(); });
   tuDong.addEventListener('change', () => { a.tay[a.ncc] = !tuDong.checked; persist(); draw(); });
@@ -292,7 +362,10 @@ export function aiPage(opts = {}) {
     if (e.ctrlKey || e.metaKey || (!e.shiftKey && mayTinh())) { e.preventDefault(); gui(); }
   });
 
-  const moi = () => { a.msgs = []; drawLog(); inp.focus(); };
+  const moi = async () => {
+    if (a.msgs.length && !(await confirmPanel(wrap, 'Xóa cuộc trò chuyện?', 'Toàn bộ hội thoại hiện tại sẽ bị xóa và không khôi phục được (lịch sử chat chỉ nằm trong bộ nhớ). Bạn có muốn bắt đầu cuộc trò chuyện mới?', 'Xóa và tạo mới'))) return;
+    a.msgs = []; drawLog(); inp.focus();
+  };
   const down = h('button', { type: 'button', class: 'gm-down', title: 'Cuộn xuống cuối', 'aria-label': 'Cuộn xuống cuối', onclick: () => log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }) }, ico('down', 22));
   log.addEventListener('scroll', upd, { passive: true });
   const plusBtn = iconBtn('plus', 'Thêm', () => openMenu(plusBtn, [{ label: 'Cuộc trò chuyện mới', icon: ico('edit', 20), fn: moi }, ...(a.ncc === 'gemini' ? [{ sep: true }, ...webItems()] : [])], { cls: 'gm' }), 'plus');

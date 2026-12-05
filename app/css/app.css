@@ -343,3 +343,18 @@ button.search-btn { cursor: pointer; padding: 0; }
 button.ai-btn{min-height:0;position:fixed;z-index:6;top:calc(8px + env(safe-area-inset-top,0px));right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);padding:0;cursor:pointer}
 button.ai-btn:hover,button.ai-btn:focus-visible{border-color:var(--accent);outline:none}
 .ask-ai-open{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+
+/* Chi tiết từng API key (chuyển từ so-tay-bac-si) */
+.ai-det{display:flex;flex-direction:column;gap:.5rem;margin:.2rem 0 .6rem}
+.ai-det-row{border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem;display:grid;gap:.1rem}
+.ai-det-m{font-weight:600;word-break:break-all}
+.ai-det-s{font-size:.9rem}.ai-det-s.ok{color:var(--good)}.ai-det-s.bad,.ai-det-bad{color:var(--red)}.ai-det-s.na{color:var(--muted)}
+.ai-det-c{font-size:.8rem}
+.ai-sheet .ai-keyrow button.small{white-space:nowrap}
+
+/* Nhập nhanh API key từ tệp .txt */
+.ai-drop{display:grid;gap:6px;justify-items:center;text-align:center;margin:10px 0 4px;padding:14px;border:2px dashed var(--line);border-radius:12px;background:var(--bg)}
+.ai-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.ai-sheet .ai-drop-btn{min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--card);color:var(--accent);font-weight:600}
+.ai-drop-msg{font-size:.9rem;margin:4px 0 8px;color:var(--good);overflow-wrap:anywhere}
+.ai-drop-msg:empty{display:none}
