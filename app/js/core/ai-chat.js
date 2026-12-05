@@ -6,8 +6,11 @@ export const NCC = {
   gemini: { ten: 'Gemini', model: 'gemini-flash-latest' },
   openai: { ten: 'ChatGPT', model: 'gpt-4o-mini' },
 };
-// Mô hình đầu tiên (chế độ Tự động): chờ chữ đầu tiên tối đa 5 giây (mọi key), không phản hồi thì chuyển mô hình kế tiếp.
-export const FIRST_WAIT_SEC = 5;
+// Mô hình đầu tiên (chế độ Tự động): mỗi key chờ chữ đầu tiên tối đa 3 giây; không phản hồi thì thử key kế tiếp,
+// hết các key mà vẫn không phản hồi thì chuyển mô hình kế tiếp.
+export const FIRST_WAIT_SEC = 3;
+// Từ mô hình thứ hai trở đi (Tự động): mỗi key chờ 5 giây, cũng thử hết các key rồi mới xuống mô hình sau.
+export const NEXT_WAIT_SEC = 5;
 export const MUC_CTX = 7; // chỉ gửi kèm ~6 tin gần nhất để tiết kiệm token
 
 export function systemPrompt(now = new Date()) {
@@ -100,7 +103,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 180000);
   a.ctrl = ctrl;
   let out = '', tk = null, web = false, nguon = [], idleT = 0, idleHit = false, got = false, ly = ''; // ly: lý do Google ghi khi không trả nội dung
-  const giay = () => (got ? (a.web ? 75 : 40) : (env.first && !a.web ? (a.firstWaitSec ?? FIRST_WAIT_SEC) : (a.web ? 45 : 15)));
+  const giay = () => (got ? (a.web ? 75 : 40) : (env.wait && !a.web ? env.wait : (a.web ? 45 : 15)));
   // không nhận được dữ liệu nào trong một lúc thì coi là mô hình đang kẹt: ngắt để chuyển mô hình khác
   const reset = () => { clearTimeout(idleT); idleT = setTimeout(() => { idleHit = true; ctrl.abort(); }, giay() * 1000); };
   const retry = () => { clearTimeout(to); return callOnce(a, hist, model, onChunk, key, env); };
@@ -173,7 +176,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
       if (a.dung) throw Object.assign(new Error('Đã dừng.'), { dung: true });
       if (idleHit) {
         if (out.trim()) throw Object.assign(new Error('Kết nối bị treo giữa chừng.'), { mang: true, out });
-        throw Object.assign(new Error('Mô hình ' + model + ' không phản hồi (quá ' + giay() + ' giây).'), { status: 504 });
+        throw Object.assign(new Error('Mô hình ' + model + ' không phản hồi (quá ' + giay() + ' giây).'), { status: 504, treo: true });
       }
       throw new Error('Quá thời gian chờ (180 giây).');
     }
@@ -316,9 +319,10 @@ export async function askAll(a, hist, onChunk, env = {}) {
         if (!boQua && (nghi(id) || nghi(idKey))) continue;
         dem++;
         a.thu = { model: m, key: i }; if (a.onTry) a.onTry();
+        const waitM = m === models[0] ? (a.firstWaitSec ?? FIRST_WAIT_SEC) : (a.nextWaitSec ?? NEXT_WAIT_SEC);
+        const envM = !tay && models.length > 1 ? { ...env, wait: waitM } : env; // chế độ Tự động: mỗi key chờ ngắn
         try {
           let out;
-          const envM = m === models[0] && !tay && models.length > 1 ? { ...env, first: true } : env; // mô hình đầu tiên: chờ ngắn
           try { out = await callOnce(a, hist, m, onChunk, keys[i], envM); } catch (e0) { // lỗi mạng thoáng qua khi chưa nhận chữ nào: thử lại ngay một lần
             if (!e0.mang || (e0.out || '').trim() || a.dung || (typeof navigator !== 'undefined' && navigator.onLine === false)) throw e0;
             await sleep(800); out = await callOnce(a, hist, m, onChunk, keys[i], envM);
@@ -344,6 +348,7 @@ export async function askAll(a, hist, onChunk, env = {}) {
             }
             a.cool[idM] = now() + restMs(e, lo); break;
           }
+          if (lo === 'tai' && e.treo && envM.wait && i < thuTu.length - 1) { a.cool[id] = now() + restMs(e, lo); continue; } // treo ở key này: thử key kế tiếp (mỗi key chờ ngắn)
           if (lo === 'tai') { a.cool[idM] = now() + restMs(e, lo); break; }
           a.cool[lo === 'key' || lo === 'key-het' ? idKey : id] = now() + restMs(e, lo);
         }

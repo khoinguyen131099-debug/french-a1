@@ -183,7 +183,7 @@ test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
   assert.ok(!maskKey('AIzaSyABCDEFGH1234').includes('AIza'));
 });
 
-test('mô hình đầu tiên không phản hồi trong 5 giây (mọi key) thì chuyển ngay mô hình kế tiếp', async () => {
+test('mô hình đầu tiên: mỗi key chờ 3 giây, hết các key mà vẫn treo thì mới chuyển mô hình kế tiếp', async () => {
   const seen = [];
   const fetch = (url, init) => {
     if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
@@ -191,17 +191,45 @@ test('mô hình đầu tiên không phản hồi trong 5 giây (mọi key) thì 
     if (m === 'gemini-2.0-flash') return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' })))); // treo
     return Promise.resolve(sse(gem('nhanh')));
   };
-  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05; // rút ngắn 5 giây để test chạy nhanh
+  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05; // rút ngắn 3 giây để test chạy nhanh
   const t0 = Date.now();
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'nhanh');
   assert.ok(Date.now() - t0 < 3000);
-  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.5-flash-lite/A']); // treo thì sang mô hình khác, không thử key B của mô hình treo
+  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B', 'gemini-2.5-flash-lite/A']); // treo ở key A thì thử key B; hết key mới sang mô hình khác
   assert.match(a.info['gemini|0|gemini-2.0-flash'].why, /máy chủ quá tải|không phản hồi|lỗi/);
 });
 
-test('mặc định chờ 5 giây cho mô hình đầu tiên; chọn tay thì không rút ngắn', async () => {
-  assert.equal((await import('../app/js/core/ai-chat.js')).FIRST_WAIT_SEC, 5);
+test('mặc định chờ 3 giây cho mô hình đầu tiên; chọn tay thì không rút ngắn', async () => {
+  assert.equal((await import('../app/js/core/ai-chat.js')).FIRST_WAIT_SEC, 3);
+  assert.equal((await import('../app/js/core/ai-chat.js')).NEXT_WAIT_SEC, 5);
   const a = newState(); a.key.gemini = 'A'; a.tay.gemini = true; a.model.gemini = 'gemini-2.0-flash'; a.firstWaitSec = 0.01;
   const fetch = async () => { await new Promise((r) => setTimeout(r, 80)); return sse(gem('chậm nhưng được')); }; // chậm hơn 0,01 giây nhưng chọn tay nên vẫn đợi
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'chậm nhưng được');
+});
+
+test('mô hình đầu treo ở key A nhưng key B phản hồi: dùng luôn key B, không đổi mô hình', async () => {
+  const seen = [];
+  const fetch = (url, init) => {
+    if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
+    const k = init.headers['x-goog-api-key']; seen.push(/models\/([^:]+):/.exec(url)[1] + '/' + k);
+    if (k === 'A') return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
+    return Promise.resolve(sse(gem('key B được')));
+  };
+  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05;
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'key B được');
+  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B']);
+});
+
+test('mô hình thứ hai trở đi cũng thử hết các key (mỗi key chờ ngắn) rồi mới xuống mô hình sau', async () => {
+  const seen = [];
+  const hang = (init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
+  const fetch = (url, init) => {
+    if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
+    const m = /models\/([^:]+):/.exec(url)[1], k = init.headers['x-goog-api-key']; seen.push(m + '/' + k);
+    return m === 'gemini-2.0-flash-lite' ? Promise.resolve(sse(gem('xong'))) : hang(init);
+  };
+  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.03; a.nextWaitSec = 0.03;
+  a.ds = { gemini: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'] }; // thứ tự thử: 2.0-flash, 2.5-flash-lite, 2.0-flash-lite
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'xong');
+  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B', 'gemini-2.5-flash-lite/A', 'gemini-2.5-flash-lite/B', 'gemini-2.0-flash-lite/A']);
 });
