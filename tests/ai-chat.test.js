@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseKeyFile, maskKey, ghi, NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
+import { sapMoi, chenTheoGoiY, chonOf, lamMoiDs, tomTatDs, parseKeyFile, extractKeys, waitFor, maskKey, ghi, NCC, newState, keysOf, savedFields, applySaved, readSSE, rankModels, thinkingConfig, askAll, kiemTraHanMuc, tomTatKiemTra, giaiThichLoi, msDenNuaDemPT, thoiGian, bamKey, callOnce, classify, systemPrompt } from '../app/js/core/ai-chat.js';
 
 const enc = new TextEncoder();
 const sse = (...objs) => new Response(new ReadableStream({ start(c) { for (const o of objs) c.enqueue(enc.encode('data: ' + JSON.stringify(o) + '\n\n')); c.close(); } }), { status: 200 });
@@ -24,7 +24,7 @@ test('nhà cung cấp: Gemini và ChatGPT; nhiều key mỗi dòng một key', (
 test('lưu cài đặt: chỉ nhà cung cấp, key, mô hình; không lưu tin nhắn; nạp bỏ qua dữ liệu lạ', () => {
   const a = newState(); a.key.gemini = 'k'; a.msgs.push({ role: 'user', text: 'x' }); a.tay.gemini = true; a.model.gemini = 'm';
   const s = savedFields(a);
-  assert.deepEqual(Object.keys(s).sort(), ['key', 'model', 'muc', 'ncc', 'tay']);
+  assert.deepEqual(Object.keys(s).sort(), ['chon', 'key', 'kt', 'model', 'muc', 'ncc', 'tay']);
   const b = applySaved(newState(), JSON.parse(JSON.stringify(s)));
   assert.equal(b.key.gemini, 'k'); assert.equal(b.tay.gemini, true); assert.equal(b.msgs.length, 0);
   assert.equal(applySaved(newState(), { ncc: 'khác', key: 5 }).ncc, 'gemini');
@@ -70,14 +70,14 @@ test('Gemini: gọi mô hình tự chọn, nhận chữ theo từng đoạn, key
   const out = await askAll(a, [{ role: 'user', text: 'Salut' }], (t) => chunks.push(t), { fetch });
   assert.equal(out, 'Bonjour'); assert.deepEqual(chunks, ['Bon', 'jour']);
   const gen = calls.find((c) => c.url.includes('streamGenerateContent'));
-  assert.ok(gen.url.includes('gemini-2.0-flash:')); // bỏ bản mới nhất (hạn mức thấp), dùng bản thứ 2 trở đi
+  assert.ok(gen.url.includes('gemini-2.5-flash:')); // bản Flash mới nhất được thử đầu tiên
   assert.ok(!gen.url.includes('KEY1')); assert.equal(gen.init.headers['x-goog-api-key'], 'KEY1');
   assert.equal(gen.init.credentials, 'omit');
   const body = JSON.parse(gen.init.body);
   assert.equal(body.contents[0].parts[0].text, 'Salut');
   assert.match(body.systemInstruction.parts[0].text, /tiếng Pháp/);
-  assert.equal(a.auto.gemini, 'gemini-2.0-flash');
-  assert.equal(a.info['gemini|0|gemini-2.0-flash'].ok, 1); // ghi nhận cho phần Chi tiết
+  assert.equal(a.auto.gemini, 'gemini-2.5-flash');
+  assert.equal(a.info['gemini|0|gemini-2.5-flash'].ok, 1); // ghi nhận cho phần Chi tiết
 });
 
 test('hết hạn mức key 1 thì tự thử key 2 cùng mô hình', async () => {
@@ -103,11 +103,11 @@ test('hết hạn mức mọi key ở mô hình đầu thì chuyển sang mô h�
   const fetch = async (url) => {
     if (url.includes('/models?')) return ok(MODELS);
     const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m);
-    return m === 'gemini-2.0-flash' ? err(429, {}) : sse(gem('xong'));
+    return m === 'gemini-2.5-flash' ? err(429, {}) : sse(gem('xong'));
   };
   const a = newState(); a.key.gemini = 'A';
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'xong');
-  assert.deepEqual(seen, ['gemini-2.0-flash', 'gemini-2.5-flash-lite']);
+  assert.deepEqual(seen, ['gemini-2.5-flash', 'gemini-2.0-flash']);
 });
 
 test('API key sai: báo rõ, không thử lặp vô ích', async () => {
@@ -144,14 +144,14 @@ test('mô hình trả về rỗng: ghi lý do (finishReason) rồi thử mô hì
   const fetch = async (url) => {
     if (url.includes('/models?')) return ok(MODELS);
     const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m);
-    return m === 'gemini-2.0-flash' ? sse({ candidates: [{ finishReason: 'SAFETY' }] }) : sse(gem('được rồi'));
+    return m === 'gemini-2.5-flash' ? sse({ candidates: [{ finishReason: 'SAFETY' }] }) : sse(gem('được rồi'));
   };
   const a = newState(); a.key.gemini = 'A';
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'được rồi');
-  assert.deepEqual(seen, ['gemini-2.0-flash', 'gemini-2.5-flash-lite']);
-  const r = a.info['gemini|0|gemini-2.0-flash'];
+  assert.deepEqual(seen, ['gemini-2.5-flash', 'gemini-2.0-flash']);
+  const r = a.info['gemini|0|gemini-2.5-flash'];
   assert.equal(r.loi, 1); assert.match(r.why, /không trả nội dung \(SAFETY\)/);
-  const e = await callOnce(a, [{ role: 'user', text: 'q' }], 'gemini-2.0-flash', null, 'A', { fetch }).catch((x) => x);
+  const e = await callOnce(a, [{ role: 'user', text: 'q' }], 'gemini-2.5-flash', null, 'A', { fetch }).catch((x) => x);
   assert.equal(e.rong, true); assert.equal(classify(e), 'tai');
 });
 
@@ -167,15 +167,22 @@ test('Chi tiết key: đếm thành công, hết hạn mức (kèm loại hạn 
   assert.match(a.info['gemini|1|m'].why, /theo ngày/);
 });
 
-test('nhập key từ tệp .txt: mỗi dòng một key, bỏ trống/ghi chú/trùng/dòng lạ, gộp với key đang có', () => {
-  const txt = '\uFEFF# ghi chú\r\nAIzaKEY00000001\r\n\r\n  AIzaKEY00000002  \nAIzaKEY00000001\ncó khoảng trắng\nngắn\n';
-  const r = parseKeyFile(txt, ['EXISTING-KEY-1']);
-  assert.deepEqual(r.keys, ['EXISTING-KEY-1', 'AIzaKEY00000001', 'AIzaKEY00000002']);
-  assert.deepEqual([r.added, r.dup, r.skipped], [2, 1, 2]);
-  assert.equal(parseKeyFile('EXISTING-KEY-1', ['EXISTING-KEY-1']).added, 0);
-  assert.equal(parseKeyFile('', []).keys.length, 0);
-  const many = Array.from({ length: 30 }, (_, i) => 'KEY-NUMBER-' + String(i).padStart(3, '0')).join('\n');
-  assert.equal(parseKeyFile(many, []).keys.length, 20); // tối đa 20 key
+test('nhập key từ tệp .txt: nhận theo hình dạng (AIza…, sk-…), mỗi tab chỉ nhận key của mình', () => {
+  const g1 = 'AIza' + 'a'.repeat(35), g2 = 'AIza' + 'b'.repeat(35), o1 = 'sk-' + 'x'.repeat(30);
+  const f = extractKeys(`# ghi chú\nGEMINI=${g1}\n${g2}\nOPENAI_KEY = "${o1}"\n${g1}\n`, 'gemini');
+  assert.deepEqual(f.gemini, [g1, g2]); assert.deepEqual(f.openai, [o1]);
+  const r = parseKeyFile(`${g1}\n${g2}\n${o1}\n`, 'gemini', [g1]);
+  assert.deepEqual(r.keys, [g1, g2]); assert.deepEqual([r.added, r.dup, r.other], [1, 1, 1]);
+  const o = parseKeyFile(`${g1}\n${o1}\n`, 'openai', []);
+  assert.deepEqual(o.keys, [o1]); assert.equal(o.other, 1);
+});
+
+test('nhập key từ tệp .txt: không có key đúng hình dạng thì mỗi dòng dài >= 20 ký tự, không dấu cách là key của tab đang chọn', () => {
+  const r = parseKeyFile('\uFEFF# ghi chú\r\nMYKEY-ABCDEFGHIJKLMN-1\r\n\r\nngắn\ncó khoảng trắng ở đây dài hơn hai mươi ký tự\nkey: MYKEY-ZZZZZZZZZZZZZZ-2\n', 'gemini', []);
+  assert.deepEqual(r.keys, ['MYKEY-ABCDEFGHIJKLMN-1', 'MYKEY-ZZZZZZZZZZZZZZ-2']);
+  assert.equal(parseKeyFile('', 'gemini', []).keys.length, 0);
+  const many = Array.from({ length: 30 }, (_, i) => 'KEY-NUMBER-ABCDEFGH-' + String(i).padStart(3, '0')).join('\n');
+  assert.equal(parseKeyFile(many, 'gemini', []).keys.length, 20); // tối đa 20 key
 });
 
 test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
@@ -183,53 +190,158 @@ test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
   assert.ok(!maskKey('AIzaSyABCDEFGH1234').includes('AIza'));
 });
 
-test('mô hình đầu tiên: mỗi key chờ 3 giây, hết các key mà vẫn treo thì mới chuyển mô hình kế tiếp', async () => {
+test('thời gian chờ chữ đầu mỗi key: Flash mới nhất 2 giây, mô hình kế 2 giây, hai mô hình sau nữa 3 giây, còn lại chờ thường', () => {
+  const ms = ['new', 'm1', 'm2', 'm3', 'm4', 'm5'];
+  assert.deepEqual(ms.map((m) => waitFor(m, ms, 'new')), [3, 3, 5, 5, 0, 0]);
+  assert.deepEqual(['a', 'b', 'c', 'd'].map((m) => waitFor(m, ['a', 'b', 'c', 'd'])), [3, 3, 5, 5]); // không có bản "mới nhất" riêng (ChatGPT)
+});
+
+const hang = (init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
+const GEM4 = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'];
+
+test('mô hình treo: mỗi key chờ ngắn rồi thử key kế; hết key mới xuống mô hình sau', async () => {
   const seen = [];
   const fetch = (url, init) => {
     if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
-    const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m + '/' + init.headers['x-goog-api-key']);
-    if (m === 'gemini-2.0-flash') return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' })))); // treo
-    return Promise.resolve(sse(gem('nhanh')));
+    const m = /models\/([^:]+):/.exec(url)[1], k = init.headers['x-goog-api-key']; seen.push(m + '/' + k);
+    return m === 'gemini-2.0-flash' ? Promise.resolve(sse(gem('xong'))) : hang(init);
   };
-  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05; // rút ngắn 3 giây để test chạy nhanh
-  const t0 = Date.now();
-  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'nhanh');
-  assert.ok(Date.now() - t0 < 3000);
-  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B', 'gemini-2.5-flash-lite/A']); // treo ở key A thì thử key B; hết key mới sang mô hình khác
-  assert.match(a.info['gemini|0|gemini-2.0-flash'].why, /máy chủ quá tải|không phản hồi|lỗi/);
+  const a = newState(); a.key.gemini = 'A\nB'; a.waitOverride = 0.03;
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'xong');
+  assert.deepEqual(seen, ['gemini-2.5-flash/A', 'gemini-2.5-flash/B', 'gemini-2.0-flash/A']);
 });
 
-test('mặc định chờ 3 giây cho mô hình đầu tiên; chọn tay thì không rút ngắn', async () => {
-  assert.equal((await import('../app/js/core/ai-chat.js')).FIRST_WAIT_SEC, 3);
-  assert.equal((await import('../app/js/core/ai-chat.js')).NEXT_WAIT_SEC, 5);
-  const a = newState(); a.key.gemini = 'A'; a.tay.gemini = true; a.model.gemini = 'gemini-2.0-flash'; a.firstWaitSec = 0.01;
-  const fetch = async () => { await new Promise((r) => setTimeout(r, 80)); return sse(gem('chậm nhưng được')); }; // chậm hơn 0,01 giây nhưng chọn tay nên vẫn đợi
-  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'chậm nhưng được');
-});
-
-test('mô hình đầu treo ở key A nhưng key B phản hồi: dùng luôn key B, không đổi mô hình', async () => {
+test('mô hình treo ở key A nhưng key B phản hồi: dùng luôn key B, không đổi mô hình', async () => {
   const seen = [];
   const fetch = (url, init) => {
     if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
     const k = init.headers['x-goog-api-key']; seen.push(/models\/([^:]+):/.exec(url)[1] + '/' + k);
-    if (k === 'A') return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
-    return Promise.resolve(sse(gem('key B được')));
+    return k === 'A' ? hang(init) : Promise.resolve(sse(gem('key B được')));
   };
-  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05;
+  const a = newState(); a.key.gemini = 'A\nB'; a.waitOverride = 0.03;
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'key B được');
-  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B']);
+  assert.deepEqual(seen, ['gemini-2.5-flash/A', 'gemini-2.5-flash/B']);
 });
 
-test('mô hình thứ hai trở đi cũng thử hết các key (mỗi key chờ ngắn) rồi mới xuống mô hình sau', async () => {
+test('các mô hình sau cũng thử hết key rồi mới xuống tiếp; chọn tay thì không rút ngắn thời gian chờ', async () => {
   const seen = [];
-  const hang = (init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' }))));
   const fetch = (url, init) => {
     if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
     const m = /models\/([^:]+):/.exec(url)[1], k = init.headers['x-goog-api-key']; seen.push(m + '/' + k);
     return m === 'gemini-2.0-flash-lite' ? Promise.resolve(sse(gem('xong'))) : hang(init);
   };
-  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.03; a.nextWaitSec = 0.03;
-  a.ds = { gemini: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'] }; // thứ tự thử: 2.0-flash, 2.5-flash-lite, 2.0-flash-lite
+  const a = newState(); a.key.gemini = 'A\nB'; a.waitOverride = 0.03; a.ds = { gemini: GEM4 };
   assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'xong');
-  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.0-flash/B', 'gemini-2.5-flash-lite/A', 'gemini-2.5-flash-lite/B', 'gemini-2.0-flash-lite/A']);
+  assert.deepEqual(seen, ['gemini-2.5-flash/A', 'gemini-2.5-flash/B', 'gemini-2.0-flash/A', 'gemini-2.0-flash/B', 'gemini-2.5-flash-lite/A', 'gemini-2.5-flash-lite/B', 'gemini-2.0-flash-lite/A']);
+  const b = newState(); b.key.gemini = 'A'; b.tay.gemini = true; b.model.gemini = 'gemini-2.0-flash'; b.waitOverride = 0.01;
+  const slow = async () => { await new Promise((r) => setTimeout(r, 80)); return sse(gem('chậm nhưng được')); };
+  assert.equal(await askAll(b, [{ role: 'user', text: 'q' }], null, { fetch: slow }), 'chậm nhưng được');
+});
+
+test('xếp mô hình đã tick: bản thường trước, Lite/mini/nano sau, mỗi nhóm mới đến cũ; tick chèn đúng vị trí gợi ý', () => {
+  assert.deepEqual(sapMoi(['gemini-2.0-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']), ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite']);
+  const c = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  chenTheoGoiY(c, 'gemini-2.0-flash'); chenTheoGoiY(c, 'gemini-2.0-flash'); // chèn một lần, không trùng
+  assert.deepEqual(c, ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite']);
+  const d = ['gemini-2.0-flash', 'gemini-2.5-flash']; // người học đã tự đổi thứ tự: tick thêm không làm đảo thứ tự cũ
+  chenTheoGoiY(d, 'gemini-3-flash'); assert.deepEqual(d, ['gemini-3-flash', 'gemini-2.0-flash', 'gemini-2.5-flash']);
+});
+
+test('chế độ tự chọn: loại mô hình omni khỏi tự động', () => {
+  assert.deepEqual(rankModels('openai', ['gpt-4o', 'gpt-4o-mini']), ['gpt-4o-mini', 'gpt-4o']);
+  assert.ok(!rankModels('gemini', ['gemini-2.5-flash', 'gemini-2.5-flash-omni']).includes('gemini-2.5-flash-omni'));
+});
+
+test('đã tick mô hình: chỉ chạy các mô hình đó, đúng thứ tự trong bảng, không đoán mô hình vừa dùng', async () => {
+  const seen = [];
+  const fetch = async (url) => {
+    if (url.includes('/models?')) return ok(MODELS);
+    const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m);
+    return m === 'gemini-2.5-flash-lite' ? err(429, {}) : sse(gem('ok'));
+  };
+  const a = newState(); a.key.gemini = 'A';
+  chonOf(a, 'gemini').push('gemini-2.5-flash-lite', 'gemini-2.0-flash'); // người học đặt Lite lên trước
+  a.auto.gemini = 'gemini-2.5-flash'; a.autoT = Date.now(); // dù mô hình khác vừa trả lời, vẫn theo bảng
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'ok');
+  assert.deepEqual(seen, ['gemini-2.5-flash-lite', 'gemini-2.0-flash']);
+});
+
+test('đã tick mà không mô hình nào còn trong tài khoản: báo rõ cách xử lý', async () => {
+  const fetch = async (url) => (url.includes('/models?') ? ok(MODELS) : sse(gem('ok')));
+  const a = newState(); a.key.gemini = 'A'; chonOf(a, 'gemini').push('gemini-1.0-pro');
+  await assert.rejects(askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), /Cập nhật danh sách mô hình/);
+});
+
+test('cập nhật danh sách mô hình: báo mô hình mới / bị gỡ, xóa dấu lỗi trong phiên; danh sách tick được lưu', async () => {
+  let list = MODELS;
+  const fetch = async () => ok(list);
+  const a = newState(); a.key.gemini = 'A'; a.loiDem = { 'gemini|x': 3 };
+  const k1 = await lamMoiDs(a, { fetch }); assert.equal(k1.tong, 3); assert.deepEqual(k1.them, []);
+  list = { models: [{ name: 'models/gemini-3-flash', supportedGenerationMethods: ['generateContent'] }, MODELS.models[0]] };
+  const k2 = await lamMoiDs(a, { fetch });
+  assert.deepEqual(k2.them, ['gemini-3-flash']); assert.deepEqual(k2.bo.sort(), ['gemini-2.0-flash', 'gemini-2.5-flash-lite']);
+  assert.deepEqual(a.loiDem, {}); assert.ok(a.dsT.gemini > 0);
+  assert.match(tomTatDs(k2), /Mới: gemini-3-flash.*Đã bị gỡ/);
+  chonOf(a, 'gemini').push('gemini-3-flash');
+  const b = applySaved(newState(), JSON.parse(JSON.stringify(savedFields(a))));
+  assert.deepEqual(b.chon.gemini, ['gemini-3-flash']);
+  assert.deepEqual(applySaved(newState(), { chon: { gemini: [1, 'a'], openai: 'x' } }).chon, { gemini: ['a'] });
+});
+
+test('hạn mức theo ngày: nghỉ tới nửa đêm giờ Thái Bình Dương, nhớ trên máy, nhập key khác thì thử lại', async () => {
+  const ms = msDenNuaDemPT(new Date('2026-12-05T12:00:00Z')); // 04:00 PST -> còn 20 giờ + 2 phút
+  assert.equal(ms, (20 * 3600 + 120) * 1000);
+  assert.equal(thoiGian(45), '45 giây'); assert.equal(thoiGian(600), '10 phút'); assert.equal(thoiGian(7260), '2 giờ 1 phút');
+  const kho = {}, het = { load: async () => ({ ...kho }), save: async (o) => { for (const k of Object.keys(kho)) delete kho[k]; Object.assign(kho, o); } };
+  const used = [];
+  const fetch = async (url) => {
+    if (url.includes('/models?')) return ok(MODELS);
+    const m = /models\/([^:]+):/.exec(url)[1]; used.push(m);
+    return m === 'gemini-2.5-flash' ? err(429, { error: { status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel' }] }] } }) : sse(gem('ok'));
+  };
+  const a = newState(); a.key.gemini = 'A';
+  await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch, het });
+  const k = Object.keys(kho).find((x) => x.endsWith('|gemini-2.5-flash'));
+  assert.ok(k, 'đã nhớ tổ hợp hết hạn mức theo ngày'); assert.ok(kho[k] - Date.now() > 60 * 60000);
+  assert.ok(!JSON.stringify(kho).includes('"A"') && k.split('|')[1] === await bamKey('A'), 'chỉ lưu mã băm, không lưu key');
+  // mở lại app (trạng thái mới): vẫn không thử lại mô hình đã hết hạn mức
+  used.length = 0; const b = newState(); b.key.gemini = 'A';
+  await askAll(b, [{ role: 'user', text: 'q' }], null, { fetch, het });
+  assert.ok(!used.includes('gemini-2.5-flash'));
+});
+
+test('lỗi chi tiết: ghi lại lần lỗi gần nhất (đã ẩn key) và giải thích', () => {
+  const a = newState();
+  ghi(a, 'gemini', 0, 'm', 'tai', { status: 504, treo: true, dauHan: true, gio: 3, message: 'x AIzaSyABCDEFGHIJKLMNOPQRS y' });
+  const r = a.info['gemini|0|m'];
+  assert.equal(r.last.status, 504); assert.equal(r.last.gio, 3); assert.ok(!/AIza/.test(r.last.msg));
+  assert.match(r.why, /không phản hồi kịp/);
+  assert.match(giaiThichLoi(r.last)[0], /3 giây/);
+  assert.match(giaiThichLoi({ status: 429, quota: 'perday' })[0], /theo ngày/);
+  assert.match(giaiThichLoi({ status: 404 })[0], /không còn/);
+});
+
+test('tự kiểm tra hạn mức: mô hình 1 với mọi key trước, hết hạn mức thì hạ mô hình; nội dung cố định "ok", không gửi nội dung người học', async () => {
+  const goi = [], bodies = [];
+  const fetch = async (url, init) => {
+    if (url.includes('/models?')) return ok(MODELS);
+    const m = /models\/([^:]+):/.exec(url)[1]; goi.push(m + '|' + init.headers['x-goog-api-key']); bodies.push(init.body);
+    return m === 'gemini-2.5-flash' ? err(429, { error: { status: 'RESOURCE_EXHAUSTED' } }) : ok(gem('o'));
+  };
+  const a = newState(); a.key.gemini = 'A\nB';
+  const r = await kiemTraHanMuc(a, { fetch });
+  assert.deepEqual(goi, ['gemini-2.5-flash|A', 'gemini-2.5-flash|B', 'gemini-2.0-flash|A', 'gemini-2.0-flash|B']);
+  assert.ok(bodies.every((b) => JSON.parse(b).contents[0].parts[0].text === 'ok' && JSON.parse(b).generationConfig.maxOutputTokens === 1));
+  assert.equal(r.thang, 'gemini-2.0-flash'); assert.equal(r.ha, 1);
+  assert.match(tomTatKiemTra(r), /dùng gemini-2\.0-flash/);
+  assert.equal(a.auto.gemini, 'gemini-2.0-flash'); assert.equal(a.lastKey.gemini, 0);
+  assert.equal(await kiemTraHanMuc(a, { fetch }), null, 'mỗi phiên chỉ kiểm tra một lần');
+});
+
+test('tự kiểm tra hạn mức: tắt công tắc, đã hỏi thật, hoặc không phải Gemini thì không gọi gì', async () => {
+  const fetch = async () => { throw new Error('không được gọi mạng'); };
+  const a = newState(); a.key.gemini = 'A'; a.kt = false; assert.equal(await kiemTraHanMuc(a, { fetch }), null);
+  const b = newState(); b.key.gemini = 'A'; b.busy = true; assert.equal(await kiemTraHanMuc(b, { fetch }), null);
+  const c = newState(); c.ncc = 'openai'; c.key.openai = 'sk-x'; assert.equal(await kiemTraHanMuc(c, { fetch }), null);
+  assert.equal(applySaved(newState(), { kt: false }).kt, false); assert.equal(savedFields(newState()).kt, true);
 });
