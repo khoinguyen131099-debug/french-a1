@@ -6,6 +6,8 @@ export const NCC = {
   gemini: { ten: 'Gemini', model: 'gemini-flash-latest' },
   openai: { ten: 'ChatGPT', model: 'gpt-4o-mini' },
 };
+// Mô hình đầu tiên (chế độ Tự động): chờ chữ đầu tiên tối đa 5 giây (mọi key), không phản hồi thì chuyển mô hình kế tiếp.
+export const FIRST_WAIT_SEC = 5;
 export const MUC_CTX = 7; // chỉ gửi kèm ~6 tin gần nhất để tiết kiệm token
 
 export function systemPrompt(now = new Date()) {
@@ -98,7 +100,7 @@ export async function callOnce(a, hist, model, onChunk, key, env = {}) {
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 180000);
   a.ctrl = ctrl;
   let out = '', tk = null, web = false, nguon = [], idleT = 0, idleHit = false, got = false, ly = ''; // ly: lý do Google ghi khi không trả nội dung
-  const giay = () => (got ? (a.web ? 75 : 40) : (a.web ? 45 : 15));
+  const giay = () => (got ? (a.web ? 75 : 40) : (env.first && !a.web ? (a.firstWaitSec ?? FIRST_WAIT_SEC) : (a.web ? 45 : 15)));
   // không nhận được dữ liệu nào trong một lúc thì coi là mô hình đang kẹt: ngắt để chuyển mô hình khác
   const reset = () => { clearTimeout(idleT); idleT = setTimeout(() => { idleHit = true; ctrl.abort(); }, giay() * 1000); };
   const retry = () => { clearTimeout(to); return callOnce(a, hist, model, onChunk, key, env); };
@@ -316,9 +318,10 @@ export async function askAll(a, hist, onChunk, env = {}) {
         a.thu = { model: m, key: i }; if (a.onTry) a.onTry();
         try {
           let out;
-          try { out = await callOnce(a, hist, m, onChunk, keys[i], env); } catch (e0) { // lỗi mạng thoáng qua khi chưa nhận chữ nào: thử lại ngay một lần
+          const envM = m === models[0] && !tay && models.length > 1 ? { ...env, first: true } : env; // mô hình đầu tiên: chờ ngắn
+          try { out = await callOnce(a, hist, m, onChunk, keys[i], envM); } catch (e0) { // lỗi mạng thoáng qua khi chưa nhận chữ nào: thử lại ngay một lần
             if (!e0.mang || (e0.out || '').trim() || a.dung || (typeof navigator !== 'undefined' && navigator.onLine === false)) throw e0;
-            await sleep(800); out = await callOnce(a, hist, m, onChunk, keys[i], env);
+            await sleep(800); out = await callOnce(a, hist, m, onChunk, keys[i], envM);
           }
           const doi = a.lastKey[ncc] !== undefined && a.lastKey[ncc] !== i && keys.length > 1;
           ghi(a, ncc, i, m, 'ok'); a.lastKey[ncc] = i; if (!tay) { a.auto[ncc] = m; a.autoT = Date.now(); }

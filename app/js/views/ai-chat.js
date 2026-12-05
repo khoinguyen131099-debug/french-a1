@@ -69,7 +69,7 @@ function fadeTail(root, f) {
 function confirmPanel(host, title, text, okLabel) {
   return new Promise((done) => {
     const close = (v) => { box.remove(); done(v); };
-    const box = h('div', { class: 'ai-overlay', role: 'alertdialog', 'aria-label': title, 'data-testid': 'ai-confirm' },
+    const box = h('div', { class: 'ai-overlay', role: 'alertdialog', 'aria-label': title, 'data-testid': 'ai-confirm', onclick: (e) => { if (e.target === box) close(false); } },
       h('div', { class: 'ai-overlay-card' }, h('h2', null, title), h('p', null, text),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'danger', 'data-testid': 'ai-confirm-ok', onclick: () => close(true) }, okLabel),
@@ -102,10 +102,11 @@ function detailPanel(a, i, host) {
     }
   }
   draw(); const tm = setInterval(draw, 1000);
-  const panel = h('div', { class: 'ai-overlay', role: 'dialog', 'aria-label': 'Chi tiết API key', 'data-testid': 'ai-detail' },
+  const closeDet = () => { clearInterval(tm); panel.remove(); };
+  const panel = h('div', { class: 'ai-overlay', role: 'dialog', 'aria-label': 'Chi tiết API key', 'data-testid': 'ai-detail', onclick: (e) => { if (e.target === panel) closeDet(); } },
     h('div', { class: 'ai-overlay-card' }, h('h2', null, `Chi tiết API key ${i + 1} (${NCC[ncc].ten})`), list,
       h('p', { class: 'muted ai-hint' }, 'Số liệu chỉ tính từ lúc mở app (không lưu). "Còn ~" là thời gian app tạm không gọi tổ hợp này; hết giờ app tự thử lại. Hạn mức theo ngày của Google làm mới khoảng 14–15 giờ (giờ Việt Nam).'),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-testid': 'ai-detail-close', onclick: () => { clearInterval(tm); panel.remove(); } }, 'Đóng'))));
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-testid': 'ai-detail-close', onclick: closeDet }, 'Đóng'))));
   host.append(panel);
 }
 
@@ -180,9 +181,10 @@ function settingsPanel(a, host, done) {
   modelInp.addEventListener('input', () => { a.model[a.ncc] = modelInp.value; persist(); });
   tuDong.addEventListener('change', () => { a.tay[a.ncc] = !tuDong.checked; persist(); draw(); });
   draw();
-  const panel = h('div', { class: 'ai-overlay', role: 'dialog', 'aria-label': 'Cài đặt Hỏi AI', 'data-testid': 'ai-settings' },
+  const closeSet = () => { panel.remove(); done(); };
+  const panel = h('div', { class: 'ai-overlay', role: 'dialog', 'aria-label': 'Cài đặt Hỏi AI', 'data-testid': 'ai-settings', onclick: (e) => { if (e.target === panel) closeSet(); } },
     h('div', { class: 'ai-overlay-card' }, h('h2', null, 'Cài đặt Hỏi AI'), body,
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-testid': 'ai-settings-done', onclick: () => { panel.remove(); done(); } }, 'Xong'))));
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-testid': 'ai-settings-done', onclick: closeSet }, 'Xong'))));
   host.append(panel);
   keysBox.querySelector('input')?.focus();
 }

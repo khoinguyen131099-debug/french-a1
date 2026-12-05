@@ -753,7 +753,12 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('[data-testid=ai-mode]'); await page.click('text=Cài đặt API key…'); await page.click('[data-testid=ai-key-detail]');
   await page.waitForSelector('[data-testid=ai-detail-list] .ai-det-row');
   check('khung chat AI: nút Chi tiết hiện mô hình đã dùng và số lần thành công', (await page.textContent('[data-testid=ai-detail-list]')).includes('Thành công 1'));
-  await page.click('[data-testid=ai-detail-close]'); await page.click('[data-testid=ai-settings-done]');
+  await page.mouse.click(900, 20); // bấm ra ngoài hộp Chi tiết (vùng mờ phía trên)
+  check('khung chat AI: bấm ra ngoài hộp Chi tiết thì hộp đóng, cài đặt vẫn còn', (await page.locator('[data-testid=ai-detail]').count()) === 0 && (await page.locator('[data-testid=ai-settings]').count()) === 1);
+  await page.mouse.click(900, 20);
+  check('khung chat AI: bấm ra ngoài hộp cài đặt (vào khung chat chính) thì hộp cài đặt đóng, khung chat vẫn mở', (await page.locator('[data-testid=ai-settings]').count()) === 0 && (await page.locator('[data-testid=ai-sheet]').count()) === 1);
+  await page.click('[data-testid=ai-mode]'); await page.click('text=Cài đặt API key…'); await page.click('[data-testid=ai-settings-done]');
+  check('khung chat AI: nút Xong vẫn đóng được hộp cài đặt', (await page.locator('[data-testid=ai-settings]').count()) === 0);
   await page.click('[aria-label="Cuộc trò chuyện mới"]'); await page.waitForSelector('[data-testid=ai-confirm]');
   await page.click('text=Hủy');
   check('khung chat AI: tạo cuộc trò chuyện mới phải xác nhận, Hủy thì giữ nguyên', (await page.locator('[data-testid=ai-answer]').count()) === 1);

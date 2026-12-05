@@ -182,3 +182,26 @@ test('che key khi báo kết quả: chỉ lộ 4 ký tự cuối', () => {
   assert.equal(maskKey('AIzaSyABCDEFGH1234'), '…1234');
   assert.ok(!maskKey('AIzaSyABCDEFGH1234').includes('AIza'));
 });
+
+test('mô hình đầu tiên không phản hồi trong 5 giây (mọi key) thì chuyển ngay mô hình kế tiếp', async () => {
+  const seen = [];
+  const fetch = (url, init) => {
+    if (url.includes('/models?')) return Promise.resolve(ok(MODELS));
+    const m = /models\/([^:]+):/.exec(url)[1]; seen.push(m + '/' + init.headers['x-goog-api-key']);
+    if (m === 'gemini-2.0-flash') return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('abort'), { name: 'AbortError' })))); // treo
+    return Promise.resolve(sse(gem('nhanh')));
+  };
+  const a = newState(); a.key.gemini = 'A\nB'; a.firstWaitSec = 0.05; // rút ngắn 5 giây để test chạy nhanh
+  const t0 = Date.now();
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'nhanh');
+  assert.ok(Date.now() - t0 < 3000);
+  assert.deepEqual(seen, ['gemini-2.0-flash/A', 'gemini-2.5-flash-lite/A']); // treo thì sang mô hình khác, không thử key B của mô hình treo
+  assert.match(a.info['gemini|0|gemini-2.0-flash'].why, /máy chủ quá tải|không phản hồi|lỗi/);
+});
+
+test('mặc định chờ 5 giây cho mô hình đầu tiên; chọn tay thì không rút ngắn', async () => {
+  assert.equal((await import('../app/js/core/ai-chat.js')).FIRST_WAIT_SEC, 5);
+  const a = newState(); a.key.gemini = 'A'; a.tay.gemini = true; a.model.gemini = 'gemini-2.0-flash'; a.firstWaitSec = 0.01;
+  const fetch = async () => { await new Promise((r) => setTimeout(r, 80)); return sse(gem('chậm nhưng được')); }; // chậm hơn 0,01 giây nhưng chọn tay nên vẫn đợi
+  assert.equal(await askAll(a, [{ role: 'user', text: 'q' }], null, { fetch }), 'chậm nhưng được');
+});
