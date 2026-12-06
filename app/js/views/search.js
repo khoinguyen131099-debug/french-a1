@@ -22,15 +22,17 @@ function lineNode(row) {
     hit ? [l.text.slice(0, l.start), h('mark', { class: 'search-mark' }, l.text.slice(l.start, l.end)), l.text.slice(l.end)] : l.text);
 }
 
-// Biểu tượng "Aa" kèm kính lúp (tìm chữ), tự vẽ nên giống nhau trên mọi máy.
+// Biểu tượng "Aa" (chữ A hoa và chữ a thường) với kính lúp đè lên chữ a một chút, tự vẽ nên giống nhau trên mọi máy.
 function lookupIcon() {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '30', height: '30', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
-  for (const d of ['M3 17 6.5 7 10 17', 'M4.4 13.5h4.2', 'm19 12.5 2.5 2.5']) {
-    const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d); svg.append(path);
-  }
-  const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', '16'); c.setAttribute('cy', '9.5'); c.setAttribute('r', '4'); svg.append(c);
+  for (const [k, v] of Object.entries({ viewBox: '0 0 30 24', width: '40', height: '32', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  const add = (tag, attrs) => { const el = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); svg.append(el); };
+  add('path', { d: 'M2 20 7.5 5l5.5 15M4 15h7' }); // A hoa
+  add('circle', { cx: '16.2', cy: '16.6', r: '3.4' }); // thân chữ a
+  add('path', { d: 'M19.6 13v7' }); // nét đứng chữ a
+  add('circle', { cx: '22.6', cy: '9.6', r: '4.4', style: 'fill: var(--accent)' }); // kính lúp, nền che phần chữ a bị đè (chỉ chồng một chút)
+  add('path', { d: 'm25.8 12.8 2.4 2.4' });
   return svg;
 }
 
