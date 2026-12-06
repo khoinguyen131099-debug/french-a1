@@ -61,3 +61,38 @@ test('lời thầy: dấu ** thành cặp trong mọi Leçon; Leçon 35 có từ
   const l35 = lessons.find((x) => x.id === 'a1.lesson.35');
   assert.ok(l35.steps.some((st) => (st.say || []).some((t) => t.includes('**'))), 'Leçon 35 có từ in đậm');
 });
+
+// Nội dung của Leçon phải có mặt ở đúng tab học: từ mới ở Thẻ từ vựng, động từ ở Bảng chia động từ (đủ các thì), ngữ pháp ở tab Ngữ pháp.
+const vocab = read('a1/vocab.json').items;
+const verbs = read('a1/verbs.json').items;
+const ART = /^(une|un|des|du|de l'|de la|les|le|la|l')\s*/;
+const plain = (w) => w.replace(/\s*\(.*?\)/g, '').trim().toLowerCase();
+const forms = (w) => { const f = plain(w); return [f, f.replace(ART, '')]; };
+
+test('từ mới của Leçon đều có trong tab Thẻ từ vựng hoặc Bảng chia động từ', () => {
+  const frs = new Set(vocab.flatMap((v) => [v.fr.toLowerCase()]));
+  const infs = new Set(verbs.map((v) => v.inf.toLowerCase()));
+  for (const l of lessons) for (const s of l.steps) for (const w of s.words || []) {
+    const [f, g] = forms(w.fr);
+    const first = g.split(' ')[0]; // cụm động từ như "installer une cheminée": động từ đầu cụm phải có trong bảng chia
+    assert.ok(frs.has(f) || frs.has(g) || infs.has(f) || infs.has(g) || infs.has(first), `${l.id}/${s.id}: từ mới "${w.fr}" chưa có trong vocab.json hoặc verbs.json`);
+  }
+});
+
+test('động từ trong từ mới của Leçon có đủ các thì của Bảng chia động từ', async () => {
+  const { TENSE_CATALOG } = await import('../app/js/core/verb-filter.js');
+  const byInf = new Map(verbs.map((v) => [v.inf.toLowerCase(), v]));
+  for (const l of lessons) for (const s of l.steps) for (const w of s.words || []) {
+    const [f, g] = forms(w.fr);
+    const v = byInf.get(f) || byInf.get(g) || byInf.get(g.split(' ')[0]);
+    if (v) for (const t of TENSE_CATALOG) assert.ok(v.tenses[t.id], `${l.id}: động từ ${v.inf} thiếu thì ${t.id}`);
+  }
+});
+
+test('ngữ pháp của Leçon có mục Luyện tập riêng và nằm trong tab Ngữ pháp', () => {
+  const used = new Set(lessons.flatMap((l) => l.steps.flatMap((s) => [s.grammar, s.practice && s.practice.grammar].filter(Boolean))));
+  for (const id of used) {
+    assert.ok(grammarIds.has(id), id + ' không có trong grammar.json');
+    assert.ok(exercises.some((e) => e.grammar === id && !e.demo), id + ' chưa có bài tập');
+  }
+});

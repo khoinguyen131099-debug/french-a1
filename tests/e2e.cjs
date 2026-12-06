@@ -290,13 +290,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.setViewportSize({ width: 1280, height: 800 }); await page.press(S('search-input'), 'Escape');
 
   // Ngữ pháp: thẻ Leçon và ô lọc theo Leçon
-  await page.goto(BASE + '#/grammar'); await page.waitForSelector('[data-testid=grammar-lesson-filter] button');
+  await page.goto(BASE + '#/grammar'); await page.waitForSelector('[data-testid=lesson-filter-toggle]');
+  check('lọc Leçon: thu gọn sẵn, chưa lọc thì không có nút Bỏ lọc', !(await page.isVisible('[data-testid=grammar-lesson-filter]')) && !(await page.isVisible('[data-testid=lesson-filter-clear]')));
   const gAll = await page.locator('[data-grammar-id]').count();
   check('ngữ pháp: có thẻ Leçon trên chủ đề thuộc Leçon', (await page.locator('[data-grammar-id] [data-testid=lesson-tag]').count()) > 0 && (await page.textContent('[data-grammar-id="a1.grammar.quandfutur"]')).includes('Leçon 35'));
+  await page.click('[data-testid=lesson-filter-toggle]');
+  check('bấm Leçon: hiện danh sách Leçon để chọn', (await page.isVisible('[data-testid=grammar-lesson-filter]')) && (await page.locator('[data-testid=grammar-lesson-filter] [data-lesson]').count()) >= 3);
   await page.click('[data-testid=grammar-lesson-filter] [data-lesson="a1.lesson.35"]');
   const g35 = await page.locator('[data-grammar-id]').count();
   check('lọc Leçon 35: chỉ còn chủ đề của Leçon đó', g35 > 0 && g35 < gAll && (await page.locator('[data-grammar-id="a1.grammar.etre"]').count()) === 0 && (await page.locator('[data-grammar-id="a1.grammar.quandfutur"]').count()) === 1);
-  await page.click('[data-testid=grammar-lesson-filter] [data-lesson="all"]');
+  check('chọn xong: danh sách thu lại, nút ghi tên Leçon và có nút Bỏ lọc', !(await page.isVisible('[data-testid=grammar-lesson-filter]')) && (await page.textContent('[data-testid=lesson-filter-toggle]')).includes('Leçon 35') && (await page.isVisible('[data-testid=lesson-filter-clear]')));
+  await page.click('[data-testid=lesson-filter-clear]');
+  check('bấm Bỏ lọc: hiện lại đủ chủ đề, nút Bỏ lọc biến mất', !(await page.isVisible('[data-testid=lesson-filter-clear]')) && (await page.locator('[data-grammar-id]').count()) === gAll && gAll > 0);
   check('lọc Tất cả: hiện lại đủ chủ đề', (await page.locator('[data-grammar-id]').count()) === gAll);
   await page.goto(BASE + '#/grammar/a1.grammar.quandfutur'); await page.waitForSelector('[data-testid=lesson-tag]');
   check('trang chủ đề: thẻ Leçon là liên kết tới Leçon', (await page.getAttribute('a[data-testid=lesson-tag]', 'href')) === '#/lessons/a1.lesson.35');

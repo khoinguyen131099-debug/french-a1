@@ -65,12 +65,23 @@ export function renderGrammar(root, state, params) {
     const filters = lessonFilters(topics, lessonMap);
     if (focus || !filters.some((f) => f.id === memo.lesson)) memo.lesson = ALL_LESSONS; // chọn từ ô tìm kiếm thì luôn hiện đủ để thấy mục đó
     const grid = h('div', { class: 'grid' });
-    const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Lọc theo Leçon', 'data-testid': 'grammar-lesson-filter' });
+    const toggle = h('button', { type: 'button', class: 'chip', 'aria-expanded': 'false', 'aria-controls': 'lesson-filter-list', 'data-testid': 'lesson-filter-toggle' });
+    const clear = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-filter-clear', onclick: () => { memo.lesson = ALL_LESSONS; draw(); } }, 'Bỏ lọc');
+    const chips = h('div', { class: 'chips', id: 'lesson-filter-list', role: 'group', 'aria-label': 'Chọn Leçon', 'data-testid': 'grammar-lesson-filter' });
     const count = h('p', { class: 'muted', 'aria-live': 'polite', 'data-testid': 'grammar-count' });
+    let open = false; // danh sách Leçon thu gọn sẵn; bấm "Leçon" để mở
+    toggle.addEventListener('click', () => { open = !open; draw(); });
     const draw = () => {
-      chips.replaceChildren(...filters.map((f) => h('button', {
+      const cur = filters.find((f) => f.id === memo.lesson);
+      const on = memo.lesson !== ALL_LESSONS;
+      toggle.textContent = (on ? (cur.label.startsWith('Leçon') ? cur.label : `Leçon: ${cur.label}`) : 'Leçon') + (open ? ' ▴' : ' ▾');
+      toggle.classList.toggle('on', on);
+      toggle.setAttribute('aria-expanded', String(open));
+      clear.hidden = !on;
+      chips.hidden = !open;
+      chips.replaceChildren(...filters.filter((f) => f.id !== ALL_LESSONS).map((f) => h('button', {
         type: 'button', class: 'chip' + (f.id === memo.lesson ? ' on' : ''), 'aria-pressed': String(f.id === memo.lesson), 'data-lesson': f.id,
-        onclick: () => { memo.lesson = f.id; draw(); },
+        onclick: () => { memo.lesson = f.id; open = false; draw(); },
       }, `${f.label} · ${f.count}`)));
       const shown = filterByLesson(topics, lessonMap, memo.lesson);
       count.textContent = `${shown.length} / ${topics.length} chủ đề`;
@@ -82,7 +93,7 @@ export function renderGrammar(root, state, params) {
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
       h('h1', {}, 'Ngữ pháp'),
-      filters.length > 2 ? h('div', {}, h('p', { class: 'muted' }, 'Lọc theo Leçon:'), chips, count) : null,
+      filters.length > 2 ? h('div', {}, h('div', { class: 'chips' }, toggle, clear), chips, count) : null,
       grid));
     const target = focus && root.querySelector(`[data-grammar-id="${CSS.escape(focus.id)}"]`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
