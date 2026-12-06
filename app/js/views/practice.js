@@ -1,4 +1,5 @@
 import { h } from '../ui/dom.js';
+import { rich } from '../ui/rich.js';
 import { buildExercises } from '../core/exercises.js';
 import { grade, markDiff } from '../core/grader.js';
 import { recordAnswer } from '../core/progress.js';
@@ -196,17 +197,17 @@ export function startSession(root, { queue, title, back, again }) {
   function feedbackBox(ex, res, given) {
     const listen = ttsAvailable() ? h('button', { type: 'button', onclick: () => speak(ex.speak) }, 'Nghe') : null;
     if (res.status === 'correct') {
-      return h('div', { class: 'notice good' }, h('strong', {}, 'Chính xác! (1 điểm)'), ex.explain && h('p', {}, ex.explain), listen);
+      return h('div', { class: 'notice good' }, h('strong', {}, 'Chính xác! (1 điểm)'), ex.explain && h('p', {}, rich(ex.explain)), listen);
     }
     if (res.status === 'accent') {
-      return h('div', { class: 'notice warn' }, h('strong', {}, 'Gần đúng, sai dấu (0,5 điểm)'), h('p', {}, res.message), givenDiff(ex, given), ex.explain && h('p', {}, ex.explain), listen);
+      return h('div', { class: 'notice warn' }, h('strong', {}, 'Gần đúng, sai dấu (0,5 điểm)'), h('p', {}, res.message), givenDiff(ex, given), ex.explain && h('p', {}, rich(ex.explain)), listen);
     }
     return h('div', { class: 'notice bad' },
       h('strong', {}, `Chưa đúng (${CATEGORY_VI[res.category] || 'sai'})`),
       res.message && h('p', {}, res.message),
       givenDiff(ex, given),
       h('p', {}, 'Đáp án: ', h('strong', {}, res.expected)),
-      ex.explain && h('p', {}, ex.explain), listen);
+      ex.explain && h('p', {}, rich(ex.explain)), listen);
   }
 
   function showSummary() {

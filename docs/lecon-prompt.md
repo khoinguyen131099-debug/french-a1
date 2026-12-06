@@ -44,6 +44,19 @@ Dựng `steps[]` theo thứ tự dưới đây. Bước nào tài liệu không 
 8. **Luyện tập** (`practice`): ví dụ mẫu rồi bài tập chấm điểm.
 9. **Tổng kết** (`checklist`): 4–6 mục tự kiểm tra; thầy nhắc quay lại bước nào nếu chưa chắc.
 
+**Định dạng chữ** (dùng được trong `say`, `words[].note`, `table`, `examples[].vi`, `checklist`, `summary`, `goals`, `explain` của bài tập và mọi đoạn của ngữ pháp). Không dùng HTML. Các dấu:
+
+| Viết | Hiển thị |
+|---|---|
+| `**chữ**` | **đậm** (dùng cho mọi từ/câu tiếng Pháp nằm trong lời tiếng Việt, ví dụ `sau **si** dùng **présent**`) |
+| `*chữ*` | *nghiêng* |
+| `__chữ__` | gạch chân |
+| `==chữ==` | tô nền vàng (điểm cần nhớ) |
+| `{đỏ:chữ}` `{xanh:chữ}` `{lục:chữ}` `{cam:chữ}` `{tím:chữ}` `{xám:chữ}` | chữ màu (đỏ = lỗi/cấm, lục = đúng, xanh = quy tắc, cam = lưu ý) |
+| `:ok:` `:no:` `:warn:` `:star:` `:arrow:` `:idea:` `:pen:` `:ear:` | ✓ ✗ ⚠ ★ → 💡 ✎ 🔊 |
+
+Các dấu lồng nhau được (`{đỏ:**sai**}`); dấu mở mà không đóng thì hiện nguyên như chữ thường. Chỉ bọc phần cần nhấn, không bọc cả đoạn.
+
 Giọng thầy (`say`): ngắn, ấm, nói trực tiếp với người học ("bạn"), mỗi đoạn một ý, kết thúc bước bằng một việc nhỏ để làm (đọc to, che nghĩa và nhớ lại, tìm điểm giống nhau…). Không dồn quá 3 đoạn `say` cho một bước; điểm nào dài thì tách thành bước riêng.
 
 ### A4. Bài tập (đủ dạng, có giải thích)

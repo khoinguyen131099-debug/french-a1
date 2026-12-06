@@ -55,3 +55,9 @@ test('lời nhắn "Hỏi thầy": đóng vai thầy, nêu bước đang học v
   const t = lessonPrompt(l, 0);
   assert.match(t, /đóng vai người thầy/); assert.match(t, /bước 1\/1: Từ mới/); assert.match(t, /un mur: bức tường/); assert.match(t, /Đọc to nhé/);
 });
+
+test('lời thầy: dấu ** thành cặp trong mọi Leçon; Leçon 35 có từ in đậm', () => {
+  for (const l of lessons) for (const st of l.steps) for (const t of st.say || []) assert.equal(t.split('**').length % 2, 1, l.id + ' ' + st.id + ': ** không thành cặp');
+  const l35 = lessons.find((x) => x.id === 'a1.lesson.35');
+  assert.ok(l35.steps.some((st) => (st.say || []).some((t) => t.includes('**'))), 'Leçon 35 có từ in đậm');
+});

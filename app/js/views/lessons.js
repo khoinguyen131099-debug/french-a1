@@ -1,5 +1,6 @@
 // Tab Leçon: chọn bài, rồi thầy dẫn từng bước (nói, từ mới, hội thoại, ngữ pháp, luyện tập, tổng kết).
 import { h } from '../ui/dom.js';
+import { rich } from '../ui/rich.js';
 import { speak, ttsAvailable } from '../core/tts.js';
 import { loadProgress, doneCount, isDone, nextStep, markDone, resetLesson, stepExercises, lessonPrompt } from '../core/lessons.js';
 import { sentenceExercises } from '../core/exercises.js';
@@ -45,8 +46,8 @@ function renderOverview(root, state, lesson) {
     h('a', { href: '#/lessons' }, '← Chọn Leçon'),
     h('h1', {}, lesson.title_vi), h('p', { class: 'muted' }, lesson.title_fr),
     h('section', { class: 'card' },
-      lesson.summary && h('p', {}, lesson.summary),
-      lesson.goals && lesson.goals.length && h('div', {}, h('h2', {}, 'Học xong bài này bạn sẽ:'), h('ul', {}, lesson.goals.map((g) => h('li', {}, g))))),
+      lesson.summary && h('p', {}, rich(lesson.summary)),
+      lesson.goals && lesson.goals.length && h('div', {}, h('h2', {}, 'Học xong bài này bạn sẽ:'), h('ul', {}, lesson.goals.map((g) => h('li', {}, rich(g)))))),
     h('section', { class: 'card' }, h('h2', {}, 'Lộ trình ' + t + ' bước'),
       h('ol', { class: 'lesson-steps', 'data-testid': 'lesson-steps' }, lesson.steps.map((s, k) =>
         h('li', {}, h('a', { href: `#/lessons/${lesson.id}/${k + 1}` }, s.title), isDone(p, lesson, s.id) ? h('span', { class: 'lesson-done' }, ' ✓') : null)))),
@@ -57,8 +58,8 @@ function renderOverview(root, state, lesson) {
 
 function table(t) {
   return h('div', { class: 'table-wrap' }, h('table', {},
-    h('thead', {}, h('tr', {}, t.head.map((c) => h('th', {}, c)))),
-    h('tbody', {}, t.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))));
+    h('thead', {}, h('tr', {}, t.head.map((c) => h('th', {}, rich(c))))),
+    h('tbody', {}, t.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, rich(c))))))));
 }
 
 function renderStep(root, state, lesson, i) {
@@ -81,19 +82,19 @@ function renderStep(root, state, lesson, i) {
     h('p', { class: 'muted', 'data-testid': 'lesson-progress' }, `Bước ${i + 1}/${t}`),
     h('div', { class: 'lesson-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(t), 'aria-valuenow': String(i + 1) }, h('span', { style: `width:${Math.round(((i + 1) / t) * 100)}%` })),
     h('h1', {}, s.title),
-    s.say && s.say.length ? h('section', { class: 'card lesson-say', 'data-testid': 'lesson-say' }, h('p', { class: 'lesson-who' }, 'Thầy nói'), s.say.map((x) => h('p', {}, x))) : null,
+    s.say && s.say.length ? h('section', { class: 'card lesson-say', 'data-testid': 'lesson-say' }, h('p', { class: 'lesson-who' }, 'Thầy nói'), s.say.map((x) => h('p', {}, rich(x)))) : null,
     s.words && s.words.length ? h('section', { class: 'card', 'data-testid': 'lesson-words' }, h('h2', {}, 'Từ mới'),
       h('ul', { class: 'vlist' }, s.words.map((w) => h('li', { class: 'vitem' },
-        h('p', { class: 'vword' }, h('strong', {}, w.fr), ' ', listen(w.fr)), h('p', {}, w.vi), w.note ? h('p', { class: 'muted' }, w.note) : null)))) : null,
+        h('p', { class: 'vword' }, h('strong', {}, w.fr), ' ', listen(w.fr)), h('p', {}, rich(w.vi)), w.note ? h('p', { class: 'muted' }, rich(w.note)) : null)))) : null,
     s.lines && s.lines.length ? h('section', { class: 'card', 'data-testid': 'lesson-dialogue' }, h('h2', {}, 'Hội thoại'),
-      s.lines.map((l) => h('p', {}, h('strong', {}, l.who + ': '), l.fr, ' ', listen(l.fr), h('br'), h('span', { class: 'muted' }, l.vi)))) : null,
+      s.lines.map((l) => h('p', {}, h('strong', {}, l.who + ': '), l.fr, ' ', listen(l.fr), h('br'), h('span', { class: 'muted' }, rich(l.vi))))) : null,
     s.table ? h('section', { class: 'card' }, table(s.table)) : null,
     s.examples && s.examples.length ? h('section', { class: 'card' }, h('h2', {}, 'Ví dụ'),
-      h('ul', { class: 'examples' }, s.examples.map((e) => h('li', {}, h('strong', {}, e.fr), ' ', listen(e.fr), h('br'), h('span', { class: 'muted' }, e.vi))))) : null,
-    s.checklist && s.checklist.length ? h('section', { class: 'card', 'data-testid': 'lesson-checklist' }, h('h2', {}, 'Tự kiểm tra'), h('ul', {}, s.checklist.map((c) => h('li', {}, c)))) : null,
+      h('ul', { class: 'examples' }, s.examples.map((e) => h('li', {}, h('strong', {}, e.fr), ' ', listen(e.fr), h('br'), h('span', { class: 'muted' }, rich(e.vi)))))) : null,
+    s.checklist && s.checklist.length ? h('section', { class: 'card', 'data-testid': 'lesson-checklist' }, h('h2', {}, 'Tự kiểm tra'), h('ul', {}, s.checklist.map((c) => h('li', {}, rich(c))))) : null,
     topic ? h('p', {}, h('a', { class: 'btn', href: '#/grammar/' + topic.id, 'data-testid': 'lesson-grammar-link' }, 'Đọc đầy đủ: ' + topic.title_vi)) : null,
     demos.length ? h('section', { class: 'card' }, h('h2', {}, 'Ví dụ mẫu'),
-      h('ol', { class: 'demos' }, demos.map((d) => h('li', {}, h('p', {}, d.prompt_vi), h('p', {}, 'Đáp án: ', h('strong', {}, d.answers[0])), h('p', { class: 'muted' }, d.explain))))) : null,
+      h('ol', { class: 'demos' }, demos.map((d) => h('li', {}, h('p', {}, rich(d.prompt_vi)), h('p', {}, 'Đáp án: ', h('strong', {}, d.answers[0])), h('p', { class: 'muted' }, rich(d.explain)))))) : null,
     pool.length ? h('div', { class: 'row' }, h('button', { class: 'primary', type: 'button', 'data-testid': 'lesson-practice', onclick: startPractice }, `Làm bài tập (${pool.length} câu)`)) : null,
     h('div', { class: 'row lesson-nav' },
       i > 0 ? h('button', { type: 'button', 'data-testid': 'lesson-prev', onclick: () => go(i) }, '← Bước trước') : null,
