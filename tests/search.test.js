@@ -95,3 +95,13 @@ test('ngữ pháp: tìm thấy cả trong ô bảng, dòng trích chứa chữ �
   assert.equal(r.section, 0);
   assert.equal(r.excerpt.text.slice(r.excerpt.start, r.excerpt.end), 'fera');
 });
+
+test('chữ tô đen để tra: gộp khoảng trắng, bỏ dấu câu hai đầu, bỏ qua rỗng hoặc quá dài', async () => {
+  const { selectionQuery } = await import('../app/js/core/search.js');
+  assert.equal(selectionQuery('  ça   fera, '), 'ça fera');
+  assert.equal(selectionQuery('« être »'), 'être');
+  assert.equal(selectionQuery('123 ?'), '', 'chỉ có số thì không tra');
+  assert.equal(selectionQuery('...'), '');
+  assert.equal(selectionQuery('a'.repeat(61)), '');
+  assert.equal(selectionQuery(null), '');
+});

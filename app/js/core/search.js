@@ -144,3 +144,10 @@ export function takeFocus(kind) {
   } catch { return null; }
 }
 export const takeVocabFocus = () => takeFocus('vocab');
+
+// Chữ người học tô đen để tra: gộp khoảng trắng, bỏ dấu câu ở hai đầu; bỏ qua nếu rỗng, không có chữ cái hoặc quá dài.
+export const SELECTION_MAX = 60;
+export function selectionQuery(raw) {
+  const t = String(raw || '').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  return t && t.length <= SELECTION_MAX && /\p{L}/u.test(t) ? t : '';
+}

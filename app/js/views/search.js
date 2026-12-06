@@ -1,7 +1,7 @@
 // Ô tìm kiếm chung: bấm kính lúp thì thả ra một ô ngay tại trang đang xem (không đổi tab).
 // Gõ thì hiện gợi ý bên dưới; nhấn Enter (hoặc bấm một gợi ý) mới chuyển tới mục đó.
 import { h } from '../ui/dom.js';
-import { suggest, setVocabFocus } from '../core/search.js';
+import { suggest, setVocabFocus, selectionQuery } from '../core/search.js';
 
 const KIND_VI = { vocab: 'Từ vựng', verb: 'Động từ', grammar: 'Ngữ pháp' };
 
@@ -76,6 +76,45 @@ export function mountSearch(state, button) {
     if (panel.hidden) return;
     panel.hidden = true; button.setAttribute('aria-expanded', 'false');
   }
+
+  // Mở ô tìm kiếm với sẵn chữ đã tô đen. Máy cảm ứng không tự focus để bàn phím không che kết quả.
+  function openWith(text) {
+    panel.hidden = false; button.setAttribute('aria-expanded', 'true');
+    input.value = text; draw();
+    if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) { input.focus(); input.setSelectionRange(text.length, text.length); }
+  }
+
+  // Tô đen một từ hoặc cụm từ ở bất kỳ đâu trong app thì hiện nút nhỏ "Tìm"; bấm vào để tra ngay chữ đó.
+  const pick = h('button', { type: 'button', class: 'sel-search', hidden: true, 'data-testid': 'selection-search', 'aria-label': 'Tìm chữ đã chọn' }, '🔍 Tìm');
+  document.querySelector('.app').append(pick);
+  let picked = '';
+  const inField = (n) => { const el = n && (n.nodeType === 1 ? n : n.parentElement); return !!el && !!el.closest('input, textarea, [contenteditable=""], [contenteditable="true"], .search-panel, .sel-search, .ai-sheet, .pop-menu'); };
+  function hidePick() { pick.hidden = true; picked = ''; }
+  function updatePick() {
+    const sel = window.getSelection && window.getSelection();
+    const q = sel && !sel.isCollapsed && sel.rangeCount ? selectionQuery(sel.toString()) : '';
+    if (!q || inField(sel.anchorNode) || inField(sel.focusNode)) { hidePick(); return; }
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    if ((!r.width && !r.height) || r.bottom < 0 || r.top > window.innerHeight) { hidePick(); return; } // vùng chọn đã cuộn khỏi màn hình
+    picked = q;
+    pick.hidden = false;
+    // Đặt dưới chữ đã chọn (menu sao chép của iPhone nằm phía trên), kẹp trong màn hình; sát đáy thì chuyển lên trên.
+    const w = pick.offsetWidth || 80, hh = pick.offsetHeight || 40;
+    let top = r.bottom + 10;
+    if (top + hh > window.innerHeight - 70) top = Math.max(8, r.top - hh - 10);
+    pick.style.top = top + 'px';
+    pick.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8) + 'px';
+  }
+  let timer = 0;
+  document.addEventListener('selectionchange', () => { clearTimeout(timer); timer = setTimeout(updatePick, 200); });
+  window.addEventListener('scroll', () => { if (!pick.hidden) updatePick(); }, { passive: true });
+  pick.addEventListener('pointerdown', (e) => e.preventDefault()); // giữ nguyên vùng đang tô đen
+  pick.addEventListener('click', () => {
+    const q = picked;
+    hidePick();
+    if (window.getSelection) window.getSelection().removeAllRanges();
+    if (q) openWith(q);
+  });
 
   button.addEventListener('click', () => (panel.hidden ? open() : close()));
   input.addEventListener('input', draw);

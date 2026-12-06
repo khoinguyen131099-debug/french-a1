@@ -280,6 +280,14 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('gợi ý ngữ pháp: có dòng trích chứa chữ đã gõ', (await page.locator(S('search-grammar') + ' .search-mark').count()) > 0);
   await page.click(S('search-grammar') + ' >> nth=0'); await page.waitForSelector('.hit');
   check('chọn gợi ý ngữ pháp: mở chủ đề và nhấn mạnh đúng dòng chứa chữ đó', page.url().includes('#/grammar/a1.grammar.') && (await page.textContent('.hit')).toLowerCase().includes('fera'), page.url());
+  // Tô đen một cụm từ trong trang: hiện nút Tìm, bấm thì mở ô tìm kiếm với chữ đó
+  await page.goto(BASE + '#/grammar/a1.grammar.quandfutur'); await page.waitForSelector('[data-section]');
+  await page.evaluate(() => { const p = [...document.querySelectorAll('[data-section] p')].find((x) => x.textContent.includes('ça fera')); const t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = t.nextNode())) { const i = n.textContent.indexOf('ça fera'); if (i >= 0) { p.scrollIntoView({ block: 'center' }); const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 7); const s = getSelection(); s.removeAllRanges(); s.addRange(r); break; } } });
+  await page.waitForSelector(S('selection-search') + ':not([hidden])');
+  check('tô đen một cụm từ: hiện nút Tìm', await page.isVisible(S('selection-search')));
+  await page.click(S('selection-search'));
+  check('bấm Tìm: mở ô tìm kiếm với đúng cụm từ đã tô đen và có kết quả', (await page.inputValue(S('search-input'))) === 'ça fera' && (await page.locator('[data-testid=search-suggestions] li').count()) > 0 && !(await page.isVisible(S('selection-search'))));
+  await page.press(S('search-input'), 'Escape');
   await page.click(S('search-open')); await page.fill(S('search-input'), 'zzzzqq');
   check('không có kết quả: báo rõ, Enter không chuyển trang', (await page.textContent(S('search-hint'))).includes('Không tìm thấy') && (await (async () => { const u = page.url(); await page.press(S('search-input'), 'Enter'); return page.url() === u; })()));
   await page.press(S('search-input'), 'Escape');

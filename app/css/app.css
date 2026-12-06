@@ -425,3 +425,7 @@ a.lesson-tag:hover { text-decoration: underline; }
 .grid-2 { grid-template-columns: 1fr; }
 @media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 .tile-btn { font: inherit; text-align: left; align-items: flex-start; cursor: pointer; width: 100%; }
+
+/* Nút "Tìm" nổi lên khi tô đen một từ hoặc cụm từ */
+.sel-search { position: fixed; z-index: 8; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
+.sel-search[hidden] { display: none; }
