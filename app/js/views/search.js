@@ -22,16 +22,15 @@ function lineNode(row) {
     hit ? [l.text.slice(0, l.start), h('mark', { class: 'search-mark' }, l.text.slice(l.start, l.end)), l.text.slice(l.end)] : l.text);
 }
 
-// Biểu tượng "tra cứu": kính lúp đặt trên trang sách, khác với kính lúp trơn ở thanh trên và không phụ thuộc emoji của từng máy.
+// Biểu tượng "Aa" kèm kính lúp (tìm chữ), tự vẽ nên giống nhau trên mọi máy.
 function lookupIcon() {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '21', height: '21', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
-  for (const d of ['M4 5.5A1.5 1.5 0 0 1 5.5 4H10v13H5.5A1.5 1.5 0 0 0 4 18.5z', 'M10 4h4', 'M10 8h2', 'M10 12h1']) {
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '30', height: '30', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  for (const d of ['M3 17 6.5 7 10 17', 'M4.4 13.5h4.2', 'm19 12.5 2.5 2.5']) {
     const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d); svg.append(path);
   }
-  const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', '16'); c.setAttribute('cy', '15'); c.setAttribute('r', '3.6'); svg.append(c);
-  const l = document.createElementNS(ns, 'path'); l.setAttribute('d', 'm18.7 17.7 2.3 2.3'); svg.append(l);
+  const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', '16'); c.setAttribute('cy', '9.5'); c.setAttribute('r', '4'); svg.append(c);
   return svg;
 }
 
@@ -124,7 +123,7 @@ export function mountSearch(state, button) {
   }
 
   // Tô đen một từ hoặc cụm từ ở bất kỳ đâu trong app thì hiện nút nhỏ "Tìm"; bấm vào để tra ngay chữ đó.
-  const pick = h('button', { type: 'button', class: 'sel-search', hidden: true, 'data-testid': 'selection-search', 'aria-label': 'Tra chữ đã chọn' }, lookupIcon(), h('span', {}, 'Tra'));
+  const pick = h('button', { type: 'button', class: 'sel-search', hidden: true, 'data-testid': 'selection-search', 'aria-label': 'Tìm chữ đã chọn', title: 'Tìm chữ đã chọn' }, lookupIcon());
   document.querySelector('.app').append(pick);
   let picked = '';
   const inField = (n) => { const el = n && (n.nodeType === 1 ? n : n.parentElement); return !!el && !!el.closest('input, textarea, [contenteditable=""], [contenteditable="true"], .search-panel, .sel-search, .ai-sheet, .pop-menu'); };
