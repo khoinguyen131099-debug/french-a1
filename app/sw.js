@@ -1,7 +1,7 @@
 /* Service Worker: giữ toàn bộ app và nội dung để chạy offline.
    Chiến lược: trả bản đã lưu ngay, đồng thời cập nhật nền cho lần mở sau.
    Khi thêm file mới vào app, thêm vào SHELL. Khi đổi cấu trúc lớn, tăng VERSION. */
-const VERSION = 'v28';
+const VERSION = 'v29';
 const CACHE = 'french-a1-' + VERSION;
 
 // Máy chủ (ví dụ Cloudflare) có thể chuyển hướng /index.html về /. Trình duyệt không cho service worker trả lời
@@ -69,6 +69,9 @@ const SHELL = [
   'js/ui/menu.js',
   'content/manifest.json',
   'icons/icon-192.png',
+  'icons/favicon.svg',
+  'icons/favicon-32.png',
+  'favicon.ico',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
 ];
