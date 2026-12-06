@@ -4,6 +4,7 @@ import { grammarPrompt, morePracticePrompt } from '../core/ask-ai.js';
 import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
+import { takeFocus } from '../core/search.js';
 
 const SESSION_SIZE = 10;
 
@@ -47,6 +48,7 @@ function practiceSection(root, state, topic) {
 }
 
 export function renderGrammar(root, state, params) {
+  const focus = takeFocus('grammar'); // chủ đề chọn từ ô tìm kiếm chung: mở danh sách, nhấn mạnh và cuộn tới ô đó
   const topics = state.content ? state.content.items({ type: 'grammar' }) : [];
   const topic = params[0] && topics.find((t) => t.id === params[0]);
 
@@ -55,8 +57,10 @@ export function renderGrammar(root, state, params) {
       h('a', { href: '#/study' }, '← Học'),
       h('h1', {}, 'Ngữ pháp'),
       h('div', { class: 'grid' }, topics.map((t) =>
-        h('a', { class: 'tile', href: '#/grammar/' + t.id },
+        h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id },
           h('strong', {}, t.title_vi), h('span', { class: 'muted' }, t.title_fr))))));
+    const target = focus && root.querySelector(`[data-grammar-id="${CSS.escape(focus.id)}"]`);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
     return;
   }
   root.replaceChildren(h('div', { class: 'content' },

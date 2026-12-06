@@ -47,8 +47,8 @@ test('gợi ý: mục trùng tên đứng đầu, mỗi mục có đích đến;
 test('gợi ý: động từ và ngữ pháp có href riêng; từ khóa rỗng hoặc không có kết quả thì rỗng; giới hạn số gợi ý', async () => {
   const { suggest } = await import('../app/js/core/search.js');
   const r = suggest(content, 'etre');
-  assert.equal(r[0].href, '#/verbs/e');
-  assert.equal(suggest(content, 'mao tu')[0].href, '#/grammar/g1');
+  assert.equal(r[0].href, '#/verbs'); assert.equal(r[0].focus.kind, 'verb'); assert.equal(r[0].focus.id, 'e'); assert.equal(r[0].focus.query, r[0].title);
+  assert.equal(suggest(content, 'mao tu')[0].href, '#/grammar'); assert.deepEqual(suggest(content, 'mao tu')[0].focus, { kind: 'grammar', id: 'g1' });
   assert.deepEqual(suggest(content, ''), []);
   assert.deepEqual(suggest(content, 'zzzz'), []);
   const many = { items: ({ type }) => (type === 'vocab' ? Array.from({ length: 40 }, (_, i) => ({ id: 'x' + i, fr: 'chat' + i, vi: 'mèo' })) : []) };

@@ -55,9 +55,9 @@ export function suggest(content, query, max = SUGGEST_MAX) {
   if (!q) return [];
   const r = searchAll(content, query);
   const rows = [
-    ...r.verbs.map((v) => ({ kind: 'verb', id: v.id, title: v.inf, sub: v.vi, href: '#/verbs/' + v.id, score: rank([v.inf, v.sort], q) })),
-    ...r.vocab.map((v) => ({ kind: 'vocab', id: v.id, title: withArt(v), sub: v.vi, href: '#/flashcards', focus: { id: v.id, query: v.fr, level: v.level }, score: rank([v.fr, withArt(v), v.vi], q) })),
-    ...r.grammar.map(({ topic, hint }) => ({ kind: 'grammar', id: topic.id, title: topic.title_vi, sub: hint, href: '#/grammar/' + topic.id, score: rank([topic.title_vi, topic.title_fr], q) })),
+    ...r.verbs.map((v) => ({ kind: 'verb', id: v.id, title: v.inf, sub: v.vi, href: '#/verbs', focus: { kind: 'verb', id: v.id, query: v.inf, level: v.level }, score: rank([v.inf, v.sort], q) })),
+    ...r.vocab.map((v) => ({ kind: 'vocab', id: v.id, title: withArt(v), sub: v.vi, href: '#/flashcards', focus: { kind: 'vocab', id: v.id, query: v.fr, level: v.level }, score: rank([v.fr, withArt(v), v.vi], q) })),
+    ...r.grammar.map(({ topic, hint }) => ({ kind: 'grammar', id: topic.id, title: topic.title_vi, sub: hint, href: '#/grammar', focus: { kind: 'grammar', id: topic.id }, score: rank([topic.title_vi, topic.title_fr], q) })),
   ];
   // sort ổn định: cùng độ khớp thì giữ thứ tự động từ, từ vựng, ngữ pháp như đã xếp ở trên
   return rows.map((row, i) => [row, i]).sort((a, b) => a[0].score - b[0].score || a[1] - b[1]).map(([row]) => row).slice(0, max);
@@ -66,11 +66,14 @@ export function suggest(content, query, max = SUGGEST_MAX) {
 // Từ vựng được chọn từ gợi ý: nhớ một lần cho màn Thẻ từ vựng đọc (qua sessionStorage), đọc xong thì xóa.
 const FOCUS_KEY = 'french-a1-vocab-focus';
 export function setVocabFocus(focus) { try { window.sessionStorage.setItem(FOCUS_KEY, JSON.stringify(focus)); } catch { /* bỏ qua */ } }
-export function takeVocabFocus() {
+// Mục chọn từ ô tìm kiếm (từ vựng, động từ, ngữ pháp): màn danh sách tương ứng đọc đúng loại của mình rồi xóa.
+export function takeFocus(kind) {
   try {
     const raw = window.sessionStorage.getItem(FOCUS_KEY);
-    window.sessionStorage.removeItem(FOCUS_KEY);
     const f = raw ? JSON.parse(raw) : null;
-    return f && typeof f.id === 'string' && typeof f.query === 'string' ? f : null;
+    if (!f || typeof f.id !== 'string' || (f.kind || 'vocab') !== kind) return null;
+    window.sessionStorage.removeItem(FOCUS_KEY);
+    return kind === 'grammar' || typeof f.query === 'string' ? f : null;
   } catch { return null; }
 }
+export const takeVocabFocus = () => takeFocus('vocab');
