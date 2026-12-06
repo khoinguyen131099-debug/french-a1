@@ -50,3 +50,17 @@ test('xếp chủ đề theo thứ tự Leçon: Leçon bé trước, chưa thu�
   const ts = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id }));
   assert.deepEqual(sortTopicsByLesson(ts, m).map((t) => t.id), ['c', 'd', 'b', 'e', 'a', 'f']);
 });
+
+test('lọc nhiều Leçon và xếp giảm dần', () => {
+  const ls = [
+    { id: 'l.10', title_vi: 'Leçon 10: A', steps: [{ grammar: 'b' }] },
+    { id: 'l.2', title_vi: 'Leçon 2: B', steps: [{ grammar: 'c' }] },
+  ];
+  const m = grammarLessons(ls);
+  const ts = ['a', 'b', 'c'].map((id) => ({ id }));
+  assert.deepEqual(filterByLesson(ts, m, ['l.10', 'l.2']).map((t) => t.id), ['b', 'c']);
+  assert.deepEqual(filterByLesson(ts, m, ['l.10', 'none']).map((t) => t.id), ['a', 'b']);
+  assert.deepEqual(filterByLesson(ts, m, []).map((t) => t.id), ['a', 'b', 'c']);
+  assert.deepEqual(sortTopicsByLesson(ts, m, true).map((t) => t.id), ['b', 'c', 'a']);
+  assert.deepEqual(sortTopicsByLesson(ts, m, false).map((t) => t.id), ['c', 'b', 'a']);
+});

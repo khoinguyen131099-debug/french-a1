@@ -5,11 +5,11 @@ import { grammarPrompt, morePracticePrompt } from '../core/ask-ai.js';
 import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
-import { takeFocus, foldText } from '../core/search.js';
+import { takeFocus, setVocabFocus, foldText, searchGrammar } from '../core/search.js';
 import { grammarLessons, lessonFilters, filterByLesson, sortTopicsByLesson, ALL_LESSONS } from '../core/grammar-lessons.js';
 
 // Nhớ Leçon đang lọc để quay lại từ một chủ đề vẫn thấy danh sách như cũ.
-const memo = { lesson: ALL_LESSONS };
+const memo = { sel: [], desc: false, q: '' }; // sel: các Leçon đang chọn (rỗng = tất cả); desc: xếp từ lớn đến bé
 const tagList = (ls, link) => ls.length ? h('span', { class: 'lesson-tags', 'data-testid': 'lesson-tags' }, ls.map((l) =>
   link ? h('a', { class: 'lesson-tag', href: '#/lessons/' + l.id, 'data-testid': 'lesson-tag' }, l.tag) : h('span', { class: 'lesson-tag', 'data-testid': 'lesson-tag' }, l.tag))) : null;
 
@@ -68,47 +68,67 @@ export function renderGrammar(root, state, params) {
 
   if (!topic) {
     const filters = lessonFilters(topics, lessonMap);
-    if (focus || !filters.some((f) => f.id === memo.lesson)) memo.lesson = ALL_LESSONS; // chọn từ ô tìm kiếm thì luôn hiện đủ để thấy mục đó
+    memo.sel = memo.sel.filter((id) => filters.some((f) => f.id === id));
+    if (focus) { memo.sel = []; memo.q = ''; } // chọn từ ô tìm kiếm chung thì luôn hiện đủ để thấy mục đó
     const grid = h('div', { class: 'grid' });
+    const kw = h('input', { type: 'search', class: 'answer-input', placeholder: 'Tìm chủ đề ngữ pháp theo từ khóa (ví dụ: passé composé, du, chez)', 'aria-label': 'Tìm chủ đề ngữ pháp', 'data-testid': 'grammar-search', autocomplete: 'off', value: memo.q });
+    kw.addEventListener('input', () => { memo.q = kw.value; draw(); });
     const toggle = h('button', { type: 'button', class: 'chip', 'aria-expanded': 'false', 'aria-controls': 'lesson-filter-list', 'data-testid': 'lesson-filter-toggle' });
-    const clear = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-filter-clear', onclick: () => { memo.lesson = ALL_LESSONS; draw(); } }, 'Bỏ lọc');
-    const chips = h('div', { class: 'chips', id: 'lesson-filter-list', role: 'group', 'aria-label': 'Chọn Leçon', 'data-testid': 'grammar-lesson-filter' });
+    const clear = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-filter-clear', onclick: () => { memo.sel = []; draw(); } }, 'Bỏ lọc');
+    const sortAsc = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-sort-asc', onclick: () => { memo.desc = false; draw(); } }, 'Leçon 1 → 35');
+    const sortDesc = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-sort-desc', onclick: () => { memo.desc = true; draw(); } }, 'Leçon 35 → 1');
+    const sorter = h('div', { class: 'chips', role: 'group', 'aria-label': 'Sắp xếp Leçon', 'data-testid': 'lesson-sort' }, sortAsc, sortDesc);
+    const chips = h('div', { class: 'chips', id: 'lesson-filter-list', role: 'group', 'aria-label': 'Chọn Leçon (chọn được nhiều)', 'data-testid': 'grammar-lesson-filter' });
     const count = h('p', { class: 'muted', 'aria-live': 'polite', 'data-testid': 'grammar-count' });
     let q = '';
     const find = h('input', { type: 'search', class: 'answer-input', placeholder: 'Tìm Leçon (gõ số, ví dụ 10)', 'aria-label': 'Tìm Leçon', 'data-testid': 'lesson-filter-search', autocomplete: 'off' });
     find.addEventListener('input', () => { q = find.value; drawChips(); });
     const none = h('p', { class: 'muted', 'data-testid': 'lesson-filter-nomatch' }, 'Không có Leçon nào khớp.');
-    let open = false; // danh sách Leçon thu gọn sẵn; bấm "Leçon" để mở
+    let open = false; // danh sách Leçon thu gọn sẵn; bấm "Leçon" để mở, chọn xong vẫn mở để chọn tiếp
     toggle.addEventListener('click', () => { open = !open; draw(); });
     const drawChips = () => {
       const fq = foldText(q.trim());
-      const list = filters.filter((f) => f.id !== ALL_LESSONS && (!fq || foldText(f.label).includes(fq)));
-      chips.replaceChildren(...list.map((f) => h('button', {
-        type: 'button', class: 'chip' + (f.id === memo.lesson ? ' on' : ''), 'aria-pressed': String(f.id === memo.lesson), 'data-lesson': f.id,
-        onclick: () => { memo.lesson = f.id; open = false; q = ''; find.value = ''; draw(); },
-      }, `${f.label} · ${f.count}`)), ...(list.length ? [] : [none]));
+      let list = filters.filter((f) => f.id !== ALL_LESSONS && (!fq || foldText(f.label).includes(fq)));
+      if (memo.desc) { const numbered = list.filter((f) => f.id !== 'none').reverse(); list = [...numbered, ...list.filter((f) => f.id === 'none')]; }
+      chips.replaceChildren(...list.map((f) => { const on = memo.sel.includes(f.id); return h('button', {
+        type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': String(on), 'data-lesson': f.id,
+        onclick: () => { memo.sel = on ? memo.sel.filter((x) => x !== f.id) : [...memo.sel, f.id]; draw(); }, // không đóng danh sách, chọn được nhiều Leçon
+      }, `${f.label} · ${f.count}`); }), ...(list.length ? [] : [none]));
     };
     const draw = () => {
-      const cur = filters.find((f) => f.id === memo.lesson);
-      const on = memo.lesson !== ALL_LESSONS;
-      toggle.textContent = (on ? (cur.label.startsWith('Leçon') ? cur.label : `Leçon: ${cur.label}`) : 'Leçon') + (open ? ' ▴' : ' ▾');
+      const on = memo.sel.length > 0;
+      const labels = memo.sel.map((id) => (filters.find((f) => f.id === id) || {}).label).filter(Boolean).map((l) => l.replace(/^Leçon\s+/, ''));
+      toggle.textContent = (on ? `Leçon: ${labels.join(', ')}` : 'Leçon') + (open ? ' ▴' : ' ▾');
       toggle.classList.toggle('on', on);
       toggle.setAttribute('aria-expanded', String(open));
       clear.hidden = !on;
       chips.hidden = !open;
       find.hidden = !open;
+      sorter.hidden = !open;
+      sortAsc.classList.toggle('on', !memo.desc); sortDesc.classList.toggle('on', memo.desc);
+      sortAsc.setAttribute('aria-pressed', String(!memo.desc)); sortDesc.setAttribute('aria-pressed', String(memo.desc));
       drawChips();
-      const shown = sortTopicsByLesson(filterByLesson(topics, lessonMap, memo.lesson), lessonMap);
-      count.textContent = `${shown.length} / ${topics.length} chủ đề`;
-      grid.replaceChildren(...shown.map((t) =>
-        h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id },
-          h('strong', {}, t.title_vi), h('span', { class: 'muted' }, t.title_fr), tagList(lessonMap.get(t.id) || [], false))));
+      let shown = sortTopicsByLesson(filterByLesson(topics, lessonMap, memo.sel), lessonMap, memo.desc);
+      const hits = new Map();
+      const kq = memo.q.trim();
+      if (kq) { for (const r of searchGrammar(shown, kq)) hits.set(r.topic.id, r); shown = shown.filter((t) => hits.has(t.id)); }
+      count.textContent = kq && !shown.length ? `Không tìm thấy chủ đề nào có "${kq}".` : `${shown.length} / ${topics.length} chủ đề`;
+      grid.replaceChildren(...shown.map((t) => {
+        const r = hits.get(t.id);
+        const open = r && r.section != null ? () => setVocabFocus({ kind: 'grammar', id: t.id, section: r.section, q: kq }) : null; // mở đúng mục có từ khóa
+        return h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id, onclick: open },
+          h('strong', {}, t.title_vi), h('span', { class: 'muted' }, t.title_fr),
+          r && r.hint ? h('span', { class: 'muted', 'data-testid': 'grammar-hit' }, `Mục "${r.sectionTitle}": ${r.hint}`) : null,
+          tagList(lessonMap.get(t.id) || [], false));
+      }));
     };
     draw();
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
       h('h1', {}, 'Ngữ pháp'),
-      filters.length > 2 ? h('div', {}, h('div', { class: 'chips' }, toggle, clear), find, chips, count) : null,
+      kw,
+      filters.length > 2 ? h('div', {}, h('div', { class: 'chips' }, toggle, clear), sorter, find, chips) : null,
+      count,
       grid));
     const target = focus && root.querySelector(`[data-grammar-id="${CSS.escape(focus.id)}"]`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));

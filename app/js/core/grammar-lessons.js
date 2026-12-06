@@ -70,19 +70,27 @@ export function lessonFilters(topics, map) {
 
 // Xếp chủ đề theo thứ tự Leçon: chủ đề thuộc Leçon bé nhất đứng trước (nhiều Leçon thì lấy số bé nhất), Leçon không số (mẫu) sau,
 // chủ đề chưa thuộc Leçon cuối cùng. Ổn định: cùng Leçon giữ thứ tự gốc.
-export function sortTopicsByLesson(topics, map) {
+export function sortTopicsByLesson(topics, map, desc = false) {
   const key = (t) => {
     const ls = map.get(t.id) || [];
-    if (!ls.length) return 2e9;
+    if (!ls.length) return Infinity; // chưa thuộc Leçon: luôn cuối, cả khi xếp giảm dần
     return Math.min(...ls.map((l) => { const n = tagNumber(l.tag); return Number.isFinite(n) ? n : 1e9; }));
   };
-  return topics.map((t, i) => ({ t, i, k: key(t) })).sort((a, b) => (a.k === b.k ? a.i - b.i : a.k - b.k)).map((x) => x.t);
+  const sign = desc ? -1 : 1;
+  return topics.map((t, i) => ({ t, i, k: key(t) })).sort((a, b) => {
+    if (a.k === b.k) return a.i - b.i;
+    if (a.k === Infinity) return 1;
+    if (b.k === Infinity) return -1;
+    return sign * (a.k - b.k);
+  }).map((x) => x.t);
 }
 
+// filter: một mã Leçon (chuỗi) hoặc mảng nhiều mã (hợp của các Leçon). Mảng rỗng hoặc có 'all' = tất cả.
 export function filterByLesson(topics, map, filter) {
-  if (!filter || filter === ALL_LESSONS) return topics;
+  const sel = Array.isArray(filter) ? filter : [filter];
+  if (!sel.length || sel.includes(ALL_LESSONS) || sel.every((x) => !x)) return topics;
   return topics.filter((t) => {
     const ls = map.get(t.id) || [];
-    return filter === NO_LESSON ? !ls.length : ls.some((l) => l.id === filter);
+    return sel.some((f) => (f === NO_LESSON ? !ls.length : ls.some((l) => l.id === f)));
   });
 }
