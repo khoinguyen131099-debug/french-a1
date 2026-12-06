@@ -5,7 +5,7 @@ import { grammarPrompt, morePracticePrompt } from '../core/ask-ai.js';
 import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
-import { takeFocus } from '../core/search.js';
+import { takeFocus, foldText } from '../core/search.js';
 import { grammarLessons, lessonFilters, filterByLesson, ALL_LESSONS } from '../core/grammar-lessons.js';
 
 // Nhớ Leçon đang lọc để quay lại từ một chủ đề vẫn thấy danh sách như cũ.
@@ -109,5 +109,11 @@ export function renderGrammar(root, state, params) {
     state.content && askAiBox(() => morePracticePrompt(topic, state.content.items({ type: 'exercises' }).filter((e) => e.grammar === topic.id)), 'Luyện thêm nhiều câu hơn', 'Sao chép mẫu câu hỏi và nội dung ngữ pháp, rồi mở Gemini hoặc ChatGPT (bằng tài khoản của bạn, cần mạng) để nhờ ra thêm bài tập.', 'more-practice'),
     askAiBox(() => grammarPrompt(topic), 'Hỏi AI về chủ đề này')));
   const sec = focus && focus.id === topic.id && focus.section != null && root.querySelector(`[data-section="${focus.section}"]`);
-  if (sec) requestAnimationFrame(() => sec.scrollIntoView({ block: 'center' }));
+  if (sec) {
+    // đưa tới đúng dòng chứa chữ đã tìm (đoạn, ô bảng hoặc ví dụ), không chỉ đầu mục
+    const q = focus.q ? foldText(focus.q) : '';
+    const line = q && [...sec.querySelectorAll('li, td, th, p, h2')].find((el) => foldText(el.textContent).includes(q) && ![...el.children].some((c) => /^(LI|TD|TH|P)$/.test(c.tagName) && foldText(c.textContent).includes(q)));
+    if (line) line.classList.add('hit');
+    requestAnimationFrame(() => (line || sec).scrollIntoView({ block: 'center' }));
+  }
 }

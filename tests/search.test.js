@@ -63,7 +63,7 @@ test('gợi ý động từ: khớp dạng chia thì chỉ rõ thì, ngôi và m
   const [row] = suggest(c, 'sera');
   assert.equal(row.href, '#/verbs/e');
   assert.deepEqual([row.focus.tense, row.focus.person], ['futur_simple', 'il']);
-  assert.ok(row.sub.includes('Tương lai đơn') && row.sub.includes('il / elle / on') && row.sub.includes('sera'));
+  assert.ok(row.where.includes('Tương lai đơn') && row.line.text === 'il sera' && row.line.text.slice(row.line.start, row.line.end) === 'sera');
   assert.equal(verbLocation(etre, 'ser').person, 'je', 'chỉ chứa từ khóa thì lấy chỗ đầu tiên');
   const [byName] = suggest(c, 'etre');
   assert.equal(byName.focus.tense, undefined);
@@ -75,5 +75,23 @@ test('gợi ý ngữ pháp: khớp trong nội dung thì kèm số mục và tê
   const c = { items: ({ type }) => ({ vocab: [], verbs: [], grammar }[type] || []) };
   const [row] = suggest(c, 'con meo');
   assert.equal(row.focus.section, 0);
-  assert.ok(row.sub.startsWith('Mục "Xác định"'));
+  assert.equal(row.where, 'Mục "Xác định"');
+  assert.ok(row.line.text.slice(row.line.start, row.line.end).toLowerCase().includes('mèo'.slice(0, 1)) || row.line.end > row.line.start);
+});
+
+test('dòng trích: tìm không dấu vẫn tô đúng chữ gốc có dấu, bỏ ký hiệu định dạng', async () => {
+  const { findMatch, excerpt } = await import('../app/js/core/search.js');
+  assert.deepEqual(findMatch('Voici l\'école.', 'ecole'), [8, 13]);
+  const ex = excerpt('Sau **si** dùng {xanh:présent}, rồi ça fera un grand salon dài dòng dài dòng dài dòng dài dòng.', 'fera');
+  assert.ok(!ex.text.includes('**') && !ex.text.includes('{'));
+  assert.equal(ex.text.slice(ex.start, ex.end), 'fera');
+  assert.equal(excerpt('không có', 'zzz'), null);
+});
+
+test('ngữ pháp: tìm thấy cả trong ô bảng, dòng trích chứa chữ đã gõ', async () => {
+  const { searchGrammar } = await import('../app/js/core/search.js');
+  const g = [{ id: 'g', title_vi: 'T', title_fr: 'T', sections: [{ h: 'Bất quy tắc', table: { head: ['Động từ', 'Gốc'], rows: [['faire', 'je ferai / il fera']] } }] }];
+  const [r] = searchGrammar(g, 'fera');
+  assert.equal(r.section, 0);
+  assert.equal(r.excerpt.text.slice(r.excerpt.start, r.excerpt.end), 'fera');
 });

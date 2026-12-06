@@ -414,3 +414,9 @@ mark{background:#fff2a8;color:inherit;padding:0 .15em;border-radius:3px}
 .lesson-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .lesson-tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 a.lesson-tag:hover { text-decoration: underline; }
+
+/* Dòng chứa chữ đã tìm trong gợi ý, và dòng được nhấn mạnh khi mở tới */
+.search-line { margin-top: 4px; font-size: 0.92rem; color: var(--muted); overflow-wrap: anywhere; }
+.search-where { font-weight: 600; color: var(--accent); }
+.search-mark { background: #ffe58a; color: inherit; border-radius: 3px; padding: 0 2px; }
+.hit { background: #fff3c4; box-shadow: 0 0 0 3px #fff3c4; border-radius: 4px; }

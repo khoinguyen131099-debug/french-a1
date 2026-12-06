@@ -11,6 +11,16 @@ function go(href) {
   else location.hash = href;
 }
 
+// Dòng chứa chữ đã gõ, chữ khớp được tô sáng: "Mục "Quy tắc": …ça <fera> un grand salon…"
+function lineNode(row) {
+  const l = row.line;
+  if (!l || !l.text) return null;
+  const hit = l.end > l.start;
+  return h('div', { class: 'search-line', 'data-testid': 'search-line' },
+    row.where ? h('span', { class: 'search-where' }, row.where + ': ') : null,
+    hit ? [l.text.slice(0, l.start), h('mark', { class: 'search-mark' }, l.text.slice(l.start, l.end)), l.text.slice(l.end)] : l.text);
+}
+
 export function mountSearch(state, button) {
   const input = h('input', {
     type: 'search', class: 'answer-input', placeholder: 'Tìm từ, động từ, ngữ pháp…', 'aria-label': 'Tìm kiếm tất cả',
@@ -51,7 +61,8 @@ export function mountSearch(state, button) {
         id: 'search-opt-' + i, role: 'option', class: 'search-item', 'data-testid': 'search-' + row.kind, 'data-href': row.href,
         onpointerdown: (e) => e.preventDefault(), // giữ tiêu điểm ở ô nhập
         onclick: () => choose(row),
-      }, h('span', { class: 'search-kind' }, KIND_VI[row.kind]), h('strong', {}, row.title), row.sub ? h('span', { class: 'muted' }, ' — ' + row.sub) : null)));
+      }, h('span', { class: 'search-kind' }, KIND_VI[row.kind]), h('strong', {}, row.title), row.sub ? h('span', { class: 'muted' }, ' — ' + row.sub) : null,
+        lineNode(row))));
     }
     input.setAttribute('aria-expanded', String(rows.length > 0));
     mark();

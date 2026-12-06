@@ -266,7 +266,8 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.waitForSelector('[data-testid=verb-tense]');
   check('nhấn Enter: mở trang động từ khớp nhất, ô tìm kiếm đóng lại', page.url().endsWith('#/verbs/a1.verb.manger') && !(await page.isVisible(S('search-panel'))), page.url());
   await page.click(S('search-open')); await page.fill(S('search-input'), 'sera');
-  check('tìm dạng chia sera: gợi ý être kèm thì và ngôi', (await page.textContent(S('search-verb'))).includes('Tương lai đơn') && (await page.textContent(S('search-verb'))).includes('il / elle / on: sera'));
+  check('tìm dạng chia sera: gợi ý être kèm thì và ngôi', (await page.textContent(S('search-verb'))).includes('Tương lai đơn') && (await page.textContent(S('search-verb'))).includes('il sera'));
+  check('gợi ý có dòng chứa chữ đã gõ, chữ khớp được tô sáng', (await page.locator(S('search-verb') + ' .search-mark').first().textContent()) === 'sera');
   await page.press(S('search-input'), 'Enter');
   await page.waitForSelector('tr.vitem-focus');
   check('chọn: mở trang être, nhấn mạnh đúng hàng "sera" trong thì tương lai đơn', page.url().endsWith('#/verbs/a1.verb.etre') && (await page.locator('tr.vitem-focus').count()) === 1 && (await page.textContent('tr.vitem-focus')).includes('sera') && (await page.evaluate(() => document.querySelector('tr.vitem-focus').closest('[data-tense]').dataset.tense)) === 'futur_simple', page.url());
@@ -274,6 +275,11 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.press(S('search-input'), 'ArrowDown'); await page.press(S('search-input'), 'ArrowUp'); await page.press(S('search-input'), 'Enter');
   await page.waitForSelector('[data-section]');
   check('gợi ý ngữ pháp: Enter mở thẳng chủ đề đó', page.url().includes('#/grammar/a1.grammar.') && (await page.locator('[data-section]').count()) > 0, page.url());
+  await page.goto(BASE + '#/study'); await page.waitForSelector('.tile');
+  await page.click(S('search-open')); await page.fill(S('search-input'), 'ça fera'); await page.waitForSelector(S('search-grammar'));
+  check('gợi ý ngữ pháp: có dòng trích chứa chữ đã gõ', (await page.locator(S('search-grammar') + ' .search-mark').count()) > 0);
+  await page.click(S('search-grammar') + ' >> nth=0'); await page.waitForSelector('.hit');
+  check('chọn gợi ý ngữ pháp: mở chủ đề và nhấn mạnh đúng dòng chứa chữ đó', page.url().includes('#/grammar/a1.grammar.') && (await page.textContent('.hit')).toLowerCase().includes('fera'), page.url());
   await page.click(S('search-open')); await page.fill(S('search-input'), 'zzzzqq');
   check('không có kết quả: báo rõ, Enter không chuyển trang', (await page.textContent(S('search-hint'))).includes('Không tìm thấy') && (await (async () => { const u = page.url(); await page.press(S('search-input'), 'Enter'); return page.url() === u; })()));
   await page.press(S('search-input'), 'Escape');

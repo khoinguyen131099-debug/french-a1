@@ -2,31 +2,57 @@
 import { normalize, stripAccents } from './grader.js';
 import { searchVocab } from './vocab-filter.js';
 import { searchVerbs, TENSE_CATALOG } from './verb-filter.js';
+import { plainRich } from './rich.js';
 
 const fold = (s) => stripAccents(normalize(s));
+export const foldText = fold;
 
-// Câu trích ngắn quanh chỗ khớp trong đoạn văn của ngữ pháp, để người học thấy vì sao mục này khớp.
-function snippet(text, q) {
-  const i = fold(text).indexOf(q);
-  if (i < 0) return '';
-  const from = Math.max(0, i - 25);
-  return (from > 0 ? '…' : '') + text.slice(from, i + q.length + 60).trim() + (i + q.length + 60 < text.length ? '…' : '');
+// Vị trí [bắt đầu, kết thúc) của từ khóa trong văn bản gốc, không phân biệt hoa thường và dấu. Gấp từng ký tự để giữ được chỉ số gốc.
+export function findMatch(text, query) {
+  const q = fold(query);
+  if (!q) return null;
+  let folded = '';
+  const at = []; // at[i] = chỉ số ký tự gốc của ký tự thứ i trong chuỗi đã gấp
+  [...String(text)].reduce((pos, ch) => {
+    const f = /\s/.test(ch) ? ' ' : fold(ch); // normalize cắt khoảng trắng, nên giữ khoảng trắng riêng
+    for (let k = 0; k < f.length; k++) at.push(pos);
+    folded += f;
+    return pos + ch.length;
+  }, 0);
+  const i = folded.indexOf(q);
+  if (i < 0) return null;
+  const start = at[i];
+  const last = at[i + q.length - 1];
+  const end = last + ([...String(text).slice(last)][0] || ' ').length;
+  return [start, end];
 }
 
-// Một chủ đề ngữ pháp khớp khi tiêu đề, tên mục, đoạn giải thích hoặc ví dụ có chứa từ khóa.
-// Khớp trong nội dung thì kèm số thứ tự mục (section) và tên mục (sectionTitle) để mở đúng chỗ đó.
+// Dòng trích quanh chỗ khớp: { text, start, end } với [start, end) là chữ cần tô sáng trong text; null nếu không khớp.
+export function excerpt(raw, query, before = 28, after = 56) {
+  const text = plainRich(raw);
+  const m = findMatch(text, query);
+  if (!m) return null;
+  const from = Math.max(0, m[0] - before);
+  const to = Math.min(text.length, m[1] + after);
+  const lead = from > 0 ? '…' : '';
+  return { text: lead + text.slice(from, to).trim() + (to < text.length ? '…' : ''), start: lead.length + (m[0] - from), end: lead.length + (m[1] - from) };
+}
+
+// Một chủ đề ngữ pháp khớp khi tiêu đề, tên mục, đoạn giải thích, bảng hoặc ví dụ có chứa từ khóa.
+// Khớp trong nội dung thì kèm số thứ tự mục (section), tên mục (sectionTitle) và dòng trích (excerpt) để mở đúng chỗ đó.
 export function searchGrammar(topics, query) {
   const q = fold(query);
   if (!q) return [];
   const out = [];
   for (const t of topics) {
-    if ([t.title_vi, t.title_fr].some((s) => s && fold(s).includes(q))) { out.push({ topic: t, hint: '' }); continue; }
+    if ([t.title_vi, t.title_fr].some((x) => x && fold(x).includes(q))) { out.push({ topic: t, hint: '' }); continue; }
     const sections = t.sections || [];
     for (let i = 0; i < sections.length; i++) {
       const sec = sections[i];
-      const texts = [sec.h, ...(sec.p || []), ...(sec.examples || []).flatMap((e) => [e.fr, e.vi])];
-      const hit = texts.find((x) => x && fold(x).includes(q));
-      if (hit) { out.push({ topic: t, hint: snippet(hit, q), section: i, sectionTitle: sec.h || '' }); break; }
+      const table = sec.table ? [...(sec.table.head || []), ...(sec.table.rows || []).flat()] : [];
+      const texts = [sec.h, ...(sec.p || []), ...table, ...(sec.examples || []).flatMap((e) => [e.fr, e.vi])];
+      const hit = texts.find((x) => x && fold(plainRich(x)).includes(q));
+      if (hit) { const ex = excerpt(hit, query); out.push({ topic: t, hint: ex ? ex.text : '', excerpt: ex, section: i, sectionTitle: sec.h || '' }); break; }
     }
   }
   return out;
@@ -60,6 +86,8 @@ export function searchAll(content, query) {
 
 // ---- Gợi ý khi gõ (ô tìm kiếm thả xuống) ----
 const SUGGEST_MAX = 10;
+const SPOKEN = { je: 'je', tu: 'tu', il: 'il', nous: 'nous', vous: 'vous', ils: 'ils' };
+const lineOf = (text, query) => { const m = findMatch(text, query); return m ? { text, start: m[0], end: m[1] } : { text, start: 0, end: 0 }; };
 const withArt = (v) => (v.article ? `${v.elision ? "l'" : v.article + ' '}${v.fr}` : v.fr);
 
 // Độ khớp: 0 = trùng hoàn toàn với tên, 1 = bắt đầu bằng từ khóa, 2 = chỉ chứa từ khóa.
@@ -83,16 +111,20 @@ export function suggest(content, query, max = SUGGEST_MAX) {
       const loc = byName ? null : verbLocation(v, query);
       return {
         kind: 'verb', id: v.id, title: v.inf, href: '#/verbs/' + v.id, score: rank([v.inf, v.sort, loc && loc.exact ? loc.form : null], q),
-        sub: loc ? `${v.vi} · ${loc.tenseLabel} · ${loc.personLabel}: ${loc.form}` : v.vi,
+        sub: v.vi,
+        // dòng chứa chữ đã gõ: thì + ngôi + dạng chia (ví dụ "Tương lai đơn: il fera")
+        where: loc ? loc.tenseLabel : '', line: loc ? lineOf(`${SPOKEN[loc.person] || loc.person} ${loc.form}`, query) : null,
         focus: { kind: 'verb', id: v.id, query: v.inf, level: v.level, ...(loc ? { tense: loc.tense, person: loc.person } : {}) },
       };
     }),
     ...r.vocab.map((v) => ({ kind: 'vocab', id: v.id, title: withArt(v),
       // chỉ khớp ở câu ví dụ thì cho thấy câu đó, để biết vì sao từ này hiện ra
-      sub: [v.fr, withArt(v), v.vi].some((x) => x && fold(x).includes(q)) || !(v.example && v.example.fr) ? v.vi : `${v.vi} · Ví dụ: ${v.example.fr}`, href: '#/flashcards', focus: { kind: 'vocab', id: v.id, query: v.fr, level: v.level }, score: rank([v.fr, withArt(v), v.vi], q) })),
-    ...r.grammar.map(({ topic, hint, section, sectionTitle }) => ({ kind: 'grammar', id: topic.id, title: topic.title_vi,
-      sub: section == null ? hint : `Mục "${sectionTitle}": ${hint}`, href: '#/grammar/' + topic.id,
-      focus: { kind: 'grammar', id: topic.id, ...(section == null ? {} : { section }) }, score: rank([topic.title_vi, topic.title_fr], q) })),
+      sub: v.vi,
+      // câu ví dụ có chứa chữ đã gõ (nếu có) để biết đúng thứ cần tìm
+      where: 'Ví dụ', line: v.example ? (excerpt(v.example.fr || '', query) || excerpt(v.example.vi || '', query)) : null, href: '#/flashcards', focus: { kind: 'vocab', id: v.id, query: v.fr, level: v.level }, score: rank([v.fr, withArt(v), v.vi], q) })),
+    ...r.grammar.map(({ topic, excerpt: excerpt0, section, sectionTitle }) => ({ kind: 'grammar', id: topic.id, title: topic.title_vi,
+      sub: '', where: section == null ? '' : `Mục "${sectionTitle}"`, line: excerpt0, href: '#/grammar/' + topic.id,
+      focus: { kind: 'grammar', id: topic.id, ...(section == null ? {} : { section, q: query }) }, score: rank([topic.title_vi, topic.title_fr], q) })),
   ];
   // sort ổn định: cùng độ khớp thì giữ thứ tự động từ, từ vựng, ngữ pháp như đã xếp ở trên
   return rows.map((row, i) => [row, i]).sort((a, b) => a[0].score - b[0].score || a[1] - b[1]).map(([row]) => row).slice(0, max);
