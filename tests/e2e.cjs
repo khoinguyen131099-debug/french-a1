@@ -272,7 +272,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('chọn: mở trang être, nhấn mạnh đúng hàng "sera" trong thì tương lai đơn', page.url().endsWith('#/verbs/a1.verb.etre') && (await page.locator('tr.vitem-focus').count()) === 1 && (await page.textContent('tr.vitem-focus')).includes('sera') && (await page.evaluate(() => document.querySelector('tr.vitem-focus').closest('[data-tense]').dataset.tense)) === 'futur_simple', page.url());
   await page.click(S('search-open')); await page.fill(S('search-input'), 'imparfait'); await page.waitForSelector(S('search-grammar'));
   await page.press(S('search-input'), 'ArrowDown'); await page.press(S('search-input'), 'ArrowUp'); await page.press(S('search-input'), 'Enter');
-  await page.waitForSelector('h1');
+  await page.waitForSelector('[data-section]');
   check('gợi ý ngữ pháp: Enter mở thẳng chủ đề đó', page.url().includes('#/grammar/a1.grammar.') && (await page.locator('[data-section]').count()) > 0, page.url());
   await page.click(S('search-open')); await page.fill(S('search-input'), 'zzzzqq');
   check('không có kết quả: báo rõ, Enter không chuyển trang', (await page.textContent(S('search-hint'))).includes('Không tìm thấy') && (await (async () => { const u = page.url(); await page.press(S('search-input'), 'Enter'); return page.url() === u; })()));
@@ -288,6 +288,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.setViewportSize({ width: 375, height: 700 }); await page.click(S('search-open')); await page.fill(S('search-input'), 'a');
   check('màn hình hẹp: ô tìm kiếm không tràn ngang', (await page.evaluate(() => document.documentElement.scrollWidth)) <= 376);
   await page.setViewportSize({ width: 1280, height: 800 }); await page.press(S('search-input'), 'Escape');
+
+  // Ngữ pháp: thẻ Leçon và ô lọc theo Leçon
+  await page.goto(BASE + '#/grammar'); await page.waitForSelector('[data-testid=grammar-lesson-filter] button');
+  const gAll = await page.locator('[data-grammar-id]').count();
+  check('ngữ pháp: có thẻ Leçon trên chủ đề thuộc Leçon', (await page.locator('[data-grammar-id] [data-testid=lesson-tag]').count()) > 0 && (await page.textContent('[data-grammar-id="a1.grammar.quandfutur"]')).includes('Leçon 35'));
+  await page.click('[data-testid=grammar-lesson-filter] [data-lesson="a1.lesson.35"]');
+  const g35 = await page.locator('[data-grammar-id]').count();
+  check('lọc Leçon 35: chỉ còn chủ đề của Leçon đó', g35 > 0 && g35 < gAll && (await page.locator('[data-grammar-id="a1.grammar.etre"]').count()) === 0 && (await page.locator('[data-grammar-id="a1.grammar.quandfutur"]').count()) === 1);
+  await page.click('[data-testid=grammar-lesson-filter] [data-lesson="all"]');
+  check('lọc Tất cả: hiện lại đủ chủ đề', (await page.locator('[data-grammar-id]').count()) === gAll);
+  await page.goto(BASE + '#/grammar/a1.grammar.quandfutur'); await page.waitForSelector('[data-testid=lesson-tag]');
+  check('trang chủ đề: thẻ Leçon là liên kết tới Leçon', (await page.getAttribute('a[data-testid=lesson-tag]', 'href')) === '#/lessons/a1.lesson.35');
 
   // Lọc theo loại từ trong Thẻ từ vựng
   await page.evaluate(() => { localStorage.setItem('french-a1-vocab-mode', 'list'); localStorage.removeItem('french-a1-level-vocab'); localStorage.removeItem('french-a1-vocab-pos'); });

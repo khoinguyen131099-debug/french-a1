@@ -1,0 +1,58 @@
+// Liên kết ngữ pháp với Leçon. Hàm thuần, không đụng DOM.
+// Một chủ đề ngữ pháp "thuộc" Leçon khi có bước của Leçon trỏ tới nó (steps[].grammar hoặc steps[].practice.grammar).
+// Tự suy ra từ lessons.json nên thêm Leçon mới là ngữ pháp của nó tự có thẻ, không phải khai báo lại ở grammar.json.
+
+export const NO_LESSON = 'none';
+export const ALL_LESSONS = 'all';
+
+// Tên ngắn của Leçon để dán thẻ: trường `tag` nếu có, không thì phần tiêu đề trước dấu ":" ("Leçon 35: Muốn thay đổi" → "Leçon 35").
+export function lessonTag(lesson) {
+  if (lesson.tag) return lesson.tag;
+  const t = String(lesson.title_vi || lesson.id);
+  const i = t.indexOf(':');
+  return (i > 0 ? t.slice(0, i) : t).trim();
+}
+
+// Map id chủ đề → mảng { id, tag, title } các Leçon liên quan, giữ thứ tự Leçon trong lessons.json, không trùng.
+export function grammarLessons(lessons) {
+  const map = new Map();
+  for (const l of lessons || []) {
+    const ids = new Set();
+    for (const s of l.steps || []) {
+      if (s.grammar) ids.add(s.grammar);
+      if (s.practice && s.practice.grammar) ids.add(s.practice.grammar);
+    }
+    for (const g of ids) {
+      if (!map.has(g)) map.set(g, []);
+      map.get(g).push({ id: l.id, tag: lessonTag(l), title: l.title_vi });
+    }
+  }
+  return map;
+}
+
+// Các nút lọc: Tất cả, từng Leçon có ngữ pháp (kèm số chủ đề), và "Chưa thuộc Leçon" nếu còn chủ đề lẻ.
+export function lessonFilters(topics, map) {
+  const byLesson = new Map();
+  let free = 0;
+  for (const t of topics) {
+    const ls = map.get(t.id) || [];
+    if (!ls.length) free++;
+    for (const l of ls) {
+      if (!byLesson.has(l.id)) byLesson.set(l.id, { id: l.id, label: l.tag, count: 0 });
+      byLesson.get(l.id).count++;
+    }
+  }
+  return [
+    { id: ALL_LESSONS, label: 'Tất cả', count: topics.length },
+    ...byLesson.values(),
+    ...(free && byLesson.size ? [{ id: NO_LESSON, label: 'Chưa thuộc Leçon', count: free }] : []),
+  ];
+}
+
+export function filterByLesson(topics, map, filter) {
+  if (!filter || filter === ALL_LESSONS) return topics;
+  return topics.filter((t) => {
+    const ls = map.get(t.id) || [];
+    return filter === NO_LESSON ? !ls.length : ls.some((l) => l.id === filter);
+  });
+}

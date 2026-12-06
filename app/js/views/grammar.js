@@ -6,6 +6,12 @@ import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
 import { takeFocus } from '../core/search.js';
+import { grammarLessons, lessonFilters, filterByLesson, ALL_LESSONS } from '../core/grammar-lessons.js';
+
+// Nhớ Leçon đang lọc để quay lại từ một chủ đề vẫn thấy danh sách như cũ.
+const memo = { lesson: ALL_LESSONS };
+const tagList = (ls, link) => ls.length ? h('span', { class: 'lesson-tags', 'data-testid': 'lesson-tags' }, ls.map((l) =>
+  link ? h('a', { class: 'lesson-tag', href: '#/lessons/' + l.id, 'data-testid': 'lesson-tag' }, l.tag) : h('span', { class: 'lesson-tag', 'data-testid': 'lesson-tag' }, l.tag))) : null;
 
 const SESSION_SIZE = 10;
 
@@ -53,13 +59,31 @@ export function renderGrammar(root, state, params) {
   const topics = state.content ? state.content.items({ type: 'grammar' }) : [];
   const topic = params[0] && topics.find((t) => t.id === params[0]);
 
+  const lessonMap = grammarLessons(state.content ? state.content.items({ type: 'lessons' }) : []);
+
   if (!topic) {
+    const filters = lessonFilters(topics, lessonMap);
+    if (focus || !filters.some((f) => f.id === memo.lesson)) memo.lesson = ALL_LESSONS; // chọn từ ô tìm kiếm thì luôn hiện đủ để thấy mục đó
+    const grid = h('div', { class: 'grid' });
+    const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Lọc theo Leçon', 'data-testid': 'grammar-lesson-filter' });
+    const count = h('p', { class: 'muted', 'aria-live': 'polite', 'data-testid': 'grammar-count' });
+    const draw = () => {
+      chips.replaceChildren(...filters.map((f) => h('button', {
+        type: 'button', class: 'chip' + (f.id === memo.lesson ? ' on' : ''), 'aria-pressed': String(f.id === memo.lesson), 'data-lesson': f.id,
+        onclick: () => { memo.lesson = f.id; draw(); },
+      }, `${f.label} · ${f.count}`)));
+      const shown = filterByLesson(topics, lessonMap, memo.lesson);
+      count.textContent = `${shown.length} / ${topics.length} chủ đề`;
+      grid.replaceChildren(...shown.map((t) =>
+        h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id },
+          h('strong', {}, t.title_vi), h('span', { class: 'muted' }, t.title_fr), tagList(lessonMap.get(t.id) || [], false))));
+    };
+    draw();
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
       h('h1', {}, 'Ngữ pháp'),
-      h('div', { class: 'grid' }, topics.map((t) =>
-        h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id },
-          h('strong', {}, t.title_vi), h('span', { class: 'muted' }, t.title_fr))))));
+      filters.length > 2 ? h('div', {}, h('p', { class: 'muted' }, 'Lọc theo Leçon:'), chips, count) : null,
+      grid));
     const target = focus && root.querySelector(`[data-grammar-id="${CSS.escape(focus.id)}"]`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
     return;
@@ -68,6 +92,7 @@ export function renderGrammar(root, state, params) {
     h('a', { href: '#/grammar' }, '← Ngữ pháp'),
     h('h1', {}, topic.title_vi),
     h('p', { class: 'muted' }, topic.title_fr),
+    tagList(lessonMap.get(topic.id) || [], true),
     topic.sections.map((s, i) => renderSection(s, i, focus && focus.id === topic.id ? focus : null)),
     state.content && practiceSection(root, state, topic),
     state.content && askAiBox(() => morePracticePrompt(topic, state.content.items({ type: 'exercises' }).filter((e) => e.grammar === topic.id)), 'Luyện thêm nhiều câu hơn', 'Sao chép mẫu câu hỏi và nội dung ngữ pháp, rồi mở Gemini hoặc ChatGPT (bằng tài khoản của bạn, cần mạng) để nhờ ra thêm bài tập.', 'more-practice'),
