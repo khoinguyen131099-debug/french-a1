@@ -618,6 +618,1682 @@
           }
         }
       ]
+    },
+    {
+      "id": "a1.lesson.10",
+      "title_vi": "Leçon 10: Đi lối nào?",
+      "title_fr": "Leçon 10 : C'est par où ?",
+      "minutes": 75,
+      "summary": "Hỏi đường và chỉ đường bằng mệnh lệnh thức; động từ prendre; mạo từ rút gọn; đại từ y; nói phương tiện giao thông.",
+      "goals": [
+        "Hỏi đường: Pour aller à la gare, s'il vous plaît ?",
+        "Chỉ hướng: Allez tout droit. Tournez à droite.",
+        "Nói phương tiện: J'y vais à pied / en bus. Je prends le métro."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 10** \"**C'est par où ?**\" (Đi lối nào?). Bài giúp bạn hỏi đường, chỉ đường và nói mình đi bằng phương tiện gì.",
+            "Bài có 3 mục tiêu: (1) **demander son chemin** (hỏi đường); (2) **indiquer une direction** (chỉ hướng); (3) nói **moyen de transport** (phương tiện). Ngữ pháp: **impératif**, động từ **prendre**, giới từ và **mạo từ rút gọn** (au, aux, du, des), đại từ **y**.",
+            "Lưu ý: tài liệu của cô không có hội thoại chi tiết (nằm ở trang sách, sẽ bổ sung sau). Hội thoại trong bài này do app soạn theo mẫu câu của tài liệu."
+          ],
+          "checklist": [
+            "Mình biết bài này nói về hỏi đường và phương tiện",
+            "Mình biết 4 điểm ngữ pháp: impératif, prendre, mạo từ rút gọn, y"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng địa điểm và hướng đi",
+          "say": [
+            "Học trước các từ này. Chú ý mạo từ: **le** là giống đực, **la** là giống cái. Từ **les toilettes** luôn ở số nhiều."
+          ],
+          "words": [
+            {
+              "fr": "la poste",
+              "vi": "bưu điện"
+            },
+            {
+              "fr": "la banque",
+              "vi": "ngân hàng"
+            },
+            {
+              "fr": "la pharmacie",
+              "vi": "hiệu thuốc"
+            },
+            {
+              "fr": "le musée",
+              "vi": "bảo tàng"
+            },
+            {
+              "fr": "le théâtre",
+              "vi": "nhà hát"
+            },
+            {
+              "fr": "le cinéma",
+              "vi": "rạp chiếu phim"
+            },
+            {
+              "fr": "la gare",
+              "vi": "nhà ga"
+            },
+            {
+              "fr": "les toilettes",
+              "vi": "nhà vệ sinh",
+              "note": "luôn số nhiều"
+            },
+            {
+              "fr": "la rue",
+              "vi": "con đường, phố"
+            },
+            {
+              "fr": "l'avenue",
+              "vi": "đại lộ"
+            },
+            {
+              "fr": "le boulevard",
+              "vi": "đại lộ rộng"
+            },
+            {
+              "fr": "la place",
+              "vi": "quảng trường"
+            },
+            {
+              "fr": "la cour",
+              "vi": "sân"
+            },
+            {
+              "fr": "le jardin",
+              "vi": "vườn"
+            },
+            {
+              "fr": "l'entrée",
+              "vi": "lối vào"
+            },
+            {
+              "fr": "à droite",
+              "vi": "bên phải"
+            },
+            {
+              "fr": "à gauche",
+              "vi": "bên trái"
+            },
+            {
+              "fr": "tout droit",
+              "vi": "đi thẳng"
+            },
+            {
+              "fr": "par là",
+              "vi": "lối kia"
+            },
+            {
+              "fr": "au bout de",
+              "vi": "ở cuối"
+            },
+            {
+              "fr": "en face de",
+              "vi": "đối diện"
+            },
+            {
+              "fr": "à côté de",
+              "vi": "bên cạnh"
+            },
+            {
+              "fr": "loin",
+              "vi": "xa"
+            },
+            {
+              "fr": "près",
+              "vi": "gần"
+            },
+            {
+              "fr": "d'abord",
+              "vi": "trước hết"
+            },
+            {
+              "fr": "ensuite",
+              "vi": "sau đó"
+            },
+            {
+              "fr": "traverser",
+              "vi": "băng qua"
+            },
+            {
+              "fr": "passer",
+              "vi": "đi qua",
+              "note": "passer par la place"
+            },
+            {
+              "fr": "continuer",
+              "vi": "tiếp tục",
+              "note": "continuer tout droit"
+            },
+            {
+              "fr": "tourner",
+              "vi": "rẽ",
+              "note": "tourner à gauche"
+            },
+            {
+              "fr": "arriver",
+              "vi": "đến nơi"
+            },
+            {
+              "fr": "entrer",
+              "vi": "đi vào"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được tên các địa điểm",
+            "Mình nhớ hướng: à droite, à gauche, tout droit"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: hỏi đường",
+          "say": [
+            "Đây là hội thoại mẫu do app soạn từ các mẫu câu của cô. Đọc từng câu, chú ý **s'il vous plaît**, **Pardon**, **je cherche**."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Pardon, monsieur, s'il vous plaît. Pour aller à la poste ?",
+              "vi": "Xin lỗi ông, cho hỏi đường đến bưu điện ạ?"
+            },
+            {
+              "who": "B",
+              "fr": "Allez tout droit. Prenez l'avenue en face de vous.",
+              "vi": "Đi thẳng. Đi theo đại lộ ngay trước mặt bạn."
+            },
+            {
+              "who": "A",
+              "fr": "Et après ?",
+              "vi": "Và sau đó ạ?"
+            },
+            {
+              "who": "B",
+              "fr": "Tournez à gauche. La poste est au bout de la rue, à côté de la banque.",
+              "vi": "Rẽ trái. Bưu điện ở cuối phố, cạnh ngân hàng."
+            },
+            {
+              "who": "A",
+              "fr": "C'est loin ?",
+              "vi": "Có xa không ạ?"
+            },
+            {
+              "who": "B",
+              "fr": "Non, c'est près. Vous y allez à pied ?",
+              "vi": "Không, gần thôi. Bạn đi bộ đến đó à?"
+            },
+            {
+              "who": "A",
+              "fr": "Oui, j'y vais à pied. Merci, monsieur !",
+              "vi": "Vâng, tôi đi bộ. Cảm ơn ông!"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to cả hội thoại một lần"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Mẫu câu hỏi đường và chỉ đường",
+          "say": [
+            "**Hỏi:** **Madame / Monsieur, s'il vous plaît, la gare, c'est où ?** hoặc **c'est par où ?** — **Pour aller à la gare, s'il vous plaît ?** — **Pardon, je cherche le musée.**",
+            "**Trả lời:** **C'est par là.** **C'est au bout de la rue.** **C'est à droite / à gauche.** **Allez tout droit.** **Tournez à droite.** **Prenez l'avenue en face de vous.**",
+            "Ghi nhớ: **Pour aller à + nơi** dùng **à / au / à la / à l' / aux**. Khi người ta chỉ thì luôn nói **vous** (lịch sự)."
+          ],
+          "table": {
+            "head": [
+              "Hỏi",
+              "Chỉ"
+            ],
+            "rows": [
+              [
+                "Pour aller au musée, s'il vous plaît ?",
+                "Allez tout droit."
+              ],
+              [
+                "Pardon, je cherche la pharmacie.",
+                "C'est à droite."
+              ],
+              [
+                "La gare, c'est par où ?",
+                "C'est par là."
+              ],
+              [
+                "La banque, c'est où ?",
+                "Tournez à gauche, au bout de la rue."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pardon, je cherche les toilettes.",
+              "vi": "Xin lỗi, tôi đang tìm nhà vệ sinh."
+            },
+            {
+              "fr": "Pour aller à la gare, s'il vous plaît ?",
+              "vi": "Cho hỏi đường đến ga ạ?"
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Ngữ pháp: mệnh lệnh thức (impératif)",
+          "say": [
+            "Khi chỉ đường ta dùng **impératif**: **Allez**, **tournez**, **prenez**, **continuez**. Bỏ chủ ngữ, chỉ có 3 ngôi: tu / nous / vous.",
+            "Nhớ: nhóm -er ở ngôi tu bỏ s (**Chante !**, **Va !**). Có 4 động từ bất quy tắc: **aie, sois, sache, veuille**. Phủ định: **Ne fumez pas.** Có y thì giữ s: **Vas-y !**"
+          ],
+          "grammar": "a1.grammar.imperatif"
+        },
+        {
+          "id": "s6",
+          "title": "Luyện tập: impératif",
+          "say": [
+            "Làm bài tập. Nhớ bỏ chủ ngữ và chú ý s ở ngôi tu."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.imperatif"
+          }
+        },
+        {
+          "id": "s7",
+          "title": "Ngữ pháp: động từ prendre",
+          "say": [
+            "**Prendre** = lấy / đi (phương tiện) / ăn uống. Chia: **je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent**. Cùng họ: **apprendre, comprendre**."
+          ],
+          "grammar": "a1.grammar.prendre"
+        },
+        {
+          "id": "s8",
+          "title": "Luyện tập: prendre",
+          "say": [
+            "Làm bài tập chia prendre, cả phủ định và nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.prendre"
+          }
+        },
+        {
+          "id": "s9",
+          "title": "Ngữ pháp: giới từ và mạo từ rút gọn",
+          "say": [
+            "**à + le = au**, **à + les = aux**, **de + le = du**, **de + les = des**. Với la và l' thì không rút gọn. Ví dụ: **Je vais au marché.** **Je parle du professeur.** **La chambre des enfants.**"
+          ],
+          "grammar": "a1.grammar.articlescontractes"
+        },
+        {
+          "id": "s10",
+          "title": "Luyện tập: mạo từ rút gọn",
+          "say": [
+            "Điền đúng au / aux / du / des / à la / de la."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.articlescontractes"
+          }
+        },
+        {
+          "id": "s11",
+          "title": "Ngữ pháp: đại từ y",
+          "say": [
+            "**Y** thay cho nơi chốn: **Tu vas à la fac ? — Oui, j'y vais.** Y đứng trước động từ. Phủ định: **Je n'y vais pas.** Mệnh lệnh: **Allons-y !**"
+          ],
+          "grammar": "a1.grammar.pronomy"
+        },
+        {
+          "id": "s12",
+          "title": "Luyện tập: đại từ y",
+          "say": [
+            "Thay cụm nơi chốn bằng y."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pronomy"
+          }
+        },
+        {
+          "id": "s13",
+          "title": "Ngữ pháp: phương tiện giao thông",
+          "say": [
+            "**Aller + à/en**: **à pied, à vélo, à moto**; **en voiture, en taxi, en bus, en car, en train, en métro, en avion**. Hoặc **prendre + le/la/l'**: **Je prends le bus.**"
+          ],
+          "words": [
+            {
+              "fr": "le vélo",
+              "vi": "xe đạp"
+            },
+            {
+              "fr": "la moto",
+              "vi": "xe máy"
+            },
+            {
+              "fr": "le taxi",
+              "vi": "taxi"
+            },
+            {
+              "fr": "le bus",
+              "vi": "xe buýt"
+            },
+            {
+              "fr": "le car",
+              "vi": "xe khách"
+            },
+            {
+              "fr": "l'avion",
+              "vi": "máy bay"
+            },
+            {
+              "fr": "le train",
+              "vi": "tàu hỏa"
+            },
+            {
+              "fr": "le métro",
+              "vi": "tàu điện ngầm"
+            },
+            {
+              "fr": "la voiture",
+              "vi": "ô tô"
+            },
+            {
+              "fr": "à pied",
+              "vi": "đi bộ"
+            }
+          ],
+          "grammar": "a1.grammar.transport"
+        },
+        {
+          "id": "s14",
+          "title": "Luyện tập: phương tiện",
+          "say": [
+            "Điền à hoặc en, và chọn mạo từ đúng."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.transport"
+          }
+        },
+        {
+          "id": "s15",
+          "title": "Luyện tập: hỏi và chỉ đường",
+          "say": [
+            "Dịch các câu hỏi đường và chỉ hướng sang tiếng Pháp."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.10",
+            "set": "chiduong"
+          }
+        },
+        {
+          "id": "s16",
+          "title": "Luyện tập: nói về phương tiện",
+          "say": [
+            "Kết hợp à / en, prendre và y."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.10",
+            "set": "phuongtien"
+          }
+        },
+        {
+          "id": "s17",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: hỏi đường (**Pour aller à…**, **je cherche…**), chỉ đường bằng **impératif**, **prendre**, **au/aux/du/des**, **y**, và phương tiện (**à pied, en bus…**).",
+            "Việc cần làm tiếp: đọc lại hội thoại, xem lại các bảng ngữ pháp, và ôn thẻ từ vựng. Các trang sách của bài sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình hỏi được đường với Pour aller à…",
+            "Mình chỉ được hướng bằng impératif",
+            "Mình nói được mình đi bằng gì"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.11",
+      "title_vi": "Leçon 11: Chúc thượng lộ bình an!",
+      "title_fr": "Leçon 11 : Bon voyage !",
+      "minutes": 70,
+      "summary": "Chỉ vị trí trên bản đồ (c'est, giới từ nơi chốn, hướng), khuyên bảo bằng impératif và dùng đại từ on. Từ vựng khách sạn, chuyến đi.",
+      "goals": [
+        "Xác định vị trí: Où est le cinéma ? C'est là, à côté du parc.",
+        "Nói phương hướng: La Chine est au nord du Vietnam.",
+        "Dùng on: On va au café ?"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 11** \"**Bon voyage !**\" (Chúc thượng lộ bình an!). Bài nói về chuyến đi: xem bản đồ để **situer un lieu** (xác định vị trí một nơi) và **donner un conseil** (khuyên bảo).",
+            "Ngữ pháp có 3 phần: **c'est** (+ địa điểm / danh từ / tính từ / trạng từ), **giới từ chỉ nơi chốn** (au nord de, à côté de, au bord de…) và đại từ **on**. Phần khuyên bảo dùng lại **impératif** của Leçon 10.",
+            "Lưu ý: tài liệu có một câu để trống (\"Le Vietnam …\" ở bài tập hoàn thành câu). App điền đáp án hợp lý: Le Vietnam est au sud de la Chine. Các trang sách và hội thoại chi tiết sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình biết bài nói về chỉ vị trí và khuyên bảo",
+            "Mình biết 3 điểm ngữ pháp: c'est, giới từ nơi chốn, on"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng chuyến đi và khách sạn",
+          "say": [
+            "Học trước các từ. Chú ý mạo từ và giống của từng từ."
+          ],
+          "words": [
+            {
+              "fr": "partir",
+              "vi": "đi, khởi hành",
+              "note": "Chia: je pars, tu pars, il part, nous partons, vous partez, ils partent"
+            },
+            {
+              "fr": "arriver",
+              "vi": "đến nơi"
+            },
+            {
+              "fr": "l'aéroport",
+              "vi": "sân bay"
+            },
+            {
+              "fr": "une île",
+              "vi": "hòn đảo"
+            },
+            {
+              "fr": "au bord de",
+              "vi": "bên bờ"
+            },
+            {
+              "fr": "la mer",
+              "vi": "biển"
+            },
+            {
+              "fr": "la plage",
+              "vi": "bãi biển"
+            },
+            {
+              "fr": "une terrasse",
+              "vi": "sân thượng, hiên"
+            },
+            {
+              "fr": "la télévision",
+              "vi": "ti vi"
+            },
+            {
+              "fr": "l'air conditionné",
+              "vi": "điều hòa"
+            },
+            {
+              "fr": "un bar",
+              "vi": "quán bar"
+            },
+            {
+              "fr": "un restaurant",
+              "vi": "nhà hàng"
+            },
+            {
+              "fr": "une boutique",
+              "vi": "cửa hàng nhỏ"
+            },
+            {
+              "fr": "une piscine",
+              "vi": "hồ bơi"
+            },
+            {
+              "fr": "parfait",
+              "vi": "hoàn hảo"
+            },
+            {
+              "fr": "visiter",
+              "vi": "tham quan, thăm"
+            },
+            {
+              "fr": "aussi",
+              "vi": "cũng"
+            },
+            {
+              "fr": "un hélicoptère",
+              "vi": "trực thăng"
+            },
+            {
+              "fr": "une montagne",
+              "vi": "núi"
+            },
+            {
+              "fr": "sympathique",
+              "vi": "dễ mến, dễ chịu"
+            },
+            {
+              "fr": "bien sûr",
+              "vi": "dĩ nhiên"
+            },
+            {
+              "fr": "au nord de",
+              "vi": "ở phía bắc của"
+            },
+            {
+              "fr": "au sud de",
+              "vi": "ở phía nam của"
+            },
+            {
+              "fr": "à l'est de",
+              "vi": "ở phía đông của"
+            },
+            {
+              "fr": "à l'ouest de",
+              "vi": "ở phía tây của"
+            },
+            {
+              "fr": "fumer",
+              "vi": "hút thuốc",
+              "note": "Ne fumez pas."
+            },
+            {
+              "fr": "regretter",
+              "vi": "hối tiếc",
+              "note": "Dans la vie, on ne regrette que ce qu'on n'a pas fait."
+            }
+          ],
+          "checklist": [
+            "Mình đọc được các từ về khách sạn",
+            "Mình nhớ bốn phương: nord, sud, est, ouest"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: xem bản đồ hòn đảo",
+          "say": [
+            "Hội thoại mẫu do app soạn từ mẫu câu của tài liệu. Hai người xem bản đồ một hòn đảo du lịch."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Regarde la carte ! L'hôtel est sur une île, au bord de la mer.",
+              "vi": "Nhìn bản đồ này! Khách sạn ở trên một hòn đảo, bên bờ biển."
+            },
+            {
+              "who": "B",
+              "fr": "Où est l'aéroport ?",
+              "vi": "Sân bay ở đâu?"
+            },
+            {
+              "who": "A",
+              "fr": "C'est à l'ouest de l'île. Et la plage est à l'est.",
+              "vi": "Ở phía tây hòn đảo. Còn bãi biển ở phía đông."
+            },
+            {
+              "who": "B",
+              "fr": "Il y a un restaurant ?",
+              "vi": "Có nhà hàng không?"
+            },
+            {
+              "who": "A",
+              "fr": "Oui, bien sûr. Il y a un restaurant, un bar, une piscine et une boutique.",
+              "vi": "Có chứ. Có nhà hàng, quán bar, hồ bơi và cửa hàng nhỏ."
+            },
+            {
+              "who": "B",
+              "fr": "C'est parfait ! On y va en hélicoptère ?",
+              "vi": "Hoàn hảo! Mình đến đó bằng trực thăng nhé?"
+            },
+            {
+              "who": "A",
+              "fr": "Non, on prend l'avion et ensuite le bateau. Bon voyage !",
+              "vi": "Không, mình đi máy bay rồi đi thuyền. Chúc thượng lộ bình an!"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: c'est và Où est… ?",
+          "say": [
+            "**C'est** dùng để chỉ và giới thiệu: **C'est l'hôtel Marina. C'est un hôtel. C'est beau ! C'est loin.** Hỏi vị trí: **Où est le cinéma Rex ? — C'est là, à côté du parc.** Số nhiều: **Où sont les États-Unis ? — C'est là, en Amérique.**"
+          ],
+          "grammar": "a1.grammar.cest"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: c'est",
+          "say": [
+            "Làm bài tập về c'est, Où est / Où sont, phủ định và nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.cest"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: giới từ nơi chốn",
+          "say": [
+            "Phương hướng: **au nord de, au sud de, à l'est de, à l'ouest de**. Vị trí: **à côté de, au bord de, près de, loin de, en face de**. Nhớ rút gọn **de + le = du**: **au nord du Vietnam**.",
+            "Bài tập hoàn thành câu: **La Chine est au nord du Vietnam. → Le Vietnam est au sud de la Chine.**"
+          ],
+          "grammar": "a1.grammar.prepslieu"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: giới từ nơi chốn",
+          "say": [
+            "Điền đúng giới từ và mạo từ rút gọn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.prepslieu"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: đại từ on",
+          "say": [
+            "**On** + động từ ngôi thứ ba số ít. Nghĩa: chúng ta / người ta / ai đó. Ví dụ: **On va au café ?** **Dans la vie, on ne regrette que ce qu'on n'a pas fait.**"
+          ],
+          "grammar": "a1.grammar.pronomon"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: on",
+          "say": [
+            "Chia động từ với on, cả phủ định và nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pronomon"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Khuyên bảo bằng impératif",
+          "say": [
+            "Phần \"**donner un conseil**\" dùng impératif của Leçon 10: **Allez tout droit. Ne fumez pas.** Nhắc lại: bỏ chủ ngữ, phủ định **Ne … pas**, ngôi tu của -er bỏ s."
+          ],
+          "table": {
+            "head": [
+              "Khuyên",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Allez tout droit.",
+                "Hãy đi thẳng."
+              ],
+              [
+                "Ne fumez pas.",
+                "Đừng hút thuốc."
+              ],
+              [
+                "Prenez un taxi.",
+                "Hãy đi taxi."
+              ],
+              [
+                "Visitez la montagne !",
+                "Hãy đi thăm núi!"
+              ]
+            ]
+          },
+          "grammar": "a1.grammar.imperatif"
+        },
+        {
+          "id": "s11",
+          "title": "Luyện tập tổng hợp của bài",
+          "say": [
+            "Làm các câu tổng hợp: vị trí, phương hướng, khuyên bảo, vocab khách sạn."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.11",
+            "set": "vitri"
+          }
+        },
+        {
+          "id": "s12",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **c'est**, **Où est / Où sont**, **au nord de / à côté de / au bord de**, **en / au / aux** với quốc gia, và đại từ **on**. Kết hợp với impératif để khuyên bảo.",
+            "Việc cần làm tiếp: ôn thẻ từ vựng, đọc lại bảng ngữ pháp. Các trang sách sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình chỉ được vị trí trên bản đồ",
+            "Mình dùng được on thay cho nous",
+            "Mình khuyên được bằng impératif"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.13",
+      "title_vi": "Leçon 13: Một vé một chiều",
+      "title_fr": "Leçon 13 : Un aller simple",
+      "minutes": 75,
+      "summary": "Mua vé tàu: hỏi và nói giờ, ngày, nhờ lịch sự với je voudrais, câu hỏi quel/quand, động từ partir.",
+      "goals": [
+        "Hỏi giờ: Quelle heure est-il ?",
+        "Hỏi ngày: Quel jour sommes-nous ?",
+        "Nhờ lịch sự: Je voudrais un aller simple."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 13** \"**Un aller simple**\" (Một vé một chiều). Bài dạy bạn mua vé tàu: hỏi và nói **giờ**, **ngày**, và **nhờ lịch sự** bằng **Je voudrais**.",
+            "Ngữ pháp: câu hỏi với **quel / quelle** và **quand**, cách nói giờ và ngày, **je voudrais**, và động từ **partir**.",
+            "Lưu ý về tài liệu của cô: có vài lỗi gõ (\"Il est une heures cinq\", \"Quel jours sommes-nous ?\", \"le mercredi 19\"). App ghi dạng chuẩn: **Il est une heure cinq**, **Quel jour sommes-nous ?**, **Nous sommes mercredi 19**. Leçon 12 chưa được gửi nên app bỏ qua, làm lần lượt 10, 11, 13."
+          ],
+          "checklist": [
+            "Mình biết bài này nói về mua vé tàu",
+            "Mình biết 4 điểm ngữ pháp: quel/quand, giờ ngày, je voudrais, partir"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng đặt vé tàu",
+          "say": [
+            "Học trước các từ. Chú ý: **une place** là một chỗ ngồi, **un aller simple** là vé một chiều, **un aller-retour** là vé khứ hồi. **Complet** (hết chỗ) và **désolé** hợp giống với danh từ."
+          ],
+          "words": [
+            {
+              "fr": "un aller simple",
+              "vi": "vé một chiều"
+            },
+            {
+              "fr": "un aller-retour",
+              "vi": "vé khứ hồi"
+            },
+            {
+              "fr": "un après-midi",
+              "vi": "buổi chiều"
+            },
+            {
+              "fr": "complet",
+              "vi": "hết chỗ, đầy",
+              "note": "giống cái: complète"
+            },
+            {
+              "fr": "un départ",
+              "vi": "sự khởi hành"
+            },
+            {
+              "fr": "désolé",
+              "vi": "xin lỗi, rất tiếc",
+              "note": "giống cái: désolée"
+            },
+            {
+              "fr": "une deuxième classe",
+              "vi": "hạng hai"
+            },
+            {
+              "fr": "un employé",
+              "vi": "nhân viên nam"
+            },
+            {
+              "fr": "une employée",
+              "vi": "nhân viên nữ"
+            },
+            {
+              "fr": "une erreur",
+              "vi": "lỗi, sự nhầm lẫn"
+            },
+            {
+              "fr": "un horaire",
+              "vi": "giờ giấc, lịch tàu xe"
+            },
+            {
+              "fr": "je voudrais",
+              "vi": "tôi muốn (lịch sự)"
+            },
+            {
+              "fr": "ou",
+              "vi": "hoặc, hay"
+            },
+            {
+              "fr": "prochain",
+              "vi": "tiếp theo, tới",
+              "note": "giống cái: prochaine"
+            },
+            {
+              "fr": "une pendule",
+              "vi": "đồng hồ"
+            },
+            {
+              "fr": "une place",
+              "vi": "chỗ ngồi"
+            },
+            {
+              "fr": "une voie",
+              "vi": "đường ray"
+            },
+            {
+              "fr": "lundi",
+              "vi": "thứ hai"
+            },
+            {
+              "fr": "mardi",
+              "vi": "thứ ba"
+            },
+            {
+              "fr": "mercredi",
+              "vi": "thứ tư"
+            },
+            {
+              "fr": "jeudi",
+              "vi": "thứ năm"
+            },
+            {
+              "fr": "vendredi",
+              "vi": "thứ sáu"
+            },
+            {
+              "fr": "samedi",
+              "vi": "thứ bảy"
+            },
+            {
+              "fr": "dimanche",
+              "vi": "chủ nhật"
+            },
+            {
+              "fr": "un matin",
+              "vi": "một buổi sáng"
+            },
+            {
+              "fr": "partir",
+              "vi": "đi, khởi hành",
+              "note": "je pars, tu pars, il part, nous partons, vous partez, ils partent"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được các từ về vé tàu",
+            "Mình nhớ 7 thứ trong tuần"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: mua vé tàu",
+          "say": [
+            "Hội thoại mẫu do app soạn từ mẫu câu của tài liệu. Chú ý **Je voudrais**, **Quelle heure**, **complet**."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Bonjour, je voudrais un aller simple pour Lyon, s'il vous plaît.",
+              "vi": "Xin chào, tôi muốn một vé một chiều đi Lyon."
+            },
+            {
+              "who": "B",
+              "fr": "Pour quel jour ?",
+              "vi": "Cho ngày nào ạ?"
+            },
+            {
+              "who": "A",
+              "fr": "Pour jeudi. Quel est l'horaire du matin ?",
+              "vi": "Cho thứ năm. Giờ sáng thì sao?"
+            },
+            {
+              "who": "B",
+              "fr": "Il y a un départ à huit heures dix. Désolé, ce train est complet.",
+              "vi": "Có chuyến lúc 8 giờ 10. Rất tiếc, chuyến này hết chỗ."
+            },
+            {
+              "who": "A",
+              "fr": "Et l'après-midi ?",
+              "vi": "Còn buổi chiều?"
+            },
+            {
+              "who": "B",
+              "fr": "Le prochain train part à quatorze heures trente, voie cinq. Il reste une place en deuxième classe.",
+              "vi": "Chuyến tiếp theo chạy lúc 14 giờ 30, đường ray số năm. Còn một chỗ hạng hai."
+            },
+            {
+              "who": "A",
+              "fr": "Parfait ! Je prends cette place.",
+              "vi": "Tuyệt! Tôi lấy chỗ đó."
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: quel, quelle và quand",
+          "say": [
+            "Hỏi bằng **quel** phải hợp giống và số: **Quelle heure est-il ?** **Quel jour sommes-nous ?** **À quelle heure part le train ?** **Quand partez-vous ?**"
+          ],
+          "grammar": "a1.grammar.quel"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: quel và quand",
+          "say": [
+            "Điền đúng quel / quelle / quels / quelles và dùng quand."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.quel"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: giờ, thứ và ngày tháng",
+          "say": [
+            "Nói giờ: **Il est une heure cinq.** **Il est deux heures et quart.** **Il est midi.** Nói ngày: **Quel jour sommes-nous ? — Nous sommes mercredi 19.** Hỏi ngày: **Quelle est la date ?**"
+          ],
+          "grammar": "a1.grammar.heuredate"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: giờ và ngày",
+          "say": [
+            "Nói giờ, thứ và ngày bằng tiếng Pháp."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.heuredate"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: je voudrais",
+          "say": [
+            "**Je voudrais** là cách muốn lịch sự: **Je voudrais un aller simple.** **Je voudrais réserver une place.** Có thể + danh từ hoặc + nguyên mẫu."
+          ],
+          "grammar": "a1.grammar.jevoudrais"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: je voudrais",
+          "say": [
+            "Dùng voudrais với danh từ và nguyên mẫu, cả phủ định và nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.jevoudrais"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Ngữ pháp: động từ partir",
+          "say": [
+            "**Partir**: **je pars, tu pars, il part, nous partons, vous partez, ils partent**. Passé composé dùng **être**: **je suis parti**."
+          ],
+          "grammar": "a1.grammar.partir"
+        },
+        {
+          "id": "s11",
+          "title": "Luyện tập: partir",
+          "say": [
+            "Chia partir và dùng trong câu hỏi giờ tàu."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.partir"
+          }
+        },
+        {
+          "id": "s12",
+          "title": "Luyện tập tổng hợp: mua vé",
+          "say": [
+            "Ghép mọi thứ đã học: hỏi vé, giờ, ngày, chỗ ngồi và xin lỗi lịch sự."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.13",
+            "set": "ve"
+          }
+        },
+        {
+          "id": "s13",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học cách mua vé tàu: **Je voudrais un aller simple**, hỏi **Quelle heure ? / Quel jour ? / À quelle heure part le train ?**, nói giờ và ngày, dùng **partir**.",
+            "Việc cần làm tiếp: đọc lại hội thoại, ôn thẻ từ vựng và các bảng giờ giấc. Các trang sách sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình mua được vé tàu bằng tiếng Pháp",
+            "Mình nói được giờ và ngày",
+            "Mình chia được partir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.14",
+      "title_vi": "Leçon 14: Ở London",
+      "title_fr": "Leçon 14 : À Londres",
+      "minutes": 70,
+      "summary": "Hỏi nghề nghiệp và thời gian làm việc: faire, câu hỏi est-ce que/qu'est-ce que, giống của danh từ và nghề.",
+      "goals": [
+        "Hỏi nghề: Qu'est-ce que vous faites dans la vie ?",
+        "Nói thời gian: tous les jours, tard le soir, cinq jours par semaine",
+        "Lập giống cái của nghề: vendeur → vendeuse"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 14** \"**À Londres**\" (Ở London). Bài giúp bạn **demander la profession de quelqu'un** (hỏi nghề nghiệp) và **situer dans le temps** (nói về thời gian: tuần, buổi, sớm/muộn).",
+            "Ngữ pháp: động từ **faire**, câu hỏi **est-ce que / qu'est-ce que / quand est-ce que / où est-ce que**, và **giống của danh từ** (vendeur/vendeuse, acteur/actrice…).",
+            "Lưu ý: tài liệu của cô có chữ \"coiﬀ ure\" bị tách (đúng: **coiffure**). Hội thoại gốc nằm ở trang sách nên app soạn một đoạn mẫu khớp với các câu hỏi đọc hiểu của cô. Khi có trang sách mình sẽ thay."
+          ],
+          "checklist": [
+            "Mình biết bài nói về nghề nghiệp và thời gian làm việc",
+            "Mình biết 3 điểm ngữ pháp: faire, est-ce que, giống của danh từ"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng nghề nghiệp và hoạt động",
+          "say": [
+            "Học trước các từ. Nghề có dạng đực và cái: **vendeur / vendeuse**, **acteur / actrice**, **informaticien / informaticienne**."
+          ],
+          "words": [
+            {
+              "fr": "un acteur",
+              "vi": "diễn viên nam"
+            },
+            {
+              "fr": "une actrice",
+              "vi": "diễn viên nữ"
+            },
+            {
+              "fr": "un cabinet",
+              "vi": "phòng khám, văn phòng",
+              "note": "un cabinet médical"
+            },
+            {
+              "fr": "une coiffure",
+              "vi": "nghề/tiệm làm tóc"
+            },
+            {
+              "fr": "un docteur",
+              "vi": "bác sĩ"
+            },
+            {
+              "fr": "un groupe",
+              "vi": "nhóm, ban nhạc"
+            },
+            {
+              "fr": "une guitare",
+              "vi": "đàn guitar"
+            },
+            {
+              "fr": "un informaticien",
+              "vi": "kỹ sư tin học nam"
+            },
+            {
+              "fr": "une informaticienne",
+              "vi": "kỹ sư tin học nữ"
+            },
+            {
+              "fr": "un journal",
+              "vi": "tờ báo"
+            },
+            {
+              "fr": "un ordinateur",
+              "vi": "máy tính"
+            },
+            {
+              "fr": "une réunion",
+              "vi": "cuộc họp"
+            },
+            {
+              "fr": "une semaine",
+              "vi": "tuần"
+            },
+            {
+              "fr": "une société",
+              "vi": "công ty"
+            },
+            {
+              "fr": "une surprise",
+              "vi": "điều bất ngờ"
+            },
+            {
+              "fr": "un soir",
+              "vi": "một buổi tối"
+            },
+            {
+              "fr": "des vacances",
+              "vi": "kỳ nghỉ",
+              "note": "luôn số nhiều"
+            },
+            {
+              "fr": "un vendeur",
+              "vi": "nhân viên bán hàng nam"
+            },
+            {
+              "fr": "une vendeuse",
+              "vi": "nhân viên bán hàng nữ"
+            },
+            {
+              "fr": "la vie",
+              "vi": "cuộc sống"
+            },
+            {
+              "fr": "le reste",
+              "vi": "phần còn lại"
+            },
+            {
+              "fr": "mais",
+              "vi": "nhưng"
+            },
+            {
+              "fr": "possible",
+              "vi": "có thể"
+            },
+            {
+              "fr": "seulement",
+              "vi": "chỉ"
+            },
+            {
+              "fr": "tard",
+              "vi": "muộn",
+              "note": "trái nghĩa: tôt (sớm)"
+            },
+            {
+              "fr": "tôt",
+              "vi": "sớm"
+            },
+            {
+              "fr": "tout",
+              "vi": "tất cả, mọi",
+              "note": "tous les jours = mọi ngày"
+            },
+            {
+              "fr": "commencer",
+              "vi": "bắt đầu"
+            },
+            {
+              "fr": "rentrer",
+              "vi": "về nhà"
+            },
+            {
+              "fr": "travailler",
+              "vi": "làm việc"
+            },
+            {
+              "fr": "faire",
+              "vi": "làm",
+              "note": "je fais, tu fais, il fait, nous faisons, vous faites, ils font"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được tên các nghề",
+            "Mình nhớ tard ≠ tôt"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Đoạn đọc mẫu: một người làm việc ở London",
+          "say": [
+            "Đoạn đọc mẫu do app soạn để ứng với các câu hỏi đọc hiểu của cô. Đọc xong thử trả lời: **Il travaille où ? Combien de jours par semaine ? Quels jours ? Comment il va au travail ? Il habite où ? Qu'est-ce qu'il fait à Londres ?**"
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Tu travailles où maintenant ?",
+              "vi": "Giờ bạn làm việc ở đâu?"
+            },
+            {
+              "who": "B",
+              "fr": "À Londres, dans une société d'informatique. Je suis informaticien.",
+              "vi": "Ở London, trong một công ty tin học. Tôi là kỹ sư tin học."
+            },
+            {
+              "who": "A",
+              "fr": "Tu travailles combien de jours par semaine ?",
+              "vi": "Mỗi tuần bạn làm mấy ngày?"
+            },
+            {
+              "who": "B",
+              "fr": "Seulement quatre jours : lundi, mardi, jeudi et vendredi. Le reste de la semaine, je fais de la musique avec mon groupe.",
+              "vi": "Chỉ bốn ngày: thứ hai, ba, năm và sáu. Phần còn lại của tuần tôi chơi nhạc cùng ban nhạc."
+            },
+            {
+              "who": "A",
+              "fr": "Tu vas au travail comment ?",
+              "vi": "Bạn đi làm bằng gì?"
+            },
+            {
+              "who": "B",
+              "fr": "En métro. J'habite près de la gare. Je rentre tard le soir, après la réunion.",
+              "vi": "Bằng tàu điện ngầm. Tôi sống gần ga. Tối tôi về muộn, sau cuộc họp."
+            },
+            {
+              "who": "A",
+              "fr": "Et le week-end ?",
+              "vi": "Còn cuối tuần?"
+            },
+            {
+              "who": "B",
+              "fr": "Le samedi, je joue de la guitare. C'est une surprise pour mes amis !",
+              "vi": "Thứ bảy tôi chơi guitar. Đó là một bất ngờ cho bạn bè!"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu đoạn đọc",
+            "Mình thử trả lời 6 câu hỏi đọc hiểu"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: động từ faire",
+          "say": [
+            "**Faire**: **je fais, tu fais, il fait, nous faisons, vous faites, ils font**. Dùng cho nghề (**faire du cinéma**), thể thao, việc nhà, thời tiết. Hỏi nghề: **Qu'est-ce que vous faites dans la vie ?**"
+          ],
+          "grammar": "a1.grammar.faire"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: faire",
+          "say": [
+            "Chia faire, dùng trong phủ định và nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.faire"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: câu hỏi với est-ce que",
+          "say": [
+            "**Est-ce que** + câu thường. **Qu'est-ce que** hỏi \"cái gì\". **Quand / Où / Comment est-ce que** hỏi thời gian, nơi chốn, cách thức. Khẩu ngữ: **Il travaille où ? Il habite où ?**"
+          ],
+          "grammar": "a1.grammar.estcequeque"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: câu hỏi",
+          "say": [
+            "Đặt câu hỏi bằng est-ce que và các từ để hỏi."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.estcequeque"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: giống của danh từ",
+          "say": [
+            "Học đuôi gợi ý: **-tion, -té, -e** thường cái; **-age, -ment, -eur** thường đực. Nghề: **-eur → -euse / -trice**, **-ien → -ienne**, **+e**. Sau **être** nghề không có mạo từ."
+          ],
+          "grammar": "a1.grammar.genrenoms"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: giống của danh từ",
+          "say": [
+            "Chọn un/une, le/la và lập giống cái của nghề."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.genrenoms"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Luyện tập: đọc hiểu về nghề và giờ làm",
+          "say": [
+            "Trả lời các câu hỏi đọc hiểu của cô: nơi làm, số ngày, ngày làm, đi làm bằng gì, sống ở đâu, làm gì."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.14",
+            "set": "nghe"
+          }
+        },
+        {
+          "id": "s11",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **faire**, **est-ce que / qu'est-ce que**, **giống của danh từ** và cách hỏi nghề: **Qu'est-ce que vous faites dans la vie ?** — **Je suis vendeur.**",
+            "Việc cần làm tiếp: ôn thẻ từ vựng, bảng chia faire và bảng nghề đực/cái. Các trang sách sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình hỏi và nói được nghề nghiệp",
+            "Mình hỏi được nơi, thời gian, cách thức bằng est-ce que",
+            "Mình biết lập giống cái của nghề"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.15",
+      "title_vi": "Leçon 15: Sáng chủ nhật",
+      "title_fr": "Leçon 15 : Le dimanche matin",
+      "minutes": 75,
+      "summary": "Kể thói quen và việc đang làm: lire/écrire, động từ phản thân, faire du sport, jouer au foot, từ nối thứ tự.",
+      "goals": [
+        "Kể buổi sáng chủ nhật bằng d'abord, ensuite, puis, enfin",
+        "Nói mình chơi môn gì: Je fais du vélo. Je joue au foot.",
+        "Dùng động từ phản thân: Je me lève à sept heures."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 15** \"**Le dimanche matin**\" (Sáng chủ nhật). Bài giúp bạn nói về việc đang làm và việc làm thường ngày, và nói mình chơi môn thể thao nào.",
+            "Ngữ pháp: **lire** và **écrire**, **động từ phản thân** (se lever, se coucher…), **faire (de)** và **jouer (à)** + môn thể thao, cùng các từ nối **d'abord, ensuite, puis, après, enfin** và tần suất **en général, souvent**.",
+            "Các trang sách và hội thoại gốc sẽ bổ sung sau. Hiện tại app dùng đoạn mẫu do app soạn từ các cụm trong tài liệu."
+          ],
+          "checklist": [
+            "Mình biết bài nói về sáng chủ nhật và thể thao",
+            "Mình biết 3 điểm ngữ pháp: lire/écrire, phản thân, faire/jouer"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng sinh hoạt và thể thao",
+          "say": [
+            "Học trước các từ. Chú ý **faire du / de la / de l'** với thể thao và **jouer à** với môn có bóng."
+          ],
+          "words": [
+            {
+              "fr": "en général",
+              "vi": "thường thì"
+            },
+            {
+              "fr": "souvent",
+              "vi": "hay, thường"
+            },
+            {
+              "fr": "d'abord",
+              "vi": "trước hết"
+            },
+            {
+              "fr": "ensuite",
+              "vi": "sau đó"
+            },
+            {
+              "fr": "puis",
+              "vi": "rồi"
+            },
+            {
+              "fr": "après",
+              "vi": "sau đó"
+            },
+            {
+              "fr": "enfin",
+              "vi": "cuối cùng"
+            },
+            {
+              "fr": "le footing",
+              "vi": "chạy bộ",
+              "note": "faire un footing"
+            },
+            {
+              "fr": "la course",
+              "vi": "việc đi chợ",
+              "note": "faire les courses"
+            },
+            {
+              "fr": "le ménage",
+              "vi": "việc dọn nhà",
+              "note": "faire le ménage"
+            },
+            {
+              "fr": "le vélo",
+              "vi": "xe đạp",
+              "note": "faire du vélo"
+            },
+            {
+              "fr": "la natation",
+              "vi": "bơi lội",
+              "note": "faire de la natation"
+            },
+            {
+              "fr": "le ski",
+              "vi": "trượt tuyết",
+              "note": "faire du ski"
+            },
+            {
+              "fr": "la gymnastique",
+              "vi": "thể dục",
+              "note": "faire de la gymnastique"
+            },
+            {
+              "fr": "la moto",
+              "vi": "xe máy",
+              "note": "faire de la moto"
+            },
+            {
+              "fr": "l'athlétisme",
+              "vi": "điền kinh",
+              "note": "faire de l'athlétisme"
+            },
+            {
+              "fr": "la musique",
+              "vi": "âm nhạc",
+              "note": "écouter de la musique"
+            },
+            {
+              "fr": "le foot",
+              "vi": "bóng đá",
+              "note": "jouer au foot"
+            },
+            {
+              "fr": "le tennis",
+              "vi": "quần vợt",
+              "note": "jouer au tennis"
+            },
+            {
+              "fr": "la boîte",
+              "vi": "hộp đêm",
+              "note": "aller en boîte"
+            },
+            {
+              "fr": "la campagne",
+              "vi": "nông thôn",
+              "note": "partir pour la journée à la campagne"
+            },
+            {
+              "fr": "la journée",
+              "vi": "cả ngày"
+            },
+            {
+              "fr": "le petit-déjeuner",
+              "vi": "bữa sáng",
+              "note": "prendre le petit déjeuner"
+            },
+            {
+              "fr": "le marché",
+              "vi": "chợ",
+              "note": "aller au marché"
+            },
+            {
+              "fr": "un enfant",
+              "vi": "đứa trẻ"
+            },
+            {
+              "fr": "un ami",
+              "vi": "bạn"
+            },
+            {
+              "fr": "lire",
+              "vi": "đọc"
+            },
+            {
+              "fr": "écrire",
+              "vi": "viết"
+            },
+            {
+              "fr": "jouer",
+              "vi": "chơi"
+            },
+            {
+              "fr": "dormir",
+              "vi": "ngủ"
+            },
+            {
+              "fr": "écouter",
+              "vi": "nghe"
+            },
+            {
+              "fr": "déjeuner",
+              "vi": "ăn trưa"
+            },
+            {
+              "fr": "se reposer",
+              "vi": "nghỉ ngơi"
+            },
+            {
+              "fr": "se laver",
+              "vi": "tắm gội"
+            },
+            {
+              "fr": "s'habiller",
+              "vi": "mặc đồ"
+            },
+            {
+              "fr": "se lever",
+              "vi": "thức dậy, đứng dậy"
+            },
+            {
+              "fr": "se coucher",
+              "vi": "đi ngủ"
+            },
+            {
+              "fr": "se réveiller",
+              "vi": "thức giấc"
+            },
+            {
+              "fr": "se préparer",
+              "vi": "chuẩn bị"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được các từ về sinh hoạt",
+            "Mình phân biệt faire du… và jouer au…"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Đoạn đọc mẫu: sáng chủ nhật",
+          "say": [
+            "Đoạn mẫu do app soạn từ các cụm trong tài liệu. Chú ý thứ tự **d'abord, ensuite, puis, après, enfin** và các động từ phản thân."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Qu'est-ce que tu fais le dimanche matin, en général ?",
+              "vi": "Sáng chủ nhật bạn thường làm gì?"
+            },
+            {
+              "who": "B",
+              "fr": "D'abord, je dors. Je me réveille à neuf heures, puis je me lève.",
+              "vi": "Trước hết tôi ngủ. Tôi thức lúc 9 giờ rồi dậy."
+            },
+            {
+              "who": "A",
+              "fr": "Et après ?",
+              "vi": "Rồi sao nữa?"
+            },
+            {
+              "who": "B",
+              "fr": "Je me lave, je m'habille et je prends le petit déjeuner. Ensuite, je fais un footing ou du vélo.",
+              "vi": "Tôi tắm, mặc đồ và ăn sáng. Sau đó tôi chạy bộ hoặc đạp xe."
+            },
+            {
+              "who": "A",
+              "fr": "Tu fais du sport tous les dimanches ?",
+              "vi": "Chủ nhật nào bạn cũng tập thể thao à?"
+            },
+            {
+              "who": "B",
+              "fr": "Souvent. Parfois, je joue au foot avec mes amis, ou je vais au marché faire les courses.",
+              "vi": "Hay lắm. Có khi tôi chơi bóng với bạn, hoặc đi chợ."
+            },
+            {
+              "who": "A",
+              "fr": "Et le soir ?",
+              "vi": "Còn buổi tối?"
+            },
+            {
+              "who": "B",
+              "fr": "Je lis, j'écris un mail, j'écoute de la musique. Enfin, je me couche tôt.",
+              "vi": "Tôi đọc sách, viết mail, nghe nhạc. Cuối cùng tôi đi ngủ sớm."
+            }
+          ],
+          "checklist": [
+            "Mình hiểu đoạn mẫu",
+            "Mình đọc to đoạn mẫu"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: lire và écrire",
+          "say": [
+            "**Lire**: **je lis, tu lis, il lit, nous lisons, vous lisez, ils lisent**. **Écrire**: **j'écris, tu écris, il écrit, nous écrivons, vous écrivez, ils écrivent**."
+          ],
+          "grammar": "a1.grammar.lireecrire"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: lire và écrire",
+          "say": [
+            "Chia lire / écrire và dùng trong phủ định, nghi vấn."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.lireecrire"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: động từ phản thân",
+          "say": [
+            "Có thêm **me, te, se, nous, vous, se**: **je me lève, tu te couches, il s'habille, nous nous reposons**. Phủ định: **Je ne me lève pas.** Passé composé dùng **être**."
+          ],
+          "grammar": "a1.grammar.pronominaux"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: phản thân",
+          "say": [
+            "Điền đại từ phản thân, rút gọn m'/s' và đặt phủ định."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pronominaux"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: faire và jouer + thể thao, từ nối",
+          "say": [
+            "**Faire du / de la / de l'** + hoạt động; **jouer à** + môn có bóng; **jouer de** + nhạc cụ. Từ nối: **d'abord, ensuite, puis, après, enfin**; tần suất: **en général, souvent**."
+          ],
+          "grammar": "a1.grammar.fairejouer"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: faire, jouer, thể thao",
+          "say": [
+            "Chọn du / de la / au / aux và đặt câu phủ định."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.fairejouer"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Luyện tập: kể sáng chủ nhật",
+          "say": [
+            "Ghép các động từ phản thân, từ nối và thể thao để kể trọn một buổi sáng chủ nhật."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.15",
+            "set": "dimanche"
+          }
+        },
+        {
+          "id": "s11",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **lire / écrire**, động từ phản thân (**je me lève**), **faire du sport**, **jouer au foot**, và cách kể thứ tự việc làm bằng **d'abord, ensuite, puis, après, enfin**.",
+            "Việc cần làm tiếp: ôn các động từ phản thân (se lever, se coucher, s'habiller…) trong Bảng chia động từ và đọc lại đoạn mẫu. Các trang sách sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình kể được buổi sáng chủ nhật",
+            "Mình chia được động từ phản thân",
+            "Mình phân biệt faire và jouer"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -109,6 +109,14 @@
             {
               "fr": "Il y a deux jours, elle a téléphoné.",
               "vi": "Cách đây hai ngày cô ấy đã gọi điện."
+            },
+            {
+              "fr": "Hier, je suis allé au cinéma.",
+              "vi": "Hôm qua tôi đã đi xem phim."
+            },
+            {
+              "fr": "Vous avez choisi ces chemises ?",
+              "vi": "Bạn đã chọn những cái áo sơ mi này à?"
             }
           ]
         },
@@ -169,7 +177,8 @@
         {
           "h": "3. Participe passé: cách tạo",
           "p": [
-            "Với đa số động từ, bạn chỉ cần biến đổi đuôi nguyên mẫu theo quy tắc dưới đây."
+            "Với đa số động từ, bạn chỉ cần biến đổi đuôi nguyên mẫu theo quy tắc dưới đây.",
+            "Nhóm -er và nhóm -ir (như finir) luôn theo quy tắc, không có ngoại lệ về cách tạo. Một số động từ -ir của nhóm 3 (partir, sortir, mentir, servir, dormir) cũng tạo bằng cách bỏ -ir thêm i. Phần còn lại của nhóm 3 là bất quy tắc, bắt buộc học thuộc (mục 4)."
           ],
           "table": {
             "head": [
@@ -192,6 +201,16 @@
                 "-re (nhiều động từ)",
                 "bỏ -re, thêm u",
                 "vendre → vendu, attendre → attendu, répondre → répondu"
+              ],
+              [
+                "-ir (nhóm 3: partir, sortir, mentir, servir, dormir)",
+                "bỏ -ir, thêm i",
+                "partir → parti, sortir → sorti, mentir → menti, dormir → dormi"
+              ],
+              [
+                "-dre / -tre",
+                "đa số bỏ -re, thêm u (mettre là ngoại lệ: mis)",
+                "attendre → attendu, tendre → tendu, mettre → mis"
               ]
             ]
           },
@@ -207,13 +226,22 @@
             {
               "fr": "Il a vendu sa voiture.",
               "vi": "Anh ấy đã bán xe."
+            },
+            {
+              "fr": "Hier, nous avons dîné à huit heures.",
+              "vi": "Hôm qua chúng tôi đã ăn tối lúc 8 giờ."
+            },
+            {
+              "fr": "Elle a choisi cette robe.",
+              "vi": "Cô ấy đã chọn chiếc váy này."
             }
           ]
         },
         {
           "h": "4. Participe passé bất quy tắc (cần học thuộc)",
           "p": [
-            "Nhiều động từ rất thông dụng không theo quy tắc ở mục 3. Hãy học cả cụm \"ngôi + trợ động từ + participe passé\" để dễ nhớ, ví dụ j'ai fait, j'ai pris. Lỗi hay gặp: tự tạo ra dạng sai như \"faisé\" hay \"prendé\"."
+            "Nhiều động từ rất thông dụng không theo quy tắc ở mục 3. Hãy học cả cụm \"ngôi + trợ động từ + participe passé\" để dễ nhớ, ví dụ j'ai fait, j'ai pris. Lỗi hay gặp: tự tạo ra dạng sai như \"faisé\" hay \"prendé\".",
+            "Mẹo quan trọng: động từ cùng họ (động từ ghép) có participe passé giống động từ gốc. Biết một dạng là biết cả họ: prendre → pris nên apprendre → appris, comprendre → compris; venir → venu nên devenir → devenu, revenir → revenu; partir → parti nên sortir → sorti, mentir → menti; vendre → vendu nên tendre → tendu; éteindre → éteint nên peindre → peint, craindre → craint (đuôi -eindre, -aindre, -oindre cho -eint, -aint, -oint)."
           ],
           "table": {
             "head": [
@@ -321,6 +349,76 @@
                 "mourir (chết)",
                 "mort",
                 "il est mort (dùng être)"
+              ],
+              [
+                "courir (chạy)",
+                "couru",
+                "j'ai couru"
+              ],
+              [
+                "connaître (quen biết)",
+                "connu",
+                "j'ai connu"
+              ],
+              [
+                "recevoir (nhận)",
+                "reçu",
+                "j'ai reçu (c có dấu cédille trước u)"
+              ],
+              [
+                "sourire (mỉm cười)",
+                "souri",
+                "j'ai souri"
+              ],
+              [
+                "éteindre (tắt)",
+                "éteint",
+                "j'ai éteint"
+              ],
+              [
+                "peindre (sơn, vẽ)",
+                "peint",
+                "j'ai peint"
+              ],
+              [
+                "craindre (sợ)",
+                "craint",
+                "j'ai craint"
+              ],
+              [
+                "partir (đi, khởi hành)",
+                "parti",
+                "je suis parti (dùng être)"
+              ],
+              [
+                "sortir (đi ra)",
+                "sorti",
+                "je suis sorti (dùng être)"
+              ],
+              [
+                "mentir (nói dối)",
+                "menti",
+                "j'ai menti (dùng avoir)"
+              ],
+              [
+                "devenir (trở thành)",
+                "devenu",
+                "je suis devenu (dùng être)"
+              ],
+              [
+                "revenir (quay lại)",
+                "revenu",
+                "je suis revenu (dùng être)"
+              ],
+              [
+                "vendre (bán)",
+                "vendu",
+                "j'ai vendu"
+              ],
+              [
+                "attendre (chờ)",
+                "attendu",
+                "j'ai attendu"
               ]
             ]
           },
@@ -336,6 +434,18 @@
             {
               "fr": "Nous avons bu du café.",
               "vi": "Chúng tôi đã uống cà phê."
+            },
+            {
+              "fr": "J'ai reçu ton message.",
+              "vi": "Tôi đã nhận được tin nhắn của bạn."
+            },
+            {
+              "fr": "Il a éteint la lumière.",
+              "vi": "Anh ấy đã tắt đèn."
+            },
+            {
+              "fr": "Elle a souri.",
+              "vi": "Cô ấy đã mỉm cười."
             }
           ]
         },
@@ -406,7 +516,8 @@
           "h": "6. Động từ dùng être và quy tắc hợp giống, số",
           "p": [
             "Một nhóm nhỏ động từ chỉ sự di chuyển hoặc thay đổi trạng thái dùng être thay cho avoir. Hãy học thuộc danh sách này:",
-            "aller (đi), venir (đến), arriver (tới nơi), partir (rời đi), entrer (vào), sortir (ra), monter (lên), descendre (xuống), rester (ở lại), tomber (ngã), retourner (quay lại), rentrer (về nhà), naître (sinh ra), mourir (chết). Dạng phản thân (se lever, s'appeler, se laver…) cũng luôn dùng être.",
+            "Danh sách 17 động từ dùng être: aller (đi), venir (đến), arriver (tới nơi), partir (rời đi), entrer (vào), sortir (ra), monter (lên), descendre (xuống), rester (ở lại), tomber (ngã), retourner (quay lại), rentrer (về nhà), naître (sinh ra), mourir (chết), devenir (trở thành), revenir (quay lại, trở về), passer (đi ngang qua). Dạng phản thân (se lever, s'appeler, se laver, se coucher…) cũng luôn dùng être. Tất cả động từ còn lại dùng avoir.",
+            "Mẹo nhớ: 16 động từ đầu của danh sách (trừ passer) là các chữ cái của câu \"DR & MRS VANDERTRAMP\": Devenir, Revenir, Mourir, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Retourner, Tomber, Rentrer, Arriver, Monter, Partir. Động từ ghép cũng dùng être như động từ gốc (venir → devenir, revenir; tenir thì không: dùng avoir).",
             "Với être, participe passé hợp với chủ ngữ như một tính từ: chủ ngữ nữ thì thêm -e, số nhiều thì thêm -s, nữ số nhiều thì thêm -es. Chủ ngữ nam số ít thì không thêm gì. Còn với avoir thì không có sự hợp này."
           ],
           "table": {
@@ -469,6 +580,18 @@
             {
               "fr": "Elles sont restées à la maison.",
               "vi": "Các cô ấy đã ở nhà."
+            },
+            {
+              "fr": "Hier, nous sommes arrivés à l'aéroport à 7 h.",
+              "vi": "Hôm qua chúng tôi đã đến sân bay lúc 7 giờ."
+            },
+            {
+              "fr": "Elles sont nées en 1986.",
+              "vi": "Họ (các cô ấy) sinh năm 1986."
+            },
+            {
+              "fr": "Il est devenu médecin.",
+              "vi": "Anh ấy đã trở thành bác sĩ."
             }
           ]
         },
@@ -479,7 +602,9 @@
             "b) Nhiều động từ chỉ chuyển động vẫn dùng avoir: marcher (đi bộ), courir (chạy), voyager (du lịch), nager (bơi), travailler (làm việc). Chỉ nhóm động từ ở mục 6 mới dùng être.",
             "c) Être và avoir dùng chính avoir: j'ai été, j'ai eu. Mẫu j'ai été à Paris (tôi đã từng đến Paris) rất phổ biến trong lời nói, gần nghĩa với je suis allé à Paris.",
             "d) Với avoir, nếu tân ngữ trực tiếp đứng trước động từ (thường là le, la, l', les) thì participe passé hợp giống, số với tân ngữ đó: Tu as vu Marie ? Oui, je l'ai vue. (l' thay cho Marie, nên thêm -e). Đây là phần nâng cao, bạn gặp thì nhận ra là đủ.",
-            "e) Phản thân: dùng être, đại từ phản thân đứng trước trợ động từ: je me suis levé(e), tu t'es lavé(e), nous nous sommes reposés."
+            "e) Phản thân: dùng être, đại từ phản thân đứng trước trợ động từ: je me suis levé(e), tu t'es lavé(e), nous nous sommes reposés.",
+            "f) Passer: dùng être khi nghĩa là đi ngang qua, ghé qua (không có tân ngữ): Je suis passé devant la banque (tôi đã đi ngang qua ngân hàng). Dùng avoir khi có tân ngữ trực tiếp, nghĩa là trải qua, dành (thời gian) hoặc vượt qua: J'ai passé mes vacances à Paris (tôi đã nghỉ ở Paris), J'ai passé l'examen (tôi đã thi).",
+            "g) Quy tắc hợp giống số tóm tắt: với être, participe passé luôn hợp giống và số với chủ ngữ (nous sommes arrivés, elles sont nées). Với avoir, participe passé không hợp với chủ ngữ (ils ont quitté cette ville); chỉ hợp với tân ngữ trực tiếp đứng trước động từ như ở mục d)."
           ],
           "examples": [
             {
@@ -497,6 +622,18 @@
             {
               "fr": "Je me suis levé à sept heures.",
               "vi": "Tôi đã dậy lúc 7 giờ."
+            },
+            {
+              "fr": "Ils ont quitté cette ville il y a deux ans.",
+              "vi": "Họ đã rời thành phố này cách đây hai năm."
+            },
+            {
+              "fr": "Je suis passé devant la banque.",
+              "vi": "Tôi đã đi ngang qua ngân hàng."
+            },
+            {
+              "fr": "J'ai passé mes vacances à Paris.",
+              "vi": "Tôi đã nghỉ hè ở Paris."
             }
           ]
         },
@@ -647,6 +784,7 @@
             "Dùng avoir cho động từ chuyển động: \"J'ai allé\" sai, phải là je suis allé.",
             "Quên hợp giống, số khi dùng être: Elle est allé sai, phải là Elle est allée. Mẹo: với être, participe passé hợp như một tính từ.",
             "Quên n' hoặc quên đặt pas quanh trợ động từ: \"Je ne mangé pas\" và \"J'ai pas mangé\" đều thiếu sót. Đúng là Je n'ai pas mangé.",
+            "Lỗi: tự tạo participe passé theo quy tắc cho động từ bất quy tắc: \"recevé\", \"courré\", \"sourié\", \"éteindé\", \"peindé\". Đúng: reçu, couru, souri, éteint, peint. Hãy học thuộc bảng ở mục 4, và nhớ động từ cùng họ có participe passé giống nhau.",
             "Mẹo tổng hợp: hãy hỏi mình ba câu theo thứ tự. (1) Động từ nào? (2) Dùng avoir hay être? (3) Participe passé là gì, có cần hợp giống, số không?"
           ]
         },
@@ -684,6 +822,18 @@
             {
               "fr": "Ils ne sont jamais venus ici.",
               "vi": "Họ chưa từng đến đây."
+            },
+            {
+              "fr": "Hier, je suis allé au cinéma.",
+              "vi": "Hôm qua tôi đã đi xem phim."
+            },
+            {
+              "fr": "Elles sont nées en 1986.",
+              "vi": "Họ (các cô ấy) sinh năm 1986."
+            },
+            {
+              "fr": "Ils ont quitté cette ville il y a deux ans.",
+              "vi": "Họ đã rời thành phố này cách đây hai năm."
             }
           ]
         }
@@ -4259,6 +4409,4871 @@
               ]
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.imperatif",
+      "title_vi": "Mệnh lệnh thức: ra lệnh, khuyên, mời (impératif)",
+      "title_fr": "L'impératif présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Dùng khi nào? Ba chức năng",
+          "p": [
+            "Impératif présent (mệnh lệnh thức hiện tại) dùng để **ra lệnh**, **khuyên bảo** và **mời rủ**. Trong chỉ đường, nó là thì chủ yếu: **Allez** tout droit, **tournez** à gauche, **prenez** l'avenue.",
+            "Chỉ có **3 ngôi**: **tu** (nói với một người thân), **nous** (cùng làm: \"chúng ta hãy…\") và **vous** (nói với một người lớn/lạ hoặc nhiều người). Không có je, il, ils.",
+            "Không nói chủ ngữ: viết **Chante !** chứ không viết \"Tu chante !\". Câu thường kết thúc bằng dấu chấm than hoặc dấu chấm. Thêm **s'il vous plaît / s'il te plaît** để lịch sự."
+          ],
+          "table": {
+            "head": [
+              "Chức năng",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Ra lệnh",
+                "Va au lit !",
+                "Đi ngủ đi!"
+              ],
+              [
+                "Khuyên",
+                "Prenez un taxi.",
+                "Hãy đi taxi."
+              ],
+              [
+                "Mời, rủ",
+                "Chantons ensemble !",
+                "Chúng ta cùng hát nào!"
+              ],
+              [
+                "Chỉ đường",
+                "Tournez à droite.",
+                "Rẽ phải."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Viens chez moi ce week-end !",
+              "vi": "Cuối tuần này đến nhà mình nhé!"
+            },
+            {
+              "fr": "Allons au cinéma.",
+              "vi": "Ta đi xem phim nhé."
+            },
+            {
+              "fr": "Excusez-moi, madame.",
+              "vi": "Xin lỗi bà."
+            }
+          ]
+        },
+        {
+          "h": "2. Cách tạo: lấy từ thì hiện tại, bỏ chủ ngữ",
+          "p": [
+            "Công thức: lấy dạng **présent** của tu / nous / vous rồi **bỏ chủ ngữ**. Ví dụ: tu chantes → **chante**, nous chantons → **chantons**, vous chantez → **chantez**.",
+            "**Ngoại lệ quan trọng:** ở ngôi **tu**, động từ nhóm -er (và aller, ouvrir, offrir, cueillir) **bỏ s cuối**: tu chantes → **chante**, tu vas → **va**, tu ouvres → **ouvre**. Động từ khác giữ s: tu finis → **finis**, tu viens → **viens**, tu prends → **prends**.",
+            "Ngôi nous và vous giữ nguyên như hiện tại (trừ 4 động từ bất quy tắc ở mục 4)."
+          ],
+          "table": {
+            "head": [
+              "Nguyên mẫu",
+              "tu",
+              "nous",
+              "vous"
+            ],
+            "rows": [
+              [
+                "chanter (hát)",
+                "Chante !",
+                "Chantons !",
+                "Chantez !"
+              ],
+              [
+                "venir (đến)",
+                "Viens !",
+                "Venons !",
+                "Venez !"
+              ],
+              [
+                "aller (đi)",
+                "Va !",
+                "Allons !",
+                "Allez !"
+              ],
+              [
+                "finir (xong)",
+                "Finis !",
+                "Finissons !",
+                "Finissez !"
+              ],
+              [
+                "prendre (lấy)",
+                "Prends !",
+                "Prenons !",
+                "Prenez !"
+              ],
+              [
+                "faire (làm)",
+                "Fais !",
+                "Faisons !",
+                "Faites !"
+              ],
+              [
+                "dire (nói)",
+                "Dis !",
+                "Disons !",
+                "Dites !"
+              ],
+              [
+                "parler (nói)",
+                "Parle !",
+                "Parlons !",
+                "Parlez !"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Chante plus fort !",
+              "vi": "Hát to lên!"
+            },
+            {
+              "fr": "Viens ici, Paul.",
+              "vi": "Lại đây, Paul."
+            },
+            {
+              "fr": "Va au lit !",
+              "vi": "Đi ngủ đi!"
+            }
+          ]
+        },
+        {
+          "h": "3. Bảng đối chiếu hiện tại và mệnh lệnh (như trong bài)",
+          "p": [
+            "Bảng so sánh ba động từ của Leçon: bên trái là présent, bên phải là impératif. Ô trống = không có impératif cho ngôi đó (je, il/elle, ils/elles)."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "chanter: présent",
+              "impératif",
+              "venir: présent",
+              "impératif",
+              "aller: présent",
+              "impératif"
+            ],
+            "rows": [
+              [
+                "je",
+                "je chante",
+                "—",
+                "je viens",
+                "—",
+                "je vais",
+                "—"
+              ],
+              [
+                "tu",
+                "tu chantes",
+                "chante",
+                "tu viens",
+                "viens",
+                "tu vas",
+                "va"
+              ],
+              [
+                "il / elle",
+                "il chante",
+                "—",
+                "il vient",
+                "—",
+                "il va",
+                "—"
+              ],
+              [
+                "nous",
+                "nous chantons",
+                "chantons",
+                "nous venons",
+                "venons",
+                "nous allons",
+                "allons"
+              ],
+              [
+                "vous",
+                "vous chantez",
+                "chantez",
+                "vous venez",
+                "venez",
+                "vous allez",
+                "allez"
+              ],
+              [
+                "ils / elles",
+                "ils chantent",
+                "—",
+                "ils viennent",
+                "—",
+                "ils vont",
+                "—"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Chantons ensemble !",
+              "vi": "Cùng hát nào!"
+            },
+            {
+              "fr": "Viens chez moi ce week-end !",
+              "vi": "Cuối tuần đến nhà mình nhé!"
+            },
+            {
+              "fr": "Va au lit ! Vas-y !",
+              "vi": "Đi ngủ đi! Cứ làm đi!"
+            }
+          ]
+        },
+        {
+          "h": "4. Bốn động từ bất quy tắc: avoir, être, savoir, vouloir",
+          "p": [
+            "Bốn động từ này không lấy dạng từ présent mà dùng gốc của **subjonctif** (cách giả định). Cần học thuộc: **avoir → aie, ayons, ayez**; **être → sois, soyons, soyez**; **savoir → sache, sachons, sachez**; **vouloir → veuille, veuillons, veuillez**.",
+            "**Veuillez** + nguyên mẫu là cách nói rất lịch sự trong văn viết: **Veuillez patienter** (xin vui lòng đợi). Ở ngôi tu thường dùng **sois** (hãy là) và **aie** (hãy có): Sois gentil ! N'aie pas peur !"
+          ],
+          "table": {
+            "head": [
+              "Nguyên mẫu",
+              "tu",
+              "nous",
+              "vous",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "avoir",
+                "aie",
+                "ayons",
+                "ayez",
+                "N'aie pas peur !"
+              ],
+              [
+                "être",
+                "sois",
+                "soyons",
+                "soyez",
+                "Soyez à l'heure !"
+              ],
+              [
+                "savoir",
+                "sache",
+                "sachons",
+                "sachez",
+                "Sachez que c'est fermé."
+              ],
+              [
+                "vouloir",
+                "veuille",
+                "veuillons",
+                "veuillez",
+                "Veuillez entrer."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Sois sage !",
+              "vi": "Ngoan nào!"
+            },
+            {
+              "fr": "Ayez de la patience.",
+              "vi": "Hãy kiên nhẫn."
+            },
+            {
+              "fr": "Veuillez vous asseoir.",
+              "vi": "Xin mời ngồi."
+            }
+          ]
+        },
+        {
+          "h": "5. Câu phủ định",
+          "p": [
+            "Công thức: **ne + động từ + pas** (hoặc plus, jamais, rien…). **Ne** rút gọn thành **n'** trước nguyên âm. Sau phủ định, un/une/des/du/de la đổi thành **de** hoặc **d'**: Ne mange pas **de** gâteau.",
+            "Ngôi tu của nhóm -er vẫn bỏ s: **Ne fume pas !** (không: \"Ne fumes pas\").",
+            "Trong biển báo và lời dặn, nguyên mẫu cũng dùng để cấm: Ne pas fumer. Nhưng ở bài này ta dùng impératif."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Fume ici.",
+                "Ne fume pas ici !",
+                "Đừng hút thuốc ở đây!"
+              ],
+              [
+                "Allez à gauche.",
+                "N'allez pas à gauche.",
+                "Đừng đi bên trái."
+              ],
+              [
+                "Mangeons du pain.",
+                "Ne mangeons pas de pain.",
+                "Đừng ăn bánh mì."
+              ],
+              [
+                "Sois en retard.",
+                "Ne sois pas en retard !",
+                "Đừng đến trễ!"
+              ],
+              [
+                "Aie peur.",
+                "N'aie pas peur !",
+                "Đừng sợ!"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Ne fumez pas.",
+              "vi": "Xin đừng hút thuốc."
+            },
+            {
+              "fr": "Ne traversez pas ici.",
+              "vi": "Đừng băng qua ở đây."
+            },
+            {
+              "fr": "Ne perdons pas de temps.",
+              "vi": "Ta đừng mất thời gian."
+            }
+          ]
+        },
+        {
+          "h": "6. Động từ phản thân ở impératif",
+          "p": [
+            "Khẳng định: động từ + gạch nối + đại từ: **Lève-toi ! Levons-nous ! Levez-vous !** (te → **toi** sau động từ).",
+            "Phủ định: đại từ đứng trước như bình thường: **Ne te lève pas ! Ne nous levons pas ! Ne vous levez pas !**",
+            "Đại từ sau động từ ở khẳng định: me → moi, te → toi, se → soi, nous và vous giữ nguyên."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "tu",
+                "Lève-toi !",
+                "Ne te lève pas !"
+              ],
+              [
+                "nous",
+                "Levons-nous !",
+                "Ne nous levons pas !"
+              ],
+              [
+                "vous",
+                "Levez-vous !",
+                "Ne vous levez pas !"
+              ],
+              [
+                "tu (se dépêcher)",
+                "Dépêche-toi !",
+                "Ne te dépêche pas !"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Dépêche-toi, on est en retard.",
+              "vi": "Nhanh lên, ta trễ rồi."
+            },
+            {
+              "fr": "Asseyez-vous, s'il vous plaît.",
+              "vi": "Xin mời ngồi."
+            },
+            {
+              "fr": "Ne vous inquiétez pas.",
+              "vi": "Đừng lo."
+            }
+          ]
+        },
+        {
+          "h": "7. Với đại từ y: Vas-y ! (giữ s)",
+          "p": [
+            "Khi sau động từ -er ở ngôi tu có đại từ **y** (hoặc **en**) bắt đầu bằng nguyên âm, ta **giữ lại s** để đọc nối: **Va** au lit ! → **Vas-y** ! ; Mange du pain → **Manges-en**.",
+            "**Vas-y !** nghĩa \"Cứ đi/ cứ làm đi!\". Ngôi nous, vous: **Allons-y !** (đi thôi), **Allez-y !** (mời cứ đi). Xem thêm chủ đề **Đại từ y**."
+          ],
+          "table": {
+            "head": [
+              "Không có y",
+              "Có y",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Va !",
+                "Vas-y !",
+                "Cứ đi/làm đi!"
+              ],
+              [
+                "Allons au cinéma.",
+                "Allons-y !",
+                "Đi thôi!"
+              ],
+              [
+                "Allez à la poste.",
+                "Allez-y !",
+                "Mời ông/bà cứ đến đó."
+              ],
+              [
+                "Pense à ça.",
+                "Penses-y !",
+                "Hãy nghĩ tới đi."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Tu veux partir ? Vas-y !",
+              "vi": "Bạn muốn đi à? Cứ đi!"
+            },
+            {
+              "fr": "Il est tard. Allons-y.",
+              "vi": "Muộn rồi. Đi thôi."
+            },
+            {
+              "fr": "Le musée est ouvert ? Allez-y !",
+              "vi": "Bảo tàng mở cửa à? Cứ đến đi!"
+            }
+          ]
+        },
+        {
+          "h": "8. Không có câu nghi vấn ở impératif; cách nhờ vả lịch sự",
+          "p": [
+            "Impératif **không có dạng câu hỏi**. Muốn hỏi hoặc nhờ lịch sự, dùng câu hỏi thường với **pouvoir / vouloir**: **Pouvez-vous** m'aider ? **Voulez-vous** entrer ?",
+            "Nói \"Tu peux venir ?\" nhẹ nhàng hơn \"Viens !\". Thêm **s'il vous plaît** là cách lịch sự nhất.",
+            "Khi hỏi đường, người Pháp thường nói câu hỏi chứ không ra lệnh: **Pour aller à la gare, s'il vous plaît ?**"
+          ],
+          "table": {
+            "head": [
+              "Ra lệnh",
+              "Nhờ lịch sự (câu hỏi)"
+            ],
+            "rows": [
+              [
+                "Ouvre la porte !",
+                "Tu peux ouvrir la porte ?"
+              ],
+              [
+                "Aidez-moi.",
+                "Pouvez-vous m'aider, s'il vous plaît ?"
+              ],
+              [
+                "Entrez.",
+                "Voulez-vous entrer ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pardon, vous pouvez répéter ?",
+              "vi": "Xin lỗi, bạn nhắc lại được không?"
+            },
+            {
+              "fr": "Tu peux fermer la fenêtre ?",
+              "vi": "Bạn đóng cửa sổ được không?"
+            },
+            {
+              "fr": "Pour aller à la gare, s'il vous plaît ?",
+              "vi": "Cho hỏi đường đến ga ạ?"
+            }
+          ]
+        },
+        {
+          "h": "9. Dùng impératif để chỉ đường",
+          "p": [
+            "Các động từ chỉ đường thường dùng ở **vous**: **Allez** tout droit. **Continuez** tout droit. **Tournez** à gauche / à droite. **Prenez** la rue / l'avenue / le boulevard. **Traversez** la place / le pont. **Passez** par la place. **Entrez** dans le jardin.",
+            "Với bạn bè dùng **tu**: **Va** tout droit, **tourne** à gauche, **prends** la deuxième rue.",
+            "Nối các bước bằng **d'abord, ensuite, puis, enfin**: D'abord, allez tout droit. Ensuite, tournez à gauche."
+          ],
+          "table": {
+            "head": [
+              "Vous",
+              "Tu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Allez tout droit.",
+                "Va tout droit.",
+                "Đi thẳng."
+              ],
+              [
+                "Tournez à droite.",
+                "Tourne à droite.",
+                "Rẽ phải."
+              ],
+              [
+                "Prenez l'avenue.",
+                "Prends l'avenue.",
+                "Đi theo đại lộ."
+              ],
+              [
+                "Traversez la place.",
+                "Traverse la place.",
+                "Băng qua quảng trường."
+              ],
+              [
+                "Continuez tout droit.",
+                "Continue tout droit.",
+                "Cứ đi thẳng."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "D'abord, allez tout droit. Ensuite, tournez à gauche.",
+              "vi": "Trước hết đi thẳng. Sau đó rẽ trái."
+            },
+            {
+              "fr": "Prenez l'avenue en face de vous.",
+              "vi": "Đi theo đại lộ ngay trước mặt bạn."
+            },
+            {
+              "fr": "Traversez la place et continuez tout droit.",
+              "vi": "Băng qua quảng trường rồi cứ đi thẳng."
+            }
+          ]
+        },
+        {
+          "h": "10. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: thêm chủ ngữ. Sai: \"Tu chante !\". Đúng: **Chante !**",
+            "Lỗi 2: giữ s ở ngôi tu của nhóm -er. Sai: \"Chantes !\", \"Vas au lit !\". Đúng: **Chante ! Va au lit !** (chỉ giữ s khi có y/en: **Vas-y**).",
+            "Lỗi 3: dùng dạng présent cho avoir, être. Sai: \"Tu es sage !\". Đúng: **Sois sage !** (và **aie, sache**).",
+            "Lỗi 4: quên gạch nối ở khẳng định phản thân. Sai: \"Lève toi\". Đúng: **Lève-toi**. Phủ định thì không có gạch nối: **Ne te lève pas**.",
+            "Lỗi 5: nhầm tu và vous: với người lớn tuổi, người lạ, khách hàng hãy dùng **vous**.",
+            "Mẹo: (1) Chỉ có tu / nous / vous. (2) Bỏ chủ ngữ. (3) -er ở tu bỏ s. (4) avoir, être, savoir, vouloir bất quy tắc. (5) Phủ định bao quanh động từ bằng ne … pas."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Tu chante !",
+                "Chante !"
+              ],
+              [
+                "Chantes !",
+                "Chante !"
+              ],
+              [
+                "Tu es sage !",
+                "Sois sage !"
+              ],
+              [
+                "Lève toi.",
+                "Lève-toi."
+              ],
+              [
+                "Ne pas fume !",
+                "Ne fume pas !"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.prendre",
+      "title_vi": "Động từ prendre ở thì hiện tại (lấy, đi (xe), ăn uống)",
+      "title_fr": "Le verbe prendre au présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Prendre nghĩa là gì và dùng khi nào?",
+          "p": [
+            "**Prendre** nghĩa gốc là \"lấy\". Trong bài này nó dùng để nói **đi bằng phương tiện**: **Je prends le bus** (tôi đi xe buýt). Ngoài ra còn: **prendre le petit déjeuner** (ăn sáng), **prendre un café** (uống cà phê), **prendre une douche** (tắm), **prendre une photo** (chụp ảnh), **prendre une décision** (quyết định).",
+            "Prendre là động từ bất quy tắc nhóm 3. Ba dạng đầu số ít dùng gốc **prend-**, nous/vous dùng **pren-**, ils dùng **prenn-**."
+          ],
+          "table": {
+            "head": [
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Đi bằng phương tiện",
+                "Je prends le métro."
+              ],
+              [
+                "Ăn / uống",
+                "Nous prenons le petit déjeuner."
+              ],
+              [
+                "Lấy",
+                "Prends ton sac."
+              ],
+              [
+                "Chụp, tắm",
+                "Elle prend une douche."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je prends le bus pour aller à la fac.",
+              "vi": "Tôi đi xe buýt đến trường đại học."
+            },
+            {
+              "fr": "Il prend un café le matin.",
+              "vi": "Anh ấy uống cà phê buổi sáng."
+            },
+            {
+              "fr": "Nous prenons le petit déjeuner à sept heures.",
+              "vi": "Chúng tôi ăn sáng lúc 7 giờ."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia prendre ở présent (khẳng định)",
+          "p": [
+            "Học thuộc cả bảng. Chú ý: ngôi **ils/elles** gấp đôi n: **prennent**. Ngôi nous, vous không có d: **prenons, prenez**."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "prendre",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "prends",
+                "Je prends le train."
+              ],
+              [
+                "tu",
+                "prends",
+                "Tu prends la moto ?"
+              ],
+              [
+                "il / elle / on",
+                "prend",
+                "Elle prend le taxi."
+              ],
+              [
+                "nous",
+                "prenons",
+                "Nous prenons le bus."
+              ],
+              [
+                "vous",
+                "prenez",
+                "Vous prenez le métro ?"
+              ],
+              [
+                "ils / elles",
+                "prennent",
+                "Ils prennent l'avion."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je prends la moto pour aller à la fac.",
+              "vi": "Tôi đi xe máy đến trường."
+            },
+            {
+              "fr": "Tu prends le bus ou le métro ?",
+              "vi": "Bạn đi xe buýt hay tàu điện ngầm?"
+            },
+            {
+              "fr": "Elles prennent le train de huit heures.",
+              "vi": "Các cô ấy đi chuyến tàu 8 giờ."
+            }
+          ]
+        },
+        {
+          "h": "3. Câu phủ định",
+          "p": [
+            "Công thức: **ne + prends/prend/… + pas**. **Ne** rút gọn thành **n'** khi đứng trước nguyên âm hay h câm (không gặp với prendre vì bắt đầu bằng p).",
+            "Sau phủ định, **un/une/des/du/de la** đổi thành **de/d'**: Je prends **un** café → Je ne prends **pas de** café.",
+            "Nhưng **le/la/les** giữ nguyên: Je ne prends pas **le** bus (tôi không đi xe buýt)."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je prends le bus.",
+                "Je ne prends pas le bus."
+              ],
+              [
+                "Tu prends un café.",
+                "Tu ne prends pas de café."
+              ],
+              [
+                "Il prend le métro.",
+                "Il ne prend pas le métro."
+              ],
+              [
+                "Nous prenons du sucre.",
+                "Nous ne prenons pas de sucre."
+              ],
+              [
+                "Ils prennent l'avion.",
+                "Ils ne prennent pas l'avion."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne prends pas la voiture aujourd'hui.",
+              "vi": "Hôm nay tôi không lái xe."
+            },
+            {
+              "fr": "Elle ne prend pas de lait.",
+              "vi": "Cô ấy không uống sữa."
+            },
+            {
+              "fr": "Nous ne prenons pas le taxi.",
+              "vi": "Chúng tôi không đi taxi."
+            }
+          ]
+        },
+        {
+          "h": "4. Câu nghi vấn",
+          "p": [
+            "Ba cách hỏi với prendre: (1) **lên giọng**: Tu prends le bus ? (2) **est-ce que**: Est-ce que tu prends le bus ? (3) **đảo chủ ngữ**: Prends-tu le bus ? Ngôi il/elle/on thêm **-t-** để đọc nối: **Prend-il** le métro ?",
+            "Với đảo chủ ngữ, ngôi je ít dùng (Prends-je ?). Ngôi ils/elles: **Prennent-ils** le train ?",
+            "Câu hỏi với từ để hỏi: **Comment** prenez-vous le métro ? **Quand** est-ce que tu prends le train ? **Qu'est-ce que** vous prenez ? (Bạn dùng/uống gì?)",
+            "Trả lời có/không: **Oui, je prends… / Non, je ne prends pas…**. Với câu hỏi phủ định, trả lời \"có\" bằng **si**: Tu ne prends pas le bus ? — **Si**, je le prends."
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Vous prenez le métro ?",
+                "Bạn đi tàu điện ngầm à?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu prends le bus ?",
+                "Bạn đi xe buýt à?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Prenez-vous le métro ?",
+                "Bạn có đi tàu điện ngầm không?"
+              ],
+              [
+                "Đảo (il)",
+                "Prend-il le train ?",
+                "Anh ấy có đi tàu không?"
+              ],
+              [
+                "Từ để hỏi",
+                "Qu'est-ce que vous prenez ?",
+                "Bạn dùng gì?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Comment prenez-vous le métro ?",
+              "vi": "Bạn đi tàu điện ngầm thế nào?"
+            },
+            {
+              "fr": "Prennent-ils le train ?",
+              "vi": "Họ có đi tàu không?"
+            },
+            {
+              "fr": "Qu'est-ce que tu prends ? Un thé, s'il te plaît.",
+              "vi": "Bạn dùng gì? Cho mình một ly trà."
+            }
+          ]
+        },
+        {
+          "h": "5. Các động từ cùng họ: apprendre, comprendre, surprendre",
+          "p": [
+            "Các động từ ghép **apprendre** (học), **comprendre** (hiểu), **surprendre** (làm ngạc nhiên), **reprendre** (lấy lại, tiếp tục), **entreprendre** (bắt tay vào làm) chia **giống hệt prendre**: j'apprends, tu comprends, il surprend, nous apprenons, vous comprenez, ils reprennent.",
+            "Biết prendre là biết cả họ. Participe passé: **pris**, **appris**, **compris**, **surpris**."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "apprendre",
+              "comprendre"
+            ],
+            "rows": [
+              [
+                "je",
+                "apprends",
+                "comprends"
+              ],
+              [
+                "tu",
+                "apprends",
+                "comprends"
+              ],
+              [
+                "il / elle",
+                "apprend",
+                "comprend"
+              ],
+              [
+                "nous",
+                "apprenons",
+                "comprenons"
+              ],
+              [
+                "vous",
+                "apprenez",
+                "comprenez"
+              ],
+              [
+                "ils / elles",
+                "apprennent",
+                "comprennent"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'apprends le français.",
+              "vi": "Tôi học tiếng Pháp."
+            },
+            {
+              "fr": "Vous comprenez ?",
+              "vi": "Bạn hiểu không?"
+            },
+            {
+              "fr": "Ils comprennent bien la leçon.",
+              "vi": "Họ hiểu bài rõ."
+            }
+          ]
+        },
+        {
+          "h": "6. Prendre ở các thì khác và ở impératif",
+          "p": [
+            "**Impératif:** **Prends** ! / **Prenons** ! / **Prenez** ! — **Prenez** l'avenue en face de vous. Phủ định: **Ne prenez pas** ce bus.",
+            "**Futur proche:** je **vais prendre** le train. **Passé composé:** j'**ai pris** le bus (avoir + pris). **Imparfait:** je **prenais**. **Futur simple:** je **prendrai**.",
+            "Nhớ cặp: prendre le bus = **đi bằng** xe buýt. Còn \"aller **en** bus\" cũng đúng: hai cách nói cùng nghĩa (xem chủ đề Phương tiện giao thông)."
+          ],
+          "table": {
+            "head": [
+              "Thì",
+              "Ví dụ (je / nous)"
+            ],
+            "rows": [
+              [
+                "Présent",
+                "Je prends le bus. / Nous prenons le bus."
+              ],
+              [
+                "Impératif",
+                "Prenez le bus."
+              ],
+              [
+                "Futur proche",
+                "Je vais prendre le bus."
+              ],
+              [
+                "Passé composé",
+                "J'ai pris le bus. / Nous avons pris le bus."
+              ],
+              [
+                "Imparfait",
+                "Je prenais le bus."
+              ],
+              [
+                "Futur simple",
+                "Je prendrai le bus."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Prenez la deuxième rue à droite.",
+              "vi": "Đi vào con đường thứ hai bên phải."
+            },
+            {
+              "fr": "Hier, j'ai pris le métro.",
+              "vi": "Hôm qua tôi đã đi tàu điện ngầm."
+            },
+            {
+              "fr": "Demain, nous prendrons l'avion.",
+              "vi": "Ngày mai chúng tôi sẽ đi máy bay."
+            }
+          ]
+        },
+        {
+          "h": "7. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: chia sai gốc. Sai: \"je prend\", \"ils prendent\". Đúng: **je prends**, **ils prennent**.",
+            "Lỗi 2: chia theo nhóm -er. Sai: \"je prende\", \"nous prendons\". Đúng: **je prends**, **nous prenons**.",
+            "Lỗi 3: nhầm \"prendre\" với \"mettre\" hoặc \"emmener\": prendre = lấy / đi bằng; emmener = dẫn đi.",
+            "Lỗi 4: quên đổi mạo từ sau phủ định: \"Je ne prends pas un café\" → **Je ne prends pas de café**.",
+            "Mẹo nhớ: số ít kết thúc **-ds, -ds, -d**; ils có **nn**; nous và vous bỏ d."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je prend le bus.",
+                "Je prends le bus."
+              ],
+              [
+                "Ils prendent le train.",
+                "Ils prennent le train."
+              ],
+              [
+                "Nous prendons le métro.",
+                "Nous prenons le métro."
+              ],
+              [
+                "Je ne prends pas un café.",
+                "Je ne prends pas de café."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.articlescontractes",
+      "title_vi": "Giới từ à, de và mạo từ rút gọn (au, aux, du, des)",
+      "title_fr": "Les prépositions et les articles contractés",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Hai giới từ à và de",
+          "p": [
+            "**À** chỉ hướng đến, nơi chốn hoặc người nhận: aller **à** la gare (đi đến ga), habiter **à** Paris, parler **à** Paul. **De** chỉ nguồn gốc, sở hữu hoặc đề tài: la moto **de** Paul (xe của Paul), venir **de** Hanoï (đến từ Hà Nội), parler **de** sport (nói về thể thao).",
+            "Khi à hoặc de đứng trước mạo từ **le** hoặc **les**, hai chữ **hợp lại** thành một chữ mới. Đây gọi là **mạo từ rút gọn** (articles contractés). Với **la** và **l'** thì không rút gọn."
+          ],
+          "table": {
+            "head": [
+              "Giới từ",
+              "Nghĩa chính",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "à",
+                "tại, đến, cho",
+                "Je vais à la poste."
+              ],
+              [
+                "de",
+                "của, từ, về",
+                "La moto du vendeur."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je vais à Paris.",
+              "vi": "Tôi đi Paris."
+            },
+            {
+              "fr": "Il parle de ses vacances.",
+              "vi": "Anh ấy nói về kỳ nghỉ của mình."
+            },
+            {
+              "fr": "Le livre de Marie est sur la table.",
+              "vi": "Quyển sách của Marie ở trên bàn."
+            }
+          ]
+        },
+        {
+          "h": "2. Bảng rút gọn: à + mạo từ",
+          "p": [
+            "**à + le = au**; **à + les = aux**; **à + la = à la** (không đổi); **à + l' = à l'** (không đổi).",
+            "Dùng sau **aller à**, **habiter à**, **être à**, **parler à**, **penser à**, **donner à**, **téléphoner à**, **arriver à**…"
+          ],
+          "table": {
+            "head": [
+              "Công thức",
+              "Kết quả",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "à + le",
+                "au",
+                "Je vais au café. (không nói \"à le café\")"
+              ],
+              [
+                "à + les",
+                "aux",
+                "Il parle aux enfants."
+              ],
+              [
+                "à + la",
+                "à la",
+                "Nous allons à la banque."
+              ],
+              [
+                "à + l'",
+                "à l'",
+                "Elle va à l'école."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je vais au marché.",
+              "vi": "Tôi đi chợ."
+            },
+            {
+              "fr": "Va donner à manger aux chats.",
+              "vi": "Đi cho mèo ăn đi."
+            },
+            {
+              "fr": "Je parle au professeur.",
+              "vi": "Tôi nói chuyện với thầy giáo."
+            }
+          ]
+        },
+        {
+          "h": "3. Bảng rút gọn: de + mạo từ",
+          "p": [
+            "**de + le = du**; **de + les = des**; **de + la = de la**; **de + l' = de l'**.",
+            "Dùng sau **venir de**, **être de**, sau danh từ chỉ sở hữu (**la moto du vendeur**), và sau cụm giới từ: **à côté de la poste**, **près du parc**, **en face de l'hôtel**.",
+            "Chú ý: **des** vừa là mạo từ số nhiều không xác định (des amis) vừa là dạng rút gọn de + les. Ngữ cảnh cho biết: **les photos des enfants** = các bức ảnh của những đứa trẻ."
+          ],
+          "table": {
+            "head": [
+              "Công thức",
+              "Kết quả",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "de + le",
+                "du",
+                "La moto du vendeur."
+              ],
+              [
+                "de + les",
+                "des",
+                "La chambre des enfants est grande."
+              ],
+              [
+                "de + la",
+                "de la",
+                "La porte de la banque."
+              ],
+              [
+                "de + l'",
+                "de l'",
+                "Le jardin de l'hôtel."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je parle du professeur.",
+              "vi": "Tôi nói về thầy giáo."
+            },
+            {
+              "fr": "La chambre des enfants est grande.",
+              "vi": "Phòng của bọn trẻ rộng."
+            },
+            {
+              "fr": "Les photos des enfants sont belles.",
+              "vi": "Ảnh của những đứa trẻ đẹp."
+            }
+          ]
+        },
+        {
+          "h": "4. Tên thành phố, quốc gia và các trường hợp không rút gọn",
+          "p": [
+            "Tên **thành phố** không có mạo từ: **à** Paris, **de** Hanoï (không rút gọn). Tên quốc gia dùng en / au / aux (xem chủ đề Giới từ chỉ nơi chốn): **au** Vietnam (nam), **en** France (nữ), **aux** États-Unis (số nhiều).",
+            "Khi **le/les** là một phần tên riêng hoặc đứng đầu tên thì vẫn rút gọn: **au** Havre (à + Le Havre). Tên chỉ người (Paul, Marie) không có mạo từ nên không rút gọn: **à** Paul, **de** Marie.",
+            "Sau giới từ khác (dans, sur, chez, pour, avec…) **không** rút gọn: **dans le** parc, **avec les** enfants."
+          ],
+          "table": {
+            "head": [
+              "Cụm",
+              "Đúng",
+              "Sai"
+            ],
+            "rows": [
+              [
+                "đến Paris",
+                "à Paris",
+                "au Paris"
+              ],
+              [
+                "của Marie",
+                "de Marie",
+                "du Marie"
+              ],
+              [
+                "trong công viên",
+                "dans le parc",
+                "dans au parc"
+              ],
+              [
+                "ở Việt Nam",
+                "au Vietnam",
+                "à le Vietnam"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je vais à Hanoï.",
+              "vi": "Tôi đi Hà Nội."
+            },
+            {
+              "fr": "Elle vient de Marseille.",
+              "vi": "Cô ấy đến từ Marseille."
+            },
+            {
+              "fr": "Nous allons au Vietnam.",
+              "vi": "Chúng tôi đi Việt Nam."
+            }
+          ]
+        },
+        {
+          "h": "5. Cụm giới từ dùng de (chỉ đường)",
+          "p": [
+            "Nhiều cụm chỉ vị trí kết thúc bằng **de** nên cần rút gọn khi đứng trước le / les: **à côté du** cinéma, **en face du** musée, **près de la** gare, **loin des** magasins, **au bout de la** rue, **au bord de la** mer.",
+            "Mẹo: tìm chữ **de** trong cụm, rồi nhìn danh từ đứng sau: le → **du**, les → **des**, la → **de la**, l' → **de l'**."
+          ],
+          "table": {
+            "head": [
+              "Cụm",
+              "Với le",
+              "Với la / l'"
+            ],
+            "rows": [
+              [
+                "à côté de",
+                "à côté du cinéma",
+                "à côté de la poste / de l'hôtel"
+              ],
+              [
+                "en face de",
+                "en face du musée",
+                "en face de la banque"
+              ],
+              [
+                "près de",
+                "près du parc",
+                "près de l'école"
+              ],
+              [
+                "au bout de",
+                "au bout du couloir",
+                "au bout de la rue"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "La pharmacie est à côté du cinéma.",
+              "vi": "Hiệu thuốc ở cạnh rạp chiếu phim."
+            },
+            {
+              "fr": "La poste est en face de la banque.",
+              "vi": "Bưu điện ở đối diện ngân hàng."
+            },
+            {
+              "fr": "Le musée est au bout de la rue.",
+              "vi": "Bảo tàng ở cuối đường."
+            }
+          ]
+        },
+        {
+          "h": "6. Nghi vấn và phủ định",
+          "p": [
+            "Mạo từ rút gọn **không thay đổi** khi hỏi hoặc phủ định, vì chúng chỉ phụ thuộc vào giới từ và danh từ.",
+            "Hỏi: **Tu vas au cinéma ?** — **Est-ce que** tu parles **aux** voisins ? — **Vas-tu au** marché ?",
+            "Phủ định: **Je ne vais pas au** cinéma. — Il **ne** parle **pas du** problème.",
+            "Với cấu trúc hỏi địa điểm: **Où est** le musée ? (chỉ đường): C'est **à côté du** parc."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Nghi vấn",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je vais au café.",
+                "Tu vas au café ?",
+                "Je ne vais pas au café."
+              ],
+              [
+                "Il parle du film.",
+                "Il parle du film ?",
+                "Il ne parle pas du film."
+              ],
+              [
+                "Elle téléphone aux amis.",
+                "Elle téléphone aux amis ?",
+                "Elle ne téléphone pas aux amis."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Tu vas au marché ?",
+              "vi": "Bạn đi chợ à?"
+            },
+            {
+              "fr": "Je ne vais pas au cinéma ce soir.",
+              "vi": "Tối nay tôi không đi xem phim."
+            },
+            {
+              "fr": "Vous parlez du problème ?",
+              "vi": "Bạn nói về vấn đề đó à?"
+            }
+          ]
+        },
+        {
+          "h": "7. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: không rút gọn. Sai: \"à le café\", \"de le professeur\", \"à les enfants\". Đúng: **au café**, **du professeur**, **aux enfants**.",
+            "Lỗi 2: rút gọn nhầm la và l'. Sai: \"au banque\", \"du école\". Đúng: **à la banque**, **de l'école**.",
+            "Lỗi 3: dùng au với tên thành phố. Sai: \"au Paris\". Đúng: **à Paris**.",
+            "Lỗi 4: nhầm **du** (de + le) với **du** (mạo từ bộ phận \"một ít\", ví dụ **du** pain). Hai cái giống chữ nhưng khác ý. Ví dụ: Je mange **du** pain (ăn một ít bánh mì) và La porte **du** magasin (cửa của cửa hàng).",
+            "Mẹo nhớ: chỉ **le** và **les** mới rút gọn. Công thức: à + le/les = **au/aux**, de + le/les = **du/des**."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "à le café",
+                "au café"
+              ],
+              [
+                "de les enfants",
+                "des enfants"
+              ],
+              [
+                "au banque",
+                "à la banque"
+              ],
+              [
+                "au Paris",
+                "à Paris"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.pronomy",
+      "title_vi": "Đại từ y: thay cho nơi chốn (j'y vais)",
+      "title_fr": "L'adverbe (pronom) y",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Y là gì và dùng khi nào?",
+          "p": [
+            "**Y** là trạng từ/đại từ thay cho **một nơi chốn** đã được nhắc tới, đứng sau giới từ như **à, dans, sur, chez, en**. Nó giúp tránh lặp: **Tu vas à la fac ? — Oui, j'y vais.** (y = à la fac).",
+            "Y dịch là \"ở đó, đến đó\" nhưng nhiều khi không cần dịch trong tiếng Việt: **J'y vais à pied** = Tôi đi bộ đến đó.",
+            "Y còn thay cho **à + sự việc** (penser à, répondre à, réfléchir à): Tu penses à ton examen ? — Oui, j'y pense. Nhưng không thay cho người (dùng lui, leur cho người)."
+          ],
+          "table": {
+            "head": [
+              "Câu có nơi chốn",
+              "Thay bằng y"
+            ],
+            "rows": [
+              [
+                "Tu vas à la fac ?",
+                "Oui, j'y vais."
+              ],
+              [
+                "Il habite à Paris.",
+                "Il y habite."
+              ],
+              [
+                "Elle est dans le jardin.",
+                "Elle y est."
+              ],
+              [
+                "Nous allons chez Paul.",
+                "Nous y allons."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Comment vas-tu à la fac ? J'y vais à pied.",
+              "vi": "Bạn đến trường bằng gì? Mình đi bộ."
+            },
+            {
+              "fr": "Tu connais Paris ? Oui, j'y habite.",
+              "vi": "Bạn biết Paris chứ? Có, mình sống ở đó."
+            },
+            {
+              "fr": "Il est au marché ? Oui, il y est.",
+              "vi": "Anh ấy ở chợ à? Vâng, anh ấy ở đó."
+            }
+          ]
+        },
+        {
+          "h": "2. Vị trí: đứng ngay trước động từ",
+          "p": [
+            "Y đứng **ngay trước động từ chia**: Je **y** vais → rút gọn **j'y vais** (je + y vì y bắt đầu bằng nguyên âm).",
+            "Với động từ + nguyên mẫu, y đứng **trước nguyên mẫu** (động từ mà y bổ nghĩa): Je vais **y** aller. Je veux **y** aller. Tu peux **y** aller ?",
+            "Ở thì passé composé: y đứng **trước trợ động từ**: J'**y** suis allé. (nhưng chủ đề passé composé sẽ nói kỹ)."
+          ],
+          "table": {
+            "head": [
+              "Cấu trúc",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Y + động từ chia",
+                "J'y vais. Nous y habitons."
+              ],
+              [
+                "Động từ + y + nguyên mẫu",
+                "Je veux y aller. Tu peux y aller ?"
+              ],
+              [
+                "Y + trợ động từ + pp",
+                "J'y suis allé."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je veux y aller.",
+              "vi": "Tôi muốn đến đó."
+            },
+            {
+              "fr": "Nous y habitons depuis dix ans.",
+              "vi": "Chúng tôi sống ở đó mười năm rồi."
+            },
+            {
+              "fr": "J'y suis allé hier.",
+              "vi": "Hôm qua tôi đã đến đó."
+            }
+          ]
+        },
+        {
+          "h": "3. Câu phủ định",
+          "p": [
+            "**Ne** đứng trước **y**, **pas** đứng sau động từ: **Je n'y vais pas.** Nếu có nguyên mẫu: **Je ne veux pas y aller.**",
+            "Thứ tự: ne + y + động từ + pas. Không nói \"Je y ne vais pas\"."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "J'y vais.",
+                "Je n'y vais pas."
+              ],
+              [
+                "Il y habite.",
+                "Il n'y habite pas."
+              ],
+              [
+                "Je veux y aller.",
+                "Je ne veux pas y aller."
+              ],
+              [
+                "Nous y allons demain.",
+                "Nous n'y allons pas demain."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Tu vas au cinéma ? Non, je n'y vais pas.",
+              "vi": "Bạn đi xem phim à? Không, mình không đi."
+            },
+            {
+              "fr": "Elle n'y est pas.",
+              "vi": "Cô ấy không ở đó."
+            },
+            {
+              "fr": "Je ne veux pas y aller seul.",
+              "vi": "Tôi không muốn đến đó một mình."
+            }
+          ]
+        },
+        {
+          "h": "4. Câu nghi vấn",
+          "p": [
+            "Y vẫn đứng ngay trước động từ: **Tu y vas ?** — **Est-ce que** tu **y** vas ? — Đảo chủ ngữ: **Y vas-tu ?** (ít dùng).",
+            "Câu hỏi với từ để hỏi: **Comment** y vas-tu ? **Quand** y allez-vous ? Trả lời thường dùng y: J'y vais en bus.",
+            "Với câu hỏi phủ định, trả lời \"có\" bằng **si**: Tu n'y vas pas ? — **Si**, j'y vais."
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu y vas ce soir ?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que vous y allez en bus ?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Y allez-vous à pied ?"
+              ],
+              [
+                "Từ để hỏi",
+                "Comment y vas-tu ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Comment allez-vous à la fac ? — J'y vais en moto.",
+              "vi": "Bạn đến trường bằng gì? — Tôi đi xe máy."
+            },
+            {
+              "fr": "Quand est-ce que tu y vas ?",
+              "vi": "Khi nào bạn đến đó?"
+            },
+            {
+              "fr": "Vous n'y allez pas ? — Si, j'y vais.",
+              "vi": "Bạn không đi à? — Có chứ, tôi đi."
+            }
+          ]
+        },
+        {
+          "h": "5. Y ở impératif: Vas-y ! Allons-y !",
+          "p": [
+            "Ở khẳng định, y đứng **sau động từ, nối bằng gạch nối**: **Allez-y !** (mời cứ đi), **Allons-y !** (đi thôi), **Vas-y !** (cứ đi đi, cứ làm đi).",
+            "Ngôi tu của -er bỏ s, nhưng khi có y thì **giữ s**: va → **Vas-y**. Phủ định: y quay lại **trước** động từ: **N'y va pas !** (hiếm), **N'y allez pas !**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Vas-y !",
+                "N'y va pas !"
+              ],
+              [
+                "Allons-y !",
+                "N'y allons pas !"
+              ],
+              [
+                "Allez-y !",
+                "N'y allez pas !"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Il est tard. Allons-y !",
+              "vi": "Muộn rồi. Đi thôi!"
+            },
+            {
+              "fr": "Tu connais ce café ? Vas-y !",
+              "vi": "Bạn biết quán này à? Cứ vào đi!"
+            },
+            {
+              "fr": "N'y allez pas, c'est fermé.",
+              "vi": "Đừng đến đó, đóng cửa rồi."
+            }
+          ]
+        },
+        {
+          "h": "6. Y và các giới từ chỉ nơi chốn khác",
+          "p": [
+            "Y thay cho: **à + nơi** (à la gare, au cinéma), **dans + nơi** (dans le jardin), **sur + nơi**, **chez + người** khi nghĩa là nhà người đó (chez Paul → y), **en + nơi** (en France → y), **là-bas**.",
+            "**Không dùng y** thay cho **de + nơi** (xuất phát từ): dùng **en**: Tu viens de Paris ? — Oui, j'**en** viens. (chủ đề nâng cao hơn).",
+            "Không dùng y thay cho người: Je parle à Paul → **Je lui parle** (không phải j'y parle)."
+          ],
+          "table": {
+            "head": [
+              "Cụm có nơi chốn",
+              "Dùng y"
+            ],
+            "rows": [
+              [
+                "à la gare",
+                "J'y vais."
+              ],
+              [
+                "dans le jardin",
+                "Il y joue."
+              ],
+              [
+                "chez Paul",
+                "Nous y allons."
+              ],
+              [
+                "en France",
+                "Elle y travaille."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Il est chez Paul ? Oui, il y est.",
+              "vi": "Anh ấy ở nhà Paul à? Vâng."
+            },
+            {
+              "fr": "Les enfants jouent dans le jardin. Ils y jouent.",
+              "vi": "Bọn trẻ chơi trong vườn. Chúng chơi ở đó."
+            },
+            {
+              "fr": "Je parle à Paul. Je lui parle.",
+              "vi": "Tôi nói chuyện với Paul. (không dùng y cho người)"
+            }
+          ]
+        },
+        {
+          "h": "7. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: bỏ y, lặp lại cả cụm: \"Tu vas à la fac ? Oui, je vais à la fac.\" Đúng (nói tự nhiên): **Oui, j'y vais.**",
+            "Lỗi 2: đặt y sau động từ. Sai: \"Je vais y\". Đúng: **J'y vais**.",
+            "Lỗi 3: quên rút gọn. Sai: \"je y vais\". Đúng: **j'y vais**.",
+            "Lỗi 4: dùng y cho người. Sai: \"Je y parle\" (nói với Paul). Đúng: **Je lui parle**.",
+            "Lỗi 5: sai thứ tự ở phủ định: \"Je y ne vais pas\". Đúng: **Je n'y vais pas**.",
+            "Mẹo: y = \"ở đó/đến đó\". Thấy **à / dans / chez / sur + nơi** thì nghĩ đến y."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je vais y.",
+                "J'y vais."
+              ],
+              [
+                "Je y vais.",
+                "J'y vais."
+              ],
+              [
+                "Je y ne vais pas.",
+                "Je n'y vais pas."
+              ],
+              [
+                "Je y parle (à Paul).",
+                "Je lui parle."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.transport",
+      "title_vi": "Nói về phương tiện: aller à / en + phương tiện, prendre + le / la",
+      "title_fr": "Les moyens de transport",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Hai cách nói: aller en / à và prendre",
+          "p": [
+            "Cách 1 (nói **cách đi**): **aller + nơi + à / en + phương tiện**: **Je vais à la fac à moto.** Cách 2 (nói **dùng** phương tiện): **prendre + le/la/l' + phương tiện**: **Je prends la moto pour aller à la fac.**",
+            "Hai cách cùng nghĩa. Câu hỏi: **Comment allez-vous à la fac ?** (Bạn đến trường bằng cách nào?) hoặc **Par quel moyen ?**"
+          ],
+          "table": {
+            "head": [
+              "Cách nói",
+              "Công thức",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "aller + à/en",
+                "aller + nơi + à / en + phương tiện",
+                "Je vais à la fac à moto."
+              ],
+              [
+                "prendre",
+                "prendre + le / la / l' + phương tiện",
+                "Je prends la moto pour aller à la fac."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Comment allez-vous à la fac ? J'y vais à pied.",
+              "vi": "Bạn đến trường bằng cách nào? Mình đi bộ."
+            },
+            {
+              "fr": "Je prends le bus pour aller au marché.",
+              "vi": "Tôi đi xe buýt đến chợ."
+            },
+            {
+              "fr": "Nous allons à HCM-Ville en avion.",
+              "vi": "Chúng tôi đi TP.HCM bằng máy bay."
+            }
+          ]
+        },
+        {
+          "h": "2. Giới từ à hay en?",
+          "p": [
+            "Dùng **à** với phương tiện bạn **cưỡi/ngồi lên trên** hoặc đi **bằng chân**: **à pied** (đi bộ), **à vélo** (xe đạp), **à moto** (xe máy), **à cheval** (cưỡi ngựa).",
+            "Dùng **en** với phương tiện bạn **ngồi bên trong** (có mái/khoang): **en voiture, en taxi, en bus, en car, en train, en métro, en avion, en bateau**.",
+            "Ngoại lệ hay gặp: **à pied** (đi bộ) luôn là à. Có người nói \"en vélo/ en moto\" trong khẩu ngữ, nhưng chuẩn mực ở bài này: **à vélo, à moto**."
+          ],
+          "table": {
+            "head": [
+              "à + phương tiện",
+              "en + phương tiện"
+            ],
+            "rows": [
+              [
+                "à pied",
+                "en voiture"
+              ],
+              [
+                "à vélo",
+                "en taxi"
+              ],
+              [
+                "à moto",
+                "en bus / en car"
+              ],
+              [
+                "à cheval",
+                "en train / en métro"
+              ],
+              [
+                "",
+                "en avion / en bateau"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je vais à la fac à vélo.",
+              "vi": "Tôi đến trường bằng xe đạp."
+            },
+            {
+              "fr": "Elle va au bureau en métro.",
+              "vi": "Cô ấy đến văn phòng bằng tàu điện ngầm."
+            },
+            {
+              "fr": "Ils voyagent en train.",
+              "vi": "Họ đi bằng tàu hỏa."
+            }
+          ]
+        },
+        {
+          "h": "3. Prendre + mạo từ + phương tiện",
+          "p": [
+            "Với **prendre**, phải có mạo từ xác định **le / la / l'** hoặc dùng mạo từ phù hợp: **le** vélo, **la** moto, **le** taxi, **le** bus, **le** car, **l'**avion, **le** train, **le** métro, **la** voiture.",
+            "Không dùng à / en với prendre. Sai: \"Je prends en bus\". Đúng: **Je prends le bus**.",
+            "**Pour + nguyên mẫu** nêu mục đích: **Je prends le vélo pour aller à la fac.** (để đi đến trường)."
+          ],
+          "table": {
+            "head": [
+              "Phương tiện",
+              "Mạo từ",
+              "Prendre",
+              "Aller"
+            ],
+            "rows": [
+              [
+                "xe đạp",
+                "le vélo",
+                "Je prends le vélo.",
+                "J'y vais à vélo."
+              ],
+              [
+                "xe máy",
+                "la moto",
+                "Je prends la moto.",
+                "J'y vais à moto."
+              ],
+              [
+                "taxi",
+                "le taxi",
+                "Je prends le taxi.",
+                "J'y vais en taxi."
+              ],
+              [
+                "xe buýt",
+                "le bus",
+                "Je prends le bus.",
+                "J'y vais en bus."
+              ],
+              [
+                "xe khách",
+                "le car",
+                "Je prends le car.",
+                "J'y vais en car."
+              ],
+              [
+                "máy bay",
+                "l'avion",
+                "Je prends l'avion.",
+                "J'y vais en avion."
+              ],
+              [
+                "tàu hỏa",
+                "le train",
+                "Je prends le train.",
+                "J'y vais en train."
+              ],
+              [
+                "tàu điện ngầm",
+                "le métro",
+                "Je prends le métro.",
+                "J'y vais en métro."
+              ],
+              [
+                "ô tô",
+                "la voiture",
+                "Je prends la voiture.",
+                "J'y vais en voiture."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je prends le taxi pour aller à la gare.",
+              "vi": "Tôi đi taxi đến ga."
+            },
+            {
+              "fr": "Nous prenons l'avion pour aller à Paris.",
+              "vi": "Chúng tôi đi máy bay đến Paris."
+            },
+            {
+              "fr": "Tu prends la moto pour aller à la fac ?",
+              "vi": "Bạn đi xe máy đến trường à?"
+            }
+          ]
+        },
+        {
+          "h": "4. Câu phủ định",
+          "p": [
+            "Phủ định bao quanh động từ: **Je ne vais pas à la fac en voiture.** / **Je ne prends pas le bus.**",
+            "Sau phủ định, mạo từ xác định le/la/les **không đổi** (khác với un/une đổi thành de): Je ne prends pas **le** taxi. Nhưng \"Je n'ai pas **de** voiture\" (vì ở đây là sở hữu, mạo từ không xác định).",
+            "Ngoài ra: **Je n'y vais pas à pied** (tôi không đi bộ đến đó)."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je vais à la fac à pied.",
+                "Je ne vais pas à la fac à pied."
+              ],
+              [
+                "Je prends le bus.",
+                "Je ne prends pas le bus."
+              ],
+              [
+                "Nous avons une voiture.",
+                "Nous n'avons pas de voiture."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Il ne prend pas le métro, il va à pied.",
+              "vi": "Anh ấy không đi tàu điện ngầm, anh ấy đi bộ."
+            },
+            {
+              "fr": "Je n'ai pas de voiture.",
+              "vi": "Tôi không có ô tô."
+            },
+            {
+              "fr": "Elle ne va pas au bureau en taxi.",
+              "vi": "Cô ấy không đi taxi đến văn phòng."
+            }
+          ]
+        },
+        {
+          "h": "5. Câu nghi vấn",
+          "p": [
+            "Hỏi cách đi: **Comment allez-vous à la fac ?** / **Comment est-ce que tu vas au marché ?** / **Par quel moyen** allez-vous à Paris ?",
+            "Hỏi có dùng phương tiện đó không: **Vous prenez le bus ?** / **Est-ce que tu vas à pied ?** / **Prenez-vous le métro ?**",
+            "Hỏi lựa chọn: **Tu prends le bus ou le métro ?**"
+          ],
+          "table": {
+            "head": [
+              "Mục đích",
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Hỏi cách đi",
+                "Comment allez-vous à la fac ?",
+                "J'y vais à moto."
+              ],
+              [
+                "Hỏi có/không",
+                "Tu prends le bus ?",
+                "Oui, je prends le bus."
+              ],
+              [
+                "Hỏi lựa chọn",
+                "Tu prends le bus ou le métro ?",
+                "Je prends le métro."
+              ],
+              [
+                "Hỏi thời gian",
+                "Combien de temps en train ?",
+                "Deux heures."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Comment allez-vous au marché ? Par quel moyen ?",
+              "vi": "Bạn đi chợ bằng cách nào? Bằng phương tiện gì?"
+            },
+            {
+              "fr": "Tu vas à Paris en train ou en avion ?",
+              "vi": "Bạn đi Paris bằng tàu hay máy bay?"
+            },
+            {
+              "fr": "Est-ce que vous prenez le métro ?",
+              "vi": "Bạn có đi tàu điện ngầm không?"
+            }
+          ]
+        },
+        {
+          "h": "6. Hỏi đường và chỉ hướng",
+          "p": [
+            "**Hỏi đường:** **Madame / Monsieur, s'il vous plaît, la gare, c'est où / par où ?** — **Pour aller à la gare, s'il vous plaît ?** — **Pardon, je cherche la poste.**",
+            "**Chỉ hướng:** **C'est par là.** / **C'est au bout de la rue.** / **C'est à droite / à gauche.** / **Allez tout droit.** / **Continuez tout droit.** / **Tournez à droite / à gauche.** / **Prenez l'avenue en face de vous.**",
+            "**Pour aller à + nơi** dùng à/au/à la/à l' (xem Mạo từ rút gọn): **Pour aller au musée**, **pour aller à la banque**, **pour aller à l'hôtel**, **pour aller aux toilettes**."
+          ],
+          "table": {
+            "head": [
+              "Hỏi",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Pour aller à la gare, s'il vous plaît ?",
+                "Cho hỏi đường đến ga?"
+              ],
+              [
+                "Pardon, je cherche le musée.",
+                "Xin lỗi, tôi đang tìm bảo tàng."
+              ],
+              [
+                "La banque, c'est par où ?",
+                "Ngân hàng đi lối nào ạ?"
+              ],
+              [
+                "Pour aller aux toilettes ?",
+                "Nhà vệ sinh ở đâu ạ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pardon, madame, je cherche la pharmacie.",
+              "vi": "Xin lỗi bà, tôi đang tìm hiệu thuốc."
+            },
+            {
+              "fr": "C'est par là, au bout de la rue.",
+              "vi": "Ở lối kia, cuối đường."
+            },
+            {
+              "fr": "Tournez à gauche, puis continuez tout droit.",
+              "vi": "Rẽ trái, rồi cứ đi thẳng."
+            }
+          ]
+        },
+        {
+          "h": "7. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: nhầm à / en. Sai: \"en pied\", \"à voiture\". Đúng: **à pied, en voiture**.",
+            "Lỗi 2: dùng à/en với prendre. Sai: \"Je prends en bus\". Đúng: **Je prends le bus**.",
+            "Lỗi 3: thiếu mạo từ sau prendre. Sai: \"Je prends bus\". Đúng: **Je prends le bus**.",
+            "Lỗi 4: quên đại từ y khi trả lời. Nói tự nhiên: **J'y vais à pied** thay vì lặp lại tên nơi.",
+            "Mẹo nhớ: **à** = cưỡi/ngồi lên trên hoặc dùng chân (pied, vélo, moto, cheval); **en** = ngồi bên trong (voiture, taxi, bus, train, métro, avion)."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je vais en vélo (chuẩn)",
+                "Je vais à vélo."
+              ],
+              [
+                "Je vais à voiture.",
+                "Je vais en voiture."
+              ],
+              [
+                "Je prends en bus.",
+                "Je prends le bus."
+              ],
+              [
+                "Je prends bus.",
+                "Je prends le bus."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.cest",
+      "title_vi": "C'est + địa điểm / danh từ / tính từ / trạng từ; hỏi Où est…?",
+      "title_fr": "C'est … et Où est … ?",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. C'est dùng để làm gì?",
+          "p": [
+            "**C'est** (= ce + est) là cách chỉ, giới thiệu và nhận xét rất thường dùng. Nghĩa: \"Đó là…, Đây là…, Chỗ đó…\". Với số nhiều dùng **ce sont** (thường cũng nói c'est trong khẩu ngữ).",
+            "Có 4 cách dùng theo từ đứng sau: (1) **c'est + địa điểm / tên riêng**; (2) **c'est + mạo từ + danh từ**; (3) **c'est + tính từ** (nhận xét, tính từ luôn giữ dạng giống đực số ít); (4) **c'est + trạng từ** (loin, près, là, ici…)."
+          ],
+          "table": {
+            "head": [
+              "Cấu trúc",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "c'est + địa điểm",
+                "C'est l'hôtel Marina.",
+                "Đó là khách sạn Marina."
+              ],
+              [
+                "c'est + mạo từ + danh từ",
+                "C'est un hôtel.",
+                "Đó là một khách sạn."
+              ],
+              [
+                "c'est + tính từ",
+                "C'est beau, cet hôtel !",
+                "Khách sạn này đẹp!"
+              ],
+              [
+                "c'est + trạng từ",
+                "C'est loin.",
+                "Xa lắm."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "C'est là, à côté du parc.",
+              "vi": "Ở đó, cạnh công viên."
+            },
+            {
+              "fr": "C'est un hôtel.",
+              "vi": "Đó là một khách sạn."
+            },
+            {
+              "fr": "C'est loin.",
+              "vi": "Xa lắm."
+            }
+          ]
+        },
+        {
+          "h": "2. Hỏi vị trí: Où est… ? / Où sont… ?",
+          "p": [
+            "Số ít: **Où est + le/la/l' + danh từ ?** → **Où est le cinéma Rex ?** — **C'est là, à côté du parc.**",
+            "Số nhiều: **Où sont + les + danh từ ?** → **Où sont les États-Unis ?** — **C'est là, en Amérique.**",
+            "Cũng hỏi: **C'est où, la gare ?** (khẩu ngữ, đảo đề tài về cuối) hoặc **Où se trouve la gare ?** (trang trọng).",
+            "Phủ định / câu hỏi phủ định: **Ce n'est pas loin.** **Ce n'est pas là ?** — trả lời \"có\" bằng **si**: Ce n'est pas là ? — **Si**, c'est là."
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Où est le cinéma Rex ?",
+                "C'est là, à côté du parc."
+              ],
+              [
+                "Où sont les États-Unis ?",
+                "C'est là, en Amérique."
+              ],
+              [
+                "C'est où, la poste ?",
+                "C'est au bout de la rue."
+              ],
+              [
+                "Où se trouve la gare ?",
+                "Elle est près d'ici."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Où est la pharmacie ? — C'est à droite.",
+              "vi": "Hiệu thuốc ở đâu? — Ở bên phải."
+            },
+            {
+              "fr": "Où sont les toilettes ? — C'est par là.",
+              "vi": "Nhà vệ sinh ở đâu? — Ở lối kia."
+            },
+            {
+              "fr": "Où est l'aéroport ? — Ce n'est pas loin.",
+              "vi": "Sân bay ở đâu? — Không xa."
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định và câu hỏi với c'est",
+          "p": [
+            "Phủ định: **ce n'est pas** (c' → ce, **n'** trước est). **Ce n'est pas loin.** Số nhiều: **ce ne sont pas** (khẩu ngữ: ce n'est pas des…).",
+            "Sau **ce n'est pas**, mạo từ **un/une/des** đổi thành **de** thì SAI: giữ nguyên **Ce n'est pas un hôtel** (khác với \"Je n'ai pas **d'**hôtel\").",
+            "Nghi vấn: **Est-ce que c'est loin ?** hoặc lên giọng **C'est loin ?** hoặc **Est-ce loin ?** (trang trọng). Trả lời: **Oui, c'est loin. / Non, ce n'est pas loin.**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "C'est un hôtel.",
+                "Ce n'est pas un hôtel.",
+                "C'est un hôtel ?"
+              ],
+              [
+                "C'est loin.",
+                "Ce n'est pas loin.",
+                "Est-ce que c'est loin ?"
+              ],
+              [
+                "C'est là.",
+                "Ce n'est pas là.",
+                "C'est là ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Ce n'est pas un hôtel, c'est un restaurant.",
+              "vi": "Đó không phải khách sạn, là nhà hàng."
+            },
+            {
+              "fr": "Est-ce que c'est loin ?",
+              "vi": "Có xa không?"
+            },
+            {
+              "fr": "Ce n'est pas là.",
+              "vi": "Không phải ở đó."
+            }
+          ]
+        },
+        {
+          "h": "4. C'est và il est — phân biệt",
+          "p": [
+            "**C'est** + mạo từ/danh từ/trạng từ: **C'est un hôtel.** Còn **il est / elle est** + tính từ khi chủ ngữ là một vật cụ thể đã nói tới: **L'hôtel ? Il est beau.**",
+            "Nhưng khi nhận xét chung, dùng **c'est + tính từ**: **C'est beau !** (cái đó đẹp).",
+            "Với nghề nghiệp, quốc tịch: **Il est professeur** (không mạo từ) nhưng **C'est un professeur** (có mạo từ)."
+          ],
+          "table": {
+            "head": [
+              "Dùng c'est",
+              "Dùng il/elle est"
+            ],
+            "rows": [
+              [
+                "C'est un hôtel.",
+                "Il est grand."
+              ],
+              [
+                "C'est beau !",
+                "Elle est belle, cette plage."
+              ],
+              [
+                "C'est loin.",
+                "Il est loin, l'aéroport."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "L'hôtel ? Il est près de la mer.",
+              "vi": "Khách sạn à? Nó gần biển."
+            },
+            {
+              "fr": "C'est parfait !",
+              "vi": "Hoàn hảo!"
+            },
+            {
+              "fr": "C'est sympathique.",
+              "vi": "Dễ chịu đấy."
+            }
+          ]
+        },
+        {
+          "h": "5. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: nói \"Il est là\" khi chỉ và giới thiệu → dùng **C'est là**. Lỗi 2: \"C'est belle\" → tính từ sau c'est giữ dạng đực: **C'est beau**. Lỗi 3: \"C'est des hôtels\" nên là **Ce sont des hôtels** (hoặc c'est trong khẩu ngữ). Lỗi 4: \"Où est les toilettes ?\" → **Où sont les toilettes ?** (số nhiều dùng sont). Lỗi 5: \"Ce n'est pas d'hôtel\" → **Ce n'est pas un hôtel**.",
+            "Mẹo: c'est = chỉ/giới thiệu/nhận xét; ce n'est pas = phủ định, giữ nguyên mạo từ; số nhiều hỏi bằng Où sont."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Où est les toilettes ?",
+                "Où sont les toilettes ?"
+              ],
+              [
+                "C'est belle.",
+                "C'est beau."
+              ],
+              [
+                "Ce n'est pas d'hôtel.",
+                "Ce n'est pas un hôtel."
+              ],
+              [
+                "Il est là, le cinéma Rex.",
+                "C'est là, le cinéma Rex."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.prepslieu",
+      "title_vi": "Giới từ chỉ nơi chốn và phương hướng (au nord de, à côté de, au bord de…)",
+      "title_fr": "Les prépositions de lieu",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Phương hướng: au nord de, au sud de, à l'est de, à l'ouest de",
+          "p": [
+            "Bốn phương: **le nord, le sud, l'est, l'ouest**. Công thức: **au nord de / au sud de / à l'est de / à l'ouest de + địa danh**.",
+            "**de** rút gọn theo mạo từ phía sau: **au nord du** Vietnam (de + le), **au nord de la** France, **au nord de l'**île, **au nord des** États-Unis.",
+            "Ví dụ trong bài: **La Chine est au nord du Vietnam.** Câu đối ứng cho hoàn thành: **Le Vietnam est au sud de la Chine.** (phương đối nghịch: nord ↔ sud, est ↔ ouest)."
+          ],
+          "table": {
+            "head": [
+              "Phương",
+              "Công thức",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "bắc",
+                "au nord de",
+                "La Chine est au nord du Vietnam."
+              ],
+              [
+                "nam",
+                "au sud de",
+                "Le Vietnam est au sud de la Chine."
+              ],
+              [
+                "đông",
+                "à l'est de",
+                "Le Cambodge est à l'ouest du Vietnam."
+              ],
+              [
+                "tây",
+                "à l'ouest de",
+                "Le Laos est à l'ouest du Vietnam."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "La Chine est au nord du Vietnam.",
+              "vi": "Trung Quốc ở phía bắc Việt Nam."
+            },
+            {
+              "fr": "Le Vietnam est au sud de la Chine.",
+              "vi": "Việt Nam ở phía nam Trung Quốc."
+            },
+            {
+              "fr": "La plage est à l'est de l'île.",
+              "vi": "Bãi biển ở phía đông hòn đảo."
+            }
+          ]
+        },
+        {
+          "h": "2. Vị trí gần, xa: à côté de, au bord de, près de, loin de, en face de",
+          "p": [
+            "**à côté de** (bên cạnh), **près de** (gần), **loin de** (xa), **en face de** (đối diện), **au bord de** (bên bờ: la mer, la rivière, le lac, la plage), **au bout de** (ở cuối), **entre … et …** (giữa), **devant / derrière** (trước/sau), **sur / sous** (trên/dưới), **dans** (trong).",
+            "Các cụm kết thúc bằng **de** rút gọn như au/du/des: **à côté du** parc, **près de la** gare, **en face des** magasins.",
+            "**Au bord de la mer** = bên bờ biển. Khách sạn nằm **au bord de la mer**, **sur une île**."
+          ],
+          "table": {
+            "head": [
+              "Giới từ",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "à côté de",
+                "bên cạnh",
+                "Le cinéma est à côté du parc."
+              ],
+              [
+                "au bord de",
+                "bên bờ",
+                "L'hôtel est au bord de la mer."
+              ],
+              [
+                "près de / loin de",
+                "gần / xa",
+                "La plage est près de l'hôtel."
+              ],
+              [
+                "en face de",
+                "đối diện",
+                "Le bar est en face de la plage."
+              ],
+              [
+                "entre … et …",
+                "giữa",
+                "La poste est entre la banque et la gare."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "L'hôtel est au bord de la mer.",
+              "vi": "Khách sạn ở bên bờ biển."
+            },
+            {
+              "fr": "Le restaurant est à côté de la piscine.",
+              "vi": "Nhà hàng cạnh hồ bơi."
+            },
+            {
+              "fr": "La montagne est loin de la plage.",
+              "vi": "Núi xa bãi biển."
+            }
+          ]
+        },
+        {
+          "h": "3. Châu lục và quốc gia: en, au, aux",
+          "p": [
+            "Châu lục và quốc gia giống cái (đa số tên kết thúc -e): **en** Amérique, **en** France, **en** Asie. Quốc gia giống đực: **au** Vietnam, **au** Japon, **au** Canada. Số nhiều: **aux** États-Unis, **aux** Philippines. Thành phố: **à** Paris.",
+            "Hỏi: **Où sont les États-Unis ? — C'est là, en Amérique.** (États-Unis số nhiều nên dùng sont).",
+            "Quốc gia bắt đầu bằng nguyên âm: dùng **en** cả đực và cái: **en Iran**, **en Israël**."
+          ],
+          "table": {
+            "head": [
+              "Loại",
+              "Giới từ",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "quốc gia cái",
+                "en",
+                "en France, en Chine"
+              ],
+              [
+                "quốc gia đực",
+                "au",
+                "au Vietnam, au Japon"
+              ],
+              [
+                "số nhiều",
+                "aux",
+                "aux États-Unis"
+              ],
+              [
+                "châu lục",
+                "en",
+                "en Asie, en Amérique"
+              ],
+              [
+                "thành phố",
+                "à",
+                "à Paris, à Hanoï"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le Vietnam est en Asie.",
+              "vi": "Việt Nam ở châu Á."
+            },
+            {
+              "fr": "Je vais au Japon.",
+              "vi": "Tôi đi Nhật Bản."
+            },
+            {
+              "fr": "Elle habite aux États-Unis.",
+              "vi": "Cô ấy sống ở Mỹ."
+            }
+          ]
+        },
+        {
+          "h": "4. Phủ định và nghi vấn",
+          "p": [
+            "Hỏi: **Où est … ?** **C'est où ?** **C'est loin de …?** **Est-ce que c'est près de …?** Phủ định: **Ce n'est pas loin de la mer.** **Le restaurant n'est pas à côté de la piscine.**",
+            "Giới từ không đổi dạng khi hỏi hoặc phủ định. Sau phủ định, mạo từ xác định giữ nguyên (la mer, le parc)."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "C'est près de la mer.",
+                "Ce n'est pas près de la mer.",
+                "C'est près de la mer ?"
+              ],
+              [
+                "L'hôtel est au bord de la plage.",
+                "L'hôtel n'est pas au bord de la plage.",
+                "Est-ce que l'hôtel est au bord de la plage ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le bar n'est pas loin.",
+              "vi": "Quán bar không xa."
+            },
+            {
+              "fr": "Est-ce que la gare est près d'ici ?",
+              "vi": "Nhà ga có gần đây không?"
+            },
+            {
+              "fr": "La plage n'est pas au nord.",
+              "vi": "Bãi biển không ở phía bắc."
+            }
+          ]
+        },
+        {
+          "h": "5. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: bỏ de: \"au nord le Vietnam\" → **au nord du Vietnam**. Lỗi 2: không rút gọn: \"à côté de le parc\" → **à côté du parc**. Lỗi 3: nhầm quốc gia: \"à Vietnam\" → **au Vietnam**; \"en États-Unis\" → **aux États-Unis**. Lỗi 4: nhầm hướng đối nghịch khi hoàn thành câu: nếu \"A ở phía bắc B\" thì \"B ở phía nam A\".",
+            "Mẹo: sau cụm giới từ chỉ nơi chốn luôn có **de** (hoặc **du/des**)."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "au nord le Vietnam",
+                "au nord du Vietnam"
+              ],
+              [
+                "à côté de le parc",
+                "à côté du parc"
+              ],
+              [
+                "à Vietnam",
+                "au Vietnam"
+              ],
+              [
+                "en États-Unis",
+                "aux États-Unis"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.pronomon",
+      "title_vi": "Đại từ on (người ta, chúng ta, mọi người)",
+      "title_fr": "Le pronom « on »",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. On là ai?",
+          "p": [
+            "**On** là đại từ chủ ngữ rất thường dùng trong khẩu ngữ. Động từ luôn chia ở **ngôi thứ ba số ít** (như il/elle): **on va**, **on mange**, **on est**.",
+            "Nghĩa tùy ngữ cảnh: (1) **nous** (chúng ta, chúng tôi): **On va au café ?** = Ta đi quán cà phê nhé?; (2) **tout le monde / les gens** (mọi người, người ta): **En France, on mange du pain.**; (3) **quelqu'un** (ai đó): **On frappe à la porte.**"
+          ],
+          "table": {
+            "head": [
+              "Nghĩa của on",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "chúng ta",
+                "On va au café ?"
+              ],
+              [
+                "mọi người, người ta",
+                "En France, on mange beaucoup de pain."
+              ],
+              [
+                "ai đó",
+                "On frappe à la porte."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "On va au café ?",
+              "vi": "Ta đi quán cà phê nhé?"
+            },
+            {
+              "fr": "Dans la vie, on ne regrette que ce qu'on n'a pas fait.",
+              "vi": "Trong đời, người ta chỉ hối tiếc điều mình chưa làm."
+            },
+            {
+              "fr": "On est à côté de la plage.",
+              "vi": "Chúng tôi ở cạnh bãi biển."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia động từ với on",
+          "p": [
+            "Luôn chia như **il/elle**: on parle, on finit, on prend, on fait, on va, on a, on est. Trợ động từ passé composé: **on a mangé**, **on est parti** (avec être, tính từ/pp có thể hợp theo nghĩa: on est partis khi on = nous nhiều người).",
+            "**On** rút gọn khi đứng sau **que, si, où, et…**: **ce qu'on** (ce que + on), **si l'on**, **où l'on** (trang trọng). Trước nguyên âm phải nối: **on a**, **on est**, **on y va**."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "aller",
+              "prendre",
+              "avoir",
+              "être"
+            ],
+            "rows": [
+              [
+                "je",
+                "je vais",
+                "je prends",
+                "j'ai",
+                "je suis"
+              ],
+              [
+                "on",
+                "on va",
+                "on prend",
+                "on a",
+                "on est"
+              ],
+              [
+                "nous",
+                "nous allons",
+                "nous prenons",
+                "nous avons",
+                "nous sommes"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "On prend le métro ?",
+              "vi": "Ta đi tàu điện ngầm nhé?"
+            },
+            {
+              "fr": "On a faim.",
+              "vi": "Chúng ta đói rồi."
+            },
+            {
+              "fr": "On y va !",
+              "vi": "Đi thôi!"
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định và nghi vấn",
+          "p": [
+            "Phủ định: **on ne + động từ + pas**: **On ne fume pas ici.** Rút gọn **on n'** trước nguyên âm: **On n'a pas le temps.**",
+            "Nghi vấn: lên giọng **On va au café ?**, est-ce que **Est-ce qu'on va au café ?**, đảo **Va-t-on au café ?** (trang trọng, có -t- nối).",
+            "Trong câu mệnh lệnh, nói **nous**: **Allons-y !** nhưng khẩu ngữ: **On y va !**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "On va au café.",
+                "On ne va pas au café.",
+                "On va au café ?"
+              ],
+              [
+                "On a le temps.",
+                "On n'a pas le temps.",
+                "Est-ce qu'on a le temps ?"
+              ],
+              [
+                "On fume ici.",
+                "On ne fume pas ici.",
+                "Peut-on fumer ici ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Ici, on ne fume pas.",
+              "vi": "Ở đây không hút thuốc."
+            },
+            {
+              "fr": "Est-ce qu'on mange ensemble ?",
+              "vi": "Chúng ta ăn cùng nhau nhé?"
+            },
+            {
+              "fr": "On n'a pas le temps.",
+              "vi": "Chúng ta không có thời gian."
+            }
+          ]
+        },
+        {
+          "h": "4. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: chia như nous: \"on allons\" → **on va**. Lỗi 2: chia như ils: \"on vont\" → **on va**. Lỗi 3: dùng \"on\" trong văn trang trọng viết thay \"nous\" mà không cần. Lỗi 4: quên n' ở phủ định: \"On pas va\" → **On ne va pas**.",
+            "Mẹo: on = il (về động từ), nhưng nghĩa thường là nous."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "On allons au café.",
+                "On va au café."
+              ],
+              [
+                "On vont à la plage.",
+                "On va à la plage."
+              ],
+              [
+                "On pas fume.",
+                "On ne fume pas."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.quel",
+      "title_vi": "Từ để hỏi quel, quelle, quels, quelles và quand",
+      "title_fr": "L'interrogation avec quel et quand",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Quel là gì?",
+          "p": [
+            "**Quel** (= \"nào, gì, mấy\") là tính từ để hỏi, đứng trước danh từ và **hợp giống, số** với danh từ đó. Bốn dạng: **quel** (đực số ít), **quelle** (cái số ít), **quels** (đực số nhiều), **quelles** (cái số nhiều). Phát âm gần như giống nhau.",
+            "Cấu trúc: **Quel(le)(s) + danh từ + động từ ?** hoặc **Quel(le) + être + danh từ ?**. Ví dụ: **Quel jour sommes-nous ?** **Quelle heure est-il ?** **Quels trains partent ?** **Quelles places voulez-vous ?**"
+          ],
+          "table": {
+            "head": [
+              "Dạng",
+              "Dùng với",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "quel",
+                "danh từ đực số ít",
+                "Quel jour sommes-nous ?"
+              ],
+              [
+                "quelle",
+                "danh từ cái số ít",
+                "Quelle heure est-il ?"
+              ],
+              [
+                "quels",
+                "đực số nhiều",
+                "Quels horaires avez-vous ?"
+              ],
+              [
+                "quelles",
+                "cái số nhiều",
+                "Quelles places voulez-vous ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quel jour sommes-nous ?",
+              "vi": "Hôm nay là thứ mấy?"
+            },
+            {
+              "fr": "Quelle heure est-il ?",
+              "vi": "Mấy giờ rồi?"
+            },
+            {
+              "fr": "Quelles places voulez-vous ?",
+              "vi": "Bạn muốn chỗ nào?"
+            }
+          ]
+        },
+        {
+          "h": "2. Quel trong các câu hỏi thường gặp",
+          "p": [
+            "**Quelle heure est-il ?** (mấy giờ?) — **À quelle heure part le train ?** (tàu chạy lúc mấy giờ?) — **Quel jour sommes-nous ?** (hôm nay thứ mấy?) — **Quelle est la date ?** (ngày bao nhiêu?) — **Quel est votre nom ?** — **Quelle classe voulez-vous ?** (hạng nào?)",
+            "Với giới từ, giới từ đứng đầu: **À quelle heure ?** **Pour quel jour ?** **Dans quelle voie ?** **De quel quai ?**"
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Quelle heure est-il ?",
+                "Il est une heure cinq."
+              ],
+              [
+                "À quelle heure part le train ?",
+                "Il part à 10 h 15."
+              ],
+              [
+                "Quel jour sommes-nous ?",
+                "Nous sommes mercredi."
+              ],
+              [
+                "Quelle classe voulez-vous ?",
+                "Deuxième classe."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "À quelle heure part le prochain train ?",
+              "vi": "Chuyến tàu sau mấy giờ chạy?"
+            },
+            {
+              "fr": "Pour quel jour voulez-vous réserver ?",
+              "vi": "Bạn muốn đặt cho ngày nào?"
+            },
+            {
+              "fr": "Quelle voie, s'il vous plaît ?",
+              "vi": "Cho hỏi đường ray số mấy ạ?"
+            }
+          ]
+        },
+        {
+          "h": "3. Quand? — hỏi thời điểm",
+          "p": [
+            "**Quand** (khi nào) hỏi thời điểm, đứng đầu hoặc cuối câu: **Quand partez-vous ?** **Vous partez quand ?** **Quand est-ce que vous partez ?** Trả lời bằng ngày, giờ: **Je pars lundi.** **Je pars demain matin.**",
+            "Phân biệt: **quand** = khi nào (thời điểm), **quel jour / à quelle heure** = cụ thể hơn (ngày nào / mấy giờ), **combien de temps** = bao lâu."
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Quand partez-vous ?",
+                "Je pars lundi."
+              ],
+              [
+                "Quand est-ce que le train arrive ?",
+                "Il arrive à 14 h."
+              ],
+              [
+                "Tu pars quand ?",
+                "Je pars samedi matin."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand partez-vous ? — Je pars lundi.",
+              "vi": "Bao giờ bạn đi? — Thứ hai tôi đi."
+            },
+            {
+              "fr": "Vous arrivez quand ?",
+              "vi": "Bạn đến khi nào?"
+            },
+            {
+              "fr": "Quand est-ce que le train part ?",
+              "vi": "Khi nào tàu chạy?"
+            }
+          ]
+        },
+        {
+          "h": "4. Phủ định, trả lời và lỗi thường gặp",
+          "p": [
+            "Từ để hỏi quel/quand không đổi khi phủ định: **Quel jour ne part-il pas ?** (ít dùng). Quel luôn đứng trước danh từ và **hợp giống số**: **quelle heure** (không phải \"quel heure\" vì heure giống cái).",
+            "Lỗi 1: \"Quel heure est-il ?\" → **Quelle heure est-il ?**. Lỗi 2: \"Quand heure ?\" → **À quelle heure ?**. Lỗi 3: \"Quelle jour ?\" → **Quel jour ?** (jour giống đực). Lỗi 4: \"Quels jours sommes-nous ?\" → **Quel jour sommes-nous ?** (chỉ một ngày). Lỗi 5: nhầm **quand** với **quel**: hỏi \"mấy giờ\" phải là **quelle heure**, không dùng quand.",
+            "Mẹo: nhìn giống của danh từ trước khi chọn quel/quelle: le jour → quel; la date → quelle."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Quel heure est-il ?",
+                "Quelle heure est-il ?"
+              ],
+              [
+                "Quelle jour sommes-nous ?",
+                "Quel jour sommes-nous ?"
+              ],
+              [
+                "Quand heure part le train ?",
+                "À quelle heure part le train ?"
+              ],
+              [
+                "Quels jours sommes-nous ?",
+                "Quel jour sommes-nous ?"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.heuredate",
+      "title_vi": "Giờ giấc, thứ ngày tháng (l'heure, les jours, la date)",
+      "title_fr": "L'heure, les jours et la date",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Hỏi và nói giờ",
+          "p": [
+            "Hỏi: **Quelle heure est-il ?** hoặc **Vous avez l'heure ?** Trả lời: **Il est + số + heure(s)**. Vì \"heure\" giống cái và **il est** luôn số ít, nhưng **une heure** số ít còn lại **heures** số nhiều: **Il est une heure.** **Il est deux heures.** **Il est midi.** **Il est minuit.**",
+            "Lưu ý: tài liệu viết \"Il est une heures cinq\" là gõ nhầm. Đúng là **Il est une heure cinq** (một giờ năm phút, số ít vì chỉ một giờ).",
+            "Phút: **cinq, dix, vingt, vingt-cinq** sau **heure(s)**: **Il est trois heures dix.** Dùng **et quart** (15), **et demie** (30), **moins le quart** (kém 15), **moins cinq** (kém 5)."
+          ],
+          "table": {
+            "head": [
+              "Giờ",
+              "Tiếng Pháp"
+            ],
+            "rows": [
+              [
+                "1:05",
+                "Il est une heure cinq."
+              ],
+              [
+                "2:15",
+                "Il est deux heures et quart."
+              ],
+              [
+                "3:30",
+                "Il est trois heures et demie."
+              ],
+              [
+                "4:45",
+                "Il est cinq heures moins le quart."
+              ],
+              [
+                "12:00",
+                "Il est midi. / Il est minuit."
+              ],
+              [
+                "8:50",
+                "Il est neuf heures moins dix."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quelle heure est-il ? — Il est une heure cinq.",
+              "vi": "Mấy giờ rồi? — Một giờ năm phút."
+            },
+            {
+              "fr": "Il est midi et demi.",
+              "vi": "Mười hai giờ rưỡi."
+            },
+            {
+              "fr": "Il est neuf heures moins le quart.",
+              "vi": "Chín giờ kém mười lăm."
+            }
+          ]
+        },
+        {
+          "h": "2. Nói giờ chạy tàu: 24 giờ và 12 giờ",
+          "p": [
+            "Khi nói giờ chạy tàu, người Pháp thường dùng **24 giờ**: **14 h 30** đọc **quatorze heures trente**. Không dùng \"et quart/et demie/moins\" trong lịch trình.",
+            "Hỏi giờ tàu chạy: **À quelle heure part le train ?** — **Il part à 14 h 30.** Dùng giới từ **à** trước giờ: **à midi, à minuit, à huit heures.**"
+          ],
+          "table": {
+            "head": [
+              "12 giờ (đời thường)",
+              "24 giờ (lịch trình)"
+            ],
+            "rows": [
+              [
+                "Il est trois heures et quart de l'après-midi.",
+                "Il est quinze heures quinze."
+              ],
+              [
+                "Il est huit heures du soir.",
+                "Il est vingt heures."
+              ],
+              [
+                "Il est dix heures du matin.",
+                "Il est dix heures."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le train part à quatorze heures trente.",
+              "vi": "Tàu chạy lúc 14 giờ 30."
+            },
+            {
+              "fr": "Il arrive à vingt heures.",
+              "vi": "Tàu đến lúc 20 giờ."
+            },
+            {
+              "fr": "Je pars à huit heures du matin.",
+              "vi": "Tôi đi lúc 8 giờ sáng."
+            }
+          ]
+        },
+        {
+          "h": "3. Các thứ trong tuần",
+          "p": [
+            "**lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche**. Giống đực, không viết hoa, không dùng mạo từ khi nói \"thứ…\" (**Je pars lundi** = thứ hai này tôi đi). Có **le** khi nói \"mỗi thứ…\" (**le lundi** = vào mọi thứ hai): **Je travaille le lundi.**",
+            "Hỏi: **Quel jour sommes-nous ?** — Trả lời: **Nous sommes mercredi** hoặc **On est mercredi**. Tài liệu ghi \"Quel jours sommes-nous ? Nous sommes le mercredi 19\": đúng chuẩn là **Quel jour sommes-nous ? — Nous sommes mercredi 19.** hoặc **Nous sommes le 19** (le + số ngày).",
+            "Buổi trong ngày: **le matin** (sáng), **l'après-midi** (chiều), **le soir** (tối), **la nuit** (đêm). **un matin / un après-midi / un soir**: một buổi nào đó."
+          ],
+          "table": {
+            "head": [
+              "Thứ",
+              "Tiếng Pháp",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "thứ hai",
+                "lundi",
+                "Je pars lundi."
+              ],
+              [
+                "thứ ba",
+                "mardi",
+                "Mardi, je travaille."
+              ],
+              [
+                "thứ tư",
+                "mercredi",
+                "Mercredi 19, je vais à Paris."
+              ],
+              [
+                "thứ năm",
+                "jeudi",
+                "Jeudi, on mange ensemble."
+              ],
+              [
+                "thứ sáu",
+                "vendredi",
+                "Vendredi soir, je suis libre."
+              ],
+              [
+                "thứ bảy",
+                "samedi",
+                "Samedi, je dors."
+              ],
+              [
+                "chủ nhật",
+                "dimanche",
+                "Dimanche, le marché est ouvert."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quel jour sommes-nous ? — Nous sommes mercredi 19.",
+              "vi": "Hôm nay thứ mấy? — Thứ tư, ngày 19."
+            },
+            {
+              "fr": "Je travaille le lundi.",
+              "vi": "Tôi làm việc vào các thứ hai."
+            },
+            {
+              "fr": "Je pars lundi matin.",
+              "vi": "Sáng thứ hai tôi đi."
+            }
+          ]
+        },
+        {
+          "h": "4. Hỏi ngày tháng: Quelle est la date ?",
+          "p": [
+            "Hỏi: **Quelle est la date aujourd'hui ?** hoặc **Quel jour sommes-nous ?** Trả lời: **Nous sommes le 19 mars.** / **On est le 19 mars.** / **C'est le 19 mars.** (số ngày dùng số đếm; riêng mùng 1 dùng **le premier**: **le 1er mars**).",
+            "12 tháng: **janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre** (không viết hoa).",
+            "Có thể nói thứ + ngày + tháng: **mercredi 19 mars**."
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Quelle est la date ?",
+                "Nous sommes le 19 mars."
+              ],
+              [
+                "Quel jour sommes-nous ?",
+                "Nous sommes mercredi."
+              ],
+              [
+                "On est le combien ?",
+                "On est le 5 juin."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Aujourd'hui, nous sommes le 1er mai.",
+              "vi": "Hôm nay là mùng 1 tháng 5."
+            },
+            {
+              "fr": "On est le combien ?",
+              "vi": "Hôm nay ngày mấy?"
+            },
+            {
+              "fr": "Mon anniversaire, c'est le 12 août.",
+              "vi": "Sinh nhật tôi là ngày 12 tháng 8."
+            }
+          ]
+        },
+        {
+          "h": "5. Câu phủ định và lỗi thường gặp",
+          "p": [
+            "Phủ định: **Il n'est pas encore midi.** (Chưa đến trưa.) **Nous ne sommes pas lundi.** **Le train ne part pas à huit heures.**",
+            "Lỗi 1: \"Il est une heures\" → **Il est une heure**. Lỗi 2: viết hoa thứ tháng: \"Lundi, Mars\" → **lundi, mars**. Lỗi 3: thêm le khi nói thứ cụ thể: \"Je pars le lundi\" (mỗi thứ hai) khác **Je pars lundi** (thứ hai tới). Lỗi 4: \"Il est neuf heures et trois quart\" → **Il est dix heures moins le quart**. Lỗi 5: nói \"Il est midi heures\" → **Il est midi**.",
+            "Mẹo: **quart/demie** chỉ dùng cho lịch nói; lịch trình dùng 24 giờ."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Il est une heures cinq.",
+                "Il est une heure cinq."
+              ],
+              [
+                "Je pars Lundi.",
+                "Je pars lundi."
+              ],
+              [
+                "Il est midi heures.",
+                "Il est midi."
+              ],
+              [
+                "Quel jours sommes-nous ?",
+                "Quel jour sommes-nous ?"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.jevoudrais",
+      "title_vi": "Je voudrais: nhờ vả lịch sự (+ danh từ / nguyên mẫu)",
+      "title_fr": "Demander poliment : « Je voudrais »",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Je voudrais = tôi muốn (lịch sự)",
+          "p": [
+            "**Je voudrais** là dạng lịch sự hơn **Je veux**. Dùng khi mua vé, gọi món, nhờ vả: **Je voudrais un aller simple.** **Je voudrais réserver une place.**",
+            "Cấu trúc: **Je voudrais + danh từ** (mua, đặt cái gì) hoặc **Je voudrais + động từ nguyên mẫu** (muốn làm gì).",
+            "**Voudrais** là dạng conditionnel (điều kiện) của vouloir nhưng ở A1 chỉ cần nhớ như một cụm: **je voudrais, tu voudrais, il/elle voudrait, nous voudrions, vous voudriez, ils voudraient**."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "voudrais",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "je voudrais",
+                "Je voudrais un aller simple."
+              ],
+              [
+                "tu",
+                "tu voudrais",
+                "Tu voudrais partir ?"
+              ],
+              [
+                "il / elle",
+                "il voudrait",
+                "Il voudrait un café."
+              ],
+              [
+                "nous",
+                "nous voudrions",
+                "Nous voudrions deux places."
+              ],
+              [
+                "vous",
+                "vous voudriez",
+                "Vous voudriez réserver ?"
+              ],
+              [
+                "ils / elles",
+                "ils voudraient",
+                "Elles voudraient partir."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je voudrais un aller-retour pour Lyon.",
+              "vi": "Tôi muốn một vé khứ hồi đi Lyon."
+            },
+            {
+              "fr": "Je voudrais réserver une place en deuxième classe.",
+              "vi": "Tôi muốn đặt một chỗ hạng hai."
+            },
+            {
+              "fr": "Nous voudrions partir jeudi.",
+              "vi": "Chúng tôi muốn đi vào thứ năm."
+            }
+          ]
+        },
+        {
+          "h": "2. Dùng với danh từ và nguyên mẫu",
+          "p": [
+            "**+ danh từ**: **Je voudrais un billet.** **Je voudrais une place.** **Je voudrais un café.** **+ nguyên mẫu**: **Je voudrais partir lundi.** **Je voudrais réserver.** **Je voudrais changer ma place.**",
+            "Với **un aller simple** (vé một chiều) và **un aller-retour** (khứ hồi): **Je voudrais un aller simple pour Paris.** **Un aller-retour pour Lyon, s'il vous plaît.** Có thể rút gọn lịch sự: **Un billet pour Paris, s'il vous plaît.**"
+          ],
+          "table": {
+            "head": [
+              "Loại",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "+ danh từ",
+                "Je voudrais une place.",
+                "Tôi muốn một chỗ."
+              ],
+              [
+                "+ nguyên mẫu",
+                "Je voudrais partir.",
+                "Tôi muốn đi."
+              ],
+              [
+                "rút gọn",
+                "Un aller simple, s'il vous plaît.",
+                "Cho một vé một chiều ạ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je voudrais un aller simple pour Paris, s'il vous plaît.",
+              "vi": "Cho tôi một vé một chiều đi Paris."
+            },
+            {
+              "fr": "Je voudrais partir dimanche matin.",
+              "vi": "Tôi muốn đi sáng Chủ nhật."
+            },
+            {
+              "fr": "Je voudrais une place en deuxième classe.",
+              "vi": "Tôi muốn một chỗ hạng hai."
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định và nghi vấn",
+          "p": [
+            "Phủ định: **Je ne voudrais pas partir.** **Je ne voudrais pas de place en première classe.** (sau phủ định, un/une → **de**).",
+            "Nghi vấn: **Vous voudriez un aller-retour ?** hoặc **Voudriez-vous un aller-retour ?** hoặc **Est-ce que vous voudriez…?** Rất lịch sự khi hỏi khách: **Vous désirez ?** **Que désirez-vous ?**",
+            "Câu trả lời: **Oui, je voudrais… / Non, je ne voudrais pas…**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "Je voudrais un aller simple.",
+                "Je ne voudrais pas d'aller simple.",
+                "Voudriez-vous un aller simple ?"
+              ],
+              [
+                "Je voudrais partir.",
+                "Je ne voudrais pas partir.",
+                "Vous voudriez partir ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne voudrais pas partir tard.",
+              "vi": "Tôi không muốn đi muộn."
+            },
+            {
+              "fr": "Voudriez-vous un aller-retour ?",
+              "vi": "Bạn có muốn vé khứ hồi không?"
+            },
+            {
+              "fr": "Vous voudriez réserver maintenant ?",
+              "vi": "Bạn muốn đặt ngay bây giờ không?"
+            }
+          ]
+        },
+        {
+          "h": "4. Cách nói lịch sự khác và lỗi thường gặp",
+          "p": [
+            "Các cách nhờ lịch sự: **Je voudrais…**, **Pouvez-vous… ?**, **Est-ce que je peux… ?**, **S'il vous plaît.** Với bạn bè dùng **Je veux / Tu peux… ?**.",
+            "Lỗi 1: \"Je voudrais à partir\" → **Je voudrais partir** (không có à). Lỗi 2: \"Je voudrais le un billet\" → **Je voudrais un billet**. Lỗi 3: dùng \"Je veux\" khi mua vé quá cộc → dùng **voudrais**. Lỗi 4: \"Je voudrai\" (viết sai) → **voudrais** (có s, và ai, không phải futur).",
+            "Mẹo: voudrais = veux + lịch sự. Ngôi je và tu cùng dạng voudrais."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je voudrais à partir.",
+                "Je voudrais partir."
+              ],
+              [
+                "Je voudrai un billet.",
+                "Je voudrais un billet."
+              ],
+              [
+                "Je voudrais le un billet.",
+                "Je voudrais un billet."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.partir",
+      "title_vi": "Động từ partir ở thì hiện tại (đi, khởi hành)",
+      "title_fr": "Le verbe partir au présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Partir nghĩa gì?",
+          "p": [
+            "**Partir** = rời đi, khởi hành, đi (chuyến tàu/máy bay). Không có tân ngữ trực tiếp. Dùng **partir de** (từ đâu), **partir pour / à** (đến đâu): **Je pars de Paris.** **Je pars pour Lyon.** **Le train part à 14 h.**",
+            "Phân biệt: **partir** = nhấn mạnh việc rời khỏi; **aller** = đi đến một nơi; **sortir** = đi ra; **quitter** + tân ngữ = rời bỏ (**Je quitte Paris**)."
+          ],
+          "table": {
+            "head": [
+              "Động từ",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "partir",
+                "rời đi",
+                "Je pars à huit heures."
+              ],
+              [
+                "aller",
+                "đi đến",
+                "Je vais à Lyon."
+              ],
+              [
+                "sortir",
+                "đi ra",
+                "Je sors de la gare."
+              ],
+              [
+                "quitter",
+                "rời bỏ",
+                "Je quitte Paris."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le train part à quatorze heures.",
+              "vi": "Tàu chạy lúc 14 giờ."
+            },
+            {
+              "fr": "Je pars pour Lyon lundi.",
+              "vi": "Thứ hai tôi đi Lyon."
+            },
+            {
+              "fr": "Nous partons de la gare de l'Est.",
+              "vi": "Chúng tôi khởi hành từ ga Đông."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia partir ở présent",
+          "p": [
+            "Bất quy tắc nhóm 3. Số ít: **pars, pars, part**. Nous: **partons**. Vous: **partez**. Ils: **partent**. Quy tắc: bỏ **-ir** lấy **par-** ở số ít; **part-** ở số nhiều. Cùng họ: **sortir, dormir, sentir, servir** chia tương tự."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "partir",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "pars",
+                "Je pars lundi."
+              ],
+              [
+                "tu",
+                "pars",
+                "Tu pars quand ?"
+              ],
+              [
+                "il / elle / on",
+                "part",
+                "Le train part."
+              ],
+              [
+                "nous",
+                "partons",
+                "Nous partons ensemble."
+              ],
+              [
+                "vous",
+                "partez",
+                "Vous partez demain ?"
+              ],
+              [
+                "ils / elles",
+                "partent",
+                "Ils partent à midi."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je pars lundi matin.",
+              "vi": "Sáng thứ hai tôi đi."
+            },
+            {
+              "fr": "Vous partez à quelle heure ?",
+              "vi": "Bạn đi lúc mấy giờ?"
+            },
+            {
+              "fr": "Ils partent en vacances.",
+              "vi": "Họ đi nghỉ."
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định và nghi vấn",
+          "p": [
+            "Phủ định: **ne + pars/part… + pas**: **Je ne pars pas.** **Le train ne part pas à midi.**",
+            "Nghi vấn: lên giọng **Tu pars ?**, est-ce que **Est-ce que tu pars ?**, đảo **Pars-tu ?**, **Part-il ?** (il → thêm -t- nối nếu cần: **Part-il ?**) và **Partent-ils ?**. Có từ hỏi: **Quand pars-tu ?** **À quelle heure part le train ?**",
+            "Trả lời có/không: **Oui, je pars. / Non, je ne pars pas.** Câu hỏi phủ định: **Tu ne pars pas ? — Si, je pars.**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "Je pars.",
+                "Je ne pars pas.",
+                "Est-ce que tu pars ?"
+              ],
+              [
+                "Il part.",
+                "Il ne part pas.",
+                "Part-il ?"
+              ],
+              [
+                "Nous partons.",
+                "Nous ne partons pas.",
+                "Partons-nous ?"
+              ],
+              [
+                "Ils partent.",
+                "Ils ne partent pas.",
+                "Partent-ils ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le train ne part pas à midi.",
+              "vi": "Tàu không chạy lúc trưa."
+            },
+            {
+              "fr": "Quand pars-tu ?",
+              "vi": "Bao giờ bạn đi?"
+            },
+            {
+              "fr": "Partent-ils en voiture ?",
+              "vi": "Họ đi bằng ô tô à?"
+            }
+          ]
+        },
+        {
+          "h": "4. Partir ở các thì khác và lỗi thường gặp",
+          "p": [
+            "**Impératif:** **Pars !** **Partons !** **Partez !** **Futur proche:** **je vais partir**. **Passé composé:** **je suis parti(e)** (dùng **être**!). **Imparfait:** **je partais**. **Futur simple:** **je partirai**.",
+            "Lỗi 1: \"je part\" → **je pars**. Lỗi 2: \"nous partions\" (đó là imparfait) → **nous partons**. Lỗi 3: dùng avoir ở passé composé: \"j'ai parti\" → **je suis parti**. Lỗi 4: \"Il pars\" → **il part**.",
+            "Mẹo: partir, sortir, dormir cùng kiểu: số ít bỏ -ir -tir đặt s,s,t."
+          ],
+          "table": {
+            "head": [
+              "Thì",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Présent",
+                "Je pars."
+              ],
+              [
+                "Impératif",
+                "Pars !"
+              ],
+              [
+                "Futur proche",
+                "Je vais partir."
+              ],
+              [
+                "Passé composé",
+                "Je suis parti."
+              ],
+              [
+                "Imparfait",
+                "Je partais."
+              ],
+              [
+                "Futur simple",
+                "Je partirai."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pars vite, le train part dans cinq minutes !",
+              "vi": "Đi nhanh đi, năm phút nữa tàu chạy!"
+            },
+            {
+              "fr": "Hier, je suis parti à huit heures.",
+              "vi": "Hôm qua tôi đã đi lúc 8 giờ."
+            },
+            {
+              "fr": "Demain, nous partirons tôt.",
+              "vi": "Ngày mai chúng tôi sẽ đi sớm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.faire",
+      "title_vi": "Động từ faire ở thì hiện tại (làm, chơi, học…)",
+      "title_fr": "Le verbe faire au présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Faire nghĩa là gì?",
+          "p": [
+            "**Faire** = làm, thực hiện. Rất nhiều nghĩa: làm nghề (**faire du cinéma**), chơi thể thao (**faire du sport / du vélo**), việc nhà (**faire le ménage / les courses**), nấu ăn (**faire la cuisine**), thời tiết (**Il fait beau**), giá tiền (**Ça fait dix euros**), tạo ra (**faire une surprise**).",
+            "Hỏi nghề: **Qu'est-ce que vous faites dans la vie ?** hoặc **Qu'est-ce que tu fais comme travail ?** Trả lời: **Je suis vendeur.** **Je travaille dans une société.** **Je fais du cinéma.**"
+          ],
+          "table": {
+            "head": [
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "làm nghề, hoạt động",
+                "Elle fait du cinéma."
+              ],
+              [
+                "thể thao",
+                "Je fais du vélo."
+              ],
+              [
+                "việc nhà",
+                "Nous faisons le ménage."
+              ],
+              [
+                "thời tiết",
+                "Il fait beau."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Qu'est-ce que vous faites dans la vie ?",
+              "vi": "Bạn làm nghề gì?"
+            },
+            {
+              "fr": "Il fait du cinéma.",
+              "vi": "Anh ấy làm điện ảnh."
+            },
+            {
+              "fr": "Il fait beau aujourd'hui.",
+              "vi": "Hôm nay trời đẹp."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia faire ở présent",
+          "p": [
+            "Bất quy tắc. **Nous faisons** đọc /fəzɔ̃/ (ai đọc như \"e\" câm). **Vous faites** (không phải faisez). **Ils font**."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "faire",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "fais",
+                "Je fais du sport."
+              ],
+              [
+                "tu",
+                "fais",
+                "Tu fais quoi ?"
+              ],
+              [
+                "il / elle / on",
+                "fait",
+                "Elle fait la cuisine."
+              ],
+              [
+                "nous",
+                "faisons",
+                "Nous faisons les courses."
+              ],
+              [
+                "vous",
+                "faites",
+                "Vous faites quoi ?"
+              ],
+              [
+                "ils / elles",
+                "font",
+                "Ils font un groupe de musique."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je fais mes devoirs.",
+              "vi": "Tôi làm bài tập."
+            },
+            {
+              "fr": "Vous faites quoi comme travail ?",
+              "vi": "Bạn làm công việc gì?"
+            },
+            {
+              "fr": "Ils font du bruit.",
+              "vi": "Họ gây tiếng ồn."
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định",
+          "p": [
+            "Phủ định: **ne + fais/fait… + pas**. Sau phủ định **du/de la/des/un/une** → **de**: **Je fais du sport → Je ne fais pas de sport.** **Elle fait du cinéma → Elle ne fait pas de cinéma.** Nhưng **le/la/les** giữ nguyên: **Je ne fais pas le ménage.**",
+            "Nhắc: **Il ne fait pas beau** (trời không đẹp)."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je fais du sport.",
+                "Je ne fais pas de sport."
+              ],
+              [
+                "Il fait la cuisine.",
+                "Il ne fait pas la cuisine."
+              ],
+              [
+                "Nous faisons des courses.",
+                "Nous ne faisons pas de courses."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne fais pas de sport.",
+              "vi": "Tôi không chơi thể thao."
+            },
+            {
+              "fr": "Il ne fait pas le ménage.",
+              "vi": "Anh ấy không dọn nhà."
+            },
+            {
+              "fr": "Elle ne fait pas du cinéma.",
+              "vi": "SAI: phải là Elle ne fait pas de cinéma."
+            }
+          ]
+        },
+        {
+          "h": "4. Câu nghi vấn",
+          "p": [
+            "Ba cách: lên giọng **Tu fais du sport ?**, est-ce que **Est-ce que tu fais du sport ?**, đảo **Fais-tu du sport ?**. Với il/elle thêm -t- không cần vì đã có t: **Fait-il du sport ?** Với ils: **Font-ils du sport ?**",
+            "Từ để hỏi: **Qu'est-ce que tu fais ?** (bạn làm gì?), **Que fais-tu ?**, **Tu fais quoi ?** (khẩu ngữ), **Où est-ce que tu fais du sport ?**, **Quand fais-tu du sport ?**"
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu fais du sport ?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que vous faites du vélo ?"
+              ],
+              [
+                "Đảo",
+                "Fais-tu du sport ?"
+              ],
+              [
+                "Từ hỏi",
+                "Qu'est-ce que tu fais ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Qu'est-ce que tu fais ce soir ?",
+              "vi": "Tối nay bạn làm gì?"
+            },
+            {
+              "fr": "Fait-il du cinéma ?",
+              "vi": "Anh ấy có làm điện ảnh không?"
+            },
+            {
+              "fr": "Font-ils du sport ?",
+              "vi": "Họ có chơi thể thao không?"
+            }
+          ]
+        },
+        {
+          "h": "5. Faire ở các thì khác, lỗi thường gặp",
+          "p": [
+            "**Impératif:** **Fais !** **Faisons !** **Faites !** **Futur proche:** **je vais faire**. **Passé composé:** **j'ai fait**. **Imparfait:** **je faisais**. **Futur simple:** **je ferai**.",
+            "Lỗi 1: \"vous faisez\" → **vous faites**. Lỗi 2: \"ils fon\" → **ils font**. Lỗi 3: \"je fait\" → **je fais**. Lỗi 4: \"Je ne fais pas du sport\" → **Je ne fais pas de sport**. Lỗi 5: dùng \"faire\" thay \"jouer\" cho trò chơi/nhạc cụ: **jouer au foot**, **jouer de la guitare** (khác **faire du foot** nghĩa chung)."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Vous faisez.",
+                "Vous faites."
+              ],
+              [
+                "Ils fon.",
+                "Ils font."
+              ],
+              [
+                "Je fait du sport.",
+                "Je fais du sport."
+              ],
+              [
+                "Je ne fais pas du sport.",
+                "Je ne fais pas de sport."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Hier, j'ai fait le ménage.",
+              "vi": "Hôm qua tôi dọn nhà."
+            },
+            {
+              "fr": "Demain, nous ferons une surprise.",
+              "vi": "Ngày mai chúng tôi sẽ làm bất ngờ."
+            },
+            {
+              "fr": "Faites attention !",
+              "vi": "Hãy cẩn thận!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.estcequeque",
+      "title_vi": "Câu hỏi với est-ce que, qu'est-ce que, quand est-ce que, où est-ce que",
+      "title_fr": "L'interrogation : est-ce que, qu'est-ce que",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Est-ce que — câu hỏi có/không",
+          "p": [
+            "**Est-ce que** đặt trước một câu bình thường để biến thành câu hỏi có/không: **Est-ce que tu travailles ?** **Est-ce que le train part ?** Trước nguyên âm: **Est-ce qu'il travaille ?**",
+            "Trả lời: **Oui, je travaille. / Non, je ne travaille pas.** Nếu câu hỏi phủ định: **Est-ce que tu ne travailles pas ? — Si, je travaille.**",
+            "Có 3 cách hỏi cùng nghĩa: lên giọng (**Tu travailles ?**), est-ce que (**Est-ce que tu travailles ?**), đảo chủ ngữ (**Travailles-tu ?**). Est-ce que là thông dụng nhất khi nói."
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu travailles ?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu travailles ?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Travailles-tu ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Est-ce que tu travailles le samedi ?",
+              "vi": "Bạn có làm việc thứ bảy không?"
+            },
+            {
+              "fr": "Est-ce qu'il habite à Londres ?",
+              "vi": "Anh ấy có sống ở London không?"
+            },
+            {
+              "fr": "Est-ce que vous faites du cinéma ?",
+              "vi": "Bạn có làm điện ảnh không?"
+            }
+          ]
+        },
+        {
+          "h": "2. Qu'est-ce que — hỏi \"cái gì\" (tân ngữ)",
+          "p": [
+            "**Qu'est-ce que** + chủ ngữ + động từ = \"bạn … cái gì?\" Ví dụ: **Qu'est-ce que tu fais ?** (bạn làm gì), **Qu'est-ce que vous prenez ?** (bạn dùng gì), **Qu'est-ce que c'est ?** (đây là cái gì).",
+            "Cấu trúc đảo tương đương: **Que fais-tu ?** **Que prenez-vous ?** Dạng khẩu ngữ: **Tu fais quoi ?** **Tu prends quoi ?**",
+            "Trả lời bằng danh từ hoặc câu: **Je fais du cinéma.** **Je prends un café.**"
+          ],
+          "table": {
+            "head": [
+              "Dạng",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Qu'est-ce que + S + V",
+                "Qu'est-ce que tu fais ?"
+              ],
+              [
+                "Que + V-S",
+                "Que fais-tu ?"
+              ],
+              [
+                "S + V + quoi",
+                "Tu fais quoi ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Qu'est-ce qu'il fait à Londres ?",
+              "vi": "Anh ấy làm gì ở London?"
+            },
+            {
+              "fr": "Qu'est-ce que c'est ? — C'est une guitare.",
+              "vi": "Đây là gì? — Là một cây đàn guitar."
+            },
+            {
+              "fr": "Qu'est-ce que vous voulez ?",
+              "vi": "Bạn muốn gì?"
+            }
+          ]
+        },
+        {
+          "h": "3. Quand est-ce que, Où est-ce que, Comment est-ce que…",
+          "p": [
+            "**Quand est-ce que** (khi nào), **Où est-ce que** (ở đâu), **Comment est-ce que** (như thế nào), **Pourquoi est-ce que** (tại sao), **Combien de … est-ce que** (bao nhiêu). Sau là chủ ngữ + động từ.",
+            "Ví dụ: **Où est-ce que tu travailles ?** **Quand est-ce qu'il rentre ?** **Comment est-ce qu'il va au travail ?** **Combien de jours est-ce qu'il travaille ?**",
+            "Câu hỏi đáp trong bài: **Il travaille où ?** (khẩu ngữ) = **Où est-ce qu'il travaille ?** **Combien de jours par semaine ?** **Quels jours ?** **Comment il va au travail ?** **Il habite où ?** **Qu'est-ce qu'il fait à Londres ?**"
+          ],
+          "table": {
+            "head": [
+              "Từ hỏi",
+              "Công thức",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Où",
+                "Où est-ce que S V ?",
+                "Où est-ce qu'il travaille ?"
+              ],
+              [
+                "Quand",
+                "Quand est-ce que S V ?",
+                "Quand est-ce qu'il rentre ?"
+              ],
+              [
+                "Comment",
+                "Comment est-ce que S V ?",
+                "Comment est-ce qu'il va au travail ?"
+              ],
+              [
+                "Combien de",
+                "Combien de + N + est-ce que S V ?",
+                "Combien de jours est-ce qu'il travaille ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Où est-ce qu'il travaille ? — Dans une société.",
+              "vi": "Anh ấy làm ở đâu? — Ở một công ty."
+            },
+            {
+              "fr": "Quand est-ce que tu rentres ? — Tard le soir.",
+              "vi": "Khi nào bạn về? — Tối muộn."
+            },
+            {
+              "fr": "Combien de jours par semaine ? — Cinq.",
+              "vi": "Mỗi tuần mấy ngày? — Năm."
+            }
+          ]
+        },
+        {
+          "h": "4. Phủ định, quy tắc và lỗi thường gặp",
+          "p": [
+            "Phủ định không đổi cấu trúc: **Est-ce que tu ne travailles pas ?** **Pourquoi est-ce que tu ne viens pas ?** Với cấu trúc khẩu ngữ: **Tu ne travailles pas ?**",
+            "Lỗi 1: \"Qu'est-ce que c'est que ?\" → **Qu'est-ce que c'est ?** Lỗi 2: \"Est-ce que il\" → **Est-ce qu'il** (rút gọn). Lỗi 3: \"Où tu est-ce que travailles ?\" → **Où est-ce que tu travailles ?** Lỗi 4: dùng **qu'est-ce que** hỏi chủ ngữ: hỏi \"ai làm\" phải dùng **qui / qu'est-ce qui**: **Qui travaille ?** Lỗi 5: nhầm **quel** (quelle heure) với **qu'est-ce que**.",
+            "Mẹo: **est-ce que** không đổi nghĩa, chỉ là \"dấu hiệu câu hỏi\", sau đó là câu thường."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Est-ce que il travaille ?",
+                "Est-ce qu'il travaille ?"
+              ],
+              [
+                "Où tu est-ce que travailles ?",
+                "Où est-ce que tu travailles ?"
+              ],
+              [
+                "Qu'est-ce que c'est que ?",
+                "Qu'est-ce que c'est ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Pourquoi est-ce que tu ne viens pas ?",
+              "vi": "Tại sao bạn không đến?"
+            },
+            {
+              "fr": "Est-ce que tu ne travailles pas le dimanche ?",
+              "vi": "Bạn không làm việc chủ nhật à?"
+            },
+            {
+              "fr": "Qui travaille ici ?",
+              "vi": "Ai làm việc ở đây?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.genrenoms",
+      "title_vi": "Giống của danh từ: đực, cái, nghề nghiệp",
+      "title_fr": "Le genre des noms",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Mỗi danh từ đều có giống",
+          "p": [
+            "Danh từ tiếng Pháp có **giống đực (masculin)** dùng **un / le** và **giống cái (féminin)** dùng **une / la**. Phải học giống cùng với từ: **un livre**, **une table**. Với người, giống thường theo giới tính: **un vendeur / une vendeuse**.",
+            "Với vật không có quy tắc tuyệt đối nhưng có **đuôi gợi ý**. Hãy nhớ như sau, kèm ngoại lệ."
+          ],
+          "table": {
+            "head": [
+              "Giống",
+              "Mạo từ",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "đực",
+                "un / le",
+                "un ordinateur, un journal, un groupe, un cabinet"
+              ],
+              [
+                "cái",
+                "une / la",
+                "une guitare, une réunion, une société, une surprise"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Un ordinateur est utile.",
+              "vi": "Máy tính thì hữu ích."
+            },
+            {
+              "fr": "Une guitare est dans le salon.",
+              "vi": "Một cây đàn guitar ở phòng khách."
+            },
+            {
+              "fr": "Le journal est sur la table.",
+              "vi": "Tờ báo ở trên bàn."
+            }
+          ]
+        },
+        {
+          "h": "2. Đuôi gợi ý giống cái và giống đực",
+          "p": [
+            "**Thường là cái:** -tion, -sion (**une réunion, une télévision**), -té (**une société, une qualité**), -ie (**la vie, une boutique**), -e (**une guitare, une semaine, une surprise**), -ette, -ance, -ence, -ure, -ée (**une journée**), -eur khi chỉ cảm giác (**la peur, la chaleur**).",
+            "**Thường là đực:** -age (**un voyage**), -ment (**un appartement**), -eur khi chỉ vật hoặc người nam (**un ordinateur, un acteur**), -isme, -ier, -oir, -ing, phụ âm cuối nhiều từ (**un journal, un groupe**).",
+            "**Ngoại lệ hay gặp:** **une image** (cái, dù đuôi -age), **la page**, **la plage**, **la cage**, **le silence** (đực dù -ence), **le musée** (đực dù -ée), **le lycée**, **la main** (cái, dù không có -e), **le problème** (đực, dù -e), **le groupe** (đực)."
+          ],
+          "table": {
+            "head": [
+              "Đuôi",
+              "Giống",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "-tion, -sion",
+                "cái",
+                "une réunion, une télévision"
+              ],
+              [
+                "-té",
+                "cái",
+                "une société"
+              ],
+              [
+                "-e",
+                "thường cái",
+                "une semaine, une guitare, une surprise"
+              ],
+              [
+                "-age, -ment",
+                "đực",
+                "un voyage, un appartement"
+              ],
+              [
+                "-eur (vật/người nam)",
+                "đực",
+                "un ordinateur, un acteur"
+              ],
+              [
+                "ngoại lệ",
+                "",
+                "le groupe, le problème, le musée"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "La réunion commence à dix heures.",
+              "vi": "Cuộc họp bắt đầu lúc 10 giờ."
+            },
+            {
+              "fr": "Une société cherche un informaticien.",
+              "vi": "Một công ty tìm kỹ sư tin học."
+            },
+            {
+              "fr": "Le groupe joue de la guitare.",
+              "vi": "Nhóm đang chơi guitar."
+            }
+          ]
+        },
+        {
+          "h": "3. Giống của nghề nghiệp: cách lập giống cái",
+          "p": [
+            "Có 6 kiểu:",
+            "(1) **thêm -e**: **un étudiant → une étudiante**, **un employé → une employée**, **un ami → une amie**.",
+            "(2) **-eur → -euse**: **un vendeur → une vendeuse**, **un chanteur → une chanteuse**.",
+            "(3) **-teur → -trice**: **un acteur → une actrice**, **un directeur → une directrice**.",
+            "(4) **-ien → -ienne**: **un informaticien → une informaticienne**, **un musicien → une musicienne**.",
+            "(5) **không đổi** (-e, -iste): **un/une journaliste, un/une artiste, un/une secrétaire**.",
+            "(6) **khác hẳn** (hiếm): **un docteur / une docteure** (có thể dùng **un docteur** cho cả hai; nói **une docteure** hoặc **la docteur** trong khẩu ngữ)."
+          ],
+          "table": {
+            "head": [
+              "Đực",
+              "Cái",
+              "Cách"
+            ],
+            "rows": [
+              [
+                "un vendeur",
+                "une vendeuse",
+                "-eur → -euse"
+              ],
+              [
+                "un acteur",
+                "une actrice",
+                "-teur → -trice"
+              ],
+              [
+                "un informaticien",
+                "une informaticienne",
+                "-ien → -ienne"
+              ],
+              [
+                "un employé",
+                "une employée",
+                "+e"
+              ],
+              [
+                "un journaliste",
+                "une journaliste",
+                "không đổi"
+              ],
+              [
+                "un docteur",
+                "une docteure",
+                "đổi nhẹ"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Il est vendeur et elle est vendeuse.",
+              "vi": "Anh ấy là nhân viên bán hàng, cô ấy cũng vậy."
+            },
+            {
+              "fr": "C'est une actrice de cinéma.",
+              "vi": "Đó là một nữ diễn viên điện ảnh."
+            },
+            {
+              "fr": "Mon frère est informaticien.",
+              "vi": "Anh tôi là kỹ sư tin học."
+            }
+          ]
+        },
+        {
+          "h": "4. Nói nghề nghiệp: không mạo từ, hỏi nghề",
+          "p": [
+            "Sau **être** nghề không có mạo từ: **Il est vendeur.** **Elle est actrice.** Nhưng sau **c'est** hoặc có tính từ thì phải có: **C'est un vendeur.** **C'est une actrice célèbre.**",
+            "Hỏi nghề: **Qu'est-ce que vous faites dans la vie ?** **Quelle est votre profession ?** **Vous travaillez dans quel secteur ?** Trả lời: **Je suis vendeur.** **Je suis informaticien.** **Je travaille dans une société.**",
+            "Hỏi cho người khác: **Qu'est-ce qu'il fait ?** hoặc **Il est quoi comme métier ?** (khẩu ngữ)"
+          ],
+          "table": {
+            "head": [
+              "Câu hỏi",
+              "Trả lời"
+            ],
+            "rows": [
+              [
+                "Qu'est-ce que vous faites dans la vie ?",
+                "Je suis vendeuse."
+              ],
+              [
+                "Quelle est votre profession ?",
+                "Je suis informaticien."
+              ],
+              [
+                "Qu'est-ce qu'il fait ?",
+                "Il est docteur."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Elle est actrice, il est vendeur.",
+              "vi": "Cô ấy là diễn viên, anh ấy là nhân viên bán hàng."
+            },
+            {
+              "fr": "C'est une vendeuse très sympathique.",
+              "vi": "Đó là một cô bán hàng rất dễ mến."
+            },
+            {
+              "fr": "Je suis informaticien dans une société.",
+              "vi": "Tôi là kỹ sư tin học ở một công ty."
+            }
+          ]
+        },
+        {
+          "h": "5. Phủ định, lỗi thường gặp và mẹo",
+          "p": [
+            "Phủ định: **Il n'est pas vendeur.** **Elle n'est pas actrice.** (Không có mạo từ vẫn không đổi.) Nghi vấn: **Est-ce qu'elle est actrice ?** **Est-il vendeur ?**",
+            "Lỗi 1: \"Il est un vendeur\" → **Il est vendeur** (hoặc **C'est un vendeur**). Lỗi 2: \"une vendeur\" → **une vendeuse**. Lỗi 3: \"la groupe\" → **le groupe**. Lỗi 4: \"un société\" → **une société**. Lỗi 5: \"Elle est acteur\" → **Elle est actrice**.",
+            "Mẹo: học từ cùng mạo từ. Thấy đuôi **-tion/-té** nghĩ cái; **-age/-ment** nghĩ đực. Nghề: -eur → -euse hoặc -trice."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Il est un vendeur.",
+                "Il est vendeur."
+              ],
+              [
+                "une vendeur",
+                "une vendeuse"
+              ],
+              [
+                "la groupe",
+                "le groupe"
+              ],
+              [
+                "Elle est acteur.",
+                "Elle est actrice."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.lireecrire",
+      "title_vi": "Động từ lire và écrire ở thì hiện tại (đọc, viết)",
+      "title_fr": "Les verbes lire et écrire au présent",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Lire và écrire",
+          "p": [
+            "**Lire** = đọc. **Écrire** = viết. Hai động từ bất quy tắc nhóm 3. Dùng: **lire un livre / un journal**, **écrire une lettre / un mail / un message**. **Écrire à + người**: **Il écrit à son ami.**",
+            "Cùng họ: **décrire** (mô tả), **relire** (đọc lại), **inscrire** (ghi tên)."
+          ],
+          "table": {
+            "head": [
+              "Động từ",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "lire",
+                "đọc",
+                "Je lis le journal."
+              ],
+              [
+                "écrire",
+                "viết",
+                "J'écris un mail."
+              ],
+              [
+                "relire",
+                "đọc lại",
+                "Je relis mon cours."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je lis le journal le matin.",
+              "vi": "Tôi đọc báo buổi sáng."
+            },
+            {
+              "fr": "Il écrit une lettre à son ami.",
+              "vi": "Anh ấy viết thư cho bạn."
+            },
+            {
+              "fr": "Nous lisons un livre.",
+              "vi": "Chúng tôi đọc một cuốn sách."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia lire ở présent",
+          "p": [
+            "Số ít: **lis, lis, lit**. Số nhiều: **lisons, lisez, lisent** (thêm -s- âm /z/). Participe passé: **lu** (j'ai lu)."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "lire",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "lis",
+                "Je lis beaucoup."
+              ],
+              [
+                "tu",
+                "lis",
+                "Tu lis quoi ?"
+              ],
+              [
+                "il / elle / on",
+                "lit",
+                "Elle lit un roman."
+              ],
+              [
+                "nous",
+                "lisons",
+                "Nous lisons le journal."
+              ],
+              [
+                "vous",
+                "lisez",
+                "Vous lisez ce livre ?"
+              ],
+              [
+                "ils / elles",
+                "lisent",
+                "Ils lisent le soir."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Tu lis quoi ? — Je lis le journal.",
+              "vi": "Bạn đọc gì? — Tôi đọc báo."
+            },
+            {
+              "fr": "Elle lit un roman.",
+              "vi": "Cô ấy đọc tiểu thuyết."
+            },
+            {
+              "fr": "Ils lisent le soir.",
+              "vi": "Họ đọc buổi tối."
+            }
+          ]
+        },
+        {
+          "h": "3. Chia écrire ở présent",
+          "p": [
+            "Số ít: **écris, écris, écrit**. Số nhiều: **écrivons, écrivez, écrivent** (thêm -v-). Participe passé: **écrit** (j'ai écrit). **J'écris** (rút gọn je → j')."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "écrire",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "je",
+                "écris",
+                "J'écris un mail."
+              ],
+              [
+                "tu",
+                "écris",
+                "Tu écris à ton ami ?"
+              ],
+              [
+                "il / elle / on",
+                "écrit",
+                "Il écrit une lettre."
+              ],
+              [
+                "nous",
+                "écrivons",
+                "Nous écrivons ensemble."
+              ],
+              [
+                "vous",
+                "écrivez",
+                "Vous écrivez bien."
+              ],
+              [
+                "ils / elles",
+                "écrivent",
+                "Ils écrivent aux amis."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "J'écris un mail à mon ami.",
+              "vi": "Tôi viết mail cho bạn."
+            },
+            {
+              "fr": "Vous écrivez très bien.",
+              "vi": "Bạn viết rất tốt."
+            },
+            {
+              "fr": "Ils écrivent des messages.",
+              "vi": "Họ viết tin nhắn."
+            }
+          ]
+        },
+        {
+          "h": "4. Phủ định và nghi vấn",
+          "p": [
+            "Phủ định: **Je ne lis pas.** **Elle n'écrit pas de lettre.** (Sau phủ định, un/une/des → de/d'.) Nghi vấn: **Tu lis ?** **Est-ce que tu lis ?** **Lis-tu ?** **Lit-il ?** **Écrit-il ?** Từ hỏi: **Qu'est-ce que tu lis ?** **À qui écris-tu ?**",
+            "Trả lời: **Oui, je lis. / Non, je ne lis pas.**"
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định",
+              "Nghi vấn"
+            ],
+            "rows": [
+              [
+                "Je lis un livre.",
+                "Je ne lis pas de livre.",
+                "Est-ce que tu lis un livre ?"
+              ],
+              [
+                "Il écrit une lettre.",
+                "Il n'écrit pas de lettre.",
+                "Écrit-il une lettre ?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne lis pas le journal.",
+              "vi": "Tôi không đọc báo."
+            },
+            {
+              "fr": "Elle n'écrit pas de lettre.",
+              "vi": "Cô ấy không viết thư."
+            },
+            {
+              "fr": "À qui écris-tu ?",
+              "vi": "Bạn viết cho ai?"
+            }
+          ]
+        },
+        {
+          "h": "5. Lỗi thường gặp và các thì khác",
+          "p": [
+            "Lỗi 1: \"je lit\" → **je lis**. Lỗi 2: \"ils lissent\" → **ils lisent**. Lỗi 3: \"j'écrit\" → **j'écris**. Lỗi 4: \"nous écrisons\" → **nous écrivons**. Lỗi 5: \"Il écrit à lui\" → **Il lui écrit**.",
+            "**Impératif:** **Lis !** **Lisons !** **Lisez !** / **Écris !** **Écrivons !** **Écrivez !** **Passé composé:** **j'ai lu / j'ai écrit**. **Futur simple:** **je lirai / j'écrirai**."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je lit.",
+                "Je lis."
+              ],
+              [
+                "Ils lissent.",
+                "Ils lisent."
+              ],
+              [
+                "J'écrit.",
+                "J'écris."
+              ],
+              [
+                "Nous écrisons.",
+                "Nous écrivons."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Lis ce livre !",
+              "vi": "Hãy đọc cuốn sách này!"
+            },
+            {
+              "fr": "Hier, j'ai écrit un mail.",
+              "vi": "Hôm qua tôi đã viết một mail."
+            },
+            {
+              "fr": "Demain, il lira le journal.",
+              "vi": "Ngày mai anh ấy sẽ đọc báo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.pronominaux",
+      "title_vi": "Động từ phản thân (se lever, se coucher, s'habiller…)",
+      "title_fr": "Les verbes pronominaux",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Động từ phản thân là gì?",
+          "p": [
+            "**Động từ phản thân** có thêm đại từ phản thân **me, te, se, nous, vous, se** đứng trước động từ. Hành động quay về chính người làm: **se lever** (tự dậy), **se coucher** (đi nằm), **se laver** (tắm gội), **s'habiller** (mặc đồ), **se réveiller** (thức dậy), **se reposer** (nghỉ ngơi), **se préparer** (chuẩn bị), **se promener** (đi dạo).",
+            "Đại từ **me → m'**, **te → t'**, **se → s'** trước nguyên âm hoặc h câm: **je m'habille, tu t'habilles, il s'habille**."
+          ],
+          "table": {
+            "head": [
+              "Đại từ",
+              "Ngôi",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "me / m'",
+                "je",
+                "Je me lève. Je m'habille."
+              ],
+              [
+                "te / t'",
+                "tu",
+                "Tu te couches. Tu t'habilles."
+              ],
+              [
+                "se / s'",
+                "il, elle, on",
+                "Il se lève. Il s'habille."
+              ],
+              [
+                "nous",
+                "nous",
+                "Nous nous reposons."
+              ],
+              [
+                "vous",
+                "vous",
+                "Vous vous préparez."
+              ],
+              [
+                "se / s'",
+                "ils, elles",
+                "Ils se lavent. Ils s'habillent."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je me lève à sept heures.",
+              "vi": "Tôi dậy lúc 7 giờ."
+            },
+            {
+              "fr": "Elle s'habille vite.",
+              "vi": "Cô ấy mặc đồ nhanh."
+            },
+            {
+              "fr": "Nous nous reposons le dimanche.",
+              "vi": "Chúng tôi nghỉ ngơi vào chủ nhật."
+            }
+          ]
+        },
+        {
+          "h": "2. Chia se lever, se coucher, se réveiller, se reposer, se préparer (présent)",
+          "p": [
+            "Chia như động từ -er thường, đại từ đứng trước. **Se lever** có đổi chính tả: **je me lève, nous nous levons, ils se lèvent** (è khi âm cuối câm)."
+          ],
+          "table": {
+            "head": [
+              "Ngôi",
+              "se lever",
+              "se coucher",
+              "se préparer"
+            ],
+            "rows": [
+              [
+                "je",
+                "je me lève",
+                "je me couche",
+                "je me prépare"
+              ],
+              [
+                "tu",
+                "tu te lèves",
+                "tu te couches",
+                "tu te prépares"
+              ],
+              [
+                "il / elle",
+                "il se lève",
+                "il se couche",
+                "il se prépare"
+              ],
+              [
+                "nous",
+                "nous nous levons",
+                "nous nous couchons",
+                "nous nous préparons"
+              ],
+              [
+                "vous",
+                "vous vous levez",
+                "vous vous couchez",
+                "vous vous préparez"
+              ],
+              [
+                "ils / elles",
+                "ils se lèvent",
+                "ils se couchent",
+                "ils se préparent"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je me prépare pour le sport.",
+              "vi": "Tôi chuẩn bị chơi thể thao."
+            },
+            {
+              "fr": "Tu te couches tard.",
+              "vi": "Bạn đi ngủ muộn."
+            },
+            {
+              "fr": "Ils se réveillent à six heures.",
+              "vi": "Họ thức dậy lúc 6 giờ."
+            }
+          ]
+        },
+        {
+          "h": "3. Phủ định",
+          "p": [
+            "Phủ định bao quanh **cả đại từ lẫn động từ**: **ne + me/te/se… + động từ + pas**. **Je ne me lève pas.** **Il ne se couche pas tôt.** **Nous ne nous reposons pas.** **Ils ne s'habillent pas.**",
+            "Không nói \"Je me ne lève pas\" hay \"Je ne lève pas me\"."
+          ],
+          "table": {
+            "head": [
+              "Khẳng định",
+              "Phủ định"
+            ],
+            "rows": [
+              [
+                "Je me lève.",
+                "Je ne me lève pas."
+              ],
+              [
+                "Tu te couches.",
+                "Tu ne te couches pas."
+              ],
+              [
+                "Il s'habille.",
+                "Il ne s'habille pas."
+              ],
+              [
+                "Nous nous reposons.",
+                "Nous ne nous reposons pas."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je ne me lève pas tôt.",
+              "vi": "Tôi không dậy sớm."
+            },
+            {
+              "fr": "Il ne se couche pas avant minuit.",
+              "vi": "Anh ấy không đi ngủ trước nửa đêm."
+            },
+            {
+              "fr": "Nous ne nous promenons pas.",
+              "vi": "Chúng tôi không đi dạo."
+            }
+          ]
+        },
+        {
+          "h": "4. Nghi vấn và impératif",
+          "p": [
+            "Nghi vấn: **Tu te lèves à quelle heure ?** **Est-ce que tu te lèves ?** **À quelle heure vous levez-vous ?** (đảo: đại từ + động từ + chủ ngữ, nên \"vous levez-vous\").",
+            "Impératif khẳng định: **Lève-toi !** **Levons-nous !** **Levez-vous !** Phủ định: **Ne te lève pas !** (Xem chủ đề Mệnh lệnh thức.)"
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu te lèves tôt ?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que vous vous levez à six heures ?"
+              ],
+              [
+                "Đảo",
+                "À quelle heure vous levez-vous ?"
+              ],
+              [
+                "Impératif",
+                "Lève-toi !"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "À quelle heure tu te lèves ?",
+              "vi": "Bạn dậy lúc mấy giờ?"
+            },
+            {
+              "fr": "Est-ce que vous vous reposez ?",
+              "vi": "Bạn có nghỉ ngơi không?"
+            },
+            {
+              "fr": "Dépêche-toi !",
+              "vi": "Nhanh lên!"
+            }
+          ]
+        },
+        {
+          "h": "5. Passé composé, futur proche và lỗi thường gặp",
+          "p": [
+            "**Passé composé** dùng **être**: **je me suis levé(e)**, **tu t'es couché(e)**, **ils se sont réveillés**. **Futur proche**: **je vais me lever**, **tu vas t'habiller**.",
+            "Lỗi 1: \"je lève\" (thiếu me) → **je me lève**. Lỗi 2: \"il se habille\" → **il s'habille**. Lỗi 3: \"je m'ai levé\" → **je me suis levé**. Lỗi 4: \"nous se reposons\" → **nous nous reposons**. Lỗi 5: sai thứ tự phủ định: \"Je me ne lève pas\" → **Je ne me lève pas**."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je lève à sept heures.",
+                "Je me lève à sept heures."
+              ],
+              [
+                "Il se habille.",
+                "Il s'habille."
+              ],
+              [
+                "Nous se reposons.",
+                "Nous nous reposons."
+              ],
+              [
+                "Je me ne lève pas.",
+                "Je ne me lève pas."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Hier, je me suis levé à six heures.",
+              "vi": "Hôm qua tôi dậy lúc 6 giờ."
+            },
+            {
+              "fr": "Je vais me coucher tôt.",
+              "vi": "Tôi sắp đi ngủ sớm."
+            },
+            {
+              "fr": "Ils se sont reposés tout le dimanche.",
+              "vi": "Họ nghỉ ngơi cả chủ nhật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.grammar.fairejouer",
+      "title_vi": "Faire và jouer + thể thao, các hoạt động và từ nối thứ tự",
+      "title_fr": "Faire du sport, jouer à, et la fréquence",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Faire + du/de la/de l'/des + hoạt động",
+          "p": [
+            "Với hoạt động và môn thể thao nói chung, dùng **faire + mạo từ bộ phận**: **faire du vélo, du ski, de la natation, de la gymnastique, de la moto, de l'athlétisme, du sport, du footing**.",
+            "**Du** (đực), **de la** (cái), **de l'** (nguyên âm), **des** (số nhiều). Việc nhà: **faire les courses** (đi chợ), **faire le ménage** (dọn nhà), **faire la cuisine** (nấu ăn), **faire un footing** (chạy bộ).",
+            "Phủ định: **de/d'**: **Je ne fais pas de vélo.** (Không dùng \"du\")."
+          ],
+          "table": {
+            "head": [
+              "Cấu trúc",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "faire du + đực",
+                "Je fais du vélo.",
+                "Tôi đạp xe."
+              ],
+              [
+                "faire de la + cái",
+                "Je fais de la natation.",
+                "Tôi bơi."
+              ],
+              [
+                "faire de l' + nguyên âm",
+                "Je fais de l'athlétisme.",
+                "Tôi tập điền kinh."
+              ],
+              [
+                "faire les + số nhiều",
+                "Je fais les courses.",
+                "Tôi đi chợ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le dimanche, je fais un footing.",
+              "vi": "Chủ nhật tôi chạy bộ."
+            },
+            {
+              "fr": "Elle fait de la natation.",
+              "vi": "Cô ấy bơi."
+            },
+            {
+              "fr": "Ils font du ski.",
+              "vi": "Họ trượt tuyết."
+            }
+          ]
+        },
+        {
+          "h": "2. Jouer à + môn thể thao có bóng, đồng đội",
+          "p": [
+            "**Jouer à + le/la/l'/les + môn**: **jouer au foot, au tennis, au basket, au volley, aux cartes**. **à + le = au**, **à + les = aux**. Môn có bóng, đồng đội, trò chơi → **jouer à**.",
+            "**Jouer de + nhạc cụ**: **jouer de la guitare, du piano**. Nhớ phân biệt: **jouer au foot** nhưng **jouer de la guitare**.",
+            "Phủ định: **Je ne joue pas au tennis.** **Il ne joue pas de guitare.** (Với de + nhạc cụ, đổi thành **de la/du** → **de**: Il ne joue pas **de** guitare.)"
+          ],
+          "table": {
+            "head": [
+              "Loại",
+              "Cấu trúc",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "môn có bóng",
+                "jouer à + le/la",
+                "Je joue au foot. Je joue au tennis."
+              ],
+              [
+                "nhạc cụ",
+                "jouer de + du/de la",
+                "Je joue de la guitare."
+              ],
+              [
+                "chơi bài",
+                "jouer aux cartes",
+                "Nous jouons aux cartes."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je joue au foot le samedi.",
+              "vi": "Tôi chơi bóng đá thứ bảy."
+            },
+            {
+              "fr": "Elle joue au tennis avec ses amis.",
+              "vi": "Cô ấy chơi quần vợt cùng bạn."
+            },
+            {
+              "fr": "Il joue de la guitare dans un groupe.",
+              "vi": "Anh ấy chơi guitar trong một ban nhạc."
+            }
+          ]
+        },
+        {
+          "h": "3. Faire hay jouer? Bảng phân biệt",
+          "p": [
+            "**Faire** + hoạt động cá nhân/thể thao không có bóng: **faire du vélo, du ski, de la natation**. **Jouer à** + môn đồng đội/có bóng: **jouer au foot, au basket**. Trong khẩu ngữ **faire du foot** (đá bóng, tập đá bóng) vẫn gặp nhưng bài này dùng **jouer au foot**.",
+            "Hỏi: **Quel sport faites-vous ?** **Vous faites du sport ?** **Tu joues au foot ?** **Qu'est-ce que vous faites le dimanche ?** Trả lời: **Je fais du vélo.** **Je joue au tennis.**"
+          ],
+          "table": {
+            "head": [
+              "Faire",
+              "Jouer à"
+            ],
+            "rows": [
+              [
+                "faire du vélo",
+                "jouer au foot"
+              ],
+              [
+                "faire de la natation",
+                "jouer au tennis"
+              ],
+              [
+                "faire du ski",
+                "jouer au basket"
+              ],
+              [
+                "faire de la gymnastique",
+                "jouer aux cartes"
+              ],
+              [
+                "faire de la moto",
+                "jouer au volley"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Je fais de la gymnastique le matin.",
+              "vi": "Tôi tập thể dục buổi sáng."
+            },
+            {
+              "fr": "Nous jouons au basket le dimanche.",
+              "vi": "Chúng tôi chơi bóng rổ chủ nhật."
+            },
+            {
+              "fr": "Quel sport faites-vous ?",
+              "vi": "Bạn chơi môn gì?"
+            }
+          ]
+        },
+        {
+          "h": "4. Từ nối thứ tự và tần suất: d'abord, ensuite, puis, après, et, enfin, en général, souvent",
+          "p": [
+            "Kể thứ tự hoạt động buổi sáng: **D'abord**, je me lève. **Ensuite**, je me lave. **Puis**, je m'habille. **Après**, je prends le petit déjeuner. **Enfin**, je pars au travail.",
+            "Tần suất: **en général** (thường thì), **souvent** (hay, thường), **toujours** (luôn), **parfois** (thỉnh thoảng), **jamais** (không bao giờ), **tous les jours** (mọi ngày), **le dimanche** (mỗi chủ nhật).",
+            "Vị trí: **en général** đứng đầu câu; **souvent / toujours / parfois** đứng sau động từ chia: **Je joue souvent au foot.**"
+          ],
+          "table": {
+            "head": [
+              "Từ nối",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "d'abord",
+                "trước hết",
+                "D'abord, je me lève."
+              ],
+              [
+                "ensuite / puis / après",
+                "sau đó",
+                "Ensuite, je me lave."
+              ],
+              [
+                "enfin",
+                "cuối cùng",
+                "Enfin, je pars."
+              ],
+              [
+                "en général",
+                "thường thì",
+                "En général, je me lève à sept heures."
+              ],
+              [
+                "souvent",
+                "hay, thường",
+                "Je joue souvent au foot."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le dimanche matin, d'abord, je dors. Ensuite, je me lève.",
+              "vi": "Sáng chủ nhật, trước hết tôi ngủ. Sau đó tôi dậy."
+            },
+            {
+              "fr": "En général, je fais un footing.",
+              "vi": "Thường thì tôi chạy bộ."
+            },
+            {
+              "fr": "Je vais souvent au marché.",
+              "vi": "Tôi hay đi chợ."
+            }
+          ]
+        },
+        {
+          "h": "5. Phủ định, nghi vấn và lỗi thường gặp",
+          "p": [
+            "Hỏi: **Qu'est-ce que tu fais le dimanche matin ?** **Tu fais du sport ?** **Est-ce que tu joues au foot ?** Phủ định: **Je ne fais pas de sport.** **Je ne joue pas au tennis.** **Il ne joue jamais de la guitare** → **Il ne joue jamais de guitare**.",
+            "Lỗi 1: \"Je joue du foot\" → **Je joue au foot**. Lỗi 2: \"Je fais le vélo\" → **Je fais du vélo**. Lỗi 3: \"Je joue la guitare\" → **Je joue de la guitare**. Lỗi 4: \"Je ne fais pas du sport\" → **Je ne fais pas de sport**. Lỗi 5: \"Je souvent joue\" → **Je joue souvent**."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng"
+            ],
+            "rows": [
+              [
+                "Je joue du foot.",
+                "Je joue au foot."
+              ],
+              [
+                "Je fais le vélo.",
+                "Je fais du vélo."
+              ],
+              [
+                "Je joue la guitare.",
+                "Je joue de la guitare."
+              ],
+              [
+                "Je ne fais pas du sport.",
+                "Je ne fais pas de sport."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Le dimanche, je ne joue pas au tennis.",
+              "vi": "Chủ nhật tôi không chơi quần vợt."
+            },
+            {
+              "fr": "Est-ce que tu fais souvent du vélo ?",
+              "vi": "Bạn có hay đạp xe không?"
+            },
+            {
+              "fr": "En général, je ne fais pas de ménage.",
+              "vi": "Thường thì tôi không dọn nhà."
+            }
+          ]
         }
       ]
     }

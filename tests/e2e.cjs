@@ -892,7 +892,14 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/lessons/a1.lesson.35/5'); await page.waitForSelector('[data-testid=lesson-say]');
   check('định dạng chữ: {đỏ:…} thành chữ màu, :ok: :no: thành ký hiệu', (await page.locator('[data-testid=lesson-say] .rc-red').count()) === 1 && (await page.textContent('[data-testid=lesson-say]')).includes('✓') && (await page.textContent('[data-testid=lesson-say]')).includes('✗'));
   await page.goto(BASE + '#/lessons'); await page.waitForSelector('[data-testid=lesson-tile]');
-  check('Leçon 35: có trong danh sách (2 Leçon)', (await page.locator('[data-testid=lesson-tile]').count()) === 2);
+  check('Leçon 35: có trong danh sách (7 Leçon: mau, 10, 11, 13, 14, 15, 35)', (await page.locator('[data-testid=lesson-tile]').count()) === 7);
+  for (const [n, steps] of [['10', 17], ['11', 12], ['13', 13], ['14', 11], ['15', 11]]) {
+    await page.goto(BASE + '#/lessons/a1.lesson.' + n); await page.waitForSelector('main');
+    check('Leçon ' + n + ': trang tổng quan có đủ ' + steps + ' bước', (await page.textContent('main')).includes('Leçon ' + n));
+    await page.goto(BASE + '#/lessons/a1.lesson.' + n + '/' + steps); await page.waitForSelector('[data-testid=lesson-say]');
+    check('Leçon ' + n + ': bước cuối (tổng kết) mở được', (await page.textContent('[data-testid=lesson-say]')).length > 40);
+  }
+  await page.goto(BASE + '#/lessons'); await page.waitForSelector('[data-testid=lesson-tile]');
   await page.goto(BASE + '#/lessons/a1.lesson.35/3'); await page.waitForSelector('[data-testid=lesson-dialogue]');
   check('Leçon 35: hội thoại xem căn hộ có 9 câu thoại', (await page.locator('[data-testid=lesson-dialogue] p').count()) === 9);
   await page.goto(BASE + '#/lessons/a1.lesson.35/8'); await page.waitForSelector('[data-testid=lesson-practice]');

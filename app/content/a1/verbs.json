@@ -1508,6 +1508,79 @@
       }
     },
     {
+      "id": "a1.verb.dejeuner",
+      "inf": "déjeuner",
+      "vi": "ăn trưa",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "déjeuné",
+      "tenses": {
+        "present": {
+          "je": "déjeune",
+          "tu": "déjeunes",
+          "il": "déjeune",
+          "nous": "déjeunons",
+          "vous": "déjeunez",
+          "ils": "déjeunent"
+        },
+        "futur_proche": {
+          "je": "vais déjeuner",
+          "tu": "vas déjeuner",
+          "il": "va déjeuner",
+          "nous": "allons déjeuner",
+          "vous": "allez déjeuner",
+          "ils": "vont déjeuner"
+        },
+        "passe_compose": {
+          "je": "ai déjeuné",
+          "tu": "as déjeuné",
+          "il": "a déjeuné",
+          "nous": "avons déjeuné",
+          "vous": "avez déjeuné",
+          "ils": "ont déjeuné"
+        },
+        "imparfait": {
+          "je": "déjeunais",
+          "tu": "déjeunais",
+          "il": "déjeunait",
+          "nous": "déjeunions",
+          "vous": "déjeuniez",
+          "ils": "déjeunaient"
+        },
+        "futur_simple": {
+          "je": "déjeunerai",
+          "tu": "déjeuneras",
+          "il": "déjeunera",
+          "nous": "déjeunerons",
+          "vous": "déjeunerez",
+          "ils": "déjeuneront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je déjeune à midi.",
+          "vi": "Tôi ăn trưa lúc 12 giờ."
+        },
+        "futur_proche": {
+          "fr": "Je vais déjeuner avec mes amis.",
+          "vi": "Tôi sắp ăn trưa với bạn."
+        },
+        "passe_compose": {
+          "fr": "J'ai déjeuné au restaurant.",
+          "vi": "Tôi đã ăn trưa ở nhà hàng."
+        },
+        "imparfait": {
+          "fr": "Je déjeunais à midi.",
+          "vi": "Trước đây tôi ăn trưa lúc 12 giờ."
+        },
+        "futur_simple": {
+          "fr": "Je déjeunerai à la maison.",
+          "vi": "Tôi sẽ ăn trưa ở nhà."
+        }
+      }
+    },
+    {
       "id": "a1.verb.demander",
       "inf": "demander",
       "vi": "hỏi, yêu cầu",
@@ -2624,6 +2697,79 @@
       }
     },
     {
+      "id": "a1.verb.fumer",
+      "inf": "fumer",
+      "vi": "hút thuốc",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "fumé",
+      "tenses": {
+        "present": {
+          "je": "fume",
+          "tu": "fumes",
+          "il": "fume",
+          "nous": "fumons",
+          "vous": "fumez",
+          "ils": "fument"
+        },
+        "futur_proche": {
+          "je": "vais fumer",
+          "tu": "vas fumer",
+          "il": "va fumer",
+          "nous": "allons fumer",
+          "vous": "allez fumer",
+          "ils": "vont fumer"
+        },
+        "passe_compose": {
+          "je": "ai fumé",
+          "tu": "as fumé",
+          "il": "a fumé",
+          "nous": "avons fumé",
+          "vous": "avez fumé",
+          "ils": "ont fumé"
+        },
+        "imparfait": {
+          "je": "fumais",
+          "tu": "fumais",
+          "il": "fumait",
+          "nous": "fumions",
+          "vous": "fumiez",
+          "ils": "fumaient"
+        },
+        "futur_simple": {
+          "je": "fumerai",
+          "tu": "fumeras",
+          "il": "fumera",
+          "nous": "fumerons",
+          "vous": "fumerez",
+          "ils": "fumeront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Il fume dans le jardin.",
+          "vi": "Anh ấy hút thuốc trong vườn."
+        },
+        "futur_proche": {
+          "fr": "Je vais fumer dehors.",
+          "vi": "Tôi sắp hút thuốc ở ngoài."
+        },
+        "passe_compose": {
+          "fr": "Il a fumé une cigarette.",
+          "vi": "Anh ấy đã hút một điếu thuốc."
+        },
+        "imparfait": {
+          "fr": "Avant, il fumait beaucoup.",
+          "vi": "Trước kia anh ấy hút thuốc nhiều."
+        },
+        "futur_simple": {
+          "fr": "Demain, il ne fumera plus.",
+          "vi": "Từ mai anh ấy sẽ không hút nữa."
+        }
+      }
+    },
+    {
       "id": "a1.verb.shabiller",
       "inf": "s'habiller",
       "vi": "mặc quần áo",
@@ -3569,6 +3715,79 @@
       }
     },
     {
+      "id": "a1.verb.passer",
+      "inf": "passer",
+      "vi": "đi qua, ghé qua (passer par); trải qua (thời gian)",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "etre",
+      "pp": "passé",
+      "tenses": {
+        "present": {
+          "je": "passe",
+          "tu": "passes",
+          "il": "passe",
+          "nous": "passons",
+          "vous": "passez",
+          "ils": "passent"
+        },
+        "futur_proche": {
+          "je": "vais passer",
+          "tu": "vas passer",
+          "il": "va passer",
+          "nous": "allons passer",
+          "vous": "allez passer",
+          "ils": "vont passer"
+        },
+        "passe_compose": {
+          "je": "suis passé",
+          "tu": "es passé",
+          "il": "est passé",
+          "nous": "sommes passé",
+          "vous": "êtes passé",
+          "ils": "sont passé"
+        },
+        "imparfait": {
+          "je": "passais",
+          "tu": "passais",
+          "il": "passait",
+          "nous": "passions",
+          "vous": "passiez",
+          "ils": "passaient"
+        },
+        "futur_simple": {
+          "je": "passerai",
+          "tu": "passeras",
+          "il": "passera",
+          "nous": "passerons",
+          "vous": "passerez",
+          "ils": "passeront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je passe par la place.",
+          "vi": "Tôi đi qua quảng trường."
+        },
+        "futur_proche": {
+          "fr": "Je vais passer par la poste.",
+          "vi": "Tôi sắp ghé qua bưu điện."
+        },
+        "passe_compose": {
+          "fr": "Je suis passé par la banque.",
+          "vi": "Tôi đã ghé qua ngân hàng."
+        },
+        "imparfait": {
+          "fr": "Je passais par la place tous les jours.",
+          "vi": "Ngày nào tôi cũng đi qua quảng trường."
+        },
+        "futur_simple": {
+          "fr": "Je passerai par la gare demain.",
+          "vi": "Ngày mai tôi sẽ đi qua nhà ga."
+        }
+      }
+    },
+    {
       "id": "a1.verb.payer",
       "inf": "payer",
       "vi": "trả tiền",
@@ -3960,6 +4179,81 @@
       }
     },
     {
+      "id": "a1.verb.sepreparer",
+      "inf": "se préparer",
+      "vi": "chuẩn bị (cho bản thân)",
+      "reflexive": true,
+      "sort": "préparer",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "etre",
+      "pp": "préparé",
+      "tenses": {
+        "present": {
+          "je": "me prépare",
+          "tu": "te prépares",
+          "il": "se prépare",
+          "nous": "nous préparons",
+          "vous": "vous préparez",
+          "ils": "se préparent"
+        },
+        "futur_proche": {
+          "je": "vais me préparer",
+          "tu": "vas te préparer",
+          "il": "va se préparer",
+          "nous": "allons nous préparer",
+          "vous": "allez vous préparer",
+          "ils": "vont se préparer"
+        },
+        "passe_compose": {
+          "je": "me suis préparé",
+          "tu": "t'es préparé",
+          "il": "s'est préparé",
+          "nous": "nous sommes préparé",
+          "vous": "vous êtes préparé",
+          "ils": "se sont préparé"
+        },
+        "imparfait": {
+          "je": "me préparais",
+          "tu": "te préparais",
+          "il": "se préparait",
+          "nous": "nous préparions",
+          "vous": "vous prépariez",
+          "ils": "se préparaient"
+        },
+        "futur_simple": {
+          "je": "me préparerai",
+          "tu": "te prépareras",
+          "il": "se préparera",
+          "nous": "nous préparerons",
+          "vous": "vous préparerez",
+          "ils": "se prépareront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je me prépare pour le sport.",
+          "vi": "Tôi chuẩn bị đi chơi thể thao."
+        },
+        "futur_proche": {
+          "fr": "Je vais me préparer.",
+          "vi": "Tôi sắp chuẩn bị."
+        },
+        "passe_compose": {
+          "fr": "Je me suis préparé.",
+          "vi": "Tôi đã chuẩn bị xong."
+        },
+        "imparfait": {
+          "fr": "Je me préparais tous les matins.",
+          "vi": "Ngày nào tôi cũng chuẩn bị."
+        },
+        "futur_simple": {
+          "fr": "Je me préparerai demain.",
+          "vi": "Ngày mai tôi sẽ chuẩn bị."
+        }
+      }
+    },
+    {
       "id": "a1.verb.sepromener",
       "inf": "se promener",
       "vi": "đi dạo",
@@ -4173,6 +4467,79 @@
         "futur_simple": {
           "fr": "Nous regarderons le match.",
           "vi": "Chúng tôi sẽ xem trận đấu."
+        }
+      }
+    },
+    {
+      "id": "a1.verb.regretter",
+      "inf": "regretter",
+      "vi": "hối tiếc, tiếc nuối",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "avoir",
+      "pp": "regretté",
+      "tenses": {
+        "present": {
+          "je": "regrette",
+          "tu": "regrettes",
+          "il": "regrette",
+          "nous": "regrettons",
+          "vous": "regrettez",
+          "ils": "regrettent"
+        },
+        "futur_proche": {
+          "je": "vais regretter",
+          "tu": "vas regretter",
+          "il": "va regretter",
+          "nous": "allons regretter",
+          "vous": "allez regretter",
+          "ils": "vont regretter"
+        },
+        "passe_compose": {
+          "je": "ai regretté",
+          "tu": "as regretté",
+          "il": "a regretté",
+          "nous": "avons regretté",
+          "vous": "avez regretté",
+          "ils": "ont regretté"
+        },
+        "imparfait": {
+          "je": "regrettais",
+          "tu": "regrettais",
+          "il": "regrettait",
+          "nous": "regrettions",
+          "vous": "regrettiez",
+          "ils": "regrettaient"
+        },
+        "futur_simple": {
+          "je": "regretterai",
+          "tu": "regretteras",
+          "il": "regrettera",
+          "nous": "regretterons",
+          "vous": "regretterez",
+          "ils": "regretteront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "Je regrette mon départ.",
+          "vi": "Tôi tiếc việc mình đã đi."
+        },
+        "futur_proche": {
+          "fr": "Tu vas regretter ton choix.",
+          "vi": "Bạn sắp hối hận về lựa chọn của mình."
+        },
+        "passe_compose": {
+          "fr": "J'ai regretté ma décision.",
+          "vi": "Tôi đã hối tiếc quyết định của mình."
+        },
+        "imparfait": {
+          "fr": "Je regrettais de ne pas venir.",
+          "vi": "Tôi tiếc vì không đến."
+        },
+        "futur_simple": {
+          "fr": "Tu regretteras de ne pas venir.",
+          "vi": "Bạn sẽ tiếc vì không đến."
         }
       }
     },
