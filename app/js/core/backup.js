@@ -23,10 +23,17 @@ function fileName(wordsOnly = false) {
 
 const markBackedUp = () => setMeta('lastBackupAt', Date.now());
 
-// Ưu tiên bảng chia sẻ của iOS (lưu vào Tệp/iCloud Drive); nếu không có thì tải file xuống.
+// Chỉ iPhone/iPad (kể cả iPadOS giả dạng Mac) dùng bảng chia sẻ để lưu vào Tệp/iCloud Drive.
+// Máy tính (Windows, macOS, Linux) tải file xuống thẳng, vì bảng chia sẻ của Windows làm người dùng không lưu được file.
+export function preferShare(nav = typeof navigator !== 'undefined' ? navigator : {}) {
+  const ua = nav.userAgent || '';
+  return /iPhone|iPad|iPod/.test(ua) || (nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1);
+}
+
+// Trên iPhone/iPad dùng bảng chia sẻ; nơi khác tải file xuống.
 async function shareOrDownload(text, name, type = 'application/json') {
   const file = new File([text], name, { type });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  if (preferShare() && navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
       return { ok: true, method: 'share', name };

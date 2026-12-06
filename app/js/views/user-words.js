@@ -6,8 +6,7 @@ import {
   POS_OPTIONS, PERSONS, buildUserVocab, buildUserVerb, itemToForm, suggestCompound, USER_LEVEL,
   ADJ_FORMS, ADJ_FORM_LABEL, POSITIONS, NUM_KINDS, REGISTERS,
 } from '../core/user-content.js';
-import { exportBackup, exportWordList, exportWordPrompt } from '../core/backup.js';
-import { buildWordPrompt } from '../core/word-prompt.js';
+import { exportBackup, exportWordList } from '../core/backup.js';
 import { allUserItems, saveUserItem, saveUserItems, removeUserItem, refreshUserContent } from '../core/user-items.js';
 import { parseWordFile, WORD_FILE_TEMPLATE, MAX_FILE_BYTES, buildWordFileText } from '../core/user-import.js';
 
@@ -205,17 +204,6 @@ export function userWordsCard(state, onChange = () => {}) {
     } catch (e) { say('bad', 'Không xuất được: ' + e.message); }
   }
 
-  // Tải prompt tạo file từ vựng, kèm danh sách từ vựng và động từ đã có (cả từ đã thêm từ file JSON) để AI tránh làm lại.
-  async function onPrompt() {
-    try {
-      const content = state.content;
-      const vocab = content ? content.items({ type: 'vocab' }) : [];
-      const verbs = content ? content.items({ type: 'verbs' }) : [];
-      const r = await exportWordPrompt(buildWordPrompt(vocab, verbs));
-      if (r.ok) say('good', `Đã tải file prompt ${r.name}, kèm danh sách ${vocab.length} từ vựng và ${verbs.length} động từ đã có trong app. Gửi file này cho AI cùng danh sách từ bạn muốn thêm.`);
-    } catch (e) { say('bad', 'Không tải được prompt: ' + e.message); }
-  }
-
   function downloadTemplate() {
     const blob = new Blob([JSON.stringify(WORD_FILE_TEMPLATE, null, 2)], { type: 'application/json' });
     const a = h('a', { href: URL.createObjectURL(blob), download: 'french-a1-tu-mau.json' });
@@ -273,9 +261,8 @@ export function userWordsCard(state, onChange = () => {}) {
     h('div', { class: 'row' },
       h('label', { class: 'btn', for: 'user-import-files' }, 'Chọn file JSON…'),
       h('input', { id: 'user-import-files', class: 'file-input', type: 'file', multiple: true, accept: '.json,application/json', 'data-testid': 'user-import-files', onchange: onImportFiles }),
-      h('button', { type: 'button', 'data-testid': 'user-template', onclick: downloadTemplate }, 'Tải file mẫu'),
-      h('button', { type: 'button', 'data-testid': 'user-prompt', onclick: onPrompt }, 'Prompt từ mới')),
-    h('p', { class: 'muted' }, '"Prompt từ mới": tải file prompt để đưa cho AI soạn file JSON từ vựng. File kèm danh sách từ vựng và động từ đang có trong app (cả từ đã thêm từ file JSON trước đó) để AI bỏ qua từ đã có.'));
+      h('button', { type: 'button', 'data-testid': 'user-template', onclick: downloadTemplate }, 'Tải file mẫu')),
+    h('p', { class: 'muted' }, 'Nhờ AI soạn file: bấm "Prompt từ mới" ở trang Cài đặt để tải prompt kèm danh sách từ đã có.'));
   sync();
 
   load().catch((e) => say('bad', 'Không đọc được danh sách: ' + e.message));

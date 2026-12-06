@@ -1,13 +1,13 @@
 // Phân loại thì và tìm động từ. Hàm thuần, không đụng DOM.
 import { normalize, stripAccents } from './grader.js';
 
-// Danh mục thì theo thứ tự học. `soon: true` = chưa có dữ liệu, hiện ra để người học biết lộ trình.
+// Danh mục thì theo thứ tự hiển thị: Présent, Passé composé, Imparfait, Futur simple, Futur proche. `soon: true` = chưa có dữ liệu, hiện ra để người học biết lộ trình.
 export const TENSE_CATALOG = [
   { id: 'present', label: 'Hiện tại (présent)', note: 'A1' },
-  { id: 'futur_proche', label: 'Tương lai gần (futur proche)', note: 'A1.9' },
   { id: 'passe_compose', label: 'Quá khứ kép (passé composé)', note: 'A2.2' },
   { id: 'imparfait', label: 'Quá khứ tiếp diễn (imparfait)', note: 'A2.8' },
   { id: 'futur_simple', label: 'Tương lai đơn (futur simple)', note: 'A2.9' },
+  { id: 'futur_proche', label: 'Tương lai gần (futur proche)', note: 'A1.9' },
 ];
 
 const fold = (s) => stripAccents(normalize(s));

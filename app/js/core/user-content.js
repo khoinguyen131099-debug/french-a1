@@ -3,7 +3,7 @@
 //   level: 'JSON' (nhóm riêng), user: true, updatedAt (để gộp khi nhập sao lưu).
 export const USER_LEVEL = 'JSON';
 
-export const TENSE_IDS = ['present', 'futur_proche', 'passe_compose', 'imparfait', 'futur_simple'];
+export const TENSE_IDS = ['present', 'passe_compose', 'imparfait', 'futur_simple', 'futur_proche'];
 export const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 
 // Loại từ để chọn khi thêm. 'verb' đi vào tab động từ, các loại còn lại đi vào tab từ vựng (pos của từ vựng).

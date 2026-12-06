@@ -344,12 +344,11 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
 
   // Nút "Prompt từ mới": tải prompt kèm danh sách từ đã có (gồm cả từ vừa thêm)
   await page.goto(BASE + '#/settings');
-  await openWords();
-  await page.waitForSelector(U('user-prompt'));
-  const [pdl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-prompt'))]);
+  await page.waitForSelector('[data-testid=settings-prompt]');
+  const [pdl] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=settings-prompt]')]);
   const promptTxt = require('fs').readFileSync(await pdl.path(), 'utf8');
   check('Prompt từ mới: tải file .txt có prompt và danh sách từ vựng, động từ đã có', pdl.suggestedFilename().includes('prompt-tu-moi') && pdl.suggestedFilename().endsWith('.txt') && promptTxt.includes('VAI TRÒ') && promptTxt.includes('ĐÃ CÓ TRONG APP') && promptTxt.includes('cuisine (n)') && promptTxt.includes('aimer') && !promptTxt.includes('{{DA_CO}}'), promptTxt.slice(0, 80));
-  check('Prompt từ mới: báo kết quả', (await page.textContent(U('user-msg'))).includes('prompt'));
+  check('Prompt từ mới: báo kết quả', (await page.textContent('.notice.good')).includes('prompt'));
 
   // Ô riêng theo loại từ
   await page.goto(BASE + '#/settings');

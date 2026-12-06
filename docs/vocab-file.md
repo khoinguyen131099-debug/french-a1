@@ -54,7 +54,7 @@ Ví dụ danh từ đủ trường:
 | `tenses` | có, ít nhất 1 thì | Bảng chia. Mỗi thì **đủ 6 ngôi** `je, tu, il, nous, vous, ils` |
 | `examples` | không | Ví dụ theo thì: `{ "present": { "fr": "...", "vi": "..." } }`. Mỗi ví dụ cần đủ cả hai |
 
-Tên thì hợp lệ: `present`, `futur_proche`, `passe_compose`, `imparfait`, `futur_simple`. Chỉ cần điền thì bạn có; thì đã điền thì phải đủ 6 ngôi.
+Tên thì hợp lệ: `present`, `passe_compose`, `imparfait`, `futur_simple`, `futur_proche`. Chỉ cần điền thì bạn có; thì đã điền thì phải đủ 6 ngôi.
 
 ```json
 {

@@ -420,3 +420,8 @@ a.lesson-tag:hover { text-decoration: underline; }
 .search-where { font-weight: 600; color: var(--accent); }
 .search-mark { background: #ffe58a; color: inherit; border-radius: 3px; padding: 0 2px; }
 .hit { background: #fff3c4; box-shadow: 0 0 0 3px #fff3c4; border-radius: 4px; }
+
+/* Cài đặt: hai ô cạnh nhau trên màn hình rộng, xếp dọc trên điện thoại */
+.grid-2 { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.tile-btn { font: inherit; text-align: left; align-items: flex-start; cursor: pointer; width: 100%; }

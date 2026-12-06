@@ -129,7 +129,7 @@ test('prompt tạo file từ vựng: mẫu trong prompt nhập được, không 
   assert.equal(r.added, 5);
   // Mẫu động từ trong prompt phải đủ 5 thì và 5 ví dụ, như prompt yêu cầu.
   const v = JSON.parse(doc.slice(a, b).trim()).verbs[0];
-  assert.deepEqual(Object.keys(v.tenses), ['present', 'futur_proche', 'passe_compose', 'imparfait', 'futur_simple']);
+  assert.deepEqual(Object.keys(v.tenses), ['present', 'passe_compose', 'imparfait', 'futur_simple', 'futur_proche']);
   assert.deepEqual(Object.keys(v.examples), Object.keys(v.tenses));
 });
 
@@ -139,4 +139,12 @@ test('prompt tạo file từ vựng: liệt kê đủ giá trị hợp lệ theo
   const doc = readFileSync(new URL('../docs/prompt-tao-file-tu-vung.md', import.meta.url), 'utf8');
   for (const [p] of POS_OPTIONS.filter(([p]) => p !== 'verb')) assert.ok(doc.includes('"' + p + '"'), 'pos ' + p);
   for (const t of [...TENSE_IDS, ...Object.keys(POSITIONS), ...Object.keys(NUM_KINDS), ...Object.keys(REGISTERS), 'je', 'tu', 'il', 'nous', 'vous', 'ils', 'avoir', 'etre', 'le', 'la']) assert.ok(doc.includes('"' + t + '"'), t);
+});
+
+test('thứ tự thì hiển thị: Présent, Passé composé, Imparfait, Futur simple, Futur proche', async () => {
+  const { TENSE_CATALOG } = await import('../app/js/core/verb-filter.js');
+  const { TENSE_IDS } = await import('../app/js/core/user-content.js');
+  const order = ['present', 'passe_compose', 'imparfait', 'futur_simple', 'futur_proche'];
+  assert.deepEqual(TENSE_CATALOG.map((t) => t.id), order);
+  assert.deepEqual(TENSE_IDS, order);
 });

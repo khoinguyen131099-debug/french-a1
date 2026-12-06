@@ -1,9 +1,10 @@
 import { h } from '../ui/dom.js';
 import { APP_VERSION, isStandalone, formatDateTime } from '../core/env.js';
 import {
-  exportBackup, copyBackup, importBackupText, undoLastImport, latestSnapshot, backupStatus,
+  exportBackup, copyBackup, importBackupText, undoLastImport, latestSnapshot, backupStatus, exportWordPrompt,
 } from '../core/backup.js';
 import { MAX_BYTES } from '../core/backup-format.js';
+import { buildWordPrompt } from '../core/word-prompt.js';
 import { ttsAvailable, speak, getPrefs, setPrefs, listFrenchVoices } from '../core/tts.js';
 import { refreshUserContent, allUserItems } from '../core/user-items.js';
 import { RATE_STOPS, rateLabel, nearestRateIndex, autoVoice } from '../core/tts-prefs.js';
@@ -47,7 +48,7 @@ function voiceCard() {
       h('datalist', { id: 'rate-ticks' }, RATE_STOPS.map((_, i) => h('option', { value: String(i) }))), ticks);
     card.replaceChildren(
       h('h2', {}, 'Giọng đọc'),
-      voices.length ? null : h('div', { class: 'notice warn' },
+      voices.length ? '' : h('div', { class: 'notice warn' },
         'Chưa thấy giọng tiếng Pháp trên máy. Trên iPad/iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Pháp, tải một giọng rồi mở lại app.'),
       h('label', { class: 'muted' }, 'Giọng'), voiceSel,
       h('label', { class: 'muted', style: 'display:block;margin-top:10px' }, 'Tốc độ: ', rateValue), rateBox,
@@ -79,6 +80,16 @@ export async function renderSettings(root, state, params = [], flash = null) {
   const show = (kind, ...nodes) => { current = { kind, nodes }; draw(); };
   const refresh = () => renderSettings(root, state, params, current);
   draw();
+
+  // Tải prompt tạo file từ vựng, kèm danh sách từ vựng và động từ đã có (cả từ đã thêm từ file JSON).
+  async function downloadPrompt() {
+    try {
+      const vocab = state.content ? state.content.items({ type: 'vocab' }) : [];
+      const verbs = state.content ? state.content.items({ type: 'verbs' }) : [];
+      const r = await exportWordPrompt(buildWordPrompt(vocab, verbs));
+      if (r.ok) show('good', `Đã tải file prompt ${r.name}, kèm danh sách ${vocab.length} từ vựng và ${verbs.length} động từ đã có trong app. Gửi file này cho AI cùng danh sách từ bạn muốn thêm.`);
+    } catch (e) { show('bad', 'Không tải được prompt: ' + e.message); }
+  }
 
   const userCount = (await allUserItems()).length;
   const status = await backupStatus();
@@ -141,9 +152,13 @@ export async function renderSettings(root, state, params = [], flash = null) {
   root.replaceChildren(h('div', { class: 'content' },
     h('h1', {}, 'Cài đặt'),
 
-    h('div', { class: 'grid' }, h('a', { class: 'tile', href: '#/words', 'data-testid': 'user-words-tile' },
-      h('strong', {}, 'Từ mới'),
-      h('span', { class: 'muted' }, userCount ? `Bạn đã thêm ${userCount} từ. Thêm, sửa, nhập từ file JSON hoặc xuất từ vựng.` : 'Tự thêm từ vựng, động từ hoặc nhập từ file JSON.'))),
+    h('div', { class: 'grid grid-2' },
+      h('a', { class: 'tile', href: '#/words', 'data-testid': 'user-words-tile' },
+        h('strong', {}, 'Từ mới'),
+        h('span', { class: 'muted' }, userCount ? `Bạn đã thêm ${userCount} từ. Thêm, sửa, nhập từ file JSON hoặc xuất từ vựng.` : 'Tự thêm từ vựng, động từ hoặc nhập từ file JSON.')),
+      h('button', { type: 'button', class: 'tile tile-btn', 'data-testid': 'settings-prompt', onclick: downloadPrompt },
+        h('strong', {}, 'Prompt từ mới'),
+        h('span', { class: 'muted' }, 'Tải file prompt để nhờ AI soạn file từ vựng JSON, kèm danh sách từ và động từ đã có để tránh thêm lại.'))),
 
     h('section', { class: 'card' },
       h('h2', {}, 'Sao lưu và khôi phục'),

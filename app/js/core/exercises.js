@@ -163,7 +163,7 @@ export function sentenceExercises(items) {
 export function buildExercises(content) {
   return {
     article: articleExercises(content.items({ type: 'vocab' })),
-    verb: ['present', 'futur_proche', 'passe_compose', 'imparfait', 'futur_simple'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
+    verb: ['present', 'passe_compose', 'imparfait', 'futur_simple', 'futur_proche'].flatMap((t) => verbExercises(content.items({ type: 'verbs' }), t)),
     sentence: sentenceExercises(content.items({ type: 'exercises' })),
     retired: articleExercises(content.items({ type: 'vocab' }), true), // chỉ để luyện lại lỗi cũ, không vào bài mới, lịch ôn
   };
