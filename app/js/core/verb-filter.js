@@ -12,6 +12,13 @@ export const TENSE_CATALOG = [
 
 const fold = (s) => stripAccents(normalize(s));
 
+// Các đại từ đi với từng ngôi, để tìm được cả cụm người học tô đen như "tu seras", "j'achète", "elle fera".
+const PRONOUNS = { je: ['je', "j'"], tu: ['tu'], il: ['il', 'elle', 'on'], nous: ['nous'], vous: ['vous'], ils: ['ils', 'elles'] };
+// Dạng chia và các cách viết kèm đại từ của nó: ['seras', 'tu seras'].
+export function formTexts(person, form) {
+  return [form, ...(PRONOUNS[person] || []).map((p) => (p.endsWith("'") ? p + form : p + ' ' + form))];
+}
+
 // Các thì mà ít nhất một động từ có dữ liệu.
 export function tensesAvailable(verbs) {
   const have = new Set();
@@ -27,9 +34,9 @@ export function searchVerbs(verbs, query, tense) {
     if (tense && !(v.tenses && v.tenses[tense])) return false;
     if (!q) return true;
     // Có chỉ định thì: tìm trong dạng chia của thì đó; không chỉ định: tìm trong dạng chia ở mọi thì.
-    const forms = tense ? Object.values((v.tenses && v.tenses[tense]) || {}) : Object.values(v.tenses || {}).flatMap((f) => Object.values(f));
-    const alts = Object.entries(v.alt || {}).filter(([t]) => !tense || t === tense).flatMap(([, f]) => Object.values(f).flat());
-    return [v.inf, v.vi, ...forms, ...alts].some((s) => fold(s).includes(q));
+    const tenses = Object.entries(v.tenses || {}).filter(([t]) => !tense || t === tense);
+    const forms = tenses.flatMap(([t, f]) => Object.entries(f).flatMap(([person, form]) => [form, ...((v.alt && v.alt[t] && v.alt[t][person]) || [])].flatMap((x) => formTexts(person, x))));
+    return [v.inf, v.vi, ...forms].some((s) => fold(s).includes(q));
   });
 }
 

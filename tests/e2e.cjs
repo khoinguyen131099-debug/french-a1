@@ -280,6 +280,29 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('gợi ý ngữ pháp: có dòng trích chứa chữ đã gõ', (await page.locator(S('search-grammar') + ' .search-mark').count()) > 0);
   await page.click(S('search-grammar') + ' >> nth=0'); await page.waitForSelector('.hit');
   check('chọn gợi ý ngữ pháp: mở chủ đề và nhấn mạnh đúng dòng chứa chữ đó', page.url().includes('#/grammar/a1.grammar.') && (await page.textContent('.hit')).toLowerCase().includes('fera'), page.url());
+  // Tô đen một cụm từ trong trang: hiện nút Tìm, bấm thì mở ô tìm kiếm với chữ đó
+  await page.goto(BASE + '#/grammar/a1.grammar.quandfutur'); await page.waitForSelector('[data-section]');
+  await page.evaluate(() => { const p = [...document.querySelectorAll('[data-section] p')].find((x) => x.textContent.includes('ça fera')); const t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = t.nextNode())) { const i = n.textContent.indexOf('ça fera'); if (i >= 0) { p.scrollIntoView({ block: 'center' }); const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 7); const s = getSelection(); s.removeAllRanges(); s.addRange(r); break; } } });
+  await page.waitForSelector(S('selection-search') + ':not([hidden])');
+  check('tô đen một cụm từ: hiện nút Tìm', await page.isVisible(S('selection-search')));
+  await page.click(S('selection-search'));
+  check('bấm Tìm: mở ô tìm kiếm với đúng cụm từ đã tô đen và có kết quả', (await page.inputValue(S('search-input'))) === 'ça fera' && (await page.locator('[data-testid=search-suggestions] li').count()) > 0 && !(await page.isVisible(S('selection-search'))));
+  const urlBefore = page.url();
+  await page.click(S('search-grammar') + ' >> nth=1');
+  await page.waitForSelector(S('search-detail') + ':not([hidden])');
+  check('chọn kết quả từ chữ tô đen: xem ngay trong cửa sổ, vẫn ở trang đang đọc', page.url() === urlBefore && (await page.isVisible(S('preview-grammar'))) && (await page.textContent(S('preview-grammar') + ' .hit')).includes('fera') && !(await page.isVisible(S('search-suggestions'))));
+  await page.click(S('preview-back'));
+  check('nút Kết quả: quay lại danh sách gợi ý', (await page.isVisible(S('search-suggestions'))) && !(await page.isVisible(S('search-detail'))));
+  await page.click(S('search-grammar') + ' >> nth=0');
+  await page.mouse.click(5, 5); // bấm ra ngoài cửa sổ
+  check('bấm ra ngoài: đóng cửa sổ, vẫn ở trang đang đọc', !(await page.isVisible(S('search-panel'))) && page.url() === urlBefore);
+  await page.evaluate(() => { const p = [...document.querySelectorAll('[data-section] p')].find((x) => x.textContent.includes('tu seras')); const t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = t.nextNode())) { const i = n.textContent.indexOf('tu seras'); if (i >= 0) { p.scrollIntoView({ block: 'center' }); const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 8); const s = getSelection(); s.removeAllRanges(); s.addRange(r); break; } } });
+  await page.waitForSelector(S('selection-search') + ':not([hidden])'); await page.click(S('selection-search'));
+  await page.click(S('search-verb') + ' >> nth=0'); await page.waitForSelector(S('preview-verb'));
+  check('chọn động từ từ chữ tô đen: xem bảng chia ngay trong cửa sổ, nhấn mạnh hàng khớp', page.url() === urlBefore && (await page.textContent(S('preview-verb') + ' tr.vitem-focus')).includes('seras'));
+  await page.click(S('preview-open')); await page.waitForSelector('[data-testid=verb-tense]');
+  check('nút Mở đầy đủ: mới chuyển sang trang động từ', page.url().includes('#/verbs/a1.verb.etre'), page.url());
+  await page.press(S('search-input'), 'Escape');
   await page.click(S('search-open')); await page.fill(S('search-input'), 'zzzzqq');
   check('không có kết quả: báo rõ, Enter không chuyển trang', (await page.textContent(S('search-hint'))).includes('Không tìm thấy') && (await (async () => { const u = page.url(); await page.press(S('search-input'), 'Enter'); return page.url() === u; })()));
   await page.press(S('search-input'), 'Escape');
