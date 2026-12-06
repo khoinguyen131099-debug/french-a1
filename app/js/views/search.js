@@ -2,6 +2,7 @@
 // Gõ thì hiện gợi ý bên dưới; nhấn Enter (hoặc bấm một gợi ý) mới chuyển tới mục đó.
 import { h } from '../ui/dom.js';
 import { suggest, setVocabFocus, selectionQuery } from '../core/search.js';
+import { buildPreview } from './search-preview.js';
 
 const KIND_VI = { vocab: 'Từ vựng', verb: 'Động từ', grammar: 'Ngữ pháp' };
 
@@ -29,11 +30,13 @@ export function mountSearch(state, button) {
   });
   const list = h('ul', { class: 'search-list', id: 'search-list', role: 'listbox', 'data-testid': 'search-suggestions' });
   const hint = h('p', { class: 'muted', 'data-testid': 'search-hint', 'aria-live': 'polite' });
-  const panel = h('div', { class: 'search-panel card', id: 'search-panel', hidden: true, 'data-testid': 'search-panel' }, input, hint, list);
+  const detail = h('div', { class: 'search-detail', hidden: true, 'data-testid': 'search-detail' });
+  const panel = h('div', { class: 'search-panel card', id: 'search-panel', hidden: true, 'data-testid': 'search-panel' }, input, hint, list, detail);
   document.querySelector('.app').append(panel);
 
   let rows = [];
   let active = 0;
+  let inline = false; // mở từ chữ tô đen: chọn kết quả thì xem ngay trong cửa sổ, không chuyển trang đang đọc
 
   function mark() {
     [...list.children].forEach((li, i) => { li.setAttribute('aria-selected', String(i === active)); li.classList.toggle('on', i === active); });
@@ -41,11 +44,32 @@ export function mountSearch(state, button) {
     if (cur) { input.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
   }
 
-  function choose(row) {
-    if (!row) return;
+  function openFull(row) {
     if (row.focus) setVocabFocus(row.focus);
     close();
     go(row.href);
+  }
+
+  // Xem nhanh trong cửa sổ: ẩn danh sách, hiện nội dung kèm nút quay lại và nút mở trang đầy đủ.
+  function showDetail(row) {
+    const p = state.content && buildPreview(row, state.content);
+    if (!p) { openFull(row); return; }
+    detail.replaceChildren(
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'small', 'data-testid': 'preview-back', onclick: hideDetail }, '← Kết quả'),
+        h('button', { type: 'button', class: 'small primary', 'data-testid': 'preview-open', onclick: () => openFull(row) }, 'Mở đầy đủ')),
+      p.node);
+    detail.hidden = false; list.hidden = true; hint.hidden = true;
+  }
+  function hideDetailQuiet() { detail.hidden = true; detail.replaceChildren(); list.hidden = false; hint.hidden = false; }
+  function hideDetail() {
+    detail.hidden = true; detail.replaceChildren(); list.hidden = false; hint.hidden = false;
+    if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) input.focus();
+  }
+
+  function choose(row) {
+    if (!row) return;
+    if (inline) showDetail(row); else openFull(row);
   }
 
   function draw() {
@@ -56,7 +80,7 @@ export function mountSearch(state, button) {
     else if (!q.trim()) { list.replaceChildren(); hint.textContent = 'Gõ để tìm trong từ vựng, bảng chia động từ và ngữ pháp. Không cần gõ dấu.'; }
     else {
       rows = suggest(content, q);
-      hint.textContent = rows.length ? 'Nhấn Enter để mở mục đầu tiên, hoặc chọn một gợi ý.' : 'Không tìm thấy gì. Thử gõ không dấu hoặc một phần của từ.';
+      hint.textContent = rows.length ? (inline ? 'Chọn một gợi ý để xem ngay tại đây. Bấm ra ngoài để đóng, bạn vẫn ở trang đang đọc.' : 'Nhấn Enter để mở mục đầu tiên, hoặc chọn một gợi ý.') : 'Không tìm thấy gì. Thử gõ không dấu hoặc một phần của từ.';
       list.replaceChildren(...rows.map((row, i) => h('li', {
         id: 'search-opt-' + i, role: 'option', class: 'search-item', 'data-testid': 'search-' + row.kind, 'data-href': row.href,
         onpointerdown: (e) => e.preventDefault(), // giữ tiêu điểm ở ô nhập
@@ -69,6 +93,7 @@ export function mountSearch(state, button) {
   }
 
   function open() {
+    inline = false; hideDetailQuiet();
     panel.hidden = false; button.setAttribute('aria-expanded', 'true');
     draw(); input.focus(); input.select();
   }
@@ -79,6 +104,7 @@ export function mountSearch(state, button) {
 
   // Mở ô tìm kiếm với sẵn chữ đã tô đen. Máy cảm ứng không tự focus để bàn phím không che kết quả.
   function openWith(text) {
+    inline = true; hideDetailQuiet();
     panel.hidden = false; button.setAttribute('aria-expanded', 'true');
     input.value = text; draw();
     if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) { input.focus(); input.setSelectionRange(text.length, text.length); }
@@ -117,12 +143,12 @@ export function mountSearch(state, button) {
   });
 
   button.addEventListener('click', () => (panel.hidden ? open() : close()));
-  input.addEventListener('input', draw);
+  input.addEventListener('input', () => { hideDetailQuiet(); draw(); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); choose(rows[active]); }
     else if (e.key === 'ArrowDown' && rows.length) { e.preventDefault(); active = (active + 1) % rows.length; mark(); }
     else if (e.key === 'ArrowUp' && rows.length) { e.preventDefault(); active = (active - 1 + rows.length) % rows.length; mark(); }
-    else if (e.key === 'Escape') { close(); button.focus(); }
+    else if (e.key === 'Escape') { if (!detail.hidden) hideDetail(); else { close(); button.focus(); } }
   });
   document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) close(); });
   // Máy tính (có chuột): gõ chữ hoặc ký hiệu khi chưa ở trong ô nhập nào thì tự mở ô tìm kiếm và nhập luôn ký tự đó

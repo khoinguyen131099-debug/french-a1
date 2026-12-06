@@ -1,7 +1,7 @@
 // Tìm kiếm chung: từ vựng, động từ, ngữ pháp. Hàm thuần, không đụng DOM.
 import { normalize, stripAccents } from './grader.js';
 import { searchVocab } from './vocab-filter.js';
-import { searchVerbs, TENSE_CATALOG } from './verb-filter.js';
+import { searchVerbs, TENSE_CATALOG, formTexts } from './verb-filter.js';
 import { plainRich } from './rich.js';
 
 const fold = (s) => stripAccents(normalize(s));
@@ -68,8 +68,12 @@ export function verbLocation(v, query) {
     const forms = (v.tenses && v.tenses[tense]) || {};
     for (const [person, form] of Object.entries(forms)) {
       const alts = (v.alt && v.alt[tense] && v.alt[tense][person]) || [];
-      const f = [form, ...alts].find((x) => fold(x).includes(q));
-      if (f) hits.push({ tense, person, form: f, tenseLabel: label, personLabel: PERSON_VI[person] || person, exact: fold(f) === q });
+      for (const f of [form, ...alts]) {
+        const text = formTexts(person, f).find((x) => fold(x).includes(q)); // dạng chia, hoặc dạng kèm đại từ ("tu seras")
+        if (!text) continue;
+        hits.push({ tense, person, form: f, text: text === f ? `${SPOKEN[person] || person} ${f}` : text, tenseLabel: label, personLabel: PERSON_VI[person] || person, exact: formTexts(person, f).some((x) => fold(x) === q) });
+        break;
+      }
     }
   }
   return hits.find((x) => x.exact) || hits[0] || null;
@@ -113,7 +117,7 @@ export function suggest(content, query, max = SUGGEST_MAX) {
         kind: 'verb', id: v.id, title: v.inf, href: '#/verbs/' + v.id, score: rank([v.inf, v.sort, loc && loc.exact ? loc.form : null], q),
         sub: v.vi,
         // dòng chứa chữ đã gõ: thì + ngôi + dạng chia (ví dụ "Tương lai đơn: il fera")
-        where: loc ? loc.tenseLabel : '', line: loc ? lineOf(`${SPOKEN[loc.person] || loc.person} ${loc.form}`, query) : null,
+        where: loc ? loc.tenseLabel : '', line: loc ? lineOf(loc.text, query) : null,
         focus: { kind: 'verb', id: v.id, query: v.inf, level: v.level, ...(loc ? { tense: loc.tense, person: loc.person } : {}) },
       };
     }),

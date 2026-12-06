@@ -105,3 +105,19 @@ test('chữ tô đen để tra: gộp khoảng trắng, bỏ dấu câu hai đ�
   assert.equal(selectionQuery('a'.repeat(61)), '');
   assert.equal(selectionQuery(null), '');
 });
+
+test('động từ: tìm được cả cụm kèm đại từ ("tu seras", "j\'achète", "elle sera")', async () => {
+  const { suggest } = await import('../app/js/core/search.js');
+  const vs = [
+    { id: 'e', inf: 'être', vi: 'thì, là', level: 'A1', tenses: { present: { je: 'suis' }, futur_simple: { tu: 'seras', il: 'sera' } } },
+    { id: 'a', inf: 'acheter', vi: 'mua', level: 'A1', tenses: { present: { je: 'achète' } } },
+  ];
+  const c = { items: ({ type }) => ({ vocab: [], verbs: vs, grammar: [] }[type] || []) };
+  const t = suggest(c, 'tu seras')[0];
+  assert.equal(t.id, 'e'); assert.deepEqual([t.focus.tense, t.focus.person], ['futur_simple', 'tu']);
+  assert.equal(t.line.text.slice(t.line.start, t.line.end), 'tu seras');
+  const el = suggest(c, 'elle sera')[0];
+  assert.equal(el.focus.person, 'il'); assert.equal(el.line.text, 'elle sera');
+  assert.equal(suggest(c, "j'achète")[0].id, 'a');
+  assert.equal(suggest(c, 'tu achète').length, 0, 'sai ngôi thì không khớp');
+});

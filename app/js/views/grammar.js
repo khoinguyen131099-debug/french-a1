@@ -15,7 +15,7 @@ const tagList = (ls, link) => ls.length ? h('span', { class: 'lesson-tags', 'dat
 
 const SESSION_SIZE = 10;
 
-function renderSection(s, i, focus) {
+export function renderSection(s, i, focus) {
   return h('section', { class: 'card' + (focus && focus.section === i ? ' vitem-focus' : ''), 'data-section': i },
     h('h2', {}, s.h),
     (s.p || []).map((t) => h('p', {}, rich(t))),
@@ -24,6 +24,11 @@ function renderSection(s, i, focus) {
       h('tbody', {}, s.table.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, rich(c)))))))),
     s.examples && h('ul', { class: 'examples' }, s.examples.map((e) =>
       h('li', {}, h('strong', {}, e.fr), h('br'), h('span', { class: 'muted' }, rich(e.vi))))));
+}
+
+// Dòng nhỏ nhất (đoạn, ô bảng, ví dụ) trong một mục chứa chữ đã tìm; q đã gấp bỏ dấu.
+export function findHitLine(sec, q) {
+  return [...sec.querySelectorAll('li, td, th, p, h2')].find((el) => foldText(el.textContent).includes(q) && ![...el.children].some((c) => /^(LI|TD|TH|P)$/.test(c.tagName) && foldText(c.textContent).includes(q)));
 }
 
 // Mục Luyện tập của một chủ đề: ví dụ mẫu có đáp án và bài tập riêng của chủ đề (exercises.json, trường "grammar").
@@ -112,7 +117,7 @@ export function renderGrammar(root, state, params) {
   if (sec) {
     // đưa tới đúng dòng chứa chữ đã tìm (đoạn, ô bảng hoặc ví dụ), không chỉ đầu mục
     const q = focus.q ? foldText(focus.q) : '';
-    const line = q && [...sec.querySelectorAll('li, td, th, p, h2')].find((el) => foldText(el.textContent).includes(q) && ![...el.children].some((c) => /^(LI|TD|TH|P)$/.test(c.tagName) && foldText(c.textContent).includes(q)));
+    const line = q && findHitLine(sec, q);
     if (line) line.classList.add('hit');
     requestAnimationFrame(() => (line || sec).scrollIntoView({ block: 'center' }));
   }
