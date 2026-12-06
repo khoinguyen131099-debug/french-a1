@@ -1,4 +1,5 @@
 import { h } from '../ui/dom.js';
+import { rich } from '../ui/rich.js';
 import { askAiBox } from './ask-ai.js';
 import { grammarPrompt, morePracticePrompt } from '../core/ask-ai.js';
 import { sentenceExercises } from '../core/exercises.js';
@@ -11,12 +12,12 @@ const SESSION_SIZE = 10;
 function renderSection(s) {
   return h('section', { class: 'card' },
     h('h2', {}, s.h),
-    (s.p || []).map((t) => h('p', {}, t)),
+    (s.p || []).map((t) => h('p', {}, rich(t))),
     s.table && h('div', { class: 'table-wrap' }, h('table', {},
-      h('thead', {}, h('tr', {}, s.table.head.map((c) => h('th', {}, c)))),
-      h('tbody', {}, s.table.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))),
+      h('thead', {}, h('tr', {}, s.table.head.map((c) => h('th', {}, rich(c))))),
+      h('tbody', {}, s.table.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, rich(c)))))))),
     s.examples && h('ul', { class: 'examples' }, s.examples.map((e) =>
-      h('li', {}, h('strong', {}, e.fr), h('br'), h('span', { class: 'muted' }, e.vi)))));
+      h('li', {}, h('strong', {}, e.fr), h('br'), h('span', { class: 'muted' }, rich(e.vi))))));
 }
 
 // Mục Luyện tập của một chủ đề: ví dụ mẫu có đáp án và bài tập riêng của chủ đề (exercises.json, trường "grammar").
@@ -41,7 +42,7 @@ function practiceSection(root, state, topic) {
       h('ol', { class: 'demos' }, demos.map((d) => h('li', { 'data-testid': 'grammar-demo' },
         h('p', {}, d.prompt_vi),
         h('p', {}, 'Đáp án: ', h('strong', {}, d.answers[0])),
-        h('p', { class: 'muted' }, d.explain))))),
+        h('p', { class: 'muted' }, rich(d.explain)))))),
     h('h3', {}, 'Bài tập'),
     h('p', { class: 'muted' }, `${pool.length} câu cho chủ đề này. Mỗi lượt làm tối đa ${SESSION_SIZE} câu, có chấm điểm và giải thích.`),
     h('div', { class: 'row' }, h('button', { class: 'primary', type: 'button', 'data-testid': 'grammar-start', onclick: start }, `Làm bài tập (${pool.length} câu)`)));

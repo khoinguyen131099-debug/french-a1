@@ -1,7 +1,7 @@
 /* Service Worker: giữ toàn bộ app và nội dung để chạy offline.
    Chiến lược: trả bản đã lưu ngay, đồng thời cập nhật nền cho lần mở sau.
    Khi thêm file mới vào app, thêm vào SHELL. Khi đổi cấu trúc lớn, tăng VERSION. */
-const VERSION = 'v17';
+const VERSION = 'v20';
 const CACHE = 'french-a1-' + VERSION;
 
 // Máy chủ (ví dụ Cloudflare) có thể chuyển hướng /index.html về /. Trình duyệt không cho service worker trả lời
@@ -35,6 +35,8 @@ const SHELL = [
   'js/views/verbs.js',
   'js/views/lessons.js',
   'js/core/lessons.js',
+  'js/core/rich.js',
+  'js/ui/rich.js',
   'js/views/practice.js',
   'js/views/mistakes.js',
   'js/views/search.js',

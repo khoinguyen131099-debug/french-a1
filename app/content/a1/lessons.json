@@ -79,8 +79,8 @@
           "id": "s3",
           "title": "Nhìn các câu mẫu",
           "say": [
-            "Đọc 3 câu dưới đây. Hãy tìm: động từ sau si ở thì nào? động từ ở vế còn lại ở thì nào?",
-            "Gợi ý: sau si là thì hiện tại (supprime, aime, ai), vế kia là tương lai (fera, changera, achèterai)."
+            "Đọc 3 câu dưới đây. Hãy tìm: động từ sau **si** ở thì nào? động từ ở vế còn lại ở thì nào?",
+            "Gợi ý: sau **si** là thì hiện tại (**supprime, aime, ai**), vế kia là tương lai (**fera, changera, achèterai**)."
           ],
           "examples": [
             {
@@ -101,8 +101,8 @@
           "id": "s4",
           "title": "Công thức và ngoại lệ chính",
           "say": [
-            "Công thức: Si + chủ ngữ + présent, chủ ngữ + futur. Tiếng Việt nói \"nếu… sẽ…\" nên dễ dùng futur ở cả hai vế, nhưng tiếng Pháp chỉ dùng futur ở vế chính.",
-            "Ngoại lệ cần nhớ: si rút gọn thành s'il / s'ils (không rút gọn trước elle, on). Si đứng đầu thì có dấu phẩy."
+            "Công thức: **Si + chủ ngữ + présent, chủ ngữ + futur**. Tiếng Việt nói \"nếu… sẽ…\" nên dễ dùng **futur** ở cả hai vế, nhưng tiếng Pháp chỉ dùng **futur** ở vế chính.",
+            "Ngoại lệ cần nhớ: **si** rút gọn thành **s'il / s'ils** (không rút gọn trước elle, on). **Si** đứng đầu thì có dấu phẩy."
           ],
           "table": {
             "head": [
@@ -130,7 +130,7 @@
           "id": "s5",
           "title": "Khẳng định, phủ định, nghi vấn",
           "say": [
-            "Ba dạng câu, mỗi dạng một ví dụ. Phủ định: ne … pas quanh động từ, và sau phủ định un/une/de l' thành de/d'. Nghi vấn: chỉ vế chính được hỏi, vế si vẫn là câu khẳng định."
+            "Ba dạng câu, mỗi dạng một ví dụ. Phủ định: **ne … pas** quanh động từ, và sau phủ định **un/une/de l'** thành **de/d'**. Nghi vấn: chỉ vế chính được hỏi, vế **si** vẫn là câu khẳng định."
           ],
           "examples": [
             {
@@ -151,7 +151,7 @@
           "id": "s6",
           "title": "Hội thoại ngắn",
           "say": [
-            "Nghe và đọc to hội thoại. Chú ý mỗi câu có si đều dùng présent sau si."
+            "Nghe và đọc to hội thoại. Chú ý mỗi câu có **si** đều dùng **présent** sau **si**."
           ],
           "lines": [
             {
@@ -209,6 +209,413 @@
             "Tôi biết đặt dấu phẩy khi si đứng đầu, bỏ dấu phẩy khi si đứng sau",
             "Tôi biết phủ định (ne … pas, de/d') và đặt câu hỏi ở vế chính"
           ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.35",
+      "title_vi": "Leçon 35: Muốn thay đổi",
+      "title_fr": "Leçon 35 : Envie de changement",
+      "minutes": 60,
+      "summary": "Xem căn hộ: nói điều kiện với Si + présent, futur và nói thời điểm với Quand + futur. Từ vựng nhà ở.",
+      "goals": [
+        "Nói điều kiện: Si on l'achète, il faudra faire des travaux",
+        "Nói dự định và thời điểm: Quand on aura un peu d'argent, on pourra installer une cheminée",
+        "Từ vựng nhà ở (le logement)"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 35** \"**Envie de changement**\" (Muốn thay đổi). Hai người xem một căn hộ định mua và bàn xem phải sửa gì.",
+            "Bài có 2 mục tiêu: (1) nói điều kiện: \"nếu… thì…\" với **Si + présent, futur**; (2) nói dự định và thời điểm: \"khi… thì…\" với **Quand + futur**. Chủ đề từ vựng: nhà ở (**le logement**).",
+            "Lưu ý: file slide của cô ghi \"**Leçon 34**\" nhưng tên file và trang sách ghi **Leçon 35**. App theo trang sách là **Leçon 35**."
+          ],
+          "checklist": [
+            "Mình biết bài này nói về nhà ở và chuyện sửa nhà",
+            "Mình biết 2 cấu trúc chính: Si + présent, futur và Quand + futur"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng nhà ở (le logement)",
+          "say": [
+            "Học trước các từ này để nghe hội thoại dễ hơn. Từ nào đã có trong tab Từ vựng thì ôn lại, từ mới đã được thêm vào kho từ."
+          ],
+          "words": [
+            {
+              "fr": "avoir envie de",
+              "vi": "khao khát, muốn có",
+              "note": "Theo sau là danh từ hoặc động từ nguyên mẫu: avoir envie de changement"
+            },
+            {
+              "fr": "un changement",
+              "vi": "sự thay đổi"
+            },
+            {
+              "fr": "faire des travaux",
+              "vi": "sửa sang nhà cửa",
+              "note": "travaux luôn ở số nhiều"
+            },
+            {
+              "fr": "supprimer",
+              "vi": "phá bỏ, loại bỏ",
+              "note": "supprimer un mur"
+            },
+            {
+              "fr": "facilement",
+              "vi": "một cách dễ dàng"
+            },
+            {
+              "fr": "mettre",
+              "vi": "đặt, để, lắp",
+              "note": "mettre des meubles / de nouvelles fenêtres"
+            },
+            {
+              "fr": "un meuble",
+              "vi": "đồ nội thất",
+              "note": "thường nói số nhiều: des meubles"
+            },
+            {
+              "fr": "installer une cheminée",
+              "vi": "lắp đặt lò sưởi"
+            },
+            {
+              "fr": "changer",
+              "vi": "thay đổi, đổi"
+            },
+            {
+              "fr": "faire beaucoup de dépenses",
+              "vi": "tốn nhiều chi phí"
+            },
+            {
+              "fr": "une pièce",
+              "vi": "một phòng"
+            },
+            {
+              "fr": "un mur",
+              "vi": "bức tường"
+            },
+            {
+              "fr": "la couleur",
+              "vi": "màu sắc"
+            },
+            {
+              "fr": "la peinture",
+              "vi": "sơn"
+            },
+            {
+              "fr": "un coin",
+              "vi": "một góc"
+            },
+            {
+              "fr": "la salle à manger",
+              "vi": "phòng ăn"
+            },
+            {
+              "fr": "la salle de bains",
+              "vi": "phòng tắm",
+              "note": "bains luôn có s"
+            },
+            {
+              "fr": "calme",
+              "vi": "yên tĩnh"
+            },
+            {
+              "fr": "clair",
+              "vi": "sáng sủa"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được các từ trên và biết nghĩa",
+            "Mình nhớ travaux và bains luôn có s"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: xem căn hộ",
+          "say": [
+            "Đọc hội thoại giữa hai người. Họ đang đứng trong căn hộ và phân vân có nên mua không. Đọc cả tiếng Pháp và nghĩa tiếng Việt, rồi đọc to một lần."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Alors, qu'est-ce que tu en penses ?",
+              "vi": "Vậy, bạn nghĩ sao về nó?"
+            },
+            {
+              "who": "B",
+              "fr": "Ouais… J'aime bien. Il est grand, il est clair… et puis, il est calme ; ça, c'est bien ! Mais, si on l'achète, il faudra faire des travaux. Regarde, tu as vu la couleur des murs dans les chambres ?",
+              "vi": "Ừ… Mình thích. Nó rộng, sáng sủa… và lại yên tĩnh, thế là tốt! Nhưng nếu mua thì sẽ phải sửa nhà. Nhìn kìa, bạn thấy màu tường trong các phòng ngủ chưa?"
+            },
+            {
+              "who": "A",
+              "fr": "La couleur des murs, ce n'est pas un problème : un peu de peinture et puis c'est bon !",
+              "vi": "Màu tường thì không phải vấn đề: chút sơn là xong!"
+            },
+            {
+              "who": "B",
+              "fr": "Oui, d'accord, mais le salon et la salle à manger sont un peu petits, non ?",
+              "vi": "Ừ, được, nhưng phòng khách và phòng ăn hơi nhỏ, đúng không?"
+            },
+            {
+              "who": "A",
+              "fr": "Tu sais, si on supprime le mur entre ces deux pièces, ça fera un grand salon… On pourra facilement mettre tous nos meubles.",
+              "vi": "Bạn biết đấy, nếu phá bức tường giữa hai phòng này thì sẽ thành một phòng khách lớn… Ta sẽ dễ dàng đặt hết đồ nội thất."
+            },
+            {
+              "who": "B",
+              "fr": "C'est vrai, tu as raison. Et quand on aura un peu d'argent, on pourra peut-être installer une cheminée, là dans le coin ?",
+              "vi": "Đúng, bạn nói phải. Và khi có chút tiền, có lẽ ta sẽ lắp được lò sưởi ở góc kia?"
+            },
+            {
+              "who": "A",
+              "fr": "Et pour la cuisine et la salle de bains ?",
+              "vi": "Còn nhà bếp và phòng tắm thì sao?"
+            },
+            {
+              "who": "B",
+              "fr": "Écoute, ça, on verra plus tard ! On changera peut-être la cuisine dans un an ou deux mais pas tout de suite ! Ça va faire beaucoup de dépenses.",
+              "vi": "Nghe này, chuyện đó để sau tính! Có lẽ một hai năm nữa ta đổi nhà bếp nhưng chưa phải ngay! Sẽ tốn rất nhiều tiền."
+            },
+            {
+              "who": "A",
+              "fr": "Bon, alors, qu'est-ce qu'on fait ? On l'achète ou pas ?",
+              "vi": "Vậy, ta làm sao đây? Mua hay không?"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu ý chính: họ đang cân nhắc mua một căn hộ",
+            "Mình tìm được 2 câu có si và 2 câu có quand trong hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Découvrez: hiểu hội thoại",
+          "say": [
+            "Trả lời các câu hỏi sau bằng cách xem lại hội thoại ở bước trước.",
+            "1) Ai nói? Hai người (có thể là vợ chồng hoặc đôi bạn). 2) Ở đâu? Trong một căn hộ định mua. 3) Họ làm gì? Xem và bàn về căn hộ. 4) Chủ đề thảo luận: có nên mua và phải sửa gì.",
+            "5) Việc sửa làm NGAY: sơn lại tường, phá bức tường giữa phòng khách và phòng ăn. 6) Việc làm SAU: lắp lò sưởi (khi có tiền), đổi nhà bếp và phòng tắm (một hai năm nữa).",
+            "Câu hỏi nhỏ: \"**Si on achète cet appartement, il faudra faire des travaux**\" và \"**Si on supprime le mur entre ces deux pièces, ça fera un grand salon**\" — ai nói câu nào? Câu đầu là người B, câu sau là người A."
+          ],
+          "checklist": [
+            "Mình nói được việc làm ngay và việc làm sau",
+            "Mình nhận ra cấu trúc Si + présent, futur trong câu"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Ngữ pháp 1: Si + présent, futur",
+          "say": [
+            "Để nói điều kiện có thể xảy ra, tiếng Pháp dùng: **Si + présent, futur**. Vế **si** ở hiện tại, vế chính ở tương lai.",
+            "Điểm khác tiếng Việt: tiếng Việt \"nếu… sẽ…\" nên dễ dùng **futur** cả hai vế. Tiếng Pháp {đỏ:KHÔNG} dùng **futur** sau **si**. :no: Si j'achètera… :ok: **Si j'achète**…",
+            "Chú ý: **si + il/ils → s'il/s'ils**. Cũng có các **futur** bất quy tắc: **il faut → il faudra**, **voir → on verra**."
+          ],
+          "table": {
+            "head": [
+              "Si + présent",
+              "futur"
+            ],
+            "rows": [
+              [
+                "Si on supprime le mur entre ces deux pièces,",
+                "ça fera un grand salon."
+              ],
+              [
+                "Si on n'aime pas la couleur des murs,",
+                "on la changera."
+              ],
+              [
+                "Si j'ai de l'argent,",
+                "j'achèterai une moto."
+              ],
+              [
+                "Si tu achètes cet appartement,",
+                "tu changeras la salle de bains."
+              ],
+              [
+                "Si j'achète cet appartement,",
+                "je changerai la cuisine."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si on l'achète, il faudra faire des travaux.",
+              "vi": "Nếu mua nó thì sẽ phải sửa nhà."
+            }
+          ],
+          "grammar": "a1.grammar.sifutur",
+          "checklist": [
+            "Mình nhớ: sau si dùng présent, không dùng futur",
+            "Mình nhớ si + il → s'il"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Luyện: đặt câu với si",
+          "say": [
+            "Luyện các bài của sách: **Imitez** (bắt chước câu mẫu), **Faites des phrases** (đặt câu) và **Et si… et si…** (nối hai vế). Nhớ: :warn: vế **si** dùng {xanh:**présent**}."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.35",
+            "set": "dk"
+          }
+        },
+        {
+          "id": "s7",
+          "title": "Ngữ pháp 2: Quand + futur (chỉ thời điểm)",
+          "say": [
+            "**Quand + futur** dùng khi việc chắc chắn sẽ xảy ra, chỉ chưa biết khi nào: \"khi… thì…\". ==Cả hai vế đều ở **futur**.==",
+            "Khác với **si**: **Si + présent, futur** (việc có thể xảy ra hoặc không). **Quand + futur, futur** (việc chắc chắn xảy ra).",
+            "Ví dụ trong sách: **Quand on aura un peu d'argent, on pourra installer une cheminée**. **Quand je finirai mes études universitaires, je trouverai un emploi**.",
+            "Gốc **futur** hay gặp: **avoir → aur-**, **être → ser-**, **pouvoir → pourr-**, **aller → ir-**, **faire → fer-**, **voir → verr-**."
+          ],
+          "table": {
+            "head": [
+              "Quand + futur",
+              "futur"
+            ],
+            "rows": [
+              [
+                "Quand on aura un peu d'argent,",
+                "on pourra peut-être installer une cheminée."
+              ],
+              [
+                "Quand on pourra,",
+                "on mettra de nouvelles fenêtres."
+              ],
+              [
+                "Quand on pourra,",
+                "on changera la cuisine."
+              ],
+              [
+                "Quand je finirai mes études universitaires,",
+                "je trouverai un emploi."
+              ]
+            ]
+          },
+          "grammar": "a1.grammar.quandfutur",
+          "checklist": [
+            "Mình nhớ: quand đi với futur ở cả hai vế",
+            "Mình phân biệt được quand (chắc chắn) và si (có thể)"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Luyện: D'accord, mais quand ?",
+          "say": [
+            "Bài \"**D'accord, mais quand ?**\": bạn trả lời bằng cách đặt điều kiện thời gian. Ví dụ: \"**Maman, je peux partir en vacances avec mes copains ?**\" → \"**Tu pourras partir en vacances avec tes copains quand tu seras grand**.\"",
+            "Chú ý đổi đại từ theo người nói: **mes → tes**, **ma → ta**, **je → tu**."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.35",
+            "set": "quand"
+          }
+        },
+        {
+          "id": "s9",
+          "title": "Luyện: Trouver des excuses (từ chối)",
+          "say": [
+            "Bài \"**Trouver des excuses**\": trả lời phủ định cho câu hỏi có **si**. Ví dụ: \"**Si tu achètes cet appartement, tu changeras la salle de bains ?**\" → \"**Non, je ne la changerai pas**. **Elle est très bien**.\"",
+            "Các ý có thể dùng thêm lời giải thích: \"**Elle est très bien**.\" / \"**Ça va coûter trop cher**.\" / \"**Je changerai la cuisine**.\"",
+            "Nhớ: **ne … pas** bao quanh động từ; **ne → n'** trước nguyên âm; **du/de la/des → de** sau phủ định."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.35",
+            "set": "phunh"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Savoir dire + ôn từ vựng",
+          "say": [
+            "Hai chức năng giao tiếp của bài:",
+            "1) Nói điều kiện: **Si on l'achète, il faudra faire des travaux**.",
+            "2) Nói dự định, kế hoạch: **Quand on aura un peu d'argent, on pourra peut-être installer une cheminée**.",
+            "Làm bài điền từ để ôn từ vựng. Lưu ý: câu 1 của bài \"**Complétez**\" trong tài liệu bị mất chữ nên app dựng lại; nếu khác lớp, bạn cứ theo thầy cô."
+          ],
+          "examples": [
+            {
+              "fr": "Si on l'achète, il faudra faire des travaux.",
+              "vi": "Nếu mua nó thì sẽ phải sửa nhà."
+            },
+            {
+              "fr": "Quand on aura un peu d'argent, on pourra peut-être installer une cheminée.",
+              "vi": "Khi có chút tiền, có lẽ ta sẽ lắp được lò sưởi."
+            }
+          ],
+          "practice": {
+            "lesson": "a1.lesson.35",
+            "set": "lexique"
+          }
+        },
+        {
+          "id": "s11",
+          "title": "Phát âm: các nguyên âm tròn môi",
+          "say": [
+            "Mục **Prononcez** của bài: các nguyên âm tròn môi **[y]**, **[u]**, **[ø]**, **[œ]**, **[o]**, **[ɔ]**, **[ə]**. Tròn môi và đưa về phía trước khi đọc.",
+            "Luyện đọc to các câu sau, chậm rồi nhanh dần.",
+            "Mẹo: **[y]** (**tu**) tròn môi như nói \"u\" nhưng lưỡi ở vị trí \"i\". **[u]** (**tout**) tròn môi, lưỡi lùi về sau."
+          ],
+          "examples": [
+            {
+              "fr": "Tu es heureux ?",
+              "vi": "Bạn có hạnh phúc không?"
+            },
+            {
+              "fr": "On peut se retrouver au port à deux heures.",
+              "vi": "Ta có thể gặp lại nhau ở bến cảng lúc hai giờ."
+            },
+            {
+              "fr": "Tout est bon chez eux.",
+              "vi": "Mọi thứ ở nhà họ đều ngon."
+            },
+            {
+              "fr": "Tu es venu au bureau pour me voir ?",
+              "vi": "Bạn đã đến văn phòng để gặp tôi à?"
+            },
+            {
+              "fr": "Il faut d'abord trouver un jour et une heure pour le rendez-vous.",
+              "vi": "Trước hết phải tìm một ngày và một giờ cho cuộc hẹn."
+            }
+          ],
+          "checklist": [
+            "Mình đã đọc to 5 câu trên",
+            "Mình tròn môi khi đọc [y] và [u]"
+          ]
+        },
+        {
+          "id": "s12",
+          "title": "Viết: La maison de mes rêves",
+          "say": [
+            "Bài viết **La maison de mes rêves** của sách: tả ngôi nhà mơ ước bằng **Si** / **Quand + futur**. Ví dụ: \"**Si je peux, plus tard, j'achèterai une maison au bord de la mer, une maison avec une piscine…**\"",
+            "Hãy viết 4–5 câu về ngôi nhà bạn mơ ước. Gợi ý khung:",
+            "- **Quand j'aurai assez d'argent, j'achèterai une maison…**",
+            "- **Si je trouve un bon emploi, je changerai d'appartement**.",
+            "- **Dans ma maison, il y aura… (le salon, la cuisine, un grand jardin)**.",
+            "Dán câu bạn viết vào nút \"Hỏi thầy\" để được sửa lỗi."
+          ],
+          "checklist": [
+            "Mình đã viết ít nhất 4 câu có si hoặc quand",
+            "Mình đã kiểm tra: sau si là présent, sau quand là futur"
+          ]
+        },
+        {
+          "id": "s13",
+          "title": "Ôn tập cuối bài",
+          "say": [
+            "Ôn lại: **Si + présent, futur** (có thể xảy ra) — **Quand + futur, futur** (chắc chắn sẽ xảy ra). Luyện thêm bằng bộ bài tập ngữ pháp **Quand + futur**."
+          ],
+          "checklist": [
+            "Mình nói được khác nhau giữa si và quand",
+            "Mình dùng đúng gốc futur: aur-, ser-, pourr-, ir-, fer-, verr-, faudr-"
+          ],
+          "grammar": "a1.grammar.quandfutur",
+          "practice": {
+            "grammar": "a1.grammar.quandfutur"
+          }
         }
       ]
     }

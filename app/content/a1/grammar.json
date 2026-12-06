@@ -3493,6 +3493,774 @@
           }
         }
       ]
+    },
+    {
+      "id": "a1.grammar.quandfutur",
+      "title_vi": "Chỉ thời điểm: Quand + futur (khi… thì…)",
+      "title_fr": "Le moment : quand + futur",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Dùng khi nào? Quand + futur (chỉ thời điểm)",
+          "p": [
+            "Quand + futur dùng để nói THỜI ĐIỂM của một việc trong tương lai: \"khi… thì…\". Người nói tin chắc việc đó sẽ xảy ra, chỉ chưa biết đúng lúc nào. Ví dụ: Quand on aura un peu d'argent, on pourra installer une cheminée (Khi có chút tiền, ta sẽ có thể lắp lò sưởi).",
+            "Công thức: Quand + chủ ngữ + futur simple, chủ ngữ + futur simple. Cả hai vế đều ở tương lai đơn (futur simple).",
+            "Điểm khác tiếng Việt: tiếng Việt không chia thì nên \"Khi tôi có tiền, tôi sẽ mua\" nghe tự nhiên. Tiếng Pháp bắt buộc đặt cả vế quand ở futur: Quand j'aurai de l'argent, j'achèterai… Không nói \"Quand j'ai de l'argent, j'achèterai\" khi nói về một việc tương lai cụ thể.",
+            "Điểm khác với si (bài Si + présent, futur): vế si dùng présent, còn vế quand dùng futur."
+          ],
+          "table": {
+            "head": [
+              "Mệnh đề quand",
+              "Thì",
+              "Mệnh đề chính",
+              "Thì"
+            ],
+            "rows": [
+              [
+                "Quand on aura un peu d'argent",
+                "futur simple",
+                "on pourra installer une cheminée",
+                "futur simple"
+              ],
+              [
+                "Quand on pourra",
+                "futur simple",
+                "on changera la cuisine",
+                "futur simple"
+              ],
+              [
+                "Quand je finirai mes études",
+                "futur simple",
+                "je trouverai un emploi",
+                "futur simple"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand on aura un peu d'argent, on pourra installer une cheminée.",
+              "vi": "Khi có chút tiền, chúng ta sẽ có thể lắp lò sưởi."
+            },
+            {
+              "fr": "Quand on pourra, on changera la cuisine.",
+              "vi": "Khi có thể, chúng ta sẽ đổi nhà bếp."
+            },
+            {
+              "fr": "Quand je finirai mes études universitaires, je trouverai un emploi.",
+              "vi": "Khi tôi học xong đại học, tôi sẽ tìm việc."
+            }
+          ]
+        },
+        {
+          "h": "2. Thứ tự hai mệnh đề và dấu phẩy",
+          "p": [
+            "Mệnh đề quand có thể đứng trước hoặc sau mệnh đề chính. Quy tắc dấu phẩy giống si: quand đứng đầu thì có dấu phẩy, quand đứng sau thì không có.",
+            "Quand đứng trước: Quand je serai grand, je serai médecin.",
+            "Quand đứng sau: Je serai médecin quand je serai grand.",
+            "Ý nghĩa giống nhau; đặt mệnh đề nào trước là nhấn mạnh phần đó."
+          ],
+          "table": {
+            "head": [
+              "Thứ tự",
+              "Ví dụ",
+              "Dấu phẩy"
+            ],
+            "rows": [
+              [
+                "Quand trước",
+                "Quand on aura un peu d'argent, on changera la cuisine.",
+                "Có"
+              ],
+              [
+                "Quand sau",
+                "On changera la cuisine quand on aura un peu d'argent.",
+                "Không có"
+              ],
+              [
+                "Quand trước",
+                "Quand tu seras grand, tu pourras partir en vacances.",
+                "Có"
+              ],
+              [
+                "Quand sau",
+                "Tu pourras partir en vacances quand tu seras grand.",
+                "Không có"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand nous aurons le temps, nous visiterons Paris.",
+              "vi": "Khi có thời gian, chúng tôi sẽ thăm Paris."
+            },
+            {
+              "fr": "Nous visiterons Paris quand nous aurons le temps.",
+              "vi": "Chúng tôi sẽ thăm Paris khi có thời gian."
+            },
+            {
+              "fr": "Je t'appellerai quand j'arriverai.",
+              "vi": "Tôi sẽ gọi bạn khi tôi đến nơi."
+            }
+          ]
+        },
+        {
+          "h": "3. Cách tạo futur simple (nhắc lại) và các gốc bất quy tắc",
+          "p": [
+            "Phần lớn động từ: nguyên mẫu + đuôi -ai, -as, -a, -ons, -ez, -ont. Nhóm -re bỏ e cuối: prendre → je prendrai.",
+            "Bài này có nhiều động từ bất quy tắc quen thuộc ở mệnh đề quand: avoir → aur- (on aura), être → ser- (tu seras), pouvoir → pourr- (on pourra), aller → ir- (j'irai), faire → fer- (ça fera), venir → viendr-, voir → verr- (on verra), savoir → saur-, vouloir → voudr-, devoir → devr-.",
+            "Falloir (cần phải) chỉ có ngôi il: il faut → il faudra (sẽ cần). Đây là điều sách ghi \"autres futurs irréguliers\": il faut → il faudra, voir → on verra.",
+            "Nhóm -er có biến đổi chính tả: acheter → j'achèterai, appeler → j'appellerai, envoyer → j'enverrai, emmener → j'emmènerai.",
+            "Nhắc nhớ: đuôi futur luôn là -ai, -as, -a, -ons, -ez, -ont, kể cả động từ bất quy tắc."
+          ],
+          "table": {
+            "head": [
+              "Động từ",
+              "Futur (on / tu)",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "avoir",
+                "on aura / tu auras",
+                "sẽ có"
+              ],
+              [
+                "être",
+                "on sera / tu seras",
+                "sẽ là, sẽ ở"
+              ],
+              [
+                "pouvoir",
+                "on pourra / tu pourras",
+                "sẽ có thể"
+              ],
+              [
+                "faire",
+                "ça fera / tu feras",
+                "sẽ làm, sẽ thành"
+              ],
+              [
+                "falloir",
+                "il faudra",
+                "sẽ cần phải"
+              ],
+              [
+                "voir",
+                "on verra / tu verras",
+                "sẽ thấy, sẽ xem sao"
+              ],
+              [
+                "installer",
+                "on installera",
+                "sẽ lắp đặt"
+              ],
+              [
+                "mettre",
+                "on mettra / tu mettras",
+                "sẽ đặt, sẽ lắp"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand on aura un peu d'argent, on pourra installer une cheminée.",
+              "vi": "Khi có chút tiền, ta sẽ lắp được lò sưởi."
+            },
+            {
+              "fr": "Ça, on verra plus tard !",
+              "vi": "Chuyện đó thì để sau sẽ tính!"
+            },
+            {
+              "fr": "Quand il fera beau, nous irons à la plage.",
+              "vi": "Khi trời đẹp, chúng ta sẽ đi biển."
+            }
+          ]
+        },
+        {
+          "h": "4. Từ chỉ thời điểm trong tương lai",
+          "p": [
+            "Mệnh đề quand thường đi với các từ chỉ thời gian. Học thuộc để dùng cùng: demain (ngày mai), après-demain (ngày kia), plus tard (sau này), bientôt (sắp), tout de suite (ngay bây giờ), un jour (một ngày nào đó), la semaine prochaine (tuần sau), dans un an (một năm nữa).",
+            "Dans + khoảng thời gian = sau khoảng thời gian đó, tính từ bây giờ: dans un an ou deux (một hai năm nữa), dans deux heures (hai giờ nữa).",
+            "Pas tout de suite = chưa phải ngay bây giờ. Câu trong bài: On changera peut-être la cuisine dans un an ou deux mais pas tout de suite !"
+          ],
+          "table": {
+            "head": [
+              "Từ",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "demain",
+                "ngày mai",
+                "Demain, nous commencerons les travaux."
+              ],
+              [
+                "plus tard",
+                "sau này, lát nữa",
+                "On verra plus tard."
+              ],
+              [
+                "bientôt",
+                "sắp, chẳng bao lâu",
+                "Nous aurons bientôt un grand salon."
+              ],
+              [
+                "tout de suite",
+                "ngay lập tức",
+                "Je viens tout de suite."
+              ],
+              [
+                "dans un an",
+                "một năm nữa",
+                "On changera la cuisine dans un an."
+              ],
+              [
+                "un jour",
+                "một ngày nào đó",
+                "Un jour, j'aurai une maison au bord de la mer."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "On changera peut-être la cuisine dans un an ou deux, mais pas tout de suite.",
+              "vi": "Có lẽ một hai năm nữa ta sẽ đổi nhà bếp, nhưng chưa phải ngay."
+            },
+            {
+              "fr": "Nous commencerons les travaux demain.",
+              "vi": "Chúng tôi sẽ bắt đầu sửa nhà vào ngày mai."
+            },
+            {
+              "fr": "Plus tard, j'achèterai une maison.",
+              "vi": "Sau này tôi sẽ mua một ngôi nhà."
+            }
+          ]
+        },
+        {
+          "h": "5. Các từ nối tương tự cũng đi với futur",
+          "p": [
+            "Ngoài quand, các từ nối chỉ thời gian sau cũng dùng futur ở cả hai vế khi nói về tương lai: lorsque (khi, trang trọng hơn quand), dès que (ngay khi), aussitôt que (ngay khi, trang trọng), une fois que (một khi), tant que (chừng nào còn).",
+            "Cách dùng giống quand: từ nối + futur, futur. Dès que nhấn mạnh \"ngay sau khi\".",
+            "Lưu ý: ở trình độ cao hơn, khi việc A phải XONG trước việc B, người Pháp dùng thêm thì futur antérieur. Ở bài này chỉ dùng futur simple."
+          ],
+          "table": {
+            "head": [
+              "Từ nối",
+              "Nghĩa",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "quand",
+                "khi",
+                "Quand je serai là, je t'appellerai."
+              ],
+              [
+                "lorsque",
+                "khi (trang trọng)",
+                "Lorsque nous aurons le temps, nous voyagerons."
+              ],
+              [
+                "dès que",
+                "ngay khi",
+                "Dès que j'arriverai, je t'appellerai."
+              ],
+              [
+                "aussitôt que",
+                "ngay khi (trang trọng)",
+                "Aussitôt qu'il pourra, il partira."
+              ],
+              [
+                "tant que",
+                "chừng nào còn",
+                "Tant que tu seras là, je serai content."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Dès que j'arriverai, je t'écrirai.",
+              "vi": "Ngay khi tôi đến, tôi sẽ viết cho bạn."
+            },
+            {
+              "fr": "Lorsque nous aurons de l'argent, nous achèterons une maison.",
+              "vi": "Khi có tiền, chúng tôi sẽ mua nhà."
+            },
+            {
+              "fr": "Tant que tu seras là, je ne partirai pas.",
+              "vi": "Chừng nào bạn còn ở đó, tôi sẽ không đi."
+            }
+          ]
+        },
+        {
+          "h": "6. Quand hay si?",
+          "p": [
+            "Quand: việc CHẮC CHẮN sẽ xảy ra, chỉ chưa biết khi nào. Si: việc CÓ THỂ xảy ra hoặc không. Hãy hỏi mình: \"việc này có chắc xảy ra không?\"",
+            "Quand + futur, futur: Quand je serai grand, je serai médecin (chắc chắn sẽ lớn). Si + présent, futur: Si je suis médecin, j'aurai beaucoup de travail (chưa chắc).",
+            "Có cặp câu giống nhau về hình thức nhưng khác nghĩa: Quand on achètera cet appartement… (chắc chắn sẽ mua) và Si on achète cet appartement… (có thể mua, có thể không)."
+          ],
+          "table": {
+            "head": [
+              "",
+              "quand",
+              "si"
+            ],
+            "rows": [
+              [
+                "Ý nghĩa",
+                "chắc chắn xảy ra",
+                "có thể hoặc không"
+              ],
+              [
+                "Mệnh đề phụ",
+                "futur",
+                "présent"
+              ],
+              [
+                "Mệnh đề chính",
+                "futur",
+                "futur"
+              ],
+              [
+                "Ví dụ",
+                "Quand j'aurai de l'argent, j'achèterai une moto.",
+                "Si j'ai de l'argent, j'achèterai une moto."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand il fera beau, nous irons à la plage.",
+              "vi": "Khi trời đẹp (chắc sẽ có ngày đẹp), chúng ta sẽ đi biển."
+            },
+            {
+              "fr": "S'il fait beau, nous irons à la plage.",
+              "vi": "Nếu trời đẹp (chưa chắc), chúng ta sẽ đi biển."
+            },
+            {
+              "fr": "Quand tu seras grand, tu comprendras.",
+              "vi": "Khi lớn lên, con sẽ hiểu."
+            }
+          ]
+        },
+        {
+          "h": "7. Ngoại lệ: quand + présent (thói quen, điều luôn đúng)",
+          "p": [
+            "Quand + futur chỉ dùng cho việc trong tương lai, một lần cụ thể. Nếu nói thói quen, việc lặp lại hay điều luôn đúng (\"mỗi khi…\"), dùng présent ở cả hai vế: Quand il pleut, je reste à la maison (Mỗi khi mưa, tôi ở nhà).",
+            "Việc quá khứ lặp lại dùng imparfait ở cả hai vế: Quand j'étais petit, je jouais dans le jardin.",
+            "Cách nhận biết: có \"mỗi khi / luôn / thường\" hoặc đang kể thói quen thì présent (hay imparfait); có \"sẽ\" và là kế hoạch tương lai thì futur."
+          ],
+          "table": {
+            "head": [
+              "Ý nghĩa",
+              "Thì",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "Tương lai cụ thể",
+                "futur + futur",
+                "Quand j'arriverai, je t'appellerai."
+              ],
+              [
+                "Thói quen hiện tại",
+                "présent + présent",
+                "Quand j'arrive, je t'appelle."
+              ],
+              [
+                "Thói quen quá khứ",
+                "imparfait + imparfait",
+                "Quand j'arrivais, je t'appelais."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand il fait chaud, nous mangeons dehors.",
+              "vi": "Mỗi khi trời nóng, chúng tôi ăn ngoài trời."
+            },
+            {
+              "fr": "Quand nous aurons un jardin, nous mangerons dehors.",
+              "vi": "Khi có vườn, chúng tôi sẽ ăn ngoài trời."
+            },
+            {
+              "fr": "Quand j'étais petit, j'habitais à Hanoï.",
+              "vi": "Khi tôi còn nhỏ, tôi sống ở Hà Nội."
+            }
+          ]
+        },
+        {
+          "h": "8. Các dạng khác của mệnh đề chính",
+          "p": [
+            "Sau quand + futur, mệnh đề chính thường là futur simple. Nhưng cũng có thể là: impératif (lời khuyên, mệnh lệnh): Quand tu arriveras, téléphone-moi ! — futur proche (rất gần): Quand il rentrera, il va dormir. — pouvoir ở futur: Quand j'aurai le temps, je pourrai vous aider.",
+            "Với impératif: vế quand vẫn ở futur: Quand tu arriveras, appelle-moi.",
+            "Lời mời, đề nghị: Quand vous serez à Paris, venez nous voir !"
+          ],
+          "table": {
+            "head": [
+              "Mệnh đề quand",
+              "Mệnh đề chính",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "futur",
+                "futur",
+                "Quand on aura de l'argent, on changera la cuisine."
+              ],
+              [
+                "futur",
+                "impératif",
+                "Quand tu arriveras, appelle-moi."
+              ],
+              [
+                "futur",
+                "futur proche",
+                "Quand il rentrera, il va dormir."
+              ],
+              [
+                "futur",
+                "pouvoir",
+                "Quand j'aurai le temps, je pourrai vous aider."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand vous serez à Paris, venez nous voir !",
+              "vi": "Khi bạn đến Paris, hãy đến thăm chúng tôi nhé!"
+            },
+            {
+              "fr": "Quand tu auras fini, appelle-moi.",
+              "vi": "Khi con làm xong, hãy gọi bố/mẹ."
+            },
+            {
+              "fr": "Quand il rentrera, il va dormir.",
+              "vi": "Khi anh ấy về, anh ấy sẽ đi ngủ ngay."
+            }
+          ]
+        },
+        {
+          "h": "9. Peut-être (có lẽ) và vị trí của nó",
+          "p": [
+            "Trong bài có câu: on pourra peut-être installer une cheminée; on changera peut-être la cuisine. Peut-être diễn tả chưa chắc chắn, nghĩa \"có lẽ\".",
+            "Vị trí thường gặp nhất: ngay sau động từ chia: On changera peut-être la cuisine. Có động từ nguyên mẫu đi kèm thì peut-être đứng sau động từ chia, trước nguyên mẫu: On pourra peut-être installer une cheminée.",
+            "Ở đầu câu: dùng Peut-être que + câu: Peut-être qu'on changera la cuisine. (Văn viết trang trọng có thể đảo: Peut-être changera-t-on la cuisine.)",
+            "Câu phủ định: peut-être đứng sau động từ chia, thường đặt sau ne … pas hoặc tránh: On ne changera peut-être pas la cuisine."
+          ],
+          "table": {
+            "head": [
+              "Vị trí",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Sau động từ chia",
+                "On changera peut-être la cuisine.",
+                "Có lẽ ta sẽ đổi nhà bếp."
+              ],
+              [
+                "Trước nguyên mẫu",
+                "On pourra peut-être installer une cheminée.",
+                "Có lẽ ta sẽ lắp được lò sưởi."
+              ],
+              [
+                "Đầu câu",
+                "Peut-être qu'on changera la cuisine.",
+                "Có lẽ ta sẽ đổi nhà bếp."
+              ],
+              [
+                "Phủ định",
+                "On ne changera peut-être pas la cuisine.",
+                "Có lẽ ta sẽ không đổi nhà bếp."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand on aura un peu d'argent, on changera peut-être la cuisine.",
+              "vi": "Khi có chút tiền, có lẽ ta sẽ đổi nhà bếp."
+            },
+            {
+              "fr": "Peut-être qu'il viendra demain.",
+              "vi": "Có lẽ ngày mai anh ấy sẽ đến."
+            },
+            {
+              "fr": "Nous irons peut-être au cinéma ce soir.",
+              "vi": "Có lẽ tối nay chúng tôi sẽ đi xem phim."
+            }
+          ]
+        },
+        {
+          "h": "10. Câu khẳng định",
+          "p": [
+            "Công thức: Quand + chủ ngữ + futur, chủ ngữ + futur. Hai chủ ngữ có thể giống nhau (Quand je finirai, je partirai) hoặc khác nhau (Quand tu seras là, je serai content).",
+            "Có thể dùng nhiều mệnh đề quand nối bằng et: Quand tu auras fini et quand j'aurai le temps, nous sortirons.",
+            "Mẹo: đọc vế quand trước, nghĩ \"khi nào\", rồi nói \"sẽ làm gì\"."
+          ],
+          "table": {
+            "head": [
+              "Tình huống",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Cùng chủ ngữ",
+                "Quand je finirai mes études, je trouverai un emploi.",
+                "Khi học xong, tôi sẽ tìm việc."
+              ],
+              [
+                "Khác chủ ngữ",
+                "Quand tu seras grand, tu pourras partir en vacances.",
+                "Khi lớn, con sẽ được đi nghỉ."
+              ],
+              [
+                "Đảo thứ tự",
+                "On installera une cheminée quand on aura de l'argent.",
+                "Ta sẽ lắp lò sưởi khi có tiền."
+              ],
+              [
+                "Quand + on",
+                "Quand on aura le temps, on ira au cinéma.",
+                "Khi có thời gian, ta sẽ đi xem phim."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand j'aurai le temps, je retournerai au cinéma.",
+              "vi": "Khi có thời gian, tôi sẽ quay lại rạp phim."
+            },
+            {
+              "fr": "Quand tout le monde sera à table, tu commenceras à manger.",
+              "vi": "Khi mọi người đã ngồi vào bàn, con sẽ bắt đầu ăn."
+            },
+            {
+              "fr": "Quand vous arrêterez de rouler trop vite, vous pourrez prendre ma voiture.",
+              "vi": "Khi bạn thôi chạy xe quá nhanh, bạn sẽ được lấy xe của tôi."
+            }
+          ]
+        },
+        {
+          "h": "11. Câu phủ định",
+          "p": [
+            "Có thể phủ định ở vế quand, vế chính hoặc cả hai: ne … pas, ne … plus (không còn), ne … jamais, ne … rien, ne … personne. Ne → n' trước nguyên âm hoặc h câm.",
+            "Phủ định ở vế quand: Quand tu ne seras plus malade, tu pourras sortir.",
+            "Phủ định ở vế chính: Quand j'aurai de l'argent, je ne le dépenserai pas.",
+            "Sau phủ định, un/une/des/du/de la đổi thành de hoặc d': Quand on aura de l'argent → Quand on n'aura pas d'argent.",
+            "Với pas tout de suite (chưa phải ngay): ghi nhớ như một cụm: On changera la cuisine, mais pas tout de suite."
+          ],
+          "table": {
+            "head": [
+              "Kiểu phủ định",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Phủ định ở quand",
+                "Quand tu ne seras plus fatigué, nous sortirons.",
+                "Khi bạn không còn mệt, chúng ta sẽ ra ngoài."
+              ],
+              [
+                "Phủ định ở chính",
+                "Quand j'aurai de l'argent, je ne le dépenserai pas.",
+                "Khi có tiền, tôi sẽ không tiêu nó."
+              ],
+              [
+                "Cả hai vế",
+                "Quand il ne pleuvra plus, nous ne resterons pas ici.",
+                "Khi trời hết mưa, chúng tôi sẽ không ở lại đây."
+              ],
+              [
+                "Không ngay",
+                "On changera la cuisine, mais pas tout de suite.",
+                "Ta sẽ đổi nhà bếp, nhưng chưa phải ngay."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand nous n'aurons plus de dépenses, nous voyagerons.",
+              "vi": "Khi không còn chi phí, chúng tôi sẽ đi du lịch."
+            },
+            {
+              "fr": "Je ne partirai pas quand il pleuvra.",
+              "vi": "Tôi sẽ không đi khi trời mưa."
+            },
+            {
+              "fr": "On n'installera pas de cheminée tout de suite.",
+              "vi": "Chưa phải ngay ta sẽ lắp lò sưởi."
+            }
+          ]
+        },
+        {
+          "h": "12. Câu nghi vấn (đặt câu hỏi)",
+          "p": [
+            "Có hai tình huống khác nhau. (1) Quand là từ để hỏi \"khi nào?\". (2) Câu hỏi có mệnh đề quand bên trong.",
+            "(1) Quand = khi nào. Ba cách: lên giọng (Tu viendras quand ?), est-ce que (Quand est-ce que tu viendras ?), đảo chủ ngữ (Quand viendras-tu ? Quand viendra-t-il ? có -t- giữa hai nguyên âm).",
+            "(2) Câu hỏi có mệnh đề quand: mệnh đề quand vẫn là câu khẳng định (không đảo, không est-ce que). Chỉ mệnh đề chính được hỏi: Quand tu auras fini, que feras-tu ? Hoặc: Qu'est-ce que tu feras quand tu auras fini ?",
+            "Câu hỏi phủ định + trả lời \"có\": dùng si: Tu ne viendras pas quand j'aurai fini ? — Si, je viendrai."
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Tu viendras quand ?",
+                "Khi nào bạn đến?"
+              ],
+              [
+                "Est-ce que",
+                "Quand est-ce que tu viendras ?",
+                "Khi nào bạn đến?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Quand viendras-tu ?",
+                "Khi nào bạn đến?"
+              ],
+              [
+                "Đảo (il/elle/on)",
+                "Quand viendra-t-il ?",
+                "Khi nào anh ấy đến?"
+              ],
+              [
+                "Có mệnh đề quand",
+                "Quand tu auras fini, que feras-tu ?",
+                "Khi bạn xong, bạn sẽ làm gì?"
+              ],
+              [
+                "Có mệnh đề quand",
+                "Qu'est-ce que tu feras quand tu auras fini ?",
+                "Bạn sẽ làm gì khi bạn xong?"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand est-ce qu'on changera la cuisine ?",
+              "vi": "Khi nào ta sẽ đổi nhà bếp?"
+            },
+            {
+              "fr": "Quand on aura de l'argent, que changera-t-on d'abord ?",
+              "vi": "Khi có tiền, ta sẽ đổi gì trước?"
+            },
+            {
+              "fr": "Quand pourrons-nous installer une cheminée ?",
+              "vi": "Khi nào chúng ta có thể lắp lò sưởi?"
+            }
+          ]
+        },
+        {
+          "h": "13. Vài mẫu câu hữu ích",
+          "p": [
+            "Thay chủ ngữ, động từ và danh từ để tạo câu mới. Học thuộc các cụm \"nói về dự định\"."
+          ],
+          "table": {
+            "head": [
+              "Mục đích",
+              "Mẫu câu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Dự định",
+                "Quand j'aurai le temps, j'irai voir mes parents.",
+                "Khi có thời gian, tôi sẽ đi thăm bố mẹ."
+              ],
+              [
+                "Hứa hẹn",
+                "Quand tu seras grand, tu pourras conduire.",
+                "Khi con lớn, con sẽ được lái xe."
+              ],
+              [
+                "Hẹn sau",
+                "On verra plus tard.",
+                "Để sau sẽ tính."
+              ],
+              [
+                "Chưa ngay",
+                "Pas tout de suite, mais bientôt.",
+                "Chưa ngay, nhưng sắp rồi."
+              ],
+              [
+                "Có lẽ",
+                "On changera peut-être la cuisine dans un an ou deux.",
+                "Có lẽ một hai năm nữa ta sẽ đổi nhà bếp."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Quand je serai riche, j'aurai une maison au bord de la mer.",
+              "vi": "Khi giàu, tôi sẽ có một ngôi nhà bên bờ biển."
+            },
+            {
+              "fr": "Quand nous aurons des enfants, nous changerons d'appartement.",
+              "vi": "Khi có con, chúng tôi sẽ đổi căn hộ."
+            },
+            {
+              "fr": "Dès que possible, nous commencerons les travaux.",
+              "vi": "Ngay khi có thể, chúng tôi sẽ bắt đầu sửa nhà."
+            }
+          ]
+        },
+        {
+          "h": "14. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: dùng présent sau quand khi nói tương lai, vì tiếng Việt không chia thì. Sai: Quand j'ai de l'argent, j'achèterai. Đúng: Quand j'aurai de l'argent, j'achèterai.",
+            "Lỗi 2: nhầm với si. Si + présent, quand + futur. Hỏi mình: việc này chắc chắn xảy ra không?",
+            "Lỗi 3: chia sai gốc futur bất quy tắc: \"on avera\" thay vì on aura, \"on pouvra\" thay vì on pourra, \"on voira\" thay vì on verra.",
+            "Lỗi 4: quên dấu phẩy khi quand đứng đầu, hoặc thêm dấu phẩy thừa khi quand đứng sau.",
+            "Lỗi 5: đảo chủ ngữ trong mệnh đề quand. Sai: Quand aurons-nous de l'argent, on achètera… Đúng: Quand nous aurons de l'argent, nous achèterons…",
+            "Lỗi 6: đặt peut-être sai chỗ: \"On peut-être changera la cuisine\". Đúng: On changera peut-être la cuisine.",
+            "Lỗi 7: dùng quand + futur cho thói quen. Mỗi khi trời mưa: Quand il pleut, je reste à la maison (présent).",
+            "Mẹo tổng hợp: (1) Việc này ở tương lai và chắc chắn xảy ra? (2) Đã đặt futur ở CẢ HAI vế chưa? (3) Gốc bất quy tắc đúng chưa? (4) Dấu phẩy và vị trí peut-être đã đúng chưa?"
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng",
+              "Lý do"
+            ],
+            "rows": [
+              [
+                "Quand j'ai de l'argent, j'achèterai.",
+                "Quand j'aurai de l'argent, j'achèterai.",
+                "vế quand dùng futur"
+              ],
+              [
+                "Quand j'aurai de l'argent, j'achète.",
+                "Quand j'aurai de l'argent, j'achèterai.",
+                "vế chính cũng futur"
+              ],
+              [
+                "On avera / on pouvra / on voira",
+                "On aura / on pourra / on verra",
+                "gốc futur bất quy tắc"
+              ],
+              [
+                "On peut-être changera la cuisine.",
+                "On changera peut-être la cuisine.",
+                "peut-être sau động từ chia"
+              ],
+              [
+                "Quand il pleuvra, je reste ici (thói quen)",
+                "Quand il pleut, je reste ici.",
+                "thói quen dùng présent"
+              ]
+            ]
+          }
+        }
+      ]
     }
   ]
 }

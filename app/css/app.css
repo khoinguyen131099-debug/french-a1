@@ -402,3 +402,9 @@ button.ai-btn:hover,button.ai-btn:focus-visible{border-color:var(--accent);outli
 .lesson-bar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:.2rem 0 .8rem}.lesson-bar span{display:block;height:100%;background:var(--accent)}
 .lesson-say{border-left:4px solid var(--accent);background:var(--accent-soft)}.lesson-who{font-weight:700;color:var(--accent);margin:0 0 .3rem}
 .lesson-nav{flex-wrap:wrap}
+
+/* Định dạng chữ trong nội dung (core/rich.js) */
+.rc-red{color:var(--bad,#c0392b);font-weight:600}.rc-blue{color:#1f5fbf;font-weight:600}.rc-green{color:var(--good,#1e8449);font-weight:600}
+.rc-orange{color:#c76a00;font-weight:600}.rc-purple{color:#7d3c98;font-weight:600}.rc-gray{color:#6b7280}
+mark{background:#fff2a8;color:inherit;padding:0 .15em;border-radius:3px}
+@media (prefers-color-scheme:dark){.rc-red{color:#ff8a80}.rc-blue{color:#8ab4ff}.rc-green{color:#7bdc9a}.rc-orange{color:#ffb86b}.rc-purple{color:#d7a8ff}.rc-gray{color:#a1a8b3}mark{background:#6b5d00;color:#fff}}
