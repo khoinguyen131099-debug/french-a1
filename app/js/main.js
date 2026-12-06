@@ -14,6 +14,7 @@ import { renderReview } from './views/review.js';
 import { renderRetry } from './views/retry.js';
 import { renderMistakes } from './views/mistakes.js';
 import { mountSearch } from './views/search.js';
+import { renderLessons } from './views/lessons.js';
 import { openAI } from './views/ai-chat.js';
 
 // Đường dẫn dạng #/<tên>/<tham số...>. NAV cho biết thẻ điều hướng nào sáng lên.
@@ -23,6 +24,7 @@ const routes = {
   flashcards: { view: renderFlashcards, nav: '/study' },
   grammar: { view: renderGrammar, nav: '/study' },
   verbs: { view: renderVerbs, nav: '/study' },
+  lessons: { view: renderLessons, nav: '/lessons' },
   practice: { view: renderPractice, nav: '/study' },
   today: { view: renderToday, nav: '/study' },
   review: { view: renderReview, nav: '/study' },

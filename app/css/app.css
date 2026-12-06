@@ -396,3 +396,9 @@ button.ai-btn:hover,button.ai-btn:focus-visible{border-color:var(--accent);outli
 .ai-err-r{display:flex;flex-direction:column;padding:.3rem 0;border-bottom:1px solid var(--line);font-size:.9rem;word-break:break-word}
 .ai-err-raw{white-space:pre-wrap;word-break:break-all;font-size:.75rem;max-height:180px;overflow:auto;background:color-mix(in srgb,var(--fg) 5%,transparent);padding:.5rem;border-radius:8px}
 .ai-det-retry{justify-self:start;margin-top:.3rem}
+
+/* Leçon: thầy dẫn từng bước */
+.lesson-steps{padding-left:1.2rem}.lesson-steps li{margin:.3rem 0}.lesson-done{color:var(--good);font-weight:700}
+.lesson-bar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:.2rem 0 .8rem}.lesson-bar span{display:block;height:100%;background:var(--accent)}
+.lesson-say{border-left:4px solid var(--accent);background:var(--accent-soft)}.lesson-who{font-weight:700;color:var(--accent);margin:0 0 .3rem}
+.lesson-nav{flex-wrap:wrap}

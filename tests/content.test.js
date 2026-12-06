@@ -17,7 +17,7 @@ const vocab = byType('vocab');
 test('manifest: mỗi gói có file, cấp độ và loại hợp lệ', () => {
   for (const p of manifest.packs) {
     assert.ok(['A1', 'A2', 'B1', 'B2'].includes(p.level), p.id);
-    assert.ok(['vocab', 'grammar', 'verbs', 'exercises'].includes(p.type), p.id);
+    assert.ok(['vocab', 'grammar', 'verbs', 'exercises', 'lessons'].includes(p.type), p.id);
   }
 });
 

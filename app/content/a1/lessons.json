@@ -1,0 +1,216 @@
+{
+  "items": [
+    {
+      "id": "a1.lesson.mau",
+      "title_vi": "Leçon mẫu: Căn hộ mới (nếu… thì…)",
+      "title_fr": "Leçon mẫu : Un nouvel appartement — Si + présent, futur",
+      "minutes": 25,
+      "summary": "Bài mẫu để xem cách một Leçon được thầy dẫn từng bước. Khi bạn gửi tài liệu Leçon thật, bài mẫu này có thể được thay hoặc xóa.",
+      "goals": [
+        "Nói được kế hoạch có điều kiện về một căn hộ: nếu… thì…",
+        "Dùng Si + présent, futur ở câu khẳng định, phủ định và nghi vấn",
+        "Nhớ s'il, gốc futur bất quy tắc và dấu phẩy"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Mục tiêu của bài",
+          "say": [
+            "Chào bạn! Hôm nay mình học cách nói \"nếu… thì…\" khi bàn về một căn hộ mới: nếu có tiền, mua nhà; nếu không thích màu tường, đổi màu.",
+            "Bài có 8 bước. Bước nào chưa hiểu, cứ bấm \"Hỏi thầy\" hoặc quay lại bước trước. Làm chậm mà chắc nhé."
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ mới về căn hộ",
+          "say": [
+            "Trước hết là từ mới. Đọc to từng từ, bấm \"Nghe\" nếu cần, rồi che nghĩa và tự nhớ lại."
+          ],
+          "words": [
+            {
+              "fr": "un appartement",
+              "vi": "căn hộ"
+            },
+            {
+              "fr": "une pièce",
+              "vi": "một phòng"
+            },
+            {
+              "fr": "un mur",
+              "vi": "bức tường"
+            },
+            {
+              "fr": "un salon",
+              "vi": "phòng khách"
+            },
+            {
+              "fr": "une couleur",
+              "vi": "màu sắc"
+            },
+            {
+              "fr": "une salle de bains",
+              "vi": "phòng tắm"
+            },
+            {
+              "fr": "une cuisine",
+              "vi": "nhà bếp"
+            },
+            {
+              "fr": "de l'argent (m.)",
+              "vi": "tiền",
+              "note": "Sau phủ định đổi thành d'argent: je n'ai pas d'argent."
+            },
+            {
+              "fr": "supprimer",
+              "vi": "xóa bỏ, phá bỏ"
+            },
+            {
+              "fr": "changer",
+              "vi": "đổi, thay"
+            },
+            {
+              "fr": "acheter",
+              "vi": "mua",
+              "note": "Có è: j'achète, j'achèterai."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Nhìn các câu mẫu",
+          "say": [
+            "Đọc 3 câu dưới đây. Hãy tìm: động từ sau si ở thì nào? động từ ở vế còn lại ở thì nào?",
+            "Gợi ý: sau si là thì hiện tại (supprime, aime, ai), vế kia là tương lai (fera, changera, achèterai)."
+          ],
+          "examples": [
+            {
+              "fr": "Si on supprime le mur entre ces deux pièces, ça fera un grand salon.",
+              "vi": "Nếu phá bức tường giữa hai phòng này thì sẽ thành một phòng khách lớn."
+            },
+            {
+              "fr": "Si on n'aime pas la couleur des murs, on la changera.",
+              "vi": "Nếu không thích màu tường, ta sẽ đổi nó."
+            },
+            {
+              "fr": "Si j'ai de l'argent, j'achèterai une moto.",
+              "vi": "Nếu tôi có tiền, tôi sẽ mua một chiếc xe máy."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Công thức và ngoại lệ chính",
+          "say": [
+            "Công thức: Si + chủ ngữ + présent, chủ ngữ + futur. Tiếng Việt nói \"nếu… sẽ…\" nên dễ dùng futur ở cả hai vế, nhưng tiếng Pháp chỉ dùng futur ở vế chính.",
+            "Ngoại lệ cần nhớ: si rút gọn thành s'il / s'ils (không rút gọn trước elle, on). Si đứng đầu thì có dấu phẩy."
+          ],
+          "table": {
+            "head": [
+              "Mệnh đề có si",
+              "Mệnh đề chính"
+            ],
+            "rows": [
+              [
+                "présent: Si j'ai de l'argent",
+                "futur: j'achèterai une moto"
+              ],
+              [
+                "présent: Si tu achètes cet appartement",
+                "futur: tu changeras la salle de bains"
+              ],
+              [
+                "présent: S'il pleut",
+                "futur: nous resterons à la maison"
+              ]
+            ]
+          },
+          "grammar": "a1.grammar.sifutur"
+        },
+        {
+          "id": "s5",
+          "title": "Khẳng định, phủ định, nghi vấn",
+          "say": [
+            "Ba dạng câu, mỗi dạng một ví dụ. Phủ định: ne … pas quanh động từ, và sau phủ định un/une/de l' thành de/d'. Nghi vấn: chỉ vế chính được hỏi, vế si vẫn là câu khẳng định."
+          ],
+          "examples": [
+            {
+              "fr": "Si j'achète cet appartement, je changerai la cuisine.",
+              "vi": "Khẳng định: Nếu tôi mua căn hộ này, tôi sẽ đổi nhà bếp."
+            },
+            {
+              "fr": "Si je n'ai pas d'argent, je n'achèterai pas de moto.",
+              "vi": "Phủ định: Nếu không có tiền, tôi sẽ không mua xe máy."
+            },
+            {
+              "fr": "Si tu achètes cet appartement, que changeras-tu ?",
+              "vi": "Nghi vấn: Nếu bạn mua căn hộ này, bạn sẽ đổi gì?"
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Hội thoại ngắn",
+          "say": [
+            "Nghe và đọc to hội thoại. Chú ý mỗi câu có si đều dùng présent sau si."
+          ],
+          "lines": [
+            {
+              "who": "Marie",
+              "fr": "Alors, tu achètes cet appartement ?",
+              "vi": "Vậy bạn mua căn hộ này chứ?"
+            },
+            {
+              "who": "Paul",
+              "fr": "Si j'ai assez d'argent, je l'achèterai.",
+              "vi": "Nếu tôi đủ tiền, tôi sẽ mua nó."
+            },
+            {
+              "who": "Marie",
+              "fr": "Et si tu n'aimes pas la couleur des murs, que feras-tu ?",
+              "vi": "Còn nếu bạn không thích màu tường thì bạn sẽ làm gì?"
+            },
+            {
+              "who": "Paul",
+              "fr": "Si je n'aime pas la couleur, je la changerai.",
+              "vi": "Nếu tôi không thích màu, tôi sẽ đổi nó."
+            },
+            {
+              "who": "Marie",
+              "fr": "Et si tu supprimes le mur entre les deux pièces ?",
+              "vi": "Còn nếu bạn phá bức tường giữa hai phòng?"
+            },
+            {
+              "who": "Paul",
+              "fr": "Si je supprime le mur, ça fera un grand salon !",
+              "vi": "Nếu tôi phá tường, sẽ thành một phòng khách lớn!"
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập",
+          "say": [
+            "Xem ví dụ mẫu trước, rồi tự làm bài. Sai cũng không sao: app sẽ giải thích từng lỗi."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.sifutur"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Tổng kết",
+          "say": [
+            "Giỏi lắm! Tự kiểm tra lại xem bạn đã làm được các việc sau chưa. Chưa chắc việc nào thì quay lại bước tương ứng hoặc bấm \"Hỏi thầy\"."
+          ],
+          "checklist": [
+            "Sau si tôi dùng présent, vế chính dùng futur",
+            "Tôi viết đúng s'il, s'ils và nhớ si elle, si on",
+            "Tôi nhớ gốc futur bất quy tắc: serai, aurai, irai, ferai, pourrai, viendrai, verrai",
+            "Tôi biết đặt dấu phẩy khi si đứng đầu, bỏ dấu phẩy khi si đứng sau",
+            "Tôi biết phủ định (ne … pas, de/d') và đặt câu hỏi ở vế chính"
+          ]
+        }
+      ]
+    }
+  ]
+}

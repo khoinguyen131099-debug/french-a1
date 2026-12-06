@@ -819,6 +819,37 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.click('[data-testid=ask-ai-open]'); await page.waitForSelector('[data-testid=ai-sheet]');
   await page.keyboard.press('z'); check('máy tính: khung chat AI đang mở thì không tự mở tìm kiếm', !(await page.locator('[data-testid=search-panel]').isVisible()));
   await page.keyboard.press('Escape'); await page.waitForSelector('[data-testid=ai-sheet]', { state: 'detached' });
+  // Tab Leçon: chọn bài, thầy dẫn từng bước
+  await page.evaluate(async () => { const d = await import('/js/core/db.js'); await d.setMeta('ai-settings', null); await d.setMeta('ai-het', {}); }); // xóa key giả của phần chat AI phía trên
+  await page.goto(BASE + '#/'); await page.reload(); await page.waitForSelector('.nav a'); // tải lại để khung chat AI không còn key giả của phần trên
+  check('tab Leçon có trong thanh điều hướng', (await page.locator('.nav a[data-route="/lessons"]').count()) === 1);
+  await page.click('[data-testid=nav-lessons]'); await page.waitForSelector('[data-testid=lesson-tile]');
+  check('tab Leçon: liệt kê Leçon để chọn, tab được tô đậm', (await page.locator('[data-testid=lesson-tile]').count()) >= 1 && (await page.getAttribute('[data-testid=nav-lessons]', 'aria-current')) === 'page');
+  await page.click('[data-testid=lesson-tile]'); await page.waitForSelector('[data-testid=lesson-start]');
+  check('Leçon: trang tổng quan có mục tiêu và lộ trình các bước', (await page.locator('[data-testid=lesson-steps] li').count()) >= 5);
+  await page.click('[data-testid=lesson-start]'); await page.waitForSelector('[data-testid=lesson-say]');
+  check('Leçon: bước 1 hiện lời thầy và tiến độ "Bước 1/…"', /^Bước 1\//.test(await page.textContent('[data-testid=lesson-progress]')) && (await page.textContent('[data-testid=lesson-say]')).includes('Thầy nói'));
+  await page.click('[data-testid=lesson-next]'); await page.waitForSelector('[data-testid=lesson-words]');
+  check('Leçon: bước 2 hiện từ mới; có nút Bước trước', (await page.locator('[data-testid=lesson-prev]').count()) === 1 && (await page.locator('[data-testid=lesson-words] li').count()) >= 5);
+  await page.click('[data-testid=lesson-ask]'); await page.waitForSelector('[data-testid=ai-sheet]');
+  const thayPrompt = await page.inputValue('[data-testid=ai-input]');
+  check('Leçon: "Hỏi thầy" mở khung chat AI đã nạp lời nhắn đóng vai thầy kèm nội dung bước', thayPrompt.includes('đóng vai người thầy') && thayPrompt.includes('bước 2/') && thayPrompt.includes('appartement'));
+  await page.click('[data-testid=ai-close]'); await page.waitForSelector('[data-testid=ai-sheet]', { state: 'detached' });
+  for (let k = 0; k < 4; k++) { await page.click('[data-testid=lesson-next]'); await page.waitForTimeout(80); }
+  await page.waitForSelector('[data-testid=lesson-dialogue]');
+  check('Leçon: bước hội thoại hiện các câu thoại', (await page.locator('[data-testid=lesson-dialogue] p').count()) >= 4);
+  await page.click('[data-testid=lesson-next]'); await page.waitForSelector('[data-testid=lesson-practice]');
+  check('Leçon: bước luyện tập có ví dụ mẫu và nút làm bài', (await page.locator('.demos li').count()) >= 2);
+  await page.click('[data-testid=lesson-practice]'); await page.waitForSelector('#answer');
+  check('Leçon: làm bài tập có chấm điểm ngay trong Leçon', (await page.locator('#answer').count()) === 1);
+  await page.goto(BASE + '#/lessons'); await page.waitForSelector('[data-testid=lesson-tile]');
+  await page.goto(BASE + '#/lessons/a1.lesson.mau/7'); await page.waitForSelector('[data-testid=lesson-practice]');
+  await page.click('[data-testid=lesson-next]'); await page.waitForSelector('[data-testid=lesson-checklist]');
+  await page.click('[data-testid=lesson-next]'); await page.waitForSelector('[data-testid=lesson-start]');
+  await page.goto(BASE + '#/lessons'); await page.waitForSelector('[data-testid=lesson-tile]');
+  check('Leçon: tiến độ được nhớ và hiện ở danh sách', /\d+\/\d+ bước/.test(await page.textContent('[data-testid=lesson-tile]')), await page.textContent('[data-testid=lesson-tile]'));
+  await page.goto(BASE + '#/lessons/a1.lesson.mau'); await page.waitForSelector('[data-testid=lesson-reset]'); await page.click('[data-testid=lesson-reset]');
+  check('Leçon: xóa tiến độ của bài', (await page.locator('[data-testid=lesson-reset]').count()) === 0);
   await page.goto(BASE + '#/retry/item/khong.ton.tai'); await page.waitForSelector('[data-testid=retry-empty]');
   check('luyện lại: báo khi không còn câu nào để luyện', (await page.textContent('main')).includes('Không còn câu nào'));
   await page.goto(BASE + '#/practice/article'); await page.waitForSelector('[data-ex-id]');
