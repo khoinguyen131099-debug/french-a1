@@ -2625,6 +2625,874 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.grammar.sifutur",
+      "title_vi": "Câu điều kiện có thể xảy ra: Si + présent, futur (nếu… thì…)",
+      "title_fr": "La condition et l'hypothèse : Si + présent, futur",
+      "practice": "verb",
+      "sections": [
+        {
+          "h": "1. Dùng khi nào? Cấu trúc Si + présent, futur",
+          "p": [
+            "Đây là câu điều kiện có thể xảy ra (tiếng Việt: \"nếu… thì…\"). Người nói đặt một điều kiện có thật, có khả năng thành sự thật ở hiện tại hoặc tương lai, rồi nói kết quả sẽ xảy ra. Giống tiếng Việt \"Nếu tôi có tiền, tôi sẽ mua xe máy\".",
+            "Công thức: Si + chủ ngữ + động từ ở THÌ HIỆN TẠI (présent), + mệnh đề chính ở THÌ TƯƠNG LAI ĐƠN (futur simple). Mệnh đề có si gọi là mệnh đề phụ chỉ điều kiện, mệnh đề còn lại là mệnh đề chính chỉ giả thuyết (kết quả).",
+            "Điểm khó nhất với người Việt: tiếng Việt nói \"nếu… sẽ…\" nên dễ viết luôn futur ở cả hai vế. Tiếng Pháp KHÔNG làm vậy: sau si dùng hiện tại, chỉ mệnh đề chính mới dùng tương lai.",
+            "Lưu ý: si còn có nghĩa khác (\"có chứ\" khi trả lời câu hỏi phủ định, \"quá/đến mức\" trước tính từ). Bài này chỉ nói si nghĩa \"nếu\"."
+          ],
+          "table": {
+            "head": [
+              "Mệnh đề có si",
+              "Thì",
+              "Mệnh đề chính",
+              "Thì"
+            ],
+            "rows": [
+              [
+                "Si on supprime le mur",
+                "présent",
+                "ça fera un grand salon",
+                "futur simple"
+              ],
+              [
+                "Si on n'aime pas la couleur des murs",
+                "présent (phủ định)",
+                "on la changera",
+                "futur simple"
+              ],
+              [
+                "Si j'ai de l'argent",
+                "présent",
+                "j'achèterai une moto",
+                "futur simple"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si on supprime le mur entre ces deux pièces, ça fera un grand salon.",
+              "vi": "Nếu người ta phá bức tường giữa hai phòng này thì sẽ thành một phòng khách lớn."
+            },
+            {
+              "fr": "Si j'ai de l'argent, j'achèterai une moto.",
+              "vi": "Nếu tôi có tiền, tôi sẽ mua một chiếc xe máy."
+            },
+            {
+              "fr": "Si tu achètes cet appartement, tu changeras la salle de bains.",
+              "vi": "Nếu bạn mua căn hộ này, bạn sẽ đổi phòng tắm."
+            }
+          ]
+        },
+        {
+          "h": "2. Hai mệnh đề: thứ tự và dấu phẩy",
+          "p": [
+            "Mệnh đề si có thể đứng TRƯỚC hoặc SAU mệnh đề chính. Ý nghĩa không đổi, chỉ nhấn mạnh khác nhau.",
+            "Si đứng trước: có dấu phẩy ở giữa: Si tu viens, je serai content.",
+            "Si đứng sau: KHÔNG có dấu phẩy: Je serai content si tu viens.",
+            "Tiếng Pháp không cần từ nối như \"thì\". Chỉ dấu phẩy là đủ, không thêm \"alors\" (nếu thêm thì nghe trang trọng, nặng nề).",
+            "Cả hai thứ tự đều đúng thì và đúng giống nhau: mệnh đề si luôn ở hiện tại, mệnh đề chính luôn ở tương lai (hoặc một trong các dạng ở mục 7)."
+          ],
+          "table": {
+            "head": [
+              "Thứ tự",
+              "Ví dụ",
+              "Dấu phẩy"
+            ],
+            "rows": [
+              [
+                "Si trước",
+                "Si tu achètes cet appartement, tu changeras la salle de bains.",
+                "Có"
+              ],
+              [
+                "Si sau",
+                "Tu changeras la salle de bains si tu achètes cet appartement.",
+                "Không có"
+              ],
+              [
+                "Si trước",
+                "Si j'achète cet appartement, je changerai la cuisine.",
+                "Có"
+              ],
+              [
+                "Si sau",
+                "Je changerai la cuisine si j'achète cet appartement.",
+                "Không có"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu viens, je serai content.",
+              "vi": "Nếu bạn đến, tôi sẽ vui."
+            },
+            {
+              "fr": "Je serai content si tu viens.",
+              "vi": "Tôi sẽ vui nếu bạn đến."
+            },
+            {
+              "fr": "On la changera si on n'aime pas la couleur des murs.",
+              "vi": "Chúng ta sẽ đổi nó nếu không thích màu tường."
+            }
+          ]
+        },
+        {
+          "h": "3. Mệnh đề có si: dùng thì hiện tại (présent)",
+          "p": [
+            "Sau si, động từ chia ở présent theo chủ ngữ, giống mọi câu hiện tại. Ở A1–A2 bạn đã học: nhóm -er (parler → je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent), nhóm -ir (finir → je finis…), nhóm -re (prendre → je prends…) và bất quy tắc (être, avoir, aller, faire…).",
+            "Quy tắc cứng: KHÔNG dùng futur simple và KHÔNG dùng conditionnel ngay sau si khi nói về điều kiện này. Sai: \"Si j'aurai de l'argent\", \"Si j'aurais de l'argent\". Đúng: Si j'ai de l'argent.",
+            "Động từ có biến đổi chính tả ở hiện tại vẫn giữ biến đổi đó: acheter → j'achète, tu achètes (có è), appeler → j'appelle (hai l).",
+            "Động từ phản thân cũng chia hiện tại, giữ đại từ: Si tu te couches tard, tu seras fatigué."
+          ],
+          "table": {
+            "head": [
+              "Chủ ngữ",
+              "avoir",
+              "acheter",
+              "finir",
+              "prendre"
+            ],
+            "rows": [
+              [
+                "je / j'",
+                "ai",
+                "achète",
+                "finis",
+                "prends"
+              ],
+              [
+                "tu",
+                "as",
+                "achètes",
+                "finis",
+                "prends"
+              ],
+              [
+                "il / elle / on",
+                "a",
+                "achète",
+                "finit",
+                "prend"
+              ],
+              [
+                "nous",
+                "avons",
+                "achetons",
+                "finissons",
+                "prenons"
+              ],
+              [
+                "vous",
+                "avez",
+                "achetez",
+                "finissez",
+                "prenez"
+              ],
+              [
+                "ils / elles",
+                "ont",
+                "achètent",
+                "finissent",
+                "prennent"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si j'ai de l'argent, j'achèterai une moto.",
+              "vi": "Nếu tôi có tiền, tôi sẽ mua xe máy."
+            },
+            {
+              "fr": "Si tu achètes cet appartement, tu changeras la salle de bains.",
+              "vi": "Nếu bạn mua căn hộ này, bạn sẽ đổi phòng tắm."
+            },
+            {
+              "fr": "Si nous finissons tôt, nous irons au cinéma.",
+              "vi": "Nếu chúng ta xong sớm, chúng ta sẽ đi xem phim."
+            }
+          ]
+        },
+        {
+          "h": "4. Ngoại lệ của si: s'il, s'ils",
+          "p": [
+            "Si rút gọn thành s' CHỈ khi đứng trước il hoặc ils: s'il, s'ils.",
+            "Trước các từ khác si KHÔNG rút gọn, dù từ đó bắt đầu bằng nguyên âm: si elle, si on, si elles, si j'ai (j' đã là rút gọn của je, si vẫn đứng nguyên), si un jour, si il là SAI.",
+            "Mẹo: chỉ có đúng hai tổ hợp s'il và s'ils. Hãy học thuộc hai tổ hợp này."
+          ],
+          "table": {
+            "head": [
+              "Đúng",
+              "Sai",
+              "Ghi chú"
+            ],
+            "rows": [
+              [
+                "s'il pleut",
+                "si il pleut",
+                "rút gọn trước il"
+              ],
+              [
+                "s'ils arrivent",
+                "si ils arrivent",
+                "rút gọn trước ils"
+              ],
+              [
+                "si elle arrive",
+                "s'elle arrive",
+                "không rút gọn trước elle"
+              ],
+              [
+                "si on part",
+                "s'on part",
+                "không rút gọn trước on"
+              ],
+              [
+                "si j'ai le temps",
+                "s'j'ai le temps",
+                "si đứng nguyên trước j'"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "S'il pleut demain, nous resterons à la maison.",
+              "vi": "Nếu mai trời mưa, chúng tôi sẽ ở nhà."
+            },
+            {
+              "fr": "S'ils arrivent tôt, nous dînerons ensemble.",
+              "vi": "Nếu họ đến sớm, chúng ta sẽ ăn tối cùng nhau."
+            },
+            {
+              "fr": "Si elle a le temps, elle viendra.",
+              "vi": "Nếu cô ấy có thời gian, cô ấy sẽ đến."
+            }
+          ]
+        },
+        {
+          "h": "5. Mệnh đề chính: futur simple (cách tạo)",
+          "p": [
+            "Futur simple dùng cho việc sẽ xảy ra. Với phần lớn động từ: lấy NGUYÊN MẪU + đuôi: -ai, -as, -a, -ons, -ez, -ont.",
+            "Nhóm -er và -ir: giữ nguyên cả nguyên mẫu rồi thêm đuôi: parler → je parlerai, finir → je finirai.",
+            "Nhóm -re: bỏ chữ e cuối rồi thêm đuôi: prendre → je prendrai, vendre → je vendrai, attendre → j'attendrai.",
+            "Đuôi của futur giống hiện tại của avoir (ai, as, a, avons→ons, avez→ez, ont): hãy nhớ như vậy cho dễ.",
+            "Đại từ phản thân vẫn đứng trước: je me lèverai, tu te coucheras."
+          ],
+          "table": {
+            "head": [
+              "Chủ ngữ",
+              "parler (-er)",
+              "finir (-ir)",
+              "prendre (-re)",
+              "Đuôi"
+            ],
+            "rows": [
+              [
+                "je / j'",
+                "parlerai",
+                "finirai",
+                "prendrai",
+                "-ai"
+              ],
+              [
+                "tu",
+                "parleras",
+                "finiras",
+                "prendras",
+                "-as"
+              ],
+              [
+                "il / elle / on",
+                "parlera",
+                "finira",
+                "prendra",
+                "-a"
+              ],
+              [
+                "nous",
+                "parlerons",
+                "finirons",
+                "prendrons",
+                "-ons"
+              ],
+              [
+                "vous",
+                "parlerez",
+                "finirez",
+                "prendrez",
+                "-ez"
+              ],
+              [
+                "ils / elles",
+                "parleront",
+                "finiront",
+                "prendront",
+                "-ont"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu travailles bien, tu réussiras l'examen.",
+              "vi": "Nếu bạn học chăm, bạn sẽ đỗ kỳ thi."
+            },
+            {
+              "fr": "Si on n'aime pas la couleur des murs, on la changera.",
+              "vi": "Nếu không thích màu tường, ta sẽ đổi nó."
+            },
+            {
+              "fr": "Si vous prenez le train, vous arriverez à midi.",
+              "vi": "Nếu các bạn đi tàu, các bạn sẽ đến lúc trưa."
+            }
+          ]
+        },
+        {
+          "h": "6. Futur bất quy tắc và ngoại lệ chính tả",
+          "p": [
+            "Một số động từ rất hay gặp có GỐC futur bất quy tắc, nhưng đuôi vẫn là -ai, -as, -a, -ons, -ez, -ont. Hãy học thuộc gốc.",
+            "Ngoại lệ chính tả của nhóm -er có biến đổi ở hiện tại cũng đổi ở futur: acheter → j'achèterai (è, như trong bài mẫu), lever → je lèverai, appeler → j'appellerai (hai l), jeter → je jetterai, payer → je paierai (hoặc je payerai), envoyer → j'enverrai, nettoyer → je nettoierai.",
+            "Nhóm -ger và -cer vẫn giữ chữ e/ç khi cần phát âm: manger → je mangerai, commencer → je commencerai (không cần ç vì sau c là e).",
+            "Cẩn thận: je serai (être, ở futur) khác với je suis (hiện tại); j'aurai (avoir, futur) khác với j'ai (hiện tại). Sau si dùng j'ai, trong mệnh đề chính dùng j'aurai."
+          ],
+          "table": {
+            "head": [
+              "Động từ",
+              "Gốc futur",
+              "Ví dụ (je / il)",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "être",
+                "ser-",
+                "je serai / il sera",
+                "sẽ là, sẽ ở"
+              ],
+              [
+                "avoir",
+                "aur-",
+                "j'aurai / il aura",
+                "sẽ có"
+              ],
+              [
+                "aller",
+                "ir-",
+                "j'irai / il ira",
+                "sẽ đi"
+              ],
+              [
+                "faire",
+                "fer-",
+                "je ferai / il fera",
+                "sẽ làm"
+              ],
+              [
+                "pouvoir",
+                "pourr-",
+                "je pourrai / il pourra",
+                "sẽ có thể"
+              ],
+              [
+                "vouloir",
+                "voudr-",
+                "je voudrai / il voudra",
+                "sẽ muốn"
+              ],
+              [
+                "venir",
+                "viendr-",
+                "je viendrai / il viendra",
+                "sẽ đến"
+              ],
+              [
+                "voir",
+                "verr-",
+                "je verrai / il verra",
+                "sẽ thấy"
+              ],
+              [
+                "savoir",
+                "saur-",
+                "je saurai / il saura",
+                "sẽ biết"
+              ],
+              [
+                "devoir",
+                "devr-",
+                "je devrai / il devra",
+                "sẽ phải"
+              ],
+              [
+                "falloir",
+                "faudr-",
+                "il faudra",
+                "sẽ cần"
+              ],
+              [
+                "acheter",
+                "achèter-",
+                "j'achèterai / il achètera",
+                "sẽ mua"
+              ],
+              [
+                "appeler",
+                "appeller-",
+                "j'appellerai / il appellera",
+                "sẽ gọi"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si on supprime le mur, ça fera un grand salon.",
+              "vi": "Nếu phá tường thì sẽ thành phòng khách lớn."
+            },
+            {
+              "fr": "Si tu viens chez moi, tu verras ma nouvelle cuisine.",
+              "vi": "Nếu bạn đến nhà tôi, bạn sẽ thấy bếp mới của tôi."
+            },
+            {
+              "fr": "S'il fait beau, nous irons à la plage.",
+              "vi": "Nếu trời đẹp, chúng ta sẽ đi biển."
+            }
+          ]
+        },
+        {
+          "h": "7. Ngoại lệ quan trọng: si gián tiếp, même si, quand",
+          "p": [
+            "Si nghĩa \"nếu\" (điều kiện) không bao giờ đi với futur simple hay conditionnel ngay sau nó.",
+            "Ngoại lệ 1, si gián tiếp (si = \"liệu… hay không\"): đây là si của câu hỏi gián tiếp, KHÔNG phải điều kiện, nên được dùng futur: Je me demande si tu viendras demain (Tôi tự hỏi liệu ngày mai bạn có đến không). Nhận biết: động từ trước si là demander, savoir, ne pas savoir, voir, se demander… và có thể thay si bằng \"liệu\" trong tiếng Việt.",
+            "Ngoại lệ 2, même si (cho dù, dù có) cũng đi với présent: Même si tu es fatigué, tu viendras.",
+            "Ngoại lệ 3, quand, lorsque, dès que, aussitôt que (chắc chắn sẽ xảy ra) đi với futur ở CẢ HAI vế: Quand je serai riche, j'achèterai une villa. Đây khác với si vì quand = chắc chắn sẽ có ngày đó.",
+            "Phân biệt nhanh: si = có thể có, có thể không (điều kiện); quand = chắc chắn sẽ xảy ra, chỉ chưa biết khi nào."
+          ],
+          "table": {
+            "head": [
+              "Từ nối",
+              "Ý nghĩa",
+              "Mệnh đề phụ",
+              "Mệnh đề chính"
+            ],
+            "rows": [
+              [
+                "si (điều kiện)",
+                "nếu",
+                "présent",
+                "futur"
+              ],
+              [
+                "même si",
+                "dù có",
+                "présent",
+                "futur"
+              ],
+              [
+                "quand / lorsque",
+                "khi (chắc chắn)",
+                "futur",
+                "futur"
+              ],
+              [
+                "dès que",
+                "ngay khi",
+                "futur",
+                "futur"
+              ],
+              [
+                "si (gián tiếp)",
+                "liệu… hay không",
+                "futur (được phép)",
+                "présent (je me demande)"
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si je suis riche, j'achèterai une villa.",
+              "vi": "Nếu tôi giàu, tôi sẽ mua biệt thự (có thể sẽ không giàu)."
+            },
+            {
+              "fr": "Quand je serai riche, j'achèterai une villa.",
+              "vi": "Khi tôi giàu, tôi sẽ mua biệt thự (tin chắc sẽ có ngày đó)."
+            },
+            {
+              "fr": "Je me demande si tu viendras demain.",
+              "vi": "Tôi tự hỏi ngày mai bạn có đến không."
+            }
+          ]
+        },
+        {
+          "h": "8. Các dạng khác của mệnh đề chính",
+          "p": [
+            "Ngoài futur simple, mệnh đề chính sau Si + présent còn có thể là:",
+            "Impératif: ra lệnh, khuyên, mời. Si tu as soif, bois de l'eau !",
+            "Futur proche (aller + động từ nguyên mẫu): việc sắp xảy ra, rất gần. Si tu continues comme ça, tu vas tomber.",
+            "Présent: chân lý hoặc thói quen luôn đúng. Si on chauffe l'eau à 100 degrés, elle bout.",
+            "Pouvoir, devoir, vouloir ở présent hoặc futur: Si tu veux, tu peux venir. Si tu as le temps, tu pourras m'aider.",
+            "Passé composé trong mệnh đề si (khi việc kia phải xong trước): Si tu as fini, tu pourras sortir. Dạng này đúng và hay dùng; mệnh đề chính vẫn ở futur."
+          ],
+          "table": {
+            "head": [
+              "Mệnh đề si",
+              "Mệnh đề chính",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "présent",
+                "futur simple",
+                "Si tu viens, je serai content.",
+                "Nếu bạn đến, tôi sẽ vui."
+              ],
+              [
+                "présent",
+                "impératif",
+                "Si tu as soif, bois de l'eau !",
+                "Nếu khát thì uống nước đi!"
+              ],
+              [
+                "présent",
+                "futur proche",
+                "Si tu continues, tu vas tomber.",
+                "Nếu cứ thế, bạn sắp ngã."
+              ],
+              [
+                "présent",
+                "présent",
+                "Si on chauffe l'eau, elle bout.",
+                "Đun nước thì nó sôi (luôn đúng)."
+              ],
+              [
+                "présent",
+                "pouvoir",
+                "Si tu veux, tu peux venir.",
+                "Nếu muốn, bạn có thể đến."
+              ],
+              [
+                "passé composé",
+                "futur simple",
+                "Si tu as fini, tu pourras sortir.",
+                "Nếu bạn làm xong, bạn sẽ được ra ngoài."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu as faim, mange quelque chose !",
+              "vi": "Nếu đói thì ăn gì đi!"
+            },
+            {
+              "fr": "Si tu es en retard, appelle-moi.",
+              "vi": "Nếu bạn trễ, hãy gọi cho tôi."
+            },
+            {
+              "fr": "Si vous avez le temps, vous pourrez visiter le musée.",
+              "vi": "Nếu các bạn có thời gian, các bạn có thể thăm bảo tàng."
+            }
+          ]
+        },
+        {
+          "h": "9. Câu khẳng định",
+          "p": [
+            "Câu khẳng định là dạng cơ bản nhất: không có phủ định, không phải câu hỏi. Công thức: Si + chủ ngữ + présent, chủ ngữ + futur.",
+            "Hai chủ ngữ có thể giống nhau (Si je travaille, je réussirai) hoặc khác nhau (Si tu viens, je serai content).",
+            "Có thể đổi thứ tự để nhấn mạnh kết quả trước: Je réussirai si je travaille (không dấu phẩy).",
+            "Có thể dùng nhiều mệnh đề si nối bằng et: Si tu viens et si tu apportes du pain, nous mangerons bien. Mỗi mệnh đề si đều phải ở présent."
+          ],
+          "table": {
+            "head": [
+              "Tình huống",
+              "Ví dụ khẳng định",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Cùng chủ ngữ",
+                "Si je travaille, je réussirai.",
+                "Nếu tôi chăm chỉ, tôi sẽ thành công."
+              ],
+              [
+                "Khác chủ ngữ",
+                "Si tu viens, je serai content.",
+                "Nếu bạn đến, tôi sẽ vui."
+              ],
+              [
+                "Đảo thứ tự",
+                "Nous resterons à la maison s'il pleut.",
+                "Chúng tôi sẽ ở nhà nếu trời mưa."
+              ],
+              [
+                "Nối hai si",
+                "Si tu viens et si tu apportes du pain, nous mangerons bien.",
+                "Nếu bạn đến và mang bánh mì, chúng ta sẽ ăn ngon."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si j'achète cet appartement, je changerai la cuisine.",
+              "vi": "Nếu tôi mua căn hộ này, tôi sẽ đổi nhà bếp."
+            },
+            {
+              "fr": "Si on supprime le mur, ça fera un grand salon.",
+              "vi": "Nếu phá tường, sẽ thành phòng khách lớn."
+            },
+            {
+              "fr": "Si nous partons maintenant, nous arriverons à l'heure.",
+              "vi": "Nếu bây giờ đi, chúng ta sẽ đến đúng giờ."
+            }
+          ]
+        },
+        {
+          "h": "10. Câu phủ định",
+          "p": [
+            "Có thể phủ định ở mệnh đề si, ở mệnh đề chính, hoặc cả hai. Dùng ne … pas quanh động từ đã chia (ne → n' trước nguyên âm hoặc h câm).",
+            "Phủ định ở mệnh đề si: Si on n'aime pas la couleur des murs, on la changera. (Nếu ta không thích màu tường, ta sẽ đổi nó.)",
+            "Phủ định ở mệnh đề chính: Si tu es malade, tu ne viendras pas.",
+            "Phủ định cả hai vế: Si je n'ai pas d'argent, je n'achèterai pas de moto.",
+            "Các dạng phủ định khác cũng dùng như vậy: ne … jamais (không bao giờ), ne … plus (không còn), ne … rien (không gì), ne … personne (không ai).",
+            "Sau phủ định, un / une / des / du / de la đổi thành de hoặc d': j'ai de l'argent → je n'ai pas d'argent; j'achète une moto → je n'achète pas de moto.",
+            "Trong văn viết chuẩn cần đủ hai phần ne … pas (khi nói nhanh người Pháp đôi khi bỏ ne, nhưng khi viết và khi làm bài hãy giữ đủ).",
+            "Muốn nói \"nếu không thì…\", dùng sinon (không có si): Dépêche-toi, sinon tu seras en retard."
+          ],
+          "table": {
+            "head": [
+              "Kiểu phủ định",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Phủ định ở si",
+                "Si on n'aime pas la couleur, on la changera.",
+                "Nếu không thích màu, ta sẽ đổi."
+              ],
+              [
+                "Phủ định ở chính",
+                "Si tu es malade, tu ne viendras pas.",
+                "Nếu bạn ốm, bạn sẽ không đến."
+              ],
+              [
+                "Phủ định cả hai",
+                "Si je n'ai pas d'argent, je n'achèterai pas de moto.",
+                "Nếu không có tiền, tôi sẽ không mua xe máy."
+              ],
+              [
+                "ne … jamais",
+                "Si tu n'étudies jamais, tu ne progresseras jamais.",
+                "Nếu không bao giờ học, bạn sẽ không bao giờ tiến bộ."
+              ],
+              [
+                "ne … plus",
+                "Si elle n'a plus faim, elle ne mangera plus.",
+                "Nếu cô ấy hết đói, cô ấy sẽ không ăn nữa."
+              ],
+              [
+                "ne … rien / personne",
+                "Si je ne vois personne, je rentrerai.",
+                "Nếu không thấy ai, tôi sẽ về."
+              ],
+              [
+                "sinon",
+                "Dépêche-toi, sinon tu seras en retard.",
+                "Nhanh lên, nếu không bạn sẽ trễ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu ne viens pas, je serai triste.",
+              "vi": "Nếu bạn không đến, tôi sẽ buồn."
+            },
+            {
+              "fr": "S'il n'y a pas de train, nous prendrons un taxi.",
+              "vi": "Nếu không có tàu, chúng ta sẽ đi taxi."
+            },
+            {
+              "fr": "Si je ne trouve pas mes clés, je ne pourrai pas entrer.",
+              "vi": "Nếu không tìm thấy chìa khóa, tôi sẽ không vào được."
+            }
+          ]
+        },
+        {
+          "h": "11. Câu nghi vấn (đặt câu hỏi)",
+          "p": [
+            "Quy tắc quan trọng: MỆNH ĐỀ SI LUÔN LÀ CÂU KHẲNG ĐỊNH (không đảo chủ ngữ, không est-ce que). Chỉ MỆNH ĐỀ CHÍNH mới biến thành câu hỏi.",
+            "Có ba cách hỏi ở mệnh đề chính: lên giọng (viết dấu ?), est-ce que, hoặc đảo chủ ngữ với futur. Người mới nên dùng cách 1 và 2.",
+            "Cách đảo chủ ngữ: viết động từ trước chủ ngữ, nối bằng gạch ngang: Viendras-tu ? Với il, elle, on: futur kết thúc bằng -a nên thêm -t- giữa hai nguyên âm: Viendra-t-il ? Fera-t-elle ?",
+            "Có từ để hỏi (que, où, quand, pourquoi, comment, qui…) thì đặt đầu mệnh đề chính: Que feras-tu si tu perds ton travail ? Si tu pars, où iras-tu ?",
+            "Trả lời \"có\" cho câu hỏi phủ định: dùng si (không dùng oui): Tu ne viendras pas ? — Si, je viendrai.",
+            "Câu hỏi với si đứng đầu: Si tu vois Marie, lui parleras-tu ? Nếu mệnh đề si đứng đầu, vẫn có dấu phẩy."
+          ],
+          "table": {
+            "head": [
+              "Cách hỏi",
+              "Ví dụ",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Lên giọng",
+                "Si je t'invite, tu viendras ?",
+                "Nếu tôi mời, bạn sẽ đến chứ?"
+              ],
+              [
+                "Est-ce que",
+                "Est-ce que tu viendras si je t'invite ?",
+                "Bạn sẽ đến nếu tôi mời chứ?"
+              ],
+              [
+                "Đảo chủ ngữ",
+                "Si je t'invite, viendras-tu ?",
+                "Nếu tôi mời, bạn sẽ đến chứ?"
+              ],
+              [
+                "Đảo (il/elle/on)",
+                "Viendra-t-il si je l'invite ?",
+                "Anh ấy sẽ đến nếu tôi mời chứ?"
+              ],
+              [
+                "Từ để hỏi",
+                "Que feras-tu si tu perds ton travail ?",
+                "Bạn sẽ làm gì nếu mất việc?"
+              ],
+              [
+                "Từ để hỏi + est-ce que",
+                "Qu'est-ce que tu feras si tu perds ton travail ?",
+                "Bạn sẽ làm gì nếu mất việc?"
+              ],
+              [
+                "Hỏi phủ định",
+                "Tu ne viendras pas si je t'invite ? — Si, je viendrai.",
+                "Bạn sẽ không đến nếu tôi mời à? — Có chứ, tôi sẽ đến."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu achètes cet appartement, que changeras-tu ?",
+              "vi": "Nếu bạn mua căn hộ này, bạn sẽ đổi gì?"
+            },
+            {
+              "fr": "Si on supprime le mur, est-ce que ça fera un grand salon ?",
+              "vi": "Nếu phá tường, có thành phòng khách lớn không?"
+            },
+            {
+              "fr": "Où iras-tu si tu as des vacances ?",
+              "vi": "Bạn sẽ đi đâu nếu có kỳ nghỉ?"
+            }
+          ]
+        },
+        {
+          "h": "12. Vài mẫu câu hữu ích",
+          "p": [
+            "Học thuộc các mẫu dưới đây rồi thay chủ ngữ, động từ, danh từ để tạo câu mới.",
+            "Dự đoán: Si + présent, futur. Lời khuyên: Si + présent, impératif. Lời hứa: Si tu fais ça, je te donnerai un cadeau. Cảnh báo: Si tu ne te dépêches pas, tu seras en retard.",
+            "Mẹo học: đọc to cả hai vế một lần, rồi che vế phải và tự nói kết quả."
+          ],
+          "table": {
+            "head": [
+              "Mục đích",
+              "Mẫu câu",
+              "Nghĩa"
+            ],
+            "rows": [
+              [
+                "Dự đoán",
+                "S'il pleut demain, nous resterons à la maison.",
+                "Nếu mai mưa, chúng tôi sẽ ở nhà."
+              ],
+              [
+                "Hứa",
+                "Si tu réussis, je te donnerai un cadeau.",
+                "Nếu bạn đỗ, tôi sẽ tặng bạn một món quà."
+              ],
+              [
+                "Cảnh báo",
+                "Si tu ne te dépêches pas, tu seras en retard.",
+                "Nếu bạn không nhanh, bạn sẽ trễ."
+              ],
+              [
+                "Gợi ý",
+                "Si tu veux, nous pouvons aller au cinéma.",
+                "Nếu bạn muốn, chúng ta có thể đi xem phim."
+              ],
+              [
+                "Kế hoạch",
+                "Si j'ai le temps, j'irai voir mes parents.",
+                "Nếu có thời gian, tôi sẽ đi thăm bố mẹ."
+              ]
+            ]
+          },
+          "examples": [
+            {
+              "fr": "Si tu as besoin d'aide, appelle-moi.",
+              "vi": "Nếu bạn cần giúp, hãy gọi tôi."
+            },
+            {
+              "fr": "Si j'ai le temps, je t'appellerai.",
+              "vi": "Nếu có thời gian, tôi sẽ gọi bạn."
+            },
+            {
+              "fr": "Si le film est bon, nous le verrons deux fois.",
+              "vi": "Nếu phim hay, chúng ta sẽ xem hai lần."
+            }
+          ]
+        },
+        {
+          "h": "13. Lỗi người Việt hay mắc và mẹo nhớ",
+          "p": [
+            "Lỗi 1: dùng futur sau si vì tiếng Việt nói \"nếu… sẽ\". Sai: Si j'aurai de l'argent… Đúng: Si j'ai de l'argent…",
+            "Lỗi 2: dùng conditionnel ở cả hai vế vì thấy \"nếu… thì sẽ…\". Sai: Si tu viendrais, je serais content. Đúng: Si tu viens, je serai content. (Conditionnel đi với si + imparfait, đó là loại câu khác, học ở trình độ sau.)",
+            "Lỗi 3: viết si il, si ils. Đúng: s'il, s'ils.",
+            "Lỗi 4: quên accent hoặc quên gốc bất quy tắc: j'acheterai (thiếu è) thay vì j'achèterai; je serai nhầm với je suis; je ferai nhầm với je fais; je pourai nhầm với je pourrai (hai r).",
+            "Lỗi 5: đảo chủ ngữ trong mệnh đề si. Sai: Si viens-tu, je serai content. Đúng: Si tu viens, je serai content.",
+            "Lỗi 6: nhầm si với quand. Việc chắc chắn xảy ra thì dùng quand + futur.",
+            "Lỗi 7: quên dấu phẩy khi si đứng đầu, hoặc thêm dấu phẩy thừa khi si đứng sau.",
+            "Lỗi 8: quên ne hoặc quên đổi un/une/du/des thành de: Si je n'ai pas d'argent (không phải \"pas de l'argent\").",
+            "Mẹo tổng hợp: hỏi mình ba câu. (1) Đây có phải điều kiện có thể xảy ra không? (2) Sau si, tôi đã dùng présent chưa? (3) Mệnh đề chính đã ở futur (đúng gốc, đúng đuôi) chưa? Cuối cùng kiểm tra s'il/s'ils, phủ định và dấu phẩy."
+          ],
+          "table": {
+            "head": [
+              "Sai",
+              "Đúng",
+              "Lý do"
+            ],
+            "rows": [
+              [
+                "Si j'aurai de l'argent, j'achèterai une moto.",
+                "Si j'ai de l'argent, j'achèterai une moto.",
+                "sau si dùng présent"
+              ],
+              [
+                "Si tu viendrais, je serais content.",
+                "Si tu viens, je serai content.",
+                "không dùng conditionnel ở loại này"
+              ],
+              [
+                "Si il pleut, nous resterons.",
+                "S'il pleut, nous resterons.",
+                "si rút gọn trước il"
+              ],
+              [
+                "Si viens-tu, je serai content.",
+                "Si tu viens, je serai content.",
+                "mệnh đề si không đảo"
+              ],
+              [
+                "J'acheterai une moto.",
+                "J'achèterai une moto.",
+                "acheter có è ở futur"
+              ],
+              [
+                "Si je n'ai pas de l'argent…",
+                "Si je n'ai pas d'argent…",
+                "sau phủ định dùng de / d'"
+              ]
+            ]
+          }
+        }
+      ]
     }
   ]
 }

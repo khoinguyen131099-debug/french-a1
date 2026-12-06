@@ -62,6 +62,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.waitForSelector('[data-testid=grammar-practice]');
   const possText = await page.textContent('main');
   check('ngữ pháp tính từ sở hữu: đủ bảng, ngoại lệ nguyên âm, phủ định, nghi vấn; có ví dụ mẫu và bài tập', ['mon', 'notre', 'leurs', 'nguyên âm', 'Câu phủ định', 'Câu nghi vấn', 'mon amie'].every((t) => possText.includes(t)) && (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
+  await page.goto(BASE + '#/grammar/a1.grammar.sifutur');
+  await page.waitForSelector('[data-testid=grammar-practice]');
+  const siText = await page.textContent('main');
+  check('ngữ pháp Si + présent, futur: đủ cấu trúc, s\'il, futur bất quy tắc, ngoại lệ, câu khẳng định, phủ định, nghi vấn; có ví dụ mẫu và bài tập', ['Si + présent', 'S\'il', 'Câu khẳng định', 'Câu phủ định', 'Câu nghi vấn', 'si gián tiếp', 'pourr-', 'quand'].every((t) => siText.includes(t)) && (await page.locator('[data-testid=grammar-demo]').count()) >= 2 && (await page.textContent('[data-testid=grammar-start]')).includes('câu'));
   await page.goto(BASE + '#/grammar/a1.grammar.avoirenvie');
   await page.waitForSelector('[data-testid=grammar-practice]');
   const envieText = await page.textContent('main');
