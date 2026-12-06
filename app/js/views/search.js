@@ -138,11 +138,15 @@ export function mountSearch(state, button) {
     picked = q;
     pick.hidden = false;
     // Đặt dưới chữ đã chọn (menu sao chép của iPhone nằm phía trên), kẹp trong màn hình; sát đáy thì chuyển lên trên.
-    const w = pick.offsetWidth || 80, hh = pick.offsetHeight || 40;
-    let top = r.bottom + 10;
-    if (top + hh > window.innerHeight - 70) top = Math.max(8, r.top - hh - 10);
+    // Mũi nhọn của khung chỉ vào giữa chữ đã tô.
+    const w = pick.offsetWidth || 80, hh = pick.offsetHeight || 40, gap = 12;
+    let top = r.bottom + gap, above = false;
+    if (top + hh > window.innerHeight - 70) { top = Math.max(8, r.top - hh - gap); above = true; }
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
     pick.style.top = top + 'px';
-    pick.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8) + 'px';
+    pick.style.left = left + 'px';
+    pick.style.setProperty('--arrow-x', Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16) + 'px');
+    pick.classList.toggle('above', above);
   }
   let timer = 0;
   document.addEventListener('selectionchange', () => { clearTimeout(timer); timer = setTimeout(updatePick, 200); });

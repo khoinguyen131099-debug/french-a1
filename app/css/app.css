@@ -426,9 +426,10 @@ a.lesson-tag:hover { text-decoration: underline; }
 @media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 .tile-btn { font: inherit; text-align: left; align-items: flex-start; cursor: pointer; width: 100%; }
 
-/* Nút "Tìm" nổi lên khi tô đen một từ hoặc cụm từ */
-.sel-search { position: fixed; z-index: 8; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
-.sel-search { display: inline-flex; align-items: center; gap: 6px; }
+/* Nút tra chữ nổi lên khi tô đen: khung vuông bo góc có mũi nhọn chỉ vào chữ đã tô */
+.sel-search { position: fixed; z-index: 8; --arrow-x: 50%; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
+.sel-search::after { content: ""; position: absolute; left: var(--arrow-x); top: -7px; width: 12px; height: 12px; margin-left: -6px; background: var(--accent); border-left: 1px solid var(--accent); border-top: 1px solid var(--accent); border-top-left-radius: 3px; transform: rotate(45deg); }
+.sel-search.above::after { top: auto; bottom: -7px; border: 0; border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); border-radius: 0 0 3px 0; }
 .sel-search[hidden] { display: none; }
 
 /* Xem nhanh kết quả ngay trong cửa sổ tìm kiếm */
