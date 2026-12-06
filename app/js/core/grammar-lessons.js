@@ -13,6 +13,25 @@ export function lessonTag(lesson) {
   return (i > 0 ? t.slice(0, i) : t).trim();
 }
 
+// Số thứ tự của Leçon: lấy số đầu tiên trong tên ngắn hoặc tiêu đề ("Leçon 10: …" → 10). Bài không có số (Leçon mẫu) xếp sau cùng.
+export function lessonNumber(lesson) {
+  const m = /(\d+)/.exec(lessonTag(lesson)) || /(\d+)/.exec(String(lesson.title_vi || ''));
+  return m ? Number(m[1]) : Infinity;
+}
+const tagNumber = (tag) => { const m = /(\d+)/.exec(String(tag || '')); return m ? Number(m[1]) : Infinity; };
+
+// Xếp Leçon từ bé đến lớn (ổn định: bằng số thì giữ thứ tự gốc).
+export function sortLessons(lessons) {
+  return (lessons || []).map((l, i) => ({ l, i, n: lessonNumber(l) })).sort((a, b) => (a.n === b.n ? a.i - b.i : a.n < b.n ? -1 : 1)).map((x) => x.l);
+}
+
+// Tìm Leçon theo số hoặc chữ trong tên, tiêu đề, tóm tắt, mục tiêu. q rỗng trả về tất cả. fold: hàm bỏ dấu, hạ chữ thường.
+export function searchLessons(lessons, q, fold = (x) => String(x).toLowerCase()) {
+  const query = fold(String(q || '').trim());
+  if (!query) return lessons;
+  return lessons.filter((l) => fold([lessonTag(l), l.title_vi, l.title_fr, l.summary, ...(l.goals || [])].join(' ')).includes(query));
+}
+
 // Map id chủ đề → mảng { id, tag, title } các Leçon liên quan, giữ thứ tự Leçon trong lessons.json, không trùng.
 export function grammarLessons(lessons) {
   const map = new Map();
@@ -44,7 +63,7 @@ export function lessonFilters(topics, map) {
   }
   return [
     { id: ALL_LESSONS, label: 'Tất cả', count: topics.length },
-    ...byLesson.values(),
+    ...[...byLesson.values()].sort((a, b) => (tagNumber(a.label) === tagNumber(b.label) ? 0 : tagNumber(a.label) < tagNumber(b.label) ? -1 : 1)),
     ...(free && byLesson.size ? [{ id: NO_LESSON, label: 'Chưa thuộc Leçon', count: free }] : []),
   ];
 }

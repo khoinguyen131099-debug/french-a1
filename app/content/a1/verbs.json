@@ -5416,6 +5416,81 @@
       }
     },
     {
+      "id": "a1.verb.setrouver",
+      "inf": "se trouver",
+      "vi": "ở, nằm ở (địa điểm); thấy mình ở",
+      "reflexive": true,
+      "sort": "trouver",
+      "level": "A2",
+      "module": "A2.6",
+      "aux": "etre",
+      "pp": "trouvé",
+      "tenses": {
+        "present": {
+          "je": "me trouve",
+          "tu": "te trouves",
+          "il": "se trouve",
+          "nous": "nous trouvons",
+          "vous": "vous trouvez",
+          "ils": "se trouvent"
+        },
+        "futur_proche": {
+          "je": "vais me trouver",
+          "tu": "vas te trouver",
+          "il": "va se trouver",
+          "nous": "allons nous trouver",
+          "vous": "allez vous trouver",
+          "ils": "vont se trouver"
+        },
+        "passe_compose": {
+          "je": "me suis trouvé",
+          "tu": "t'es trouvé",
+          "il": "s'est trouvé",
+          "nous": "nous sommes trouvé",
+          "vous": "vous êtes trouvé",
+          "ils": "se sont trouvé"
+        },
+        "imparfait": {
+          "je": "me trouvais",
+          "tu": "te trouvais",
+          "il": "se trouvait",
+          "nous": "nous trouvions",
+          "vous": "vous trouviez",
+          "ils": "se trouvaient"
+        },
+        "futur_simple": {
+          "je": "me trouverai",
+          "tu": "te trouveras",
+          "il": "se trouvera",
+          "nous": "nous trouverons",
+          "vous": "vous trouverez",
+          "ils": "se trouveront"
+        }
+      },
+      "examples": {
+        "present": {
+          "fr": "La gare se trouve près.",
+          "vi": "Nhà ga ở gần."
+        },
+        "futur_proche": {
+          "fr": "Le studio va se trouver au centre-ville.",
+          "vi": "Căn studio sẽ ở trung tâm thành phố."
+        },
+        "passe_compose": {
+          "fr": "L'immeuble s'est trouvé au coin de la rue.",
+          "vi": "Tòa nhà đã nằm ở góc phố."
+        },
+        "imparfait": {
+          "fr": "L'université se trouvait à Buon Ma Thuot.",
+          "vi": "Trường đại học khi ấy ở Buon Ma Thuot."
+        },
+        "futur_simple": {
+          "fr": "La gare se trouvera près d'ici.",
+          "vi": "Nhà ga sẽ ở gần đây."
+        }
+      }
+    },
+    {
       "id": "a1.verb.trouver",
       "inf": "trouver",
       "vi": "tìm thấy; thấy rằng",

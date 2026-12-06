@@ -69,8 +69,20 @@ export function renderGrammar(root, state, params) {
     const clear = h('button', { type: 'button', class: 'chip', 'data-testid': 'lesson-filter-clear', onclick: () => { memo.lesson = ALL_LESSONS; draw(); } }, 'Bỏ lọc');
     const chips = h('div', { class: 'chips', id: 'lesson-filter-list', role: 'group', 'aria-label': 'Chọn Leçon', 'data-testid': 'grammar-lesson-filter' });
     const count = h('p', { class: 'muted', 'aria-live': 'polite', 'data-testid': 'grammar-count' });
+    let q = '';
+    const find = h('input', { type: 'search', class: 'answer-input', placeholder: 'Tìm Leçon (gõ số, ví dụ 10)', 'aria-label': 'Tìm Leçon', 'data-testid': 'lesson-filter-search', autocomplete: 'off' });
+    find.addEventListener('input', () => { q = find.value; drawChips(); });
+    const none = h('p', { class: 'muted', 'data-testid': 'lesson-filter-nomatch' }, 'Không có Leçon nào khớp.');
     let open = false; // danh sách Leçon thu gọn sẵn; bấm "Leçon" để mở
     toggle.addEventListener('click', () => { open = !open; draw(); });
+    const drawChips = () => {
+      const fq = foldText(q.trim());
+      const list = filters.filter((f) => f.id !== ALL_LESSONS && (!fq || foldText(f.label).includes(fq)));
+      chips.replaceChildren(...list.map((f) => h('button', {
+        type: 'button', class: 'chip' + (f.id === memo.lesson ? ' on' : ''), 'aria-pressed': String(f.id === memo.lesson), 'data-lesson': f.id,
+        onclick: () => { memo.lesson = f.id; open = false; q = ''; find.value = ''; draw(); },
+      }, `${f.label} · ${f.count}`)), ...(list.length ? [] : [none]));
+    };
     const draw = () => {
       const cur = filters.find((f) => f.id === memo.lesson);
       const on = memo.lesson !== ALL_LESSONS;
@@ -79,10 +91,8 @@ export function renderGrammar(root, state, params) {
       toggle.setAttribute('aria-expanded', String(open));
       clear.hidden = !on;
       chips.hidden = !open;
-      chips.replaceChildren(...filters.filter((f) => f.id !== ALL_LESSONS).map((f) => h('button', {
-        type: 'button', class: 'chip' + (f.id === memo.lesson ? ' on' : ''), 'aria-pressed': String(f.id === memo.lesson), 'data-lesson': f.id,
-        onclick: () => { memo.lesson = f.id; open = false; draw(); },
-      }, `${f.label} · ${f.count}`)));
+      find.hidden = !open;
+      drawChips();
       const shown = filterByLesson(topics, lessonMap, memo.lesson);
       count.textContent = `${shown.length} / ${topics.length} chủ đề`;
       grid.replaceChildren(...shown.map((t) =>
@@ -93,7 +103,7 @@ export function renderGrammar(root, state, params) {
     root.replaceChildren(h('div', { class: 'content' },
       h('a', { href: '#/study' }, '← Học'),
       h('h1', {}, 'Ngữ pháp'),
-      filters.length > 2 ? h('div', {}, h('div', { class: 'chips' }, toggle, clear), chips, count) : null,
+      filters.length > 2 ? h('div', {}, h('div', { class: 'chips' }, toggle, clear), find, chips, count) : null,
       grid));
     const target = focus && root.querySelector(`[data-grammar-id="${CSS.escape(focus.id)}"]`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));

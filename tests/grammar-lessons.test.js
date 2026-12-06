@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lessonTag, grammarLessons, lessonFilters, filterByLesson } from '../app/js/core/grammar-lessons.js';
+import { lessonTag, grammarLessons, lessonFilters, filterByLesson, lessonNumber, sortLessons, searchLessons } from '../app/js/core/grammar-lessons.js';
 
 const lessons = [
   { id: 'l.mau', title_vi: 'Leçon mẫu: Căn hộ mới', steps: [{ grammar: 'g1' }, { practice: { grammar: 'g1' } }] },
@@ -25,8 +25,17 @@ test('ngữ pháp thuộc Leçon: suy ra từ bước grammar và practice.gramm
 test('lọc Leçon: có nút Tất cả, từng Leçon kèm số chủ đề, và Chưa thuộc Leçon', () => {
   const m = grammarLessons(lessons);
   const f = lessonFilters(topics, m);
-  assert.deepEqual(f.map((x) => [x.id, x.count]), [['all', 3], ['l.mau', 1], ['l.35', 2], ['none', 1]]);
+  assert.deepEqual(f.map((x) => [x.id, x.count]), [['all', 3], ['l.35', 2], ['l.mau', 1], ['none', 1]]);
   assert.deepEqual(filterByLesson(topics, m, 'l.35').map((t) => t.id), ['g1', 'g2']);
   assert.deepEqual(filterByLesson(topics, m, 'none').map((t) => t.id), ['g3']);
   assert.equal(filterByLesson(topics, m, 'all').length, 3);
+});
+
+test('Leçon xếp từ bé đến lớn theo số, bài không số xếp sau; tìm theo số hoặc chữ', () => {
+  const L = [{ id: 'a', title_vi: 'Leçon 10: C' }, { id: 'm', title_vi: 'Leçon mẫu' }, { id: 'b', title_vi: 'Leçon 2: B', summary: 'Hỏi đường' }, { id: 'c', title_vi: 'Leçon 1: A' }];
+  assert.equal(lessonNumber(L[0]), 10);
+  assert.deepEqual(sortLessons(L).map((x) => x.id), ['c', 'b', 'a', 'm']);
+  assert.deepEqual(searchLessons(L, '10').map((x) => x.id), ['a']);
+  assert.deepEqual(searchLessons(L, 'hoi', (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()).map((x) => x.id), ['b']);
+  assert.equal(searchLessons(L, '  ').length, 4);
 });

@@ -7,6 +7,8 @@ import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
 import { openAI } from './ai-chat.js';
+import { sortLessons, searchLessons } from '../core/grammar-lessons.js';
+import { foldText } from '../core/search.js';
 
 const SESSION_SIZE = 10;
 const storage = () => { try { return window.localStorage; } catch { return null; } };
@@ -16,7 +18,7 @@ function listen(text) {
   return ttsAvailable() ? h('button', { type: 'button', class: 'small', 'aria-label': 'Nghe ' + text, onclick: () => speak(text) }, 'Nghe') : null;
 }
 
-function lessons(state) { return state.content ? state.content.items({ type: 'lessons' }) : []; }
+function lessons(state) { return state.content ? sortLessons(state.content.items({ type: 'lessons' })) : []; }
 
 export function renderLessons(root, state, params = []) {
   const list = lessons(state);
@@ -27,17 +29,29 @@ export function renderLessons(root, state, params = []) {
   return i < 0 ? renderOverview(root, state, lesson) : renderStep(root, state, lesson, i);
 }
 
+let listQuery = ''; // chữ đang gõ ở ô tìm Leçon, giữ khi quay lại danh sách
+
 function renderList(root, state, list) {
   const p = prog();
-  root.replaceChildren(h('div', { class: 'content' },
-    h('h1', {}, 'Leçon'),
-    h('p', { class: 'muted' }, 'Chọn một bài. Thầy sẽ dẫn bạn từng bước: nghe thầy nói, học từ mới, xem hội thoại, hiểu ngữ pháp rồi luyện tập.'),
-    list.length ? h('div', { class: 'grid', 'data-testid': 'lesson-list' }, list.map((l) => {
+  const grid = h('div', { class: 'grid', 'data-testid': 'lesson-list' });
+  const count = h('p', { class: 'muted', 'aria-live': 'polite', 'data-testid': 'lesson-count' });
+  const input = h('input', { type: 'search', class: 'answer-input', placeholder: 'Tìm Leçon (gõ số hoặc từ khóa, ví dụ 10 hoặc hỏi đường)', 'aria-label': 'Tìm Leçon', 'data-testid': 'lesson-search', value: listQuery, autocomplete: 'off' });
+  const draw = () => {
+    const shown = searchLessons(list, listQuery, foldText);
+    count.textContent = `${shown.length} / ${list.length} Leçon`;
+    grid.replaceChildren(...(shown.length ? shown.map((l) => {
       const d = doneCount(p, l), t = l.steps.length;
       return h('a', { class: 'tile', href: '#/lessons/' + l.id, 'data-testid': 'lesson-tile' },
         h('strong', {}, l.title_vi), h('span', { class: 'muted' }, l.title_fr),
         h('span', { class: 'muted' }, d >= t ? `Đã xong ${t}/${t} bước` : d ? `Đang học: ${d}/${t} bước` : `${t} bước${l.minutes ? ' · khoảng ' + l.minutes + ' phút' : ''}`));
-    })) : h('div', { class: 'card', 'data-testid': 'lesson-empty' }, h('p', {}, 'Chưa có Leçon nào. Hãy gửi tài liệu Leçon cho Claude Code; mỗi Leçon sẽ xuất hiện ở đây.'))));
+    }) : [h('p', { class: 'muted', 'data-testid': 'lesson-nomatch' }, 'Không có Leçon nào khớp. Thử gõ số bài hoặc từ khóa khác.')]));
+  };
+  input.addEventListener('input', () => { listQuery = input.value; draw(); });
+  draw();
+  root.replaceChildren(h('div', { class: 'content' },
+    h('h1', {}, 'Leçon'),
+    h('p', { class: 'muted' }, 'Chọn một bài, xếp từ bài bé đến bài lớn. Thầy sẽ dẫn bạn từng bước: nghe thầy nói, học từ mới, xem hội thoại, hiểu ngữ pháp rồi luyện tập.'),
+    list.length ? h('div', {}, input, count, grid) : h('div', { class: 'card', 'data-testid': 'lesson-empty' }, h('p', {}, 'Chưa có Leçon nào. Hãy gửi tài liệu Leçon cho Claude Code; mỗi Leçon sẽ xuất hiện ở đây.'))));
 }
 
 function renderOverview(root, state, lesson) {

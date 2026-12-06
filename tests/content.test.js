@@ -34,7 +34,7 @@ test('từ vựng: có nghĩa và ví dụ; danh từ có giống và mạo từ
       assert.ok(['m', 'f'].includes(v.gender), v.id);
       assert.equal(v.article, v.gender === 'm' ? 'le' : 'la', v.id);
     }
-    if (v.elision) assert.match(v.fr, /^[aeiouhéèêàâîôûïëü]/i, v.id + ' elision phải bắt đầu bằng nguyên âm/h');
+    if (v.elision) assert.match(v.fr, /^[aeiouhéèêàâîôûïëüœ]/i, v.id + ' elision phải bắt đầu bằng nguyên âm/h');
   }
 });
 
@@ -94,7 +94,7 @@ test('mạo từ: elision hiện có không bị ảnh hưởng', () => {
   assert.deepEqual(ex['a1.vocab.eau.def'].answers, ["l'"]);
   assert.deepEqual(ex['a1.vocab.universite.def'].answers, ["l'"]);
   assert.deepEqual(ex['a1.vocab.livre.def'].answers, ['le']);
-  for (const v of vocab.filter((x) => x.pos === 'n' && /^[aeiouhéèêàâîôûïëü]/i.test(x.fr))) assert.ok(v.elision, v.id);
+  for (const v of vocab.filter((x) => x.pos === 'n' && /^[aeiouhéèêàâîôûïëüœ]/i.test(x.fr))) assert.ok(v.elision || v.h_aspire, v.id);
 });
 
 test('bài từ bản ghi lỗi: dựng tối thiểu, không crash khi bản ghi thiếu dữ liệu', () => {
