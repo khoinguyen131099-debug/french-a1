@@ -806,6 +806,15 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   const pSnap = JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]);
   await page.reload(); await page.waitForSelector('[data-testid=score], [data-ex-id], h1');
   check('sau reload tiến độ và lỗi vẫn còn', JSON.stringify([await prog(picks.A), await prog(picks.S), await prog(picks.V)]) === pSnap && JSON.stringify(await mrec()) === JSON.stringify(m3));
+  await page.goto(BASE + '#/study'); await page.waitForSelector('[data-testid=ask-ai]');
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.keyboard.press('b');
+  check('máy tính: gõ chữ khi chưa ở ô nhập nào thì tự mở ô tìm kiếm và nhập luôn chữ đó', (await page.locator('[data-testid=search-panel]').isVisible()) && (await page.inputValue('[data-testid=search-input]')) === 'b');
+  await page.keyboard.type('on'); check('máy tính: gõ tiếp vẫn vào ô tìm kiếm', (await page.inputValue('[data-testid=search-input]')) === 'bon');
+  await page.keyboard.press('Escape'); await page.fill('[data-testid=ask-ai] textarea, [data-testid=ask-ai] input', '').catch(() => {});
+  await page.click('[data-testid=ask-ai-open]'); await page.waitForSelector('[data-testid=ai-sheet]');
+  await page.keyboard.press('z'); check('máy tính: khung chat AI đang mở thì không tự mở tìm kiếm', !(await page.locator('[data-testid=search-panel]').isVisible()));
+  await page.keyboard.press('Escape'); await page.waitForSelector('[data-testid=ai-sheet]', { state: 'detached' });
   await page.goto(BASE + '#/retry/item/khong.ton.tai'); await page.waitForSelector('[data-testid=retry-empty]');
   check('luyện lại: báo khi không còn câu nào để luyện', (await page.textContent('main')).includes('Không còn câu nào'));
   await page.goto(BASE + '#/practice/article'); await page.waitForSelector('[data-ex-id]');

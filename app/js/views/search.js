@@ -75,5 +75,17 @@ export function mountSearch(state, button) {
     else if (e.key === 'Escape') { close(); button.focus(); }
   });
   document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) close(); });
+  // Máy tính (có chuột): gõ chữ hoặc ký hiệu khi chưa ở trong ô nhập nào thì tự mở ô tìm kiếm và nhập luôn ký tự đó
+  const mayTinh = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  document.addEventListener('keydown', (e) => {
+    if (!mayTinh || !mayTinh.matches || !panel.hidden || e.defaultPrevented || e.isComposing) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.key === ' ') return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.documentElement.classList.contains('ai-open') || document.querySelector('[role=dialog]:not([hidden]), [role=alertdialog]:not([hidden]), dialog[open]')) return;
+    e.preventDefault();
+    open(); input.value = e.key; draw();
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
   window.addEventListener('hashchange', close); // đổi trang thì đóng ô tìm kiếm
 }
