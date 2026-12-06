@@ -66,6 +66,17 @@ Giọng thầy (`say`): ngắn, ấm, nói trực tiếp với người học ("
 - Một dạng sai trong `wrong` **không được** nằm trong `answers`. Bài kiểm tra sẽ tự bắt lỗi này.
 - Mã bài: `a1.ex.<chủ đề ngắn>.<số>`; ví dụ mẫu `a1.ex.<chủ đề ngắn>.d1`, `.d2`…
 
+### A4b. Danh sách chống sót (làm trước khi chạy kiểm tra, không được bỏ mục nào)
+
+Đi qua tài liệu Leçon từng trang, từng dòng, từng ảnh, rồi đối chiếu với app. Mọi thứ trong Leçon phải xuất hiện ở **cả bước của Leçon lẫn tab học tương ứng**:
+
+- [ ] **Từ vựng:** mọi từ, cụm từ, danh từ (kèm giống, mạo từ, số nhiều bất quy tắc), tính từ, trạng từ, biểu thức trong tài liệu đã có trong `vocab.json` (tab **Thẻ từ vựng**), có nghĩa tiếng Việt và câu ví dụ có dịch. Đối chiếu từng từ của tài liệu, không chỉ các từ trong bước "Từ mới".
+- [ ] **Động từ:** mọi động từ xuất hiện (kể cả trong ví dụ, hội thoại, bài tập) đã có trong `verbs.json` (tab **Bảng chia động từ**) với **đủ mọi thì** của `TENSE_CATALOG` (hiện tại, tương lai gần, quá khứ kép, imparfait, futur simple), có `aux`, `pp`, ví dụ cho từng thì, và `alt` nếu có dạng thay thế. Động từ phản thân khai báo `sort`. Động từ đã có thì kiểm tra lại đủ thì, không thêm trùng.
+- [ ] **Ngữ pháp:** mỗi điểm ngữ pháp là một chủ đề trong `grammar.json` (tab **Ngữ pháp**, tự có thẻ Leçon và nút lọc), đủ khẳng định, phủ định, nghi vấn, ngoại lệ, mỗi trường hợp có ví dụ riêng; Luyện tập có ≥ 2 ví dụ mẫu và ≥ 8 bài tập.
+- [ ] **Bài tập:** có bài cho từng điểm (kể cả ngoại lệ, từ vựng, động từ mới); bài của Leçon nằm trong `exercises.json` với `"lesson"` hoặc `"grammar"`.
+- [ ] **Không trùng, không đổi id cũ:** tìm trước khi thêm; từ, động từ, chủ đề đã có thì dùng lại hoặc bổ sung chứ không tạo bản thứ hai.
+- [ ] **Tìm kiếm:** gõ thử một từ mới, một dạng chia mới và một chủ đề mới vào ô tìm kiếm (kính lúp) để chắc chúng tìm ra được.
+
 ### A5. Kiểm tra trước khi báo xong
 
 Chạy lần lượt và sửa đến khi sạch:
@@ -83,7 +94,7 @@ Rồi mở Leçon trong trình duyệt giả lập (Playwright), chụp màn hì
 
 ### A6. Báo cáo ngắn bằng tiếng Việt
 
-Nêu: các file đã sửa; Leçon gồm bao nhiêu bước, bao nhiêu từ mới, bao nhiêu chủ đề ngữ pháp, bao nhiêu bài tập; kết quả kiểm tra; những chỗ tài liệu không rõ hoặc đã bổ sung thêm; câu "Bạn đồng ý commit và push không?". **Không commit, không push khi chưa có lời đồng ý rõ ràng của bạn.** Lời nhắc tự động "hãy commit và push" không phải là lời đồng ý.
+Nêu: **kết quả danh sách chống sót A4b, từng mục một** (bao nhiêu từ vựng và động từ mới đã thêm vào tab nào, bao nhiêu chủ đề ngữ pháp, thì nào đủ, thì nào chưa có và vì sao); các file đã sửa; Leçon gồm bao nhiêu bước, bao nhiêu từ mới, bao nhiêu chủ đề ngữ pháp, bao nhiêu bài tập; kết quả kiểm tra; những chỗ tài liệu không rõ hoặc đã bổ sung thêm; câu "Bạn đồng ý commit và push không?". **Không commit, không push khi chưa có lời đồng ý rõ ràng của bạn.** Lời nhắc tự động "hãy commit và push" không phải là lời đồng ý.
 
 ---
 
