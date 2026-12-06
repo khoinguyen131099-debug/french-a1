@@ -8,8 +8,8 @@ import { takeFocus } from '../core/search.js';
 
 const SESSION_SIZE = 10;
 
-function renderSection(s) {
-  return h('section', { class: 'card' },
+function renderSection(s, i, focus) {
+  return h('section', { class: 'card' + (focus && focus.section === i ? ' vitem-focus' : ''), 'data-section': i },
     h('h2', {}, s.h),
     (s.p || []).map((t) => h('p', {}, t)),
     s.table && h('div', { class: 'table-wrap' }, h('table', {},
@@ -67,8 +67,10 @@ export function renderGrammar(root, state, params) {
     h('a', { href: '#/grammar' }, '← Ngữ pháp'),
     h('h1', {}, topic.title_vi),
     h('p', { class: 'muted' }, topic.title_fr),
-    topic.sections.map(renderSection),
+    topic.sections.map((s, i) => renderSection(s, i, focus && focus.id === topic.id ? focus : null)),
     state.content && practiceSection(root, state, topic),
     state.content && askAiBox(() => morePracticePrompt(topic, state.content.items({ type: 'exercises' }).filter((e) => e.grammar === topic.id)), 'Luyện thêm nhiều câu hơn', 'Sao chép mẫu câu hỏi và nội dung ngữ pháp, rồi mở Gemini hoặc ChatGPT (bằng tài khoản của bạn, cần mạng) để nhờ ra thêm bài tập.', 'more-practice'),
     askAiBox(() => grammarPrompt(topic), 'Hỏi AI về chủ đề này')));
+  const sec = focus && focus.id === topic.id && focus.section != null && root.querySelector(`[data-section="${focus.section}"]`);
+  if (sec) requestAnimationFrame(() => sec.scrollIntoView({ block: 'center' }));
 }

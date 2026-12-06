@@ -47,11 +47,33 @@ test('gợi ý: mục trùng tên đứng đầu, mỗi mục có đích đến;
 test('gợi ý: động từ và ngữ pháp có href riêng; từ khóa rỗng hoặc không có kết quả thì rỗng; giới hạn số gợi ý', async () => {
   const { suggest } = await import('../app/js/core/search.js');
   const r = suggest(content, 'etre');
-  assert.equal(r[0].href, '#/verbs'); assert.equal(r[0].focus.kind, 'verb'); assert.equal(r[0].focus.id, 'e'); assert.equal(r[0].focus.query, r[0].title);
-  assert.equal(suggest(content, 'mao tu')[0].href, '#/grammar'); assert.deepEqual(suggest(content, 'mao tu')[0].focus, { kind: 'grammar', id: 'g1' });
+  assert.equal(r[0].href, '#/verbs/e'); assert.equal(r[0].focus.kind, 'verb'); assert.equal(r[0].focus.id, 'e'); assert.equal(r[0].focus.query, r[0].title);
+  assert.equal(suggest(content, 'mao tu')[0].href, '#/grammar/g1'); assert.deepEqual(suggest(content, 'mao tu')[0].focus, { kind: 'grammar', id: 'g1' });
   assert.deepEqual(suggest(content, ''), []);
   assert.deepEqual(suggest(content, 'zzzz'), []);
   const many = { items: ({ type }) => (type === 'vocab' ? Array.from({ length: 40 }, (_, i) => ({ id: 'x' + i, fr: 'chat' + i, vi: 'mèo' })) : []) };
   assert.equal(suggest(many, 'chat').length, 10);
   assert.equal(suggest(many, 'chat', 3).length, 3);
+});
+
+test('gợi ý động từ: khớp dạng chia thì chỉ rõ thì, ngôi và mở đúng chỗ; khớp tên thì mở đầu trang', async () => {
+  const { suggest, verbLocation } = await import('../app/js/core/search.js');
+  const etre = { id: 'e', inf: 'être', vi: 'thì, là', level: 'A1', tenses: { present: { je: 'suis', il: 'est' }, futur_simple: { je: 'serai', il: 'sera' } } };
+  const c = { items: ({ type }) => ({ vocab: [], verbs: [etre], grammar: [] }[type] || []) };
+  const [row] = suggest(c, 'sera');
+  assert.equal(row.href, '#/verbs/e');
+  assert.deepEqual([row.focus.tense, row.focus.person], ['futur_simple', 'il']);
+  assert.ok(row.sub.includes('Tương lai đơn') && row.sub.includes('il / elle / on') && row.sub.includes('sera'));
+  assert.equal(verbLocation(etre, 'ser').person, 'je', 'chỉ chứa từ khóa thì lấy chỗ đầu tiên');
+  const [byName] = suggest(c, 'etre');
+  assert.equal(byName.focus.tense, undefined);
+  assert.equal(byName.sub, 'thì, là');
+});
+
+test('gợi ý ngữ pháp: khớp trong nội dung thì kèm số mục và tên mục', async () => {
+  const { suggest } = await import('../app/js/core/search.js');
+  const c = { items: ({ type }) => ({ vocab: [], verbs: [], grammar }[type] || []) };
+  const [row] = suggest(c, 'con meo');
+  assert.equal(row.focus.section, 0);
+  assert.ok(row.sub.startsWith('Mục "Xác định"'));
 });

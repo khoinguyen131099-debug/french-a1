@@ -189,6 +189,7 @@ button.search-btn { cursor: pointer; padding: 0; }
 .search-item.on { background: var(--accent-soft); border-color: var(--accent); }
 .search-kind { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.78rem; background: var(--accent-soft); color: var(--accent); }
 .vitem-focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+tr.vitem-focus td { background: var(--accent-soft); box-shadow: none; }
 
 /* ===== Hỏi AI: khung chat kiểu Gemini (chuyển từ app so-tay-bac-si) ===== */
 /* Hỏi AI: bảng nổi mở từ nút trên thanh (điện thoại: toàn màn hình; màn rộng: ngăn kéo bên phải) */
