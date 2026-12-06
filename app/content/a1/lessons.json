@@ -4611,6 +4611,954 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1.lesson.17",
+      "title_vi": "Leçon 17: Mình làm bánh crêpe nhé?",
+      "title_fr": "Leçon 17 : On fait des crêpes ?",
+      "minutes": 120,
+      "summary": "Nói điều cần, hỏi thói quen ăn uống, chỉ số lượng; mạo từ bộ phận, boire, acheter, manger, il faut.",
+      "goals": [
+        "Nói cần gì: Il faut de la farine et du sucre.",
+        "Chỉ số lượng: un kilo de, un litre de, assez de.",
+        "Nói ăn uống: Je bois du café. Je ne mange pas de viande."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 17** \"**On fait des crêpes ?**\" (Mình làm bánh crêpe nhé?). Mục tiêu: **demander et exprimer des besoins** (hỏi và nói điều cần), **s'informer sur des habitudes** (hỏi thói quen), **indiquer des quantités** (nói số lượng).",
+            "Ngữ pháp: **mạo từ bộ phận** (du, de la, de l', des), **boire, acheter, manger** ở hiện tại, **il faut**. Từ vựng: đồ ăn, bữa ăn, lễ hội.",
+            "Lưu ý: tài liệu chỉ ghi \"Voir page 56 / 57\" cho phần ngữ pháp và mục tiêu nên app dựng nội dung theo kiến thức chuẩn; bạn gửi trang sách sau, mình sẽ đối chiếu lại."
+          ],
+          "checklist": [
+            "Mình biết bài nói về đồ ăn và số lượng",
+            "Mình biết các điểm ngữ pháp chính"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng: đồ ăn, bữa ăn, số lượng",
+          "say": [
+            "Học trước. Chú ý **un œuf** (số nhiều **des œufs**, đọc /ø/), **pomme de terre** (khoai tây), **eau minérale**."
+          ],
+          "words": [
+            {
+              "fr": "acheter",
+              "vi": "mua",
+              "note": "j'achète"
+            },
+            {
+              "fr": "assez",
+              "vi": "đủ"
+            },
+            {
+              "fr": "beurre",
+              "vi": "bơ"
+            },
+            {
+              "fr": "boire",
+              "vi": "uống",
+              "note": "je bois, nous buvons"
+            },
+            {
+              "fr": "cidre",
+              "vi": "rượu táo"
+            },
+            {
+              "fr": "confiture",
+              "vi": "mứt"
+            },
+            {
+              "fr": "crêpe",
+              "vi": "bánh crêpe"
+            },
+            {
+              "fr": "dîner",
+              "vi": "bữa tối"
+            },
+            {
+              "fr": "eau minérale",
+              "vi": "nước khoáng"
+            },
+            {
+              "fr": "farine",
+              "vi": "bột mì"
+            },
+            {
+              "fr": "fromage",
+              "vi": "phô mai"
+            },
+            {
+              "fr": "gramme",
+              "vi": "gam"
+            },
+            {
+              "fr": "il faut",
+              "vi": "cần, phải"
+            },
+            {
+              "fr": "inviter",
+              "vi": "mời"
+            },
+            {
+              "fr": "kilo",
+              "vi": "ký"
+            },
+            {
+              "fr": "lait",
+              "vi": "sữa"
+            },
+            {
+              "fr": "légume",
+              "vi": "rau củ"
+            },
+            {
+              "fr": "liste",
+              "vi": "danh sách"
+            },
+            {
+              "fr": "litre",
+              "vi": "lít"
+            },
+            {
+              "fr": "maman",
+              "vi": "mẹ"
+            },
+            {
+              "fr": "manger",
+              "vi": "ăn",
+              "note": "nous mangeons"
+            },
+            {
+              "fr": "œuf",
+              "vi": "trứng",
+              "note": "des œufs"
+            },
+            {
+              "fr": "pain",
+              "vi": "bánh mì"
+            },
+            {
+              "fr": "poisson",
+              "vi": "cá"
+            },
+            {
+              "fr": "pomme de terre",
+              "vi": "khoai tây"
+            },
+            {
+              "fr": "repas",
+              "vi": "bữa ăn"
+            },
+            {
+              "fr": "riz",
+              "vi": "gạo, cơm"
+            },
+            {
+              "fr": "salade",
+              "vi": "xà lách"
+            },
+            {
+              "fr": "sucre",
+              "vi": "đường"
+            },
+            {
+              "fr": "viande",
+              "vi": "thịt"
+            },
+            {
+              "fr": "vin",
+              "vi": "rượu vang"
+            },
+            {
+              "fr": "petit-déjeuner",
+              "vi": "bữa sáng"
+            },
+            {
+              "fr": "déjeuner",
+              "vi": "bữa trưa"
+            },
+            {
+              "fr": "sel",
+              "vi": "muối"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được từ về đồ ăn",
+            "Mình biết œuf số nhiều là des œufs"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: làm bánh crêpe",
+          "say": [
+            "Chú ý **il faut**, **du / de la / des** và **combien de**."
+          ],
+          "lines": [
+            {
+              "who": "Léa",
+              "fr": "On fait des crêpes ?",
+              "vi": "Mình làm bánh crêpe nhé?"
+            },
+            {
+              "who": "Nam",
+              "fr": "Bonne idée ! Qu'est-ce qu'il faut ?",
+              "vi": "Ý hay! Cần gì?"
+            },
+            {
+              "who": "Léa",
+              "fr": "Il faut de la farine, du lait, des œufs et du sucre.",
+              "vi": "Cần bột, sữa, trứng và đường."
+            },
+            {
+              "who": "Nam",
+              "fr": "Combien de farine ?",
+              "vi": "Bao nhiêu bột?"
+            },
+            {
+              "who": "Léa",
+              "fr": "Deux cents grammes. Il faut aussi un litre de lait.",
+              "vi": "Hai trăm gam. Cần thêm một lít sữa."
+            },
+            {
+              "who": "Nam",
+              "fr": "Je fais la liste. J'achète un kilo de farine ?",
+              "vi": "Mình lập danh sách. Mình mua một ký bột nhé?"
+            },
+            {
+              "who": "Léa",
+              "fr": "Non, c'est trop ! Il y a déjà assez de farine.",
+              "vi": "Không, nhiều quá! Đã đủ bột rồi."
+            },
+            {
+              "who": "Nam",
+              "fr": "D'accord. J'invite Marie à manger des crêpes ?",
+              "vi": "Được. Mình mời Marie ăn crêpe nhé?"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: mạo từ bộ phận (du, de la, de l', des)",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.partitif"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: mạo từ bộ phận",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.partitif"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: chỉ số lượng",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.quantites"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: số lượng",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.quantites"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: boire",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.boire"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: boire",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.boire"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Ngữ pháp: acheter",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.acheter"
+        },
+        {
+          "id": "s11",
+          "title": "Luyện tập: acheter",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.acheter"
+          }
+        },
+        {
+          "id": "s12",
+          "title": "Ngữ pháp: manger",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.manger"
+        },
+        {
+          "id": "s13",
+          "title": "Luyện tập: manger",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.manger"
+          }
+        },
+        {
+          "id": "s14",
+          "title": "Ngữ pháp: il faut",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.falloir"
+        },
+        {
+          "id": "s15",
+          "title": "Luyện tập: il faut",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.falloir"
+          }
+        },
+        {
+          "id": "s16",
+          "title": "Ngữ pháp: cấu trúc động từ (inviter, téléphoner, prendre, faire)",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.constructions"
+        },
+        {
+          "id": "s17",
+          "title": "Luyện tập: cấu trúc động từ",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.constructions"
+          }
+        },
+        {
+          "id": "s18",
+          "title": "Ngữ pháp: các bữa ăn và thói quen (câu hỏi 1–3)",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.repas"
+        },
+        {
+          "id": "s19",
+          "title": "Luyện tập: các bữa ăn",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.repas"
+          }
+        },
+        {
+          "id": "s20",
+          "title": "Bài tập tổng hợp: làm bánh crêpe",
+          "say": [
+            "Ghép mọi mẫu câu: cần gì, bao nhiêu, mua gì, mời ai, bữa ăn của bạn."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.17",
+            "set": "tonghop"
+          }
+        },
+        {
+          "id": "s21",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **partitif** (**du pain, de la farine, de l'eau, des légumes**; phủ định → **de**), **số lượng** (**un kilo de, beaucoup de**), **boire / acheter / manger**, **il faut** và các bữa ăn.",
+            "Việc cần làm tiếp: tự viết danh sách đi chợ bằng tiếng Pháp và kể bữa sáng của mình. Trang sách 56–57 sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình chọn đúng du / de la / de l' / des",
+            "Mình biết phủ định thành de",
+            "Mình chia được boire, acheter, manger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.18",
+      "title_vi": "Leçon 18: Nó như thế nào?",
+      "title_fr": "Leçon 18 : Il est comment ?",
+      "minutes": 100,
+      "summary": "Kể việc đã qua bằng passé composé với avoir, tạo participe passé, hợp giống beau/bel/belle và nêu ý kiến.",
+      "goals": [
+        "Kể việc đã qua: Hier, j'ai fait les magasins.",
+        "Hỏi: Qu'est-ce que vous avez pris au petit déjeuner ?",
+        "Chọn đúng beau / bel / belle."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 18** \"**Il est comment ?**\" (Nó như thế nào?). Mục tiêu: **rapporter des événements passés** (kể việc đã qua) và **exprimer une opinion** (nêu ý kiến).",
+            "Ngữ pháp: **passé composé với avoir**, **cách tạo participe passé**, **hợp giống của beau (beau/bel/belle)**. Từ vựng: đồ ăn, bữa ăn, mô tả đồ vật.",
+            "Lưu ý: tài liệu chỉ ghi \"Voir page 58 / 59\"; app dựng nội dung theo kiến thức chuẩn, bạn gửi trang sách sau mình sẽ đối chiếu."
+          ],
+          "checklist": [
+            "Mình biết bài nói về kể chuyện đã qua",
+            "Mình biết 3 điểm ngữ pháp"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng: mô tả đồ vật và bữa ăn",
+          "say": [
+            "Học trước. Chú ý **beau / bel / belle** và **seul / seule**."
+          ],
+          "words": [
+            {
+              "fr": "beau",
+              "vi": "đẹp",
+              "note": "bel, belle, beaux, belles"
+            },
+            {
+              "fr": "bon",
+              "vi": "ngon, tốt",
+              "note": "bonne"
+            },
+            {
+              "fr": "chaud",
+              "vi": "nóng",
+              "note": "chaude"
+            },
+            {
+              "fr": "cuisine",
+              "vi": "món ăn, nấu ăn"
+            },
+            {
+              "fr": "dessert",
+              "vi": "món tráng miệng"
+            },
+            {
+              "fr": "dîner",
+              "vi": "ăn tối",
+              "note": "nous dînons"
+            },
+            {
+              "fr": "excellent",
+              "vi": "tuyệt vời",
+              "note": "excellente"
+            },
+            {
+              "fr": "faire les magasins",
+              "vi": "đi mua sắm"
+            },
+            {
+              "fr": "hier",
+              "vi": "hôm qua"
+            },
+            {
+              "fr": "pâtes",
+              "vi": "mì ống",
+              "note": "luôn số nhiều"
+            },
+            {
+              "fr": "prendre un verre",
+              "vi": "đi uống một ly"
+            },
+            {
+              "fr": "seul",
+              "vi": "một mình",
+              "note": "seule"
+            },
+            {
+              "fr": "simple",
+              "vi": "đơn giản",
+              "note": "nam/nữ như nhau"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được từ mô tả",
+            "Mình biết hier = hôm qua"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Hội thoại: hôm qua bạn đã làm gì?",
+          "say": [
+            "Chú ý **avoir + participe passé** và nhận xét **c'était / c'est excellent**."
+          ],
+          "lines": [
+            {
+              "who": "A",
+              "fr": "Qu'est-ce que tu as fait hier ?",
+              "vi": "Hôm qua bạn đã làm gì?"
+            },
+            {
+              "who": "B",
+              "fr": "J'ai fait les magasins, puis j'ai pris un verre avec Marie.",
+              "vi": "Mình đi mua sắm rồi uống một ly với Marie."
+            },
+            {
+              "who": "A",
+              "fr": "Et le soir ?",
+              "vi": "Còn buổi tối?"
+            },
+            {
+              "who": "B",
+              "fr": "Nous avons dîné chez elle. Elle a fait des pâtes.",
+              "vi": "Tụi mình ăn tối ở nhà cô ấy. Cô ấy nấu mì ống."
+            },
+            {
+              "who": "A",
+              "fr": "Comment tu trouves la cuisine de Marie ?",
+              "vi": "Bạn thấy món ăn của Marie thế nào?"
+            },
+            {
+              "who": "B",
+              "fr": "Excellente ! Le dessert est très bon aussi.",
+              "vi": "Tuyệt vời! Món tráng miệng cũng rất ngon."
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: passé composé với avoir",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.pcavoir"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: passé composé với avoir",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pcavoir"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: cách tạo participe passé",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.participepasse"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: participe passé",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.participepasse"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: beau, bel, belle (và nouveau, vieux, bon…)",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.beau"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: beau, bel, belle",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.beau"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Ngữ pháp: nêu ý kiến và kể việc đã qua",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.opinion"
+        },
+        {
+          "id": "s11",
+          "title": "Luyện tập: nêu ý kiến",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.opinion"
+          }
+        },
+        {
+          "id": "s12",
+          "title": "Bài tập tổng hợp: kể việc hôm qua",
+          "say": [
+            "Ghép: kể bữa ăn, đi mua sắm, nhận xét món ăn và dùng beau/bel/belle."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.18",
+            "set": "tonghop"
+          }
+        },
+        {
+          "id": "s13",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **passé composé với avoir** (**j'ai mangé, j'ai pris, j'ai fait**), **participe passé**, **beau / bel / belle / beaux / belles** và cách nêu ý kiến.",
+            "Việc cần làm tiếp: kể 5 việc bạn làm hôm qua bằng passé composé. Trang sách 58–59 sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình chia được passé composé với avoir",
+            "Mình biết participe bất quy tắc",
+            "Mình chọn đúng beau / bel / belle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1.lesson.19",
+      "title_vi": "Leçon 19: Léa thân mến",
+      "title_fr": "Leçon 19 : Chère Léa",
+      "minutes": 110,
+      "summary": "Kể việc đã qua với être và động từ phản thân; hỏi thời điểm và thời lượng; pour và dans + thời lượng tương lai.",
+      "goals": [
+        "Kể việc: Nous sommes arrivés vendredi soir.",
+        "Hỏi: Tu es restée combien de temps ? Tu reviens quand ?",
+        "Phân biệt dans (sau bao lâu) và pour (đi bao lâu)."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Làm quen với bài học",
+          "say": [
+            "Chào bạn! Hôm nay ta học **Leçon 19** \"**Chère Léa**\" (Léa thân mến, một lá thư kể kỳ nghỉ). Mục tiêu: **parler d'événements passés** (kể việc đã qua) và **interroger sur le moment et la durée** (hỏi thời điểm và thời lượng).",
+            "Ngữ pháp: **passé composé với être** (17 động từ, hợp giống số), **động từ phản thân ở passé composé**, **pour và dans + thời lượng tương lai**. Từ vựng: kỳ nghỉ.",
+            "Lưu ý: bản gốc tiếng Việt trong tài liệu bị lỗi mã hóa (\"17 ??ng t?\", \"?ng t? ph?n thân\"); app đã dựng lại nội dung đúng. Chưa có hội thoại hay trang sách."
+          ],
+          "checklist": [
+            "Mình biết bài nói về kể chuyện kỳ nghỉ",
+            "Mình biết 4 điểm ngữ pháp"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Từ vựng: kỳ nghỉ, thời gian, di chuyển",
+          "say": [
+            "Học trước. Chú ý participe của **naître (né)**, **mourir (mort)**."
+          ],
+          "words": [
+            {
+              "fr": "naître",
+              "vi": "sinh ra",
+              "note": "né"
+            },
+            {
+              "fr": "mourir",
+              "vi": "chết",
+              "note": "mort"
+            },
+            {
+              "fr": "devenir",
+              "vi": "trở thành",
+              "note": "devenu"
+            },
+            {
+              "fr": "revenir",
+              "vi": "quay lại",
+              "note": "revenu"
+            },
+            {
+              "fr": "descendre",
+              "vi": "xuống",
+              "note": "descendu"
+            },
+            {
+              "fr": "monter",
+              "vi": "lên",
+              "note": "monté"
+            },
+            {
+              "fr": "tomber",
+              "vi": "ngã",
+              "note": "tombé"
+            },
+            {
+              "fr": "retourner",
+              "vi": "quay về",
+              "note": "retourné"
+            },
+            {
+              "fr": "visiter",
+              "vi": "tham quan"
+            },
+            {
+              "fr": "passer",
+              "vi": "nghỉ, đi qua"
+            },
+            {
+              "fr": "marcher",
+              "vi": "đi bộ"
+            },
+            {
+              "fr": "parc",
+              "vi": "công viên"
+            },
+            {
+              "fr": "soirée",
+              "vi": "buổi tối, buổi tiệc"
+            },
+            {
+              "fr": "magnifique",
+              "vi": "tuyệt đẹp"
+            },
+            {
+              "fr": "voyage",
+              "vi": "chuyến đi"
+            },
+            {
+              "fr": "malade",
+              "vi": "ốm"
+            },
+            {
+              "fr": "froid",
+              "vi": "cái lạnh"
+            },
+            {
+              "fr": "retard",
+              "vi": "sự muộn"
+            },
+            {
+              "fr": "année",
+              "vi": "năm"
+            },
+            {
+              "fr": "demain",
+              "vi": "ngày mai"
+            },
+            {
+              "fr": "aujourd'hui",
+              "vi": "hôm nay"
+            },
+            {
+              "fr": "quand",
+              "vi": "khi nào"
+            },
+            {
+              "fr": "combien de temps",
+              "vi": "bao lâu"
+            },
+            {
+              "fr": "pendant",
+              "vi": "trong suốt"
+            },
+            {
+              "fr": "régulièrement",
+              "vi": "đều đặn"
+            },
+            {
+              "fr": "minute",
+              "vi": "phút"
+            },
+            {
+              "fr": "résultat",
+              "vi": "kết quả"
+            },
+            {
+              "fr": "recherche",
+              "vi": "nghiên cứu"
+            },
+            {
+              "fr": "occupé",
+              "vi": "bận",
+              "note": "occupée"
+            },
+            {
+              "fr": "présentement",
+              "vi": "hiện giờ"
+            }
+          ],
+          "checklist": [
+            "Mình đọc được từ về kỳ nghỉ",
+            "Mình biết participe của naître và mourir"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Mẫu câu: kể việc đã qua và hỏi thời gian",
+          "say": [
+            "Các câu mẫu từ tài liệu: **Nous sommes arrivés vendredi soir. Ils sont rentrés hier. Je suis entrée à l'université en 2022.** Hỏi: **Ils sont arrivés quand ? Tu es restée combien de temps ? Ils sont partis pour combien de temps ? Tu reviens quand ?**"
+          ],
+          "lines": [
+            {
+              "who": "Léa",
+              "fr": "Vous êtes arrivés quand à Nha Trang ?",
+              "vi": "Các bạn đến Nha Trang khi nào?"
+            },
+            {
+              "who": "Nam",
+              "fr": "Nous sommes arrivés vendredi soir.",
+              "vi": "Chúng mình đến tối thứ Sáu."
+            },
+            {
+              "who": "Léa",
+              "fr": "Tu es resté combien de temps ?",
+              "vi": "Bạn ở lại bao lâu?"
+            },
+            {
+              "who": "Nam",
+              "fr": "Cinq jours. Nous avons visité le musée et le parc est magnifique.",
+              "vi": "Năm ngày. Mình đã tham quan bảo tàng và công viên thật tuyệt đẹp."
+            },
+            {
+              "who": "Léa",
+              "fr": "Tu reviens quand ?",
+              "vi": "Bao giờ bạn quay lại?"
+            },
+            {
+              "who": "Nam",
+              "fr": "Dans une semaine !",
+              "vi": "Một tuần nữa!"
+            }
+          ],
+          "checklist": [
+            "Mình hiểu hội thoại",
+            "Mình đọc to hội thoại"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ngữ pháp: passé composé với être",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.pcetre"
+        },
+        {
+          "id": "s5",
+          "title": "Luyện tập: passé composé với être",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pcetre"
+          }
+        },
+        {
+          "id": "s6",
+          "title": "Ngữ pháp: passé composé của động từ phản thân",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.pcpronominaux"
+        },
+        {
+          "id": "s7",
+          "title": "Luyện tập: phản thân ở passé composé",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pcpronominaux"
+          }
+        },
+        {
+          "id": "s8",
+          "title": "Ngữ pháp: pour và dans + thời lượng tương lai",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.pourdans"
+        },
+        {
+          "id": "s9",
+          "title": "Luyện tập: pour và dans",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.pourdans"
+          }
+        },
+        {
+          "id": "s10",
+          "title": "Ngữ pháp: hỏi thời điểm và thời lượng",
+          "say": [
+            "Đọc kỹ từng phần: quy tắc, khẳng định, phủ định, nghi vấn, ngoại lệ, lỗi hay mắc."
+          ],
+          "grammar": "a1.grammar.momentduree"
+        },
+        {
+          "id": "s11",
+          "title": "Luyện tập: thời điểm và thời lượng",
+          "say": [
+            "Làm bài rồi xem lời giải thích khi sai."
+          ],
+          "practice": {
+            "grammar": "a1.grammar.momentduree"
+          }
+        },
+        {
+          "id": "s12",
+          "title": "Bài tập tổng hợp: lá thư kỳ nghỉ",
+          "say": [
+            "Ghép: kể việc đã qua với être, hỏi thời gian, nói dự định với pour và dans."
+          ],
+          "practice": {
+            "lesson": "a1.lesson.19",
+            "set": "tonghop"
+          }
+        },
+        {
+          "id": "s13",
+          "title": "Tổng kết",
+          "say": [
+            "Bạn đã học: **17 động từ dùng être**, **hợp giống số** (**elle est allée, ils sont allés**), **phản thân** (**je me suis levé**), **dans / pour + thời lượng** và câu hỏi **quand, combien de temps**.",
+            "Việc cần làm tiếp: viết một lá thư ngắn kể kỳ nghỉ gần nhất. Các trang sách sẽ bổ sung sau."
+          ],
+          "checklist": [
+            "Mình chia được passé composé với être",
+            "Mình hợp giống số đúng",
+            "Mình phân biệt dans và pour"
+          ]
+        }
+      ]
     }
   ]
 }

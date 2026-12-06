@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lessonTag, grammarLessons, lessonFilters, filterByLesson, lessonNumber, sortLessons, searchLessons } from '../app/js/core/grammar-lessons.js';
+import { lessonTag, grammarLessons, lessonFilters, filterByLesson, lessonNumber, sortLessons, searchLessons, sortTopicsByLesson } from '../app/js/core/grammar-lessons.js';
 
 const lessons = [
   { id: 'l.mau', title_vi: 'Leçon mẫu: Căn hộ mới', steps: [{ grammar: 'g1' }, { practice: { grammar: 'g1' } }] },
@@ -38,4 +38,15 @@ test('Leçon xếp từ bé đến lớn theo số, bài không số xếp sau; 
   assert.deepEqual(searchLessons(L, '10').map((x) => x.id), ['a']);
   assert.deepEqual(searchLessons(L, 'hoi', (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()).map((x) => x.id), ['b']);
   assert.equal(searchLessons(L, '  ').length, 4);
+});
+
+test('xếp chủ đề theo thứ tự Leçon: Leçon bé trước, chưa thuộc Leçon cuối, ổn định', () => {
+  const ls = [
+    { id: 'l.10', title_vi: 'Leçon 10: A', steps: [{ grammar: 'b' }, { grammar: 'c' }] },
+    { id: 'l.2', title_vi: 'Leçon 2: B', steps: [{ grammar: 'c' }, { grammar: 'd' }] },
+    { id: 'l.mau', title_vi: 'Leçon mẫu: C', steps: [{ grammar: 'e' }] },
+  ];
+  const m = grammarLessons(ls);
+  const ts = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id }));
+  assert.deepEqual(sortTopicsByLesson(ts, m).map((t) => t.id), ['c', 'd', 'b', 'e', 'a', 'f']);
 });

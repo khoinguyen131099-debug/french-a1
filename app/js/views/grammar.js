@@ -6,7 +6,7 @@ import { sentenceExercises } from '../core/exercises.js';
 import { startSession } from './practice.js';
 import { shuffle } from './flashcards.js';
 import { takeFocus, foldText } from '../core/search.js';
-import { grammarLessons, lessonFilters, filterByLesson, ALL_LESSONS } from '../core/grammar-lessons.js';
+import { grammarLessons, lessonFilters, filterByLesson, sortTopicsByLesson, ALL_LESSONS } from '../core/grammar-lessons.js';
 
 // Nhớ Leçon đang lọc để quay lại từ một chủ đề vẫn thấy danh sách như cũ.
 const memo = { lesson: ALL_LESSONS };
@@ -98,7 +98,7 @@ export function renderGrammar(root, state, params) {
       chips.hidden = !open;
       find.hidden = !open;
       drawChips();
-      const shown = filterByLesson(topics, lessonMap, memo.lesson);
+      const shown = sortTopicsByLesson(filterByLesson(topics, lessonMap, memo.lesson), lessonMap);
       count.textContent = `${shown.length} / ${topics.length} chủ đề`;
       grid.replaceChildren(...shown.map((t) =>
         h('a', { class: 'tile' + (focus && focus.id === t.id ? ' vitem-focus' : ''), 'data-grammar-id': t.id, href: '#/grammar/' + t.id },

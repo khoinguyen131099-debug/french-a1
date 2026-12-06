@@ -68,6 +68,17 @@ export function lessonFilters(topics, map) {
   ];
 }
 
+// Xếp chủ đề theo thứ tự Leçon: chủ đề thuộc Leçon bé nhất đứng trước (nhiều Leçon thì lấy số bé nhất), Leçon không số (mẫu) sau,
+// chủ đề chưa thuộc Leçon cuối cùng. Ổn định: cùng Leçon giữ thứ tự gốc.
+export function sortTopicsByLesson(topics, map) {
+  const key = (t) => {
+    const ls = map.get(t.id) || [];
+    if (!ls.length) return 2e9;
+    return Math.min(...ls.map((l) => { const n = tagNumber(l.tag); return Number.isFinite(n) ? n : 1e9; }));
+  };
+  return topics.map((t, i) => ({ t, i, k: key(t) })).sort((a, b) => (a.k === b.k ? a.i - b.i : a.k - b.k)).map((x) => x.t);
+}
+
 export function filterByLesson(topics, map, filter) {
   if (!filter || filter === ALL_LESSONS) return topics;
   return topics.filter((t) => {

@@ -915,16 +915,17 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   await page.goto(BASE + '#/lessons/a1.lesson.35/5'); await page.waitForSelector('[data-testid=lesson-say]');
   check('định dạng chữ: {đỏ:…} thành chữ màu, :ok: :no: thành ký hiệu', (await page.locator('[data-testid=lesson-say] .rc-red').count()) === 1 && (await page.textContent('[data-testid=lesson-say]')).includes('✓') && (await page.textContent('[data-testid=lesson-say]')).includes('✗'));
   await page.goto(BASE + '#/lessons'); await page.waitForSelector('[data-testid=lesson-tile]');
-  check('Leçon 35: có trong danh sách (14 Leçon: 1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 35, mẫu)', (await page.locator('[data-testid=lesson-tile]').count()) === 14);
+  check('Leçon 35: có trong danh sách (17 Leçon: 1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 35, mẫu)', (await page.locator('[data-testid=lesson-tile]').count()) === 17);
   const tileTitles = await page.locator('[data-testid=lesson-tile]').allTextContents();
   const nums = tileTitles.map((t) => { const m = /Leçon (\d+)/.exec(t); return m ? Number(m[1]) : Infinity; });
   check('Leçon: xếp từ bé đến lớn (1, 2, 3 … 35, bài mẫu cuối)', nums.every((n, i) => i === 0 || nums[i - 1] <= n));
   await page.fill('[data-testid=lesson-search]', '9');
-  check('Leçon: ô tìm kiếm gõ số 9 chỉ còn Leçon 9', (await page.locator('[data-testid=lesson-tile]').count()) === 1 && (await page.textContent('[data-testid=lesson-tile]')).includes('Leçon 9'));
+  const tiles9 = await page.locator('[data-testid=lesson-tile]').allTextContents();
+  check('Leçon: ô tìm kiếm gõ số 9 chỉ còn Leçon có số 9 (9 và 19)', tiles9.length >= 1 && tiles9.length < 17 && tiles9.every((t) => t.includes('9')) && tiles9.some((t) => t.includes('Leçon 9')));
   await page.fill('[data-testid=lesson-search]', 'zzzz');
   check('Leçon: tìm không thấy thì báo không có', (await page.locator('[data-testid=lesson-tile]').count()) === 0 && (await page.isVisible('[data-testid=lesson-nomatch]')));
   await page.fill('[data-testid=lesson-search]', '');
-  for (const [n, steps] of [['1', 15], ['2', 14], ['9', 15], ['3', 17], ['5', 12], ['6', 14], ['7', 15], ['10', 17], ['11', 12], ['13', 13], ['14', 11], ['15', 11]]) {
+  for (const [n, steps] of [['1', 15], ['2', 14], ['9', 15], ['3', 17], ['5', 12], ['6', 14], ['7', 15], ['10', 17], ['11', 12], ['13', 13], ['14', 11], ['15', 11], ['17', 21], ['18', 13], ['19', 13]]) {
     await page.goto(BASE + '#/lessons/a1.lesson.' + n); await page.waitForSelector('main');
     check('Leçon ' + n + ': trang tổng quan có đủ ' + steps + ' bước', (await page.textContent('main')).includes('Leçon ' + n));
     await page.goto(BASE + '#/lessons/a1.lesson.' + n + '/' + steps); await page.waitForSelector('[data-testid=lesson-say]');
