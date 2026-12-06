@@ -93,3 +93,50 @@ test('xuất toàn bộ từ vựng + động từ có sẵn rồi nhập lại:
   const again = parseWordFile(text, r.items, { now: NOW + 1 });
   assert.deepEqual([again.added, again.updated], [0, vocab.length + verbs.length], 'nhập lại không nhân đôi');
 });
+
+test('file mẫu docs/vocab-mau.json nhập được, không lỗi', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { parseWordFile } = await import('../app/js/core/user-import.js');
+  const r = parseWordFile(readFileSync(new URL('../docs/vocab-mau.json', import.meta.url), 'utf8'), []);
+  assert.equal(r.fatal, null);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.added, 10);
+});
+
+test('prompt trong app (word-prompt.js) khớp tài liệu docs và có danh sách từ đã có', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { PROMPT_TEMPLATE, PLACEHOLDER, DOC_NOTE, buildWordPrompt, existingWordsText } = await import('../app/js/core/word-prompt.js');
+  const doc = readFileSync(new URL('../docs/prompt-tao-file-tu-vung.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes(PROMPT_TEMPLATE.replace(PLACEHOLDER, DOC_NOTE)), 'docs/prompt-tao-file-tu-vung.md lệch so với word-prompt.js');
+  assert.equal(PROMPT_TEMPLATE.split(PLACEHOLDER).length, 2);
+  const vocab = [{ fr: 'cuisine', pos: 'n' }, { fr: 'à bientôt', pos: 'expr' }, { fr: 'zut', pos: 'interj' }];
+  const verbs = [{ inf: 'aimer' }, { inf: 'se lever' }];
+  const list = existingWordsText(vocab, verbs);
+  assert.ok(list.includes('à bientôt (expr), cuisine (n), zut (interj)') && list.includes('aimer, se lever') && list.includes('3 từ vựng, 2 động từ'));
+  const full = buildWordPrompt(vocab, verbs);
+  assert.ok(full.includes('VAI TRÒ') && full.includes(list) && !full.includes(PLACEHOLDER) && full.trimEnd().endsWith('mỗi từ một dòng; có thể ghi kèm nghĩa tiếng Việt hoặc chủ đề)'));
+  assert.ok(buildWordPrompt([], []).includes('(chưa có)'));
+});
+
+test('prompt tạo file từ vựng: mẫu trong prompt nhập được, không lỗi', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { parseWordFile } = await import('../app/js/core/user-import.js');
+  const doc = readFileSync(new URL('../docs/prompt-tao-file-tu-vung.md', import.meta.url), 'utf8');
+  const i = doc.indexOf('MẪU (chỉ để'), a = doc.indexOf('{', doc.indexOf('\n', i)), b = doc.indexOf('(Khi bấm nút "Prompt từ mới"');
+  const r = parseWordFile(doc.slice(a, b).trim(), []);
+  assert.equal(r.fatal, null);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.added, 5);
+  // Mẫu động từ trong prompt phải đủ 5 thì và 5 ví dụ, như prompt yêu cầu.
+  const v = JSON.parse(doc.slice(a, b).trim()).verbs[0];
+  assert.deepEqual(Object.keys(v.tenses), ['present', 'futur_proche', 'passe_compose', 'imparfait', 'futur_simple']);
+  assert.deepEqual(Object.keys(v.examples), Object.keys(v.tenses));
+});
+
+test('prompt tạo file từ vựng: liệt kê đủ giá trị hợp lệ theo code của app', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { POS_OPTIONS, TENSE_IDS, POSITIONS, NUM_KINDS, REGISTERS } = await import('../app/js/core/user-content.js');
+  const doc = readFileSync(new URL('../docs/prompt-tao-file-tu-vung.md', import.meta.url), 'utf8');
+  for (const [p] of POS_OPTIONS.filter(([p]) => p !== 'verb')) assert.ok(doc.includes('"' + p + '"'), 'pos ' + p);
+  for (const t of [...TENSE_IDS, ...Object.keys(POSITIONS), ...Object.keys(NUM_KINDS), ...Object.keys(REGISTERS), 'je', 'tu', 'il', 'nous', 'vous', 'ils', 'avoir', 'etre', 'le', 'la']) assert.ok(doc.includes('"' + t + '"'), t);
+});

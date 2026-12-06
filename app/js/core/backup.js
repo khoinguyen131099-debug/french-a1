@@ -24,8 +24,8 @@ function fileName(wordsOnly = false) {
 const markBackedUp = () => setMeta('lastBackupAt', Date.now());
 
 // Ưu tiên bảng chia sẻ của iOS (lưu vào Tệp/iCloud Drive); nếu không có thì tải file xuống.
-async function shareOrDownload(text, name) {
-  const file = new File([text], name, { type: 'application/json' });
+async function shareOrDownload(text, name, type = 'application/json') {
+  const file = new File([text], name, { type });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
@@ -54,6 +54,13 @@ export function exportWordList(text) {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
   return shareOrDownload(text, `french-a1-tu-vung-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`);
+}
+
+// Tải file prompt (văn bản) để đưa cho AI soạn file từ vựng. Không phải sao lưu.
+export function exportWordPrompt(text) {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return shareOrDownload(text, `french-a1-prompt-tu-moi-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.txt`, 'text/plain');
 }
 
 export async function copyBackup() {

@@ -1,0 +1,36 @@
+{
+  "words": [
+    { "fr": "salon", "vi": "phòng khách", "pos": "n", "article": "le", "plural": "salons",
+      "example": { "fr": "Le salon est grand.", "vi": "Phòng khách rộng." } },
+    { "fr": "cuisine", "vi": "nhà bếp", "pos": "n", "article": "la",
+      "example": { "fr": "La cuisine est petite.", "vi": "Nhà bếp nhỏ." } },
+    { "fr": "ami", "vi": "bạn (nam)", "pos": "n", "article": "le", "feminine": "amie",
+      "example": { "fr": "C'est un ami.", "vi": "Đó là một người bạn." } },
+    { "fr": "heure", "vi": "giờ", "pos": "n", "article": "la", "hMute": true,
+      "example": { "fr": "Il est trois heures.", "vi": "Bây giờ là ba giờ." } },
+    { "fr": "beau", "vi": "đẹp", "pos": "adj", "forms": { "ms": "beau", "fs": "belle", "mp": "beaux", "fp": "belles" },
+      "position": "before", "note": "bel trước nguyên âm: un bel homme",
+      "example": { "fr": "C'est une belle maison.", "vi": "Đó là một ngôi nhà đẹp." } },
+    { "fr": "facilement", "vi": "một cách dễ dàng", "pos": "adv",
+      "example": { "fr": "On pourra facilement mettre les meubles.", "vi": "Ta sẽ dễ dàng đặt đồ nội thất." } },
+    { "fr": "cinq", "vi": "năm", "pos": "num", "digit": "5", "numKind": "cardinal",
+      "example": { "fr": "J'ai cinq amis.", "vi": "Tôi có năm người bạn." } },
+    { "fr": "d'accord", "vi": "đồng ý, được rồi", "pos": "expr", "register": "neutral",
+      "example": { "fr": "Oui, d'accord.", "vi": "Vâng, được." } },
+    { "fr": "zut", "vi": "chết thật, khỉ thật", "pos": "interj", "note": "thân mật",
+      "example": { "fr": "Zut ! J'ai oublié mes clés.", "vi": "Khỉ thật! Tôi quên chìa khóa." } }
+  ],
+  "verbs": [
+    {
+      "inf": "rêver", "vi": "mơ, mơ ước", "aux": "avoir", "pp": "rêvé",
+      "tenses": {
+        "present": { "je": "rêve", "tu": "rêves", "il": "rêve", "nous": "rêvons", "vous": "rêvez", "ils": "rêvent" },
+        "futur_simple": { "je": "rêverai", "tu": "rêveras", "il": "rêvera", "nous": "rêverons", "vous": "rêverez", "ils": "rêveront" }
+      },
+      "examples": {
+        "present": { "fr": "Je rêve de Paris.", "vi": "Tôi mơ về Paris." },
+        "futur_simple": { "fr": "Je rêverai de toi.", "vi": "Tôi sẽ mơ về bạn." }
+      }
+    }
+  ]
+}

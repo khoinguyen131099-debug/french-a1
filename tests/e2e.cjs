@@ -342,6 +342,15 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'P
   check('Xuất tất cả: file words + verbs gồm cả từ có sẵn của app', adl.suggestedFilename().includes('tu-vung') && allObj.words.length >= nVocab && allObj.verbs.length >= 73 && !('data' in allObj), `${allObj.words.length}/${allObj.verbs.length}`);
   check('Xuất tất cả: không đổi mốc sao lưu, báo kết quả', (await page.evaluate(async () => (await import('/js/core/db.js')).getMeta('lastBackupAt'))) === backupBefore && (await page.textContent(U('user-msg'))).includes('gồm cả từ có sẵn'));
 
+  // Nút "Prompt từ mới": tải prompt kèm danh sách từ đã có (gồm cả từ vừa thêm)
+  await page.goto(BASE + '#/settings');
+  await openWords();
+  await page.waitForSelector(U('user-prompt'));
+  const [pdl] = await Promise.all([page.waitForEvent('download'), page.click(U('user-prompt'))]);
+  const promptTxt = require('fs').readFileSync(await pdl.path(), 'utf8');
+  check('Prompt từ mới: tải file .txt có prompt và danh sách từ vựng, động từ đã có', pdl.suggestedFilename().includes('prompt-tu-moi') && pdl.suggestedFilename().endsWith('.txt') && promptTxt.includes('VAI TRÒ') && promptTxt.includes('ĐÃ CÓ TRONG APP') && promptTxt.includes('cuisine (n)') && promptTxt.includes('aimer') && !promptTxt.includes('{{DA_CO}}'), promptTxt.slice(0, 80));
+  check('Prompt từ mới: báo kết quả', (await page.textContent(U('user-msg'))).includes('prompt'));
+
   // Ô riêng theo loại từ
   await page.goto(BASE + '#/settings');
   await openWords();
