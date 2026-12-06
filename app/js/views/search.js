@@ -26,13 +26,13 @@ function lineNode(row) {
 function lookupIcon() {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 30 24', width: '40', height: '32', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ viewBox: '0 0 31 24', width: '41.3', height: '32', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
   const add = (tag, attrs) => { const el = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); svg.append(el); };
   add('path', { d: 'M2 20 7.5 5l5.5 15M4 15h7' }); // A hoa
-  add('circle', { cx: '16.2', cy: '16.6', r: '3.4' }); // thân chữ a
-  add('path', { d: 'M19.6 13v7' }); // nét đứng chữ a
-  add('circle', { cx: '22.6', cy: '9.6', r: '4.4', style: 'fill: var(--accent)' }); // kính lúp, nền che phần chữ a bị đè (chỉ chồng một chút)
-  add('path', { d: 'm25.8 12.8 2.4 2.4' });
+  add('circle', { cx: '17.2', cy: '16.6', r: '3.4' }); // thân chữ a
+  add('path', { d: 'M20.6 13v7' }); // nét đứng chữ a
+  add('circle', { cx: '23.6', cy: '9.6', r: '4.4', style: 'fill: var(--accent)' }); // kính lúp, nền che phần chữ a bị đè (chỉ chồng một chút)
+  add('path', { d: 'm26.8 12.8 2.4 2.4' });
   return svg;
 }
 
